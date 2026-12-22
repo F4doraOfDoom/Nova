@@ -42,7 +42,8 @@ DeepSeek [lists V4.1 Flash 1214 as supporting computer use](https://api-docs.dee
 - [Tests, evidence and Windows acceptance checklist](../airgap/TESTING.md)
 - [Build environment and architecture](../airgap/README.md)
 - [Connection trace and validation evidence](../airgap/evidence/1.0.0/README.md)
-- [Windows network checks and site acceptance](../airgap/UPDATE.md#6-verify-on-an-isolated-windows-test-desktop)
+- [Pillow 13.0.0 advisory and scope review](../airgap/evidence/1.0.0/README.md#dependency-review)
+- [Windows network checks and site acceptance](../airgap/UPDATE.md#6-verify-on-an-isolated-windows-test-desktop) and [offline test instructions](../airgap/SITE-CHECKS.txt)
 - [Original Freefall README](../README.md) and [MIT license](../LICENSE)
 
 This is an independent fork. The upstream files are preserved for future merges. Use the release ZIP above for an on-prem installation.

@@ -31,6 +31,18 @@ The test server was a loopback simulator. A real model-assisted task sends the t
 
 The separate upstream suite ran with external IP traffic blocked and finished with 5,211 passes and 45 skips. The release checker verified 1,171 hashed payload files and the 86-component CycloneDX inventory. The optional [Windows log reader](../../maintenance/Read-FreefallNetwork.ps1) was tested in PowerShell 7.7.1 against simulated Security and Sysmon XML events. Live event collection remains a site test.
 
+## Update rehearsal
+
+On 2026-12-22 a clean clone of the fork at [2357f3b](https://github.com/F4doraOfDoom/freefall-airgap/commit/2357f3b9646c6608465c1cdca4ef07830df410f7) passed source validation against upstream `67d3757` and MSI tag [v0.3.0](https://github.com/walidboulanouar/freefall/releases/tag/v0.3.0). In a disposable worktree we merged [the next upstream commit](https://github.com/walidboulanouar/freefall/commit/c26bf1704a3a969326e42ae3b0af01fd5c56168a) and advanced the upstream pin. The `--source-only` check correctly rejected that combination. The new `clients/core/src/runner.rs` differs from the client supplied by v0.3.0. The test merge stayed local. The release and the fork's packaged source remain on the reviewed pair.
+
+For a future update, fetch fresh tags and repeat the comparison with the intended MSI. If changing to a source-built image client, review that build path, its dependencies, notices, version record, hashes and tests as a packaging change. Avoid mixing clients from different source revisions. Review the new speech resolver even if only the upstream download paths changed. The packaged decoder must still work with an empty user cache and a disconnected network.
+
+## Dependency review
+
+The [Pillow advisory for CVE-2026-137940](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9) covers the packaged Pillow 13.0.0. It concerns a process crash in specific ImageMath operations. As of 2026-12-22 the advisory listed no patched version. The Windows ZIP includes the ImageMath module. A text search across all 77 packaged Python files under `runtime/app/` found no direct references to `ImageMath` or `_imagingmath`. A source search alone cannot rule out every indirect use.
+
+Include this advisory in site software review. Recheck the publisher's fix status on each refresh. When a suitable fix is available, update the reviewed version and wheel digest, rebuild, and retest the image and control paths with the new dependency. The upstream CI exception does not change the packaged code.
+
 ## Rebuild comparison
 
 A separate clean build of the release tag used freshly fetched, pinned inputs and offline assembly. Comparing the payloads found two different bytes in the PE linker timestamp of `runtime/FreefallControls.exe`. All its executable sections matched. The time change propagated into the inventory and checksums. Do not substitute rebuilt files for the published files or relax exact SHA-256 checks on transfers.

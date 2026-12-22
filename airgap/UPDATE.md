@@ -41,10 +41,10 @@ TAG="airgap-$VERSION"
 NATIVE=v0.3.0
 BASE=$(git rev-parse 'upstream/main^{commit}')
 git ls-remote origin "refs/tags/$TAG"
-git diff --stat "$NATIVE" "$BASE" -- clients/core clients/windows clients/protocol clients/Cargo.toml clients/Cargo.lock
+git diff --exit-code --stat "$NATIVE" "$BASE" -- clients/core clients/windows clients/protocol clients/Cargo.toml clients/Cargo.lock
 ```
 
-Expect an empty remote tag result and no native diff. Recheck the dependencies in the Windows, core and protocol Cargo manifests. If the Windows client starts linking another local crate, add its source to this comparison and the check in `maintenance/check_release.py`. The 1.0.0 client does not link the separate Rust brain crates. If native files changed, use a matching newer upstream MSI and tag or choose a reviewed compatible upstream commit. A recent upstream branch may have no matching MSI yet. Report that gap. Do not pair changed protocol sources with an old binary simply because the build succeeds. If no upstream changes are available, distinguish a packaging-only update from an upstream refresh.
+Expect an empty remote tag result and no native diff. A native change returns status 1. See the [rehearsal against a real upstream change](evidence/1.0.0/README.md#update-rehearsal). Recheck the dependencies in the Windows, core and protocol Cargo manifests. If the Windows client starts linking another local crate, add its source to this comparison and the check in `maintenance/check_release.py`. The 1.0.0 client does not link the separate Rust brain crates. If native files changed, use a matching newer upstream MSI and tag or choose a reviewed compatible upstream commit. A recent upstream branch may have no matching MSI yet. Report that gap. Do not pair changed protocol sources with an old binary simply because the build succeeds. If no upstream changes are available, distinguish a packaging-only update from an upstream refresh.
 
 ```bash
 git switch --no-track -c "update/$TAG" origin/main
@@ -89,6 +89,8 @@ python3.12 scripts/ci/check_msi.py imports "$INPUTS/freefall-windows.exe"
 ```
 
 Check the full upstream digest, file identity and available publisher attestations before pinning. If asset names or checksums are missing, investigate the upstream release. The build extracts the verified member again.
+
+**Review open dependency advisories on the connected builder.** Check the current SBOM, the new locks and any newly inherited audit exclusions against the organization's approved advisory sources. Record the applicable version, affected use, available remedy and the disposition. Compare the completed SBOM again before transfer. Upstream CI can intentionally ignore a specific advisory while a fix is pending. Do not inherit such an exception as a site approval. [The 1.0.0 Pillow review](evidence/1.0.0/README.md#dependency-review) is an example. Keep any private scans, infrastructure details and local decisions out of the public repo.
 
 ## 3. Prepare the builder and collect inputs
 
@@ -270,5 +272,19 @@ python airgap/maintenance/trace_wine.py --wine "$WINE" --zip "$PUBLIC/$ZIP" \
 ```
 
 Record the published URL, tag, commit and test results. If the download differs or fails validation, stop distribution, preserve the originals, document the incident and issue a corrected version. Transfer only the approved Windows ZIP through the organization's normal process, and keep its digest in an independently approved record. The optional diagnostics and corresponding sources can travel separately.
+
+**Optional site kit.** For an easier handoff to a disconnected tester, make a separate small ZIP from the verified maintainer commit containing [the operator steps](SITE-CHECKS.txt), model check and log reader. This is separate from the four release assets. It contains no certificates or test credentials. For 1.0.0 the tools were added to the fork after the release. Use the reviewed fork revision that contains them. For future tags use the release commit when it includes these tools. Record the full commit and digest with the transfer.
+
+```bash
+TOOLS=$(git rev-parse HEAD)
+KIT="$PWD/airgap/.work/Freefall-Site-Checks-$VERSION.zip"
+mkdir -p airgap/.work
+STAMP=$(git show -s --format=%cI "$TOOLS")
+TZ=UTC git archive --format=zip --mtime="$STAMP" --output="$KIT" "${TOOLS}:airgap" SITE-CHECKS.txt diagnostics maintenance/Read-FreefallNetwork.ps1
+unzip -t "$KIT"
+shasum -a 256 "$KIT"
+```
+
+Extract the kit and Windows ZIP into the same parent directory. The kit does not add files under `Freefall/`. The full developer suite and disposable TLS fixtures in step 6 remain separate.
 
 For an upgrade, close the prior copy, extract to a new folder, and run the same disconnected and internal checks. Keep the old folder and release. For rollback, close the new copy and reopen the old one. Both versions may share `%LOCALAPPDATA%\Freefall On-Prem\settings.json`. Recheck the destination before running tasks and re-enter the session key if needed. No installer, background updater or automatic GitHub access is required.
