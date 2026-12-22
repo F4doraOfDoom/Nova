@@ -1,0 +1,39 @@
+FREEFALL ON-PREM    |    Windows x64    |    1.0.0
+
+1. Right-click the ZIP and select Extract All. Use a short local folder
+   such as Freefall under your user profile. Keep the runtime folder beside
+   Freefall.exe. No setup program, administrator access or downloads are needed.
+
+2. Double-click Freefall.exe. Open Offline check and click Run offline check.
+   It verifies the files, recognizes two bundled voice samples and exercises
+   the model protocol on this PC. It never opens a microphone or your apps.
+   The separate Check offline.cmd runs the same check if the GUI won't open.
+
+3. To try real input, choose Local typing and Test a real window. Confirm
+   opening the temporary test window and leave it visible until it closes.
+   To try your microphone, use Dictate on the Task tab, wait for Recording,
+   speak, and click Finish. Review the text before running anything.
+
+4. For AI tasks, open Connection. Enter your internal URL ending in /v1 or
+   /v1/chat/completions. Replace the suggested model ID with the exact ID
+   registered by your administrator. Add an optional bearer key and, if
+   necessary, your internal CA file. Click Test and save. Only generated
+   samples are sent. If images are unsupported the app selects controls only.
+
+5. Open an empty document in a non-elevated app. Keep it visible. In Task,
+   click Refresh and choose the program, for example notepad.exe. Enter
+   type "Hello" and click Preview. Preview can share app data with the
+   configured server but sends no input to the app. Check the destination.
+   Click Run in app and confirm to allow changes. Approve additional steps
+   only if expected. Press Esc twice or use Stop to interrupt.
+
+Without a server, simple commands such as scroll down and type "Hello"
+still work. Quote phrases that contain spaces. General requests need the
+internal service. The language selector controls local speech recognition.
+
+The key is held for this session. Enter it again after restarting. Use
+Connection > Forget connection to remove the saved preferences. For IT,
+troubleshooting and privacy details, see Info\Deployment.txt.
+
+This community build is unsigned. Follow your organization's software
+approval process. Never lower Windows protection settings to install it.

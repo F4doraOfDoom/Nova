@@ -1,0 +1,52 @@
+Freefall On-Prem 1.0.0    |    Software notices
+
+This community edition derives from Freefall by Walid Boulanouar and
+contributors, under the MIT license in Freefall-LICENSE.txt. It uses the
+upstream Windows x64 client, selected Python modules, original icon and
+voice test recordings. The fork includes its source and packaging changes.
+See Version.txt for the source revision. No upstream endorsement is implied.
+
+The portable program includes CPython 3.13.17 for Windows x64. See
+runtime\LICENSE.txt, Licenses\openssl-LICENSE.txt, the Python wheel license
+files in runtime\packages and the license files in runtime\mathlib.zip.
+The build uses a local-only resolver in onnx-asr and selects the bundled
+PortAudio DLL in sounddevice. Freefall calls CPU ONNX Runtime. Consult
+runtime\packages\onnxruntime\ThirdPartyNotices.txt for its dependencies.
+PortAudio terms are in Licenses\PortAudio-LICENSE.txt.
+
+Whisper Small by OpenAI is distributed here in quantized ONNX form from
+onnx-community/whisper-small, revision
+36050c46d777d46dc4b5f43f6d90574fc38f8732.
+See Licenses\Whisper-LICENSE.txt. The five model files retain the hashes
+pinned in Freefall. No model for task planning is included.
+
+Qt 6.12.1, PySide6 Essentials and Shiboken6 are used under the GNU Lesser
+General Public License version 3. Copyright The Qt Company Ltd. and other
+contributors. Read Licenses\LGPL-3.0-only.txt and Licenses\GPL-3.0-only.txt.
+These dynamically linked libraries are supplied without warranty. You may
+modify, replace, relink and debug the LGPL-covered libraries, including by
+reverse engineering the combined application for debugging modifications
+to those libraries. They are separate files in runtime\packages\PySide6
+and runtime\packages\shiboken6. Use ABI-compatible replacements. A modified
+copy will differ from the original release checksum. The integrity test
+reports changes and does not prevent launching a modified copy.
+
+The corresponding Qt Base and PySide source archives, including build
+scripts and third-party notices, are provided in the same GitHub release
+as Freefall-Airgap-1.0.0-Qt-Sources.zip. They can be transferred separately
+for review or rebuilding.
+https://github.com/F4doraOfDoom/freefall-airgap/releases/tag/airgap-1.0.0
+
+Windows binary components include Microsoft runtime libraries provided in
+the Python and Qt distributions. The Windows operating system is supplied
+by the user. See Licenses\MinGW-runtime-LICENSE.txt, Licenses\LLVM-LICENSE.txt
+and the Rust notices in Licenses. The controls-only client uses the upstream
+Rust workspace with a replacement for pixel acquisition. It retains the
+private process binding, safety protocol and Windows input handling.
+
+components.cdx.json identifies the main components of this build. The
+inventory is supplemented by build-inputs.json and windows-wheels.json.
+The component hashes for wheels and source archives identify those build
+inputs. files.sha256 covers the extracted payload except the manifest
+itself. URLs in these files identify provenance. They are not required
+by the application at runtime.

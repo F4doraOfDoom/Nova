@@ -1,0 +1,161 @@
+FREEFALL ON-PREM 1.0.0
+Administrator and operator notes
+
+Deployment
+
+Use a signed-in, unlocked Windows 10 or 11 x64 desktop. Target Windows 10
+1903 or newer for app images. Windows Graphics Capture requires a working
+display driver and permission to capture the selected application's windows.
+Windows UI Automation must be available for controls-only inference. Some
+custom canvases, remote sessions, elevated apps and protected windows will
+not expose usable controls or images. Use a regular Windows user account.
+
+On the transfer station, download the Windows x64 ZIP and verify its SHA-256
+against the approved release record. Scan the ZIP under your organization's
+policy. The separate Qt source archive and component inventory are for
+review. You do not need them to run the program. On the offline PC verify
+the digest again. In PowerShell, from the directory containing the ZIP, run
+
+    Get-FileHash .\Freefall-Airgap-1.0.0-Windows-x64.zip -Algorithm SHA256
+
+Extract All to a new short local folder. Keep about 1 GB available for the
+archive, extraction and checks. The launcher runs as the current user and
+uses the included interpreter, native libraries, CPU speech model and UI.
+It does not invoke a package manager. Allow the specific approved binaries
+using your normal application control process. This release is unsigned.
+
+Network boundary
+
+Keep the organization's egress firewall, network separation and internal DNS
+in place. The program does not change firewall or proxy settings. Restrict
+outbound access to loopback, internal DNS if names are used, and your
+approved inference address and port. Isolate the inference service itself
+from external routing. Other Windows services, security products, and the
+app being controlled have their own network behavior.
+
+Startup does not test the saved server, check for updates or fetch models.
+A task uses a short-lived, authenticated local WebSocket on 127.0.0.1 at
+an ephemeral port. The GUI's offline check also opens a temporary simulated
+Chat Completions service on loopback. No listening service remains after
+the check or task ends. Do not disable loopback.
+
+The model transport is a direct POST to your configured Chat Completions
+path. It ignores environment proxies and disables redirects. IP literals
+avoid DNS. Names use the Windows resolver, so supply an internal name served
+by isolated DNS. Use an internal CA whose certificate matches the hostname
+or IP. The host is resolved for each request, mixed private/public answers
+are refused, and the connection uses a validated numeric address while
+retaining the original Host and TLS server name. Permitted destinations
+are IPv4 loopback, 10/8, 172.16/12, 192.168/16, 100.64/10, IPv6 loopback
+and fc00::/7. A private range alone cannot establish the server's identity.
+
+Configure the inference service
+
+Use Connection > Test and save. A typical private endpoint is
+https://inference.internal/v1/chat/completions. You can also enter the /v1
+base or a path with your gateway's prefix. Root URLs default to /v1.
+Query strings, fragments and embedded credentials are rejected.
+
+Replace deepseek-v4.1-flash-1214 if the deployment uses a different ID.
+The ID is a starting value. No DeepSeek weights are included. The service
+must return OpenAI Chat Completions JSON or server-sent events. The app
+reads the first choice's final text, ignores separate reasoning fields,
+and buffers the reply before passing commands to Freefall. Function calls,
+tool calls and truncated replies are refused.
+
+The bearer key is optional. Paste the token alone. After reopening Freefall
+you must enter the key again and use Test and save if required. Do not put
+a secret in a URL, the model ID or a file name. If the organization uses a
+private CA, install it through normal IT procedures or browse to a local PEM
+bundle or DER certificate. An explicit file replaces the default trust
+roots for this connection. TLS verification stays on. HTTP outside loopback
+requires explicit opt-in and exposes the bearer key, task, and any shared
+controls or images to observers on that network. Prefer HTTPS.
+
+Test and save checks a generated text challenge. When images are selected
+it also sends a generated JPEG of colored bands. A rejected or misidentified
+image can switch the configuration to controls only. If a gateway returns
+an error for images, uncheck app images and retry. If the server rejects
+streaming, uncheck streaming. Request disabled thinking only if supported
+by your gateway. It adds the thinking object with type disabled. Server
+errors remain on the selected service. There is no fallback cloud account.
+
+What is shared
+
+* Built-in typing, scrolling and key commands can run without a model.
+  They use the selected app's window geometry and input backend directly.
+* Controls only uses UI Automation on the bound app and sends text, labels,
+  field values and task context to the configured model. The local protocol
+  uses a blank placeholder for geometry. No screenshot is taken in this
+  mode. Actions from the model must refer to numbered controls. An app
+  that exposes no controls may need a vision-capable model.
+* With images enabled, the model can also receive JPEGs of visible windows
+  belonging to the selected app instance. This may include other documents
+  in that process. Close sensitive documents and keep the intended instance
+  visible and topmost among instances of the same executable. App images
+  can include sensitive pixels even where accessible passwords are hidden.
+* Preview can use the model. It sends no input. Run in app uses Freefall's
+  background mode and may change data. It does not drive the system mouse.
+  Avoid overlapping windows when using coordinate clicks. Shortcuts with
+  modifiers may be refused. Direct app launching, clipboard commands, Drive
+  and opening URLs through the command language are disabled.
+* Freefall applies local safety rules. Some steps ask you to review the
+  action again. No response, timeout or a declined prompt rejects that step.
+  Hard denials cannot be approved. Stay present and use a test document
+  before allowing access to sensitive apps. Stop cannot undo completed work.
+* Voice uses multilingual Whisper Small on the CPU. Dictate records up to
+  25 seconds from the default microphone. Wait until Recording is shown.
+  Finish transcribes locally into the task field. No microphone audio is sent
+  to the model. Review and edit the transcript. Like typed text it can reach
+  your model only after you confirm an AI task. Windows microphone privacy
+  settings and enterprise policies must permit desktop recording.
+
+Local state
+
+Connection, model, language and certificate path are saved per user at
+%LOCALAPPDATA%\Freefall On-Prem\settings.json. The app does not save keys,
+raw audio, prompt history, action logs, or captured frames. Freefall uses
+%USERPROFILE%\.freefall\acting.lock to keep live tasks from overlapping.
+Windows and the inference service have independent logging and retention
+policies. Clear removes the visible request and activity. Forget connection
+removes the saved preferences and in-memory bearer key.
+
+Troubleshooting and validation
+
+1. Run Offline check > Run offline check with the network disconnected.
+   The model is preinstalled. Missing or changed files require a fresh
+   extraction from a verified archive. Verify the archive hash separately
+   because a replaced archive can also contain a replaced manifest.
+2. Run Test a real window for Local typing, App controls and, if available,
+   App images. Each opens a temporary blank app and checks its final text.
+   No production server is used. These are separate from the simulated test.
+3. Test the default microphone in a quiet room. Choose the voice language
+   if automatic recognition is unreliable. For Hebrew choose Hebrew.
+4. Restore access only to the internal service. Test and save, then use
+   Preview with a harmless task. Confirm the target and destination before
+   Run in app. Try asking which controls are visible. For image checks try
+   asking the model to describe a shape in an unsaved document.
+5. Stop or press Esc twice during a test task. Elevated windows can intercept
+   keyboard events. Use the on-screen Stop button if needed. A Stop request
+   cannot reverse actions already performed.
+
+If the app will not start, check the folder length, full extraction and
+application policy. The diagnostic command from the extracted folder is
+
+    .\runtime\python.exe -I -B -u -X utf8 .\runtime\start.py --self-test
+
+It returns 0 on success. It needs no microphone, desktop capture or model
+server. If an app cannot be found, restore it from the taskbar and enter the
+executable name from Task Manager. Avoid Windows Terminal and the shared
+ApplicationFrameHost. For a gateway error check routing, certificate name
+and time, server model alias, optional key and chosen response format.
+
+Updating and removal
+
+Download and review a new release on a connected station. Verify checksums,
+transfer and extract side by side. Never overlay two versions. Quit the
+old app before starting the new one. Settings are per user. Keep the old
+folder until checks pass. To remove, forget the connection, close Freefall
+and delete the extracted folder. The upstream shared lock file is harmless
+when no process holds it. Do not remove another Freefall installation's
+profile or data.

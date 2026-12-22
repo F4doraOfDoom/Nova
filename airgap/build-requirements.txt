@@ -1,0 +1,6 @@
+packaging==26.4
+pefile==2024.8.26
+ziglang==0.15.2
+# Test material and lint, never installed on the user's PC
+cryptography==51.0.1
+ruff==0.17.8
