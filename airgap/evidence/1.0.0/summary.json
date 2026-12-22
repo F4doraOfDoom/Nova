@@ -1,0 +1,115 @@
+{
+  "zip_sha256": "24c37fdb764a3fb704cf8e0f56289672754a27dd1957143bf8f91526732deb9e",
+  "test_environment": "Wine on macOS with loopback-only IP sandbox",
+  "checks": [
+    {
+      "scenario": "negative-control",
+      "programs_seen": [
+        "python.exe"
+      ],
+      "connect_calls": 2,
+      "loopback_listen_calls": 1,
+      "by_program": {
+        "python.exe": 2
+      },
+      "by_api": {
+        "connect": 2
+      },
+      "destinations": {
+        "127.0.0.1": 1,
+        "192.0.2.1": 1
+      },
+      "wineboot_local_lookup_seen": false,
+      "tests": 0,
+      "non_loopback_blocked_winerror": 10013
+    },
+    {
+      "scenario": "idle-saved",
+      "programs_seen": [
+        "freefall.exe",
+        "python.exe",
+        "pythonw.exe"
+      ],
+      "connect_calls": 0,
+      "loopback_listen_calls": 0,
+      "by_program": {},
+      "by_api": {},
+      "destinations": {},
+      "wineboot_local_lookup_seen": false,
+      "tests": 0
+    },
+    {
+      "scenario": "self-test",
+      "programs_seen": [
+        "freefall-windows.exe",
+        "freefall.exe",
+        "freefallcontrols.exe",
+        "python.exe"
+      ],
+      "connect_calls": 8,
+      "loopback_listen_calls": 5,
+      "by_program": {
+        "python.exe": 5,
+        "freefallcontrols.exe": 2,
+        "freefall-windows.exe": 1
+      },
+      "by_api": {
+        "connect": 4,
+        "ConnectEx": 4
+      },
+      "destinations": {
+        "127.0.0.1": 8
+      },
+      "wineboot_local_lookup_seen": false,
+      "tests": 0
+    },
+    {
+      "scenario": "suite",
+      "programs_seen": [
+        "freefall-windows.exe",
+        "freefall.exe",
+        "freefallcontrols.exe",
+        "freefalltestpad.exe",
+        "python.exe",
+        "pythonw.exe"
+      ],
+      "connect_calls": 95,
+      "loopback_listen_calls": 77,
+      "by_program": {
+        "python.exe": 82,
+        "freefallcontrols.exe": 12,
+        "freefall-windows.exe": 1
+      },
+      "by_api": {
+        "connect": 40,
+        "ConnectEx": 55
+      },
+      "destinations": {
+        "127.0.0.1": 95
+      },
+      "wineboot_local_lookup_seen": false,
+      "tests": 61
+    },
+    {
+      "scenario": "model-simulator",
+      "programs_seen": [
+        "python.exe"
+      ],
+      "connect_calls": 17,
+      "loopback_listen_calls": 8,
+      "by_program": {
+        "python.exe": 17
+      },
+      "by_api": {
+        "connect": 4,
+        "ConnectEx": 13
+      },
+      "destinations": {
+        "127.0.0.1": 17
+      },
+      "wineboot_local_lookup_seen": false,
+      "tests": 4
+    }
+  ],
+  "post_test_manifest": "pass"
+}

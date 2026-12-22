@@ -1,5 +1,6 @@
 """Opt-in Windows smoke test. Opens and closes only the GUI started from this install."""
 
+import argparse
 import ctypes as ct
 import os
 import subprocess
@@ -8,7 +9,8 @@ import time
 from ctypes import wintypes as w
 from pathlib import Path
 
-from offline import ROOT, RUNTIME
+from offline import ROOT, RUNTIME, settings
+from offline.policy import Settings
 
 user = ct.WinDLL("user32")
 kernel = ct.WinDLL("kernel32")
@@ -56,6 +58,11 @@ def find():
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--saved-idle", action="store_true", help="Check 30 seconds of idle startup with a saved URL"
+    )
+    args = parser.parse_args()
     if find():
         raise SystemExit("Close the existing instance for this launch test.")
     with tempfile.TemporaryDirectory() as folder:
@@ -69,6 +76,12 @@ def main():
             HTTPS_PROXY="http://127.0.0.1:1",
             OPENAI_API_KEY="dummy",
         )
+        if args.saved_idle:
+            # Reserved test name. Startup must not try even a DNS lookup.
+            settings.save(
+                Settings(url="https://saved-server.invalid/v1"),
+                Path(folder) / "Freefall On-Prem" / "settings.json",
+            )
         (Path(folder) / ".env").write_text("FREEFALL_PROVIDER=ignored\n")
         with subprocess.Popen([str(ROOT / "Freefall.exe")], cwd=folder, env=env) as p:
             try:
@@ -76,7 +89,7 @@ def main():
                 while p.poll() is None and time.monotonic() < deadline:
                     if windows := find():
                         assert len(windows) == 1
-                        time.sleep(0.5)
+                        time.sleep(30.0 if args.saved_idle else 0.5)
                         assert windows == find()
                         assert user.PostMessageW(windows[0], 0x10, 0, 0)
                         assert p.wait(timeout=10) == 0

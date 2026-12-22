@@ -28,11 +28,21 @@ In **Connection**, enter your internal `https://…/v1/chat/completions` URL, co
 
 There is no updater, first-run download or cloud fallback. Keep egress restrictions in place, including on the model server. Use internal DNS or an IP address. The desktop and other apps have their own network behavior.
 
+### Verify the local model before using real data
+
+DeepSeek [lists V4.1 Flash 1214 as supporting computer use](https://api-docs.deepseek.com/guides/computer_use/). Its [vision interface](https://api-docs.deepseek.com/guides/vision/) accepts inline JPEGs. Your internal server decides which capabilities and model name it exposes. **Test and save** checks text and, if enabled, a generated color image. The optional [model check](../airgap/diagnostics/README.md) also scores target selection and command format without executing any proposed action.
+
+## Update the fork
+
+**[Start the release runbook](../airgap/UPDATE.md)** to merge an upstream update, verify the native client, rebuild without internet, trace attempted connections, test Windows and the internal model, and publish a verified release. [AGENTS.md](../AGENTS.md) and [CLAUDE.md](../CLAUDE.md) point future maintainers to the same procedure.
+
 ## Documentation
 
 - [Quick start](../airgap/docs/START%20HERE.txt) and [IT deployment guide](../airgap/docs/Deployment.txt)
 - [Tests, evidence and Windows acceptance checklist](../airgap/TESTING.md)
-- [Build and update this fork](../airgap/README.md)
+- [Build environment and architecture](../airgap/README.md)
+- [Connection trace and validation evidence](../airgap/evidence/1.0.0/README.md)
+- [Windows network checks and site acceptance](../airgap/UPDATE.md#6-verify-on-an-isolated-windows-test-desktop)
 - [Original Freefall README](../README.md) and [MIT license](../LICENSE)
 
 This is an independent fork. The upstream files are preserved for future merges. Use the release ZIP above for an on-prem installation.

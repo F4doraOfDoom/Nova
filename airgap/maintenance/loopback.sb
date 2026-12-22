@@ -1,0 +1,7 @@
+(version 1)
+; Apply only to the individual test process tree on macOS.
+(allow default)
+(deny network-outbound (remote ip "*:*"))
+(allow network-outbound (remote ip "localhost:*"))
+(deny network-bind (local ip "*:*"))
+(allow network-bind (local ip "localhost:*"))

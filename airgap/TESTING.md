@@ -1,5 +1,7 @@
 # Freefall On-Prem 1.0.0 release checks
 
+**Follow-up on 2026-12-22.** See the [connection trace from the public ZIP](evidence/1.0.0/README.md), [repeatable release procedure](UPDATE.md) and [optional internal model diagnostic](diagnostics/README.md). The published application is unchanged.
+
 Tested on 2026-12-22 against the extracted **Windows x64 ZIP**. SHA-256 of the 231,653,817-byte archive is `24c37fdb764a3fb704cf8e0f56289672754a27dd1957143bf8f91526732deb9e`.
 
 ## What passed

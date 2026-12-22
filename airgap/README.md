@@ -2,6 +2,8 @@
 
 **Running on a desktop?** Get the [Windows x64 release](https://github.com/F4doraOfDoom/freefall-airgap/releases/latest) and follow [START HERE](docs/START%20HERE.txt). Only the Windows ZIP goes on the target PC. There is no developer environment to install there.
 
+**Updating a release?** Start with [UPDATE.md](UPDATE.md). It is the complete checklist for source review, build, tests, egress tracing, Windows and model checks, publication, post-download verification and rollback. [AGENTS.md](../AGENTS.md) is the entry point for a fresh agent session.
+
 This directory holds the on-prem edition. The rest of the upstream application is preserved so the fork can absorb new upstream commits. Upstream install scripts and CI workflows build the original Freefall distribution. They do not produce this ZIP.
 
 ## What gets packaged
@@ -17,7 +19,7 @@ Version 1.0.0 uses [upstream 67d3757](https://github.com/walidboulanouar/freefal
 
 ## Build on a connected staging machine
 
-The release was cross-compiled on Apple silicon macOS. Start from a clean checkout of this fork. Commands below run from the repository root. The target PC never runs these commands.
+The release was cross-compiled on Apple silicon macOS. Start from a clean checkout of this fork. [Fetch the upstream history and native tags](UPDATE.md#1-choose-the-upstream-revision) before the source check. Commands below run from the repository root. The target PC never runs these commands.
 
 1. Install Python 3.12, Git, the Apple command line tools, Rustup, LLVM with `llvm-rc` and 7-Zip with `7zz` on the builder. The release used Python 3.12.13, LLVM 22.1.6 and 7-Zip 26.06. Set `LLVM_RC` and `SEVENZIP` to absolute executable paths if needed.
 2. Use a fresh private copy of [LLVM-MinGW UCRT 20261215 for macOS](https://github.com/mstorsjo/llvm-mingw/releases/download/20261215/llvm-mingw-20261215-ucrt-macos-universal.tar.xz). Verify SHA-256 `b4351e7d29b9b0a706802a29e9006b0c617e06608d8d781d521d463c783bf46c`. Extract it and set `MINGW` to its top-level directory. In this toolchain, Rust's GNU target requests two archive names for LLVM's unwind and builtins libraries. Create the aliases once inside that private copy.
@@ -38,6 +40,7 @@ python3.12 -m venv airgap/.venv
 . airgap/.venv/bin/activate
 python -m pip install -r airgap/build-requirements.txt
 python airgap/fetch.py
+python airgap/maintenance/check_release.py --fetch-schemas
 python airgap/tests/certificates.py airgap/.work/tls
 ```
 
@@ -48,32 +51,16 @@ python airgap/tests/certificates.py airgap/.work/tls
 Use the same prepared toolchain and caches. Outside network access can now be blocked. The build verifies SHA-256 before assembly and uses locked offline Rust builds.
 
 ```sh
+python airgap/maintenance/check_release.py --source-only
 python airgap/build.py
+python airgap/maintenance/check_release.py
 ruff check airgap
 ruff format --check airgap
 (cd airgap/.work/out && shasum -a 256 -c SHA256SUMS.txt)
 ```
 
-The four outputs in `airgap/.work/out` are the Windows ZIP, corresponding Qt and PySide sources, CycloneDX JSON and `SHA256SUMS.txt`. Verify the **extracted ZIP** with the [release test procedure](TESTING.md). Keep the Qt source archive available alongside the binaries. Do not upload caches, keys, test certificates, local profiles or machine logs. Compiler and archiver versions can affect hashes. Verify the files produced by each build.
+The four outputs in `airgap/.work/out` are the Windows ZIP, corresponding Qt and PySide sources, CycloneDX JSON and `SHA256SUMS.txt`. Verify the **extracted ZIP** with the [release test procedure](UPDATE.md#5-exercise-the-zip-with-connection-tracing). Keep the Qt source archive available alongside the binaries. Do not upload caches, keys, test certificates, local profiles or machine logs. Compiler and archiver versions can affect hashes. Verify the files produced by each build.
 
 ## Bring in a new upstream version
 
-Use a review branch on a connected machine. Add the upstream remote once if missing. In the commands below, replace the example branch name for each update.
-
-```sh
-git remote -v
-git remote add upstream https://github.com/walidboulanouar/freefall.git
-git fetch upstream --tags
-git switch main
-git pull --ff-only origin main
-git switch -c update/upstream-review
-git merge upstream/main
-git diff v0.3.0 upstream/main -- clients/core clients/windows clients/protocol clients/Cargo.lock
-```
-
-1. Review upstream changes to providers, local speech, actions, app binding, confirmations, protocol and safety checks. If the native sources differ, select a matching upstream Windows release and recheck its published digest, MSI member, extracted executable, version and import table. Update `inputs.py`, `stage.py`, `inventory.py` and the controls-client adaptation together.
-2. Update the upstream commit recorded in `stage.py`. For dependency changes inspect `pyproject.toml`, the upstream platform locks, `clients/Cargo.lock` and the model files. Run `python airgap/fetch.py --lock` only for an intentional wheel refresh. Review changes to URLs, versions, hashes, source archives and licenses before packaging.
-3. Increment `offline/__init__.py`, `launcher/app.rc` and `launcher/app.manifest`. Update the versioned links, quick start, notices, tests and release record. Rebuild in a fresh work directory. Compare the inventory and rerun the offline and Windows checks.
-4. Merge the reviewed branch into the fork's `main`. Create a **new** release tag such as `airgap-1.0.1` on the tested commit. This naming keeps it separate from upstream's `v*` tags. Publish the four matching files and verify the downloaded copies. Keep prior tags and releases available for rollback.
-
-On the isolated network, transfer the approved ZIP and digest through your normal process. Extract side by side, close the previous copy and test the new one. Reuse the previous folder if a regression appears. No desktop checks GitHub for updates.
+Use [the step-by-step release procedure](UPDATE.md). It includes the source checks that require fetching the upstream native tag first, the offline sandbox command and the exact output files to publish. A release refresh should preserve prior tags and local rollback folders. On-prem desktops never query GitHub.

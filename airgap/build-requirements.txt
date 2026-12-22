@@ -4,3 +4,6 @@ ziglang==0.15.2
 # Test material and lint, never installed on the user's PC
 cryptography==51.0.1
 ruff==0.17.8
+# Validate the release inventory against the cached CycloneDX schemas
+jsonschema==4.26.0
+referencing==0.37.0
