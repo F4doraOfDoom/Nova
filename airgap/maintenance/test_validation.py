@@ -36,6 +36,16 @@ class Trace(unittest.TestCase):
         self.assertEqual(records[0][1:], ("python.exe", "connect", "127.0.0.1", 53201))
         self.assertEqual(summary["tests"], 4)
 
+    def test_wine_device_helper_cannot_take_over_attribution(self):
+        service = LOAD.replace("000c", "00ff").replace("python.exe", "winedevice.exe")
+        module = service.replace("winedevice.exe", "ntoskrnl.exe")
+        self.assertEqual(self.check(service + module + SIM)[0][0][1], "python.exe")
+        for ambiguous in (module, module + service, LOAD.replace("python.exe", "freefall.exe")):
+            with self.assertRaises(ValueError):
+                self.check(ambiguous + SIM)
+        with self.assertRaises(ValueError):
+            self.check(service + module + SIM + CONNECT.replace("000c", "00ff"))
+
     def test_blocked_probe_must_be_separate(self):
         self.assertEqual(len(inspect_trace("negative-control", PROBE)[0]), 2)
         with self.assertRaises(ValueError):

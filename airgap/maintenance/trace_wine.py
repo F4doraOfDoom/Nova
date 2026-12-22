@@ -50,7 +50,16 @@ def require(ok, message):
 
 def inspect_trace(label, log):
     """Count attempted connects including failures. Never infer 'none' from a missing trace."""
-    procs = {pid: name.lower() for pid, name in EXE.findall(log)}
+    # Wine can load ntoskrnl.exe as a module of its device service under
+    # the same PID. Never let a secondary module replace the process owner.
+    procs = {}
+    for pid, name in EXE.findall(log):
+        module = name.lower()
+        owner = procs.setdefault(pid, module)
+        require(
+            module == owner or (owner, module) == ("winedevice.exe", "ntoskrnl.exe"),
+            f"{label}: review conflicting executable names for one process",
+        )
     processes = set(procs.values())
     expected = {
         "negative-control": {"python.exe"},
