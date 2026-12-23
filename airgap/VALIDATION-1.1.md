@@ -49,3 +49,41 @@ Local commands, wake words, screen reading, prerecorded responses and meeting tr
 ### RC1 packaged replay
 
 The first run of the RC1 ZIP under Wine recorded **16/20** local E5 scrolls under 100 ms. Best 75.6 ms, median 79.5 ms, P95 127.7 ms and worst 146.5 ms. Other validation jobs were using the host at the same time. The result is a speed miss. The separate control saw a blocked outbound TCP and UDP attempt. With a saved test configuration the idle app made zero connections. The self-test recorded eight connections, all to 127.0.0.1. Do not generalize this to an unmeasured Windows session or to connections requested by the user.
+
+### Published RC1 verification
+
+All four [release assets](https://github.com/F4doraOfDoom/Nova/releases/tag/airgap-1.1.0-rc.1) downloaded from GitHub matched the local build byte for byte. The tag points to `550b495`. The first trace above ended during a Hebrew font test. After the test loaded the font from memory, the same ZIP completed the [full trace](evidence/1.1.0-rc.1/summary.json). The post-test manifest passed.
+
+The [connection log](evidence/1.1.0-rc.1/connections.csv) contains zero idle connections, 8 self-test connections, 672 across the 516-test suite and 469 across 12 model simulator tests. All app connections went to loopback. Only the separate network probe targeted 192.0.2.1. The sandbox blocked its external TCP and UDP probes. These results cover the tested paths under Wine. Follow [the update guide](UPDATE.md) for native Windows checks.
+
+| Synthetic local scroll to repaint | Under 100 ms | Best | P95 | Worst |
+| --- | ---: | ---: | ---: | ---: |
+| Standalone self-test | 19/20 | 74.8 ms | 79.8 ms | 158.9 ms |
+| Suite self-test | 19/20 | 74.3 ms | 79.8 ms | 105.0 ms |
+| Suite desktop | 20/20 | 74.1 ms | 80.0 ms | 98.1 ms |
+
+### Synthetic speech on unfamiliar requests
+
+**Hands-free accuracy is a release blocker.** These are accelerated replays of synthetic speech in three modes per prompt. They score proposals before desktop input. They cannot measure real-time latency. An exact draft includes punctuation and spacing.
+
+| Dataset | Exact positives | Misses | Other positive errors | Correct abstentions |
+| --- | ---: | ---: | --- | ---: |
+| [General](research/results/rc1/general-scored.jsonl) | 16/360 | 290 | 30 wrong commands, 17 unwanted drafts, 7 changed texts | 71/72 |
+| [Mixed Hebrew and English](research/results/rc1/blind-scored.jsonl) | 0/150 | 119 | 31 changed texts | 52/60 |
+
+One general negative produced an unwanted draft. Six mixed negatives produced drafts and two interrupted. No live actions were taken. Before rollout, test with consenting speakers on target machines and independently check commands, corrections and exact text. Use a fresh set for future claims of generalization.
+
+To reproduce scoring from `airgap` with the matching synthetic bank, run the following. The [manifest hashes](research/results/rc1/replay-pins.json) were reconstructed from the archives for replay, so they do not independently prove when the inputs were frozen. Both rescored files matched the archived results byte for byte.
+
+```sh
+export PYTHONPATH=.:../src
+r=research/results/rc1
+for d in general blind; do
+  python -B research/runners/sealed.py asr "$d" "$r/$d-asr.jsonl" \
+    --audio-root .work/research/v2 --frozen --full-matrix \
+    --pins "$r/replay-pins.json" > "$d-recheck.jsonl" &&
+    cmp "$d-recheck.jsonl" "$r/$d-scored.jsonl"
+done
+```
+
+To regenerate hypotheses separately, run `python -B research/runners/utterances.py "$d-single-165" "$d-dual-165" "$d-push-165" --trace --audio-root .work/research/v2` with each dataset name. Keep new output separate. Timing and individual recognition results can vary.

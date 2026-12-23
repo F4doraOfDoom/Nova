@@ -1,0 +1,371 @@
+{
+  "zip_sha256": "28de8b9a5738b94d3e0655cf02b48a651c4709e7c04768d2c790fb20ac728823",
+  "test_environment": "Wine on macOS with loopback-only IP sandbox",
+  "checks": [
+    {
+      "scenario": "negative-control",
+      "programs_seen": [
+        "python.exe"
+      ],
+      "connect_calls": 2,
+      "loopback_listen_calls": 1,
+      "by_program": {
+        "python.exe": 2
+      },
+      "by_api": {
+        "connect": 2
+      },
+      "destinations": {
+        "127.0.0.1": 1,
+        "192.0.2.1": 1
+      },
+      "wineboot_local_lookup_seen": false,
+      "tests": 0,
+      "non_loopback_blocked_winerror": 10013,
+      "udp_control_blocked_winerror": 10013,
+      "numeric_only_resolver_control_detected": true
+    },
+    {
+      "scenario": "idle-saved",
+      "programs_seen": [
+        "nova.exe",
+        "python.exe",
+        "pythonw.exe"
+      ],
+      "connect_calls": 0,
+      "loopback_listen_calls": 0,
+      "by_program": {},
+      "by_api": {},
+      "destinations": {},
+      "wineboot_local_lookup_seen": false,
+      "tests": 0
+    },
+    {
+      "scenario": "self-test",
+      "programs_seen": [
+        "freefall-windows.exe",
+        "freefallcontrols.exe",
+        "freefalltestpad.exe",
+        "nova.exe",
+        "python.exe"
+      ],
+      "connect_calls": 8,
+      "loopback_listen_calls": 5,
+      "by_program": {
+        "python.exe": 5,
+        "freefallcontrols.exe": 2,
+        "freefall-windows.exe": 1
+      },
+      "by_api": {
+        "connect": 4,
+        "ConnectEx": 4
+      },
+      "destinations": {
+        "127.0.0.1": 8
+      },
+      "wineboot_local_lookup_seen": false,
+      "tests": 0,
+      "replay_speed": {
+        "self-test": {
+          "profile": "e5_scroll",
+          "language": "Auto",
+          "input": "synthetic_audio",
+          "endpoint": "test_window_repaint",
+          "trials": 20,
+          "goal_ms": 100,
+          "met": false,
+          "under": 19,
+          "elapsed_ms": [
+            158.8712,
+            78.332,
+            78.9361,
+            77.916,
+            74.9175,
+            77.7662,
+            77.3391,
+            79.7564,
+            77.4098,
+            76.111,
+            78.7366,
+            77.5116,
+            79.8311,
+            77.0003,
+            74.8483,
+            78.6867,
+            75.2473,
+            79.1151,
+            76.5024,
+            75.0223
+          ],
+          "by_language_ms": {
+            "EN": [
+              158.8712,
+              78.9361,
+              74.9175,
+              77.3391,
+              77.4098,
+              78.7366,
+              79.8311,
+              74.8483,
+              75.2473,
+              76.5024
+            ],
+            "HE": [
+              78.332,
+              77.916,
+              77.7662,
+              79.7564,
+              76.111,
+              77.5116,
+              77.0003,
+              78.6867,
+              79.1151,
+              75.0223
+            ]
+          }
+        }
+      },
+      "all_replays_under_100_ms": false
+    },
+    {
+      "scenario": "suite",
+      "programs_seen": [
+        "freefall-windows.exe",
+        "freefallcontrols.exe",
+        "freefalltestpad.exe",
+        "nova.exe",
+        "python.exe",
+        "pythonw.exe"
+      ],
+      "connect_calls": 672,
+      "loopback_listen_calls": 229,
+      "by_program": {
+        "python.exe": 652,
+        "freefallcontrols.exe": 19,
+        "freefall-windows.exe": 1
+      },
+      "by_api": {
+        "connect": 169,
+        "ConnectEx": 503
+      },
+      "destinations": {
+        "127.0.0.1": 672
+      },
+      "wineboot_local_lookup_seen": false,
+      "tests": 516,
+      "replay_speed": {
+        "self-test": {
+          "profile": "e5_scroll",
+          "language": "Auto",
+          "input": "synthetic_audio",
+          "endpoint": "test_window_repaint",
+          "trials": 20,
+          "goal_ms": 100,
+          "met": false,
+          "under": 19,
+          "elapsed_ms": [
+            105.0107,
+            75.4296,
+            79.7757,
+            76.444,
+            75.3974,
+            77.2991,
+            74.9391,
+            78.3692,
+            76.2867,
+            74.7923,
+            76.5986,
+            75.2064,
+            78.8216,
+            75.9016,
+            74.2513,
+            78.2475,
+            75.6389,
+            78.2354,
+            75.8424,
+            74.3182
+          ],
+          "by_language_ms": {
+            "EN": [
+              105.0107,
+              79.7757,
+              75.3974,
+              74.9391,
+              76.2867,
+              76.5986,
+              78.8216,
+              74.2513,
+              75.6389,
+              75.8424
+            ],
+            "HE": [
+              75.4296,
+              76.444,
+              77.2991,
+              78.3692,
+              74.7923,
+              75.2064,
+              75.9016,
+              78.2475,
+              78.2354,
+              74.3182
+            ]
+          }
+        },
+        "desktop": {
+          "profile": "e5_scroll",
+          "language": "Auto",
+          "input": "synthetic_audio",
+          "endpoint": "test_window_repaint",
+          "trials": 20,
+          "goal_ms": 100,
+          "met": true,
+          "under": 20,
+          "elapsed_ms": [
+            98.1341,
+            75.4298,
+            78.0428,
+            76.6605,
+            74.611,
+            76.6588,
+            75.0599,
+            77.744,
+            76.16,
+            74.0974,
+            77.2904,
+            75.1542,
+            79.9572,
+            77.7275,
+            74.354,
+            77.9297,
+            75.4967,
+            78.2002,
+            76.0666,
+            74.1473
+          ],
+          "by_language_ms": {
+            "EN": [
+              98.1341,
+              78.0428,
+              74.611,
+              75.0599,
+              76.16,
+              77.2904,
+              79.9572,
+              74.354,
+              75.4967,
+              76.0666
+            ],
+            "HE": [
+              75.4298,
+              76.6605,
+              76.6588,
+              77.744,
+              74.0974,
+              75.1542,
+              77.7275,
+              77.9297,
+              78.2002,
+              74.1473
+            ]
+          }
+        }
+      },
+      "all_replays_under_100_ms": false,
+      "environment": {
+        "version": "1.1.0",
+        "os_build": [
+          10,
+          0,
+          19045
+        ],
+        "manifest_sha256": "e947eb58027ff64cb017e34eb8b91163eb2321e7fd6712857018ad45c9ac0a31",
+        "executable_sha256": "cfb047e4a912c55b2ce8255916f3971a775dd466e536587fd6c3d22d6d54bec0",
+        "scope": "desktop",
+        "live_model": "not tested",
+        "physical_microphone": "not tested",
+        "scripted_meeting_accuracy": "human review required",
+        "suite_sha256": "255fee7a836a81c92faa258eae64fa99314cffb31601b87ad7e2f83e8ff3a5d1"
+      },
+      "benchmark_checks": {
+        "native-journey-guards": 10,
+        "commands": 6538,
+        "unit-test_airgap": 43,
+        "unit-protocol": 17,
+        "unit-prediction": 10,
+        "unit-speaker": 13,
+        "unit-observations": 17,
+        "unit-performance": 21,
+        "unit-ui": 8,
+        "unit-voice_desktop": 25,
+        "unit-ui_stress": 45,
+        "unit-flow_stress": 29,
+        "unit-local_flows": 9,
+        "unit-navigation": 23,
+        "unit-input_guard": 19,
+        "unit-integrity": 10,
+        "unit-voice": 2,
+        "unit-stop_stress": 3,
+        "launch-env": 4,
+        "gateway-edges": 15,
+        "acceptance-contract": 13,
+        "utterance-safety": 4,
+        "voice-boundary": 139,
+        "latency-clocks": 15,
+        "bilingual-guards": 10,
+        "capture-guards": 11,
+        "general-guardrails": 198,
+        "spoken-replies": 1369,
+        "workday-state": 3680,
+        "everyday-guards": 21,
+        "destinations": 20,
+        "windows-journeys": 61,
+        "microphones": 18,
+        "meeting-devices": 251,
+        "meeting-backend": 1822,
+        "meeting-ui": 109,
+        "meeting-content": 924,
+        "executive-flow": 122,
+        "recorder-voice": 4817,
+        "visual-guards": 5,
+        "workday-labels": 40,
+        "visual-hebrew-diversity": 192,
+        "gate-mutants": 14,
+        "resources": 8,
+        "unit-desktop": 6,
+        "unit-strokes": 3,
+        "launcher": 9,
+        "unit-inference_path": 15,
+        "everyday-desktop": 21
+      }
+    },
+    {
+      "scenario": "model-simulator",
+      "programs_seen": [
+        "python.exe"
+      ],
+      "connect_calls": 469,
+      "loopback_listen_calls": 25,
+      "by_program": {
+        "python.exe": 469
+      },
+      "by_api": {
+        "connect": 15,
+        "ConnectEx": 454
+      },
+      "destinations": {
+        "127.0.0.1": 469
+      },
+      "wineboot_local_lookup_seen": false,
+      "tests": 12
+    }
+  ],
+  "post_test_manifest": "pass",
+  "field_validation": {
+    "windows_10": "not run",
+    "windows_11": "not run",
+    "live_model": "not run",
+    "microphone": "not run"
+  },
+  "all_replays_under_100_ms": false
+}
