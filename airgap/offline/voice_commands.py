@@ -6,7 +6,7 @@ from dataclasses import dataclass
 
 from . import destinations, everyday, media
 from .phrasing import courtesy, extra_step, is_label, shortcut
-from .workplace import APP_KEYS, SHORTCUTS, application_command
+from .workplace import APP_KEYS, NAMES, SHORTCUTS, application_command
 
 
 @dataclass(frozen=True)
@@ -698,6 +698,12 @@ def interrupt(line, word):
         r"\1",
         line,
     )
+    if re.fullmatch(
+        r"(?:stop listening(?: to me)?|(?:הפסק|הפסיקי|תפסיק[יו]?) (?:להקשיב|להאזין)(?: לי)?)"
+        r"(?:[, ]+(?:now|right now|עכשיו|מיד))?",
+        line,
+    ):
+        return "stop"
     if line in LOCAL_NAMES and LOCAL_NAMES[line] in ("cancel", "stop"):
         return LOCAL_NAMES[line]
     names = {w.casefold() for w in WAKE_NAMES[word]}
@@ -885,6 +891,59 @@ def named_control(line):
     return None
 
 
+# Borrowed product names may come back in either script. Resolve only
+# unambiguous brands to the existing-window picker, never a launch or URI.
+FOCUS_BRANDS = frozenset({"edge", "word", "excel", "powerpoint", "outlook", "teams", "spotify", "vlc"})
+GENERIC_NAMES = frozenset({"דואר", "מצגת", "מסמך וורד"})
+HE_FOCUS = re.compile(
+    r"(?:ת?פתח[יו]?|הפעל|הפעיל[יו]|תפעיל[יו]?|תעל[הי]|אפשר (?:לפתוח|להפעיל))"
+    r"(?: לי)? (?:את )?(.+?)(?: במחשב)?"
+)
+SHOW_LIST = (
+    r"(?:(?:הצג|תרא[הי]|תציג[יו]?)(?: לי)?|show(?: me)?|list|שואו מי) "
+    r"(?:את )?(?:רשימה של )?(?:כל )?"
+)
+MONITORS = r"(?:screens|monitors|displays)"
+SCREEN_ORDINALS = ("first", "second", "third", "fourth")
+HE_SCREEN_ORDINALS = ("הראשון", "השני", "השלישי", "הרביעי")
+
+
+def desktop_overlay(line):
+    """List or select a display. Never infer clicks or window transfers."""
+    if re.fullmatch(
+        rf"{SHOW_LIST}ה?חלונות(?: הפתוחים)?"
+        r"|(?:show(?: me)?|list) (?:all )?(?:the )?(?:open windows|windows i have open)"
+        r"|(?:what|which) windows (?:do i have|are) open(?: right now)?",
+        line,
+    ):
+        return Command("windows")
+    if re.fullmatch(
+        rf"{SHOW_LIST}ה?מסכים(?: המחוברים| הזמינים)?"
+        rf"|(?:show(?: me)?|list) (?:all )?(?:the )?(?:connected |available )?{MONITORS}"
+        rf"|(?:which|what) {MONITORS} (?:can i choose from|are (?:connected|available))",
+        line,
+    ):
+        return Command("screens")
+    if re.fullmatch(
+        r"(?:הצג|תעל[הי]|תרא[הי]|תציגי?)(?: לי)? (?:את )?(?:ה[- ]?)?(?:רשת|grid|גריד)"
+        r"(?: ה?ממוספרת?)?(?: על המסך)?"
+        r"|(?:show|put|display) (?:a |the )?(?:numbered )?grid (?:on|over) (?:the |my )?(?:screen|display)",
+        line,
+    ):
+        return Command("grid")
+    if match := re.fullmatch(r"(?:use|switch to) (?:my |the )?(\w+) (?:monitor|screen|display)", line):
+        if match[1] in SCREEN_ORDINALS:
+            return Command("screen", str(SCREEN_ORDINALS.index(match[1]) + 1))
+    if match := re.fullmatch(
+        r"(?:ת?עבור|ת?עבר[יו]) ל[- ]?(?:monitor|display|screen|מוניטור) (?:מספר |number )?(.+)", line
+    ):
+        if match[1] in HE_SCREEN_ORDINALS:
+            return Command("screen", str(HE_SCREEN_ORDINALS.index(match[1]) + 1))
+        number = LIST_NUMBERS.get(match[1])
+        return Command("screen", number) if number else None
+    return None
+
+
 def parse(s, hands_free=False, word="nova"):
     if not isinstance(s, str) or len(s) > 512 or not s.isprintable():
         return None
@@ -929,6 +988,10 @@ def parse(s, hands_free=False, word="nova"):
         return Command(*playback)
     if destination := destinations.request(courtesy(line)):
         return Command(*destination)
+    if request := HE_FOCUS.fullmatch(courtesy(line)):
+        brand = request[1]
+        if brand not in GENERIC_NAMES and (target := NAMES.get(brand)) in FOCUS_BRANDS:
+            return Command("app", target)
     # A settings destination must be unambiguous before considering a label.
     if line.startswith(("תראה לי איפה", "תראי לי איפה")):
         action = everyday.shortcut(courtesy(line))
@@ -942,7 +1005,12 @@ def parse(s, hands_free=False, word="nova"):
     ):
         number = LIST_NUMBERS.get(screen[1])
         return Command("screen", number, show_grid=True) if number else None
-    if named := named_control(courtesy(line)):
+    # "Press the Tab key" is a keystroke, not a tab labelled "key".
+    # Match the entire key request so that named tabs retain their role.
+    spoken = courtesy(line)
+    if re.search(r"\b(?:tab|טאב) key\b", spoken) and everyday.shortcut(spoken) == "tab":
+        return Command("key", "tab")
+    if named := named_control(spoken):
         return named
     if cmd := link_command(s):
         return cmd
@@ -959,15 +1027,8 @@ def parse(s, hands_free=False, word="nova"):
     line = courtesy(line)
     if line in LOCAL_NAMES:
         return Command(LOCAL_NAMES[line])
-    if re.fullmatch(
-        r"(?:הצג|תראה|תראי|תציגי?)(?: לי)? (?:את )?(?:כל )?ה?חלונות(?: הפתוחים)?|(?:what|which) windows (?:do i have|are) open(?: right now)?",
-        line,
-    ):
-        return Command("windows")
-    if re.fullmatch(
-        r"(?:הצג|תעלה|תעלי|תראה|תראי|תציגי?)(?: לי)? (?:את )?(?:ה[- ]?)?(?:רשת|grid|גריד)(?: על המסך)?", line
-    ):
-        return Command("grid")
+    if overlay := desktop_overlay(line):
+        return overlay
     if match := re.fullmatch(
         r"(?:אפשר )?(?:לגלול|תגלול|תגללי|גלול|גללי|scroll)(?: עוד)?(?: קצת)?(?: בחזרה)? (למטה|למעלה)(?: קצת| טיפה)?",
         line,
@@ -991,8 +1052,8 @@ def parse(s, hands_free=False, word="nova"):
             tail = re.sub(r"^(?:(?:number|on|cell|at|על|מספר)\s+)+", "", tail)
         if tail in ("here", "כאן", "פה") and kind in ("click", "double", "right"):
             return Command(kind)
-        if kind == "screen" and tail in ("הראשון", "השני", "השלישי", "הרביעי"):
-            return Command(kind, str(("הראשון", "השני", "השלישי", "הרביעי").index(tail) + 1))
+        if kind == "screen" and tail in HE_SCREEN_ORDINALS:
+            return Command(kind, str(HE_SCREEN_ORDINALS.index(tail) + 1))
         if kind in ("window", "screen"):
             number = LIST_NUMBERS.get(tail)
             return Command(kind, number) if number else None

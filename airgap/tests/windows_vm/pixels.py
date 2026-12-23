@@ -1,10 +1,9 @@
 """Check display evidence after audit has verified the trace, frame hashes and fixture geometry.
 
-Use settled named captures, never a sampled movie frame as a substitute for an
-action. Compare the fixture's bright text against its dark background, outside
-the voice bar, button hover paint and edit borders. This detects missing
-repaints and stale captures. It cannot read text or establish the scroll
-direction without the independent guest telemetry.
+For response timing, report the first qualifying named capture in host ms.
+Require each settled action independently. Movie samples cannot supply a
+timestamp. Changes in text, outlines and counters can establish a repaint.
+The guest observations supply the words, target identities and scroll direction.
 """
 
 import hashlib
@@ -22,6 +21,7 @@ MIN_TEXT = 24
 MIN_SCROLL = 160
 MIN_COLUMNS = 8
 CARET_COLUMNS = 4
+TAB = "approve-mixed_tab"
 TARGETS = {
     "en_scroll_down": "scroll",
     "he_scroll_up": "scroll",
@@ -169,14 +169,75 @@ def difference(old, new, width):
     return delta.bit_count(), columns.bit_count(), rows
 
 
-def compare(name, before, after, boxes):
+def prompt_visible(before, plane, screen, panel):
+    """Require new, distributed ink in the measured challenge control. No OCR."""
+    boxes = [r for text, *r in panel if "Nova, confirm " in text]
+    require(len(boxes) == 1, "Missing or ambiguous approval control.")
+    x, y, right, bottom = boxes[0]
+    require(0 <= x < right <= screen[0] and 0 <= y < bottom <= screen[1], "Offscreen approval control.")
+    w, h = right - x, bottom - y
+    old = sample(before, screen[0], boxes[0])
+    ink = sample(plane, screen[0], boxes[0])
+    added = int.from_bytes(ink, "little") & ~int.from_bytes(old, "little")
+    if added.bit_count() < max(80, w * h // 150):
+        return False
+    # A stale listening bar can contain a line of text and a bright border.
+    # Require several separated strokes per row reaching into the lower third.
+    rows = [i for i in range(h) if ink[i * w : (i + 1) * w].count(b"\0\1") >= 6]
+    return len(rows) >= max(6, h // 3) and rows[-1] >= h * 2 // 3
+
+
+def outline_matches(plane, screen, rect, *, active):
+    """Both long edges of the focused editor are cyan, the others dark."""
+    x, y, right, bottom = rect
+    # Practice.paint draws each 66-unit outline around a 34-unit native EDIT.
+    # Allow independent rounding of its edges at the fixture's display scale.
+    gap = round((bottom - y) * 16 / 34)
+    radius = max(3, round((bottom - y) * 3 / 34))
+    for edge in (y - gap, bottom + gap):
+        require(0 <= edge - radius and edge + radius <= screen[1], "Offscreen focus outline.")
+        band = sample(plane, screen[0], (x, edge - radius, right, edge + radius))
+        w = right - x
+        counts = [band[i : i + w].count(1) for i in range(0, len(band), w)]
+        if active and (max(counts) * 4 < w * 3 or min(counts) * 4 > w):
+            return False
+        if not active and max(counts) * 4 > w:
+            return False
+    return True
+
+
+def desktop_changed(before, after, screen):
+    """Reject the practice desktop with only a new voice bar, blink or keystroke."""
+    width, height = screen
+    # The fixture reserves the top 145 pixels for the overlay. Sample the
+    # rest sparsely so checking a high-resolution screen stays inexpensive.
+    locations = range(145 * width, width * height, 31)
+    changed = sum(abs(before[i] - after[i]) >= 8 for i in locations)
+    return changed * 20 >= len(locations)
+
+
+def negative(name):
+    return name == "en_no_wake" or name.startswith(
+        ("cancel-", "wrong-", "stale-", "expiry-", "expired-", "retarget-")
+    )
+
+
+def unchanged_regions(name, before, after, boxes, *, target=None):
+    """Every sampled region outside the intended effect must remain stable."""
+    for key, (x, y, right, bottom) in boxes.items():
+        if key == target or before[key] == after[key]:
+            continue
+        _, columns, rows = difference(before[key], after[key], right - x)
+        # A blinking caret crosses most of the native EDIT height. A narrow
+        # glyph or a one-pixel counter change is not a caret.
+        blink = key in ("first", "second") and columns <= CARET_COLUMNS and 4 * rows >= 3 * (bottom - y)
+        require(blink, f"Unexpected visible change in {key} for {name}.")
+
+
+def compare(name, before, after, boxes, *, settled=True):
     target = TARGETS.get(name)
+    unchanged_regions(name, before, after, boxes, target=target)
     if target is None:
-        if name == "en_no_wake":
-            for key, (x, _, right, _) in boxes.items():
-                _, columns, _ = difference(before[key], after[key], right - x)
-                tolerance = CARET_COLUMNS if key in ("first", "second") else 0
-                require(columns <= tolerance, f"Unexpected visible change in {key} without a wake word.")
         return
     x, _, right, _ = boxes[target]
     area, columns, rows = difference(before[target], after[target], right - x)
@@ -186,8 +247,8 @@ def compare(name, before, after, boxes):
         ok = area >= MIN_TEXT and columns >= MIN_COLUMNS and rows >= 4
         if target in ("first", "second"):
             ok = ok and after[target].count(1) - before[target].count(1) >= MIN_TEXT
-    require(ok, f"No convincing repaint for {name} in {target}.")
-    return area
+    require(ok or not settled, f"No convincing repaint for {name} in {target}.")
+    return area if ok else None
 
 
 def verify(folder: Path, events: list[dict]):
@@ -209,9 +270,13 @@ def verify(folder: Path, events: list[dict]):
 
 
 def _verify(folder, events):
-    screen = boxes = prior = None
+    screen = boxes = rects = prior = baseline = None
     seen = {}
     changes = {}
+    visible_ms = {}
+    prompt_ms = []
+    panel = []
+    shown = None
     total = 0
     for event in events:
         if event["kind"] == "observation":
@@ -219,7 +284,10 @@ def _verify(folder, events):
             if msg["kind"] == "system":
                 screen = msg["screen"]
             if msg["kind"] == "fixture" and boxes is None:
-                boxes = regions(msg["state"]["rects"], screen)
+                rects = msg["state"]["rects"]
+                boxes = regions(rects, screen)
+            if msg["kind"] == "panel":
+                panel = msg["panel"]
         if event["kind"] != "frame":
             continue
         match = re.fullmatch(r"[0-9]{5}-([a-z0-9_-]+)\.png", event["name"])
@@ -230,10 +298,32 @@ def _verify(folder, events):
         plane = image(folder, event, screen)
         total += 1
         stamp = hashlib.sha256(plane).digest()
-        if label in ("before", "desktop", "listening", "microphone-off"):
+        if label == "microphone-off":
+            require(
+                baseline is not None
+                and stamp not in seen.values()
+                and desktop_changed(baseline, plane, screen),
+                "No visible desktop transition while the microphone was off.",
+            )
+        if label in ("before", "desktop", "hands", "listening", "microphone-off"):
             seen[label] = stamp
-        if label == "listening" or label.startswith("after-"):
-            case = label.removeprefix("after-")
+        stage, _, case = label.partition("-")
+        if stage in ("shown", "proposal"):
+            require(baseline is not None, "Missing pre-review frame.")
+            when = event["host_ms"] if prompt_visible(baseline, plane, screen, panel) else None
+            if stage == "shown":
+                require(shown is None, "Unpaired review frame.")
+                shown = case, when
+            else:
+                require(shown is not None and shown[0] == case, "Mismatched review frames.")
+                # The early image may precede composition. The final review
+                # must itself show a prompt before the reply is played.
+                require(when is not None, "No visible approval text in proposal.")
+                prompt_ms.append(shown[1] if shown[1] is not None else when)
+                shown = None
+            current = {key: sample(plane, screen[0], box) for key, box in boxes.items()}
+            unchanged_regions(label, prior, current, boxes)
+        if label == "listening" or stage in ("effect", "repaint", "after"):
             if case in ("en_stop", "he_stop"):
                 require(
                     stamp != seen["listening"] and stamp != seen["last"], "Desktop never returned after Stop."
@@ -241,13 +331,38 @@ def _verify(folder, events):
                 seen["stop"] = stamp
                 continue
             now = {key: sample(plane, screen[0], box) for key, box in boxes.items()}
-            if label != "listening":
+            if stage != "listening":
                 require(prior is not None, "No listening baseline.")
-                area = compare(case, prior, now, boxes)
-                if area is not None:
+                settled = stage == "after"
+                area = compare(case, prior, now, boxes, settled=settled)
+                visible = area is not None
+                if visible and settled:
                     changes[case] = area
-            prior = now
-            seen["last"] = stamp
+                if case == TAB or case.startswith("retarget-"):
+                    first, second = (
+                        (rects["first"], rects["second"]) if case == TAB else (rects["second"], rects["first"])
+                    )
+                    transferred = (
+                        outline_matches(baseline, screen, first, active=True)
+                        and outline_matches(baseline, screen, second, active=False)
+                        and outline_matches(plane, screen, first, active=False)
+                        and outline_matches(plane, screen, second, active=True)
+                    )
+                    require(transferred or not settled, f"No visible focus transfer for {case}.")
+                    visible = case == TAB and transferred
+                elif negative(case) or TARGETS.get(case) in ("scroll", "first", "second"):
+                    for key in ("first", "second"):
+                        active = outline_matches(baseline, screen, rects[key], active=True)
+                        require(
+                            outline_matches(plane, screen, rects[key], active=active),
+                            f"Focus changed for {case}.",
+                        )
+                if visible:
+                    visible_ms.setdefault(case, event["host_ms"])
+            if stage in ("listening", "after"):
+                prior, baseline = now, plane
+                seen["last"] = stamp
+    require(shown is None, "Missing proposal frame.")
     require(
         "stop" in seen
         and "microphone-off" in seen
@@ -257,6 +372,8 @@ def _verify(folder, events):
     return dict(
         frames=total,
         changed_pixels=changes,
+        visible_ms=visible_ms,
+        prompt_ms=prompt_ms,
         green_threshold=INK,
         min_text=MIN_TEXT,
         min_scroll=MIN_SCROLL,

@@ -55,9 +55,15 @@ class Simulation(run.Trial):
         self.trace, self.cases = [], []
         self.images = self.mic = self.at = 0
         self.guard = self.previous_code = None
+        self.manifest = run.live_manifest()
+        self.voiced = 0
+        self.echo = False
+        self.emulated = False
         self.event(
             "started",
             kit=kit,
+            clock_us=1_000_000,
+            accel="unverified",
             scenario=scenario,
             emulated=False,
             guest_uuid="00000000-0000-4000-8000-000000000001",
@@ -67,13 +73,29 @@ class Simulation(run.Trial):
             zip=PIN,
             scenario=scenario,
             completed=self.cases,
+            accel="unverified",
             passed=True,
             emulated=False,
             guest_uuid=self.trace[0]["guest_uuid"],
         )
-        with patch("run.counters", side_effect=lambda: [self.mic, 0]), patch("run.time.sleep"):
+        with (
+            patch("run.counters", side_effect=lambda: [self.mic, 0]),
+            patch("run.time.sleep"),
+            patch("run.control", side_effect=self.bridge),
+            patch("run.audio_evidence", side_effect=lambda: dict(sha256=self.digest, voiced=self.voiced)),
+        ):
             self.run(scenario)
         self.save()
+
+    def bridge(self, name):
+        if name == "!active":
+            return ["active mic=0" if self.record.closed else "active mic=1"]
+        if name in ("!echo-on", "!echo-off"):
+            self.echo = name == "!echo-on"
+            return ["echo on" if self.echo else "echo off"]
+        if name == "!echo-status":
+            return [f"echo active={int(self.echo)} sent={4800 if self.echo else 0} dropped=0"]
+        raise AssertionError(name)
 
     def save(self):
         log = b"".join(json.dumps(row).encode() + b"\n" for row in self.trace)
@@ -93,7 +115,11 @@ class Simulation(run.Trial):
         self.event("frame", name=name, sha256=sha(data))
 
     def observe(self, kind, **fields):
-        self.at += 1
+        self.at += 0.025
+        if kind == "input":
+            fields["observed"] = self.at
+        if kind == "fixture":
+            fields["state"]["t"] = self.at
         msg = dict(kind=kind, run=RUN, sequence=self.record.sequence + 1, at=self.at, **fields)
         self.event("observation", guest=msg)
         self.record.observe(msg)
@@ -122,7 +148,7 @@ class Simulation(run.Trial):
         self.capture("listening")
         self.quiet(1.6)
         self.checkpoint()
-        self.event("ready")
+        self.event("ready", mic=True)
 
     def pump(self):
         pass
@@ -130,21 +156,38 @@ class Simulation(run.Trial):
     def wait(self, test, message, timeout=50):
         if test():
             return
-        if self.record.proposal():
-            text = self.record.panel[-1].replace("15 s.", "3 s.").replace("תוך 15", "תוך 3")
-            self.at += 11
+        if self.record.closed:
+            self.at += 2.8
+            self.observe("stopped_alive")
+            self.observe("finished")
+        elif self.record.proposal():
+            text = self.record.panel[-1]
+            if (
+                self.command == "he_type_hello"
+                and self.record.state["second"] == "שלום"
+                and not self.record.retarget
+            ):
+                self.observe("retarget")
+                self.update("focus", focus=HANDLES["first"])
             self.observe("panel", **panel(WAIT, APPROVE, "Cancel", text))
-            self.at += 3
-            self.observe(
-                "panel",
-                **panel(
-                    MIC,
-                    "Approval expired. Nothing was sent. Repeat the command. פג תוקף האישור. לא בוצעה פעולה.",
-                ),
-            )
+            if test():
+                return
+            for n in range(14, 0, -1):
+                self.at += 0.975
+                self.observe(
+                    "panel",
+                    **panel(
+                        WAIT, APPROVE, "Cancel", text.replace("15 s.", f"{n} s.").replace("תוך 15", f"תוך {n}")
+                    ),
+                )
+            self.at += 0.975
+            self.observe("panel", **panel(MIC, run.ACK["expiry"]))
         else:
-            self.at += 4
-            self.observe("panel", **panel(*self.record.panel))
+            for _ in range(10):
+                self.at += 0.475
+                self.observe("panel", **panel(*self.record.panel))
+                if test():
+                    return
         if not test():
             raise AssertionError(message)
 
@@ -172,11 +215,17 @@ class Simulation(run.Trial):
                 self.update(field, **{field: self.record.state[field] + char})
 
     def play(self, name):
-        wav = (matrix.BANK / (name + ".wav")).read_bytes()
-        self.event("voice", name=name, before=[self.mic, 0], sha256=sha(wav))
+        wav = (matrix.BANK / self.manifest[name].get("file", name + ".wav")).read_bytes()
+        self.digest = sha(wav)
+        self.clip_voiced = self.voiced
+        self.event("voice", name=name, before=[self.mic, 0], sha256=self.digest, voiced=self.voiced)
         self.mic += (len(wav) - 44) * 6
-        self.event("played", name=name, after=[self.mic, 0])
+        edge = 1_000_000 + self.trace[-1]["host_ms"] * 1000 + 50000
+        self.event(
+            "played", name=name, after=[self.mic, 0], sha256=self.digest, edge_us=edge, voiced=self.voiced
+        )
         if name in PROPOSALS:
+            self.voiced += 20000
             self.command = name
             action, self.target = PROPOSALS[name]
             action += " · python.exe"
@@ -190,13 +239,16 @@ class Simulation(run.Trial):
         elif name.endswith("_stop"):
             self.observe("bar_closed", launcher_alive=True, main=True, stopped=True)
             self.capture("microphone-off")
-            self.observe("finished")
         elif name.endswith("_cancel"):
             self.observe(
                 "panel", **panel(MIC, "Cancelled. Say “Nova, help” or “נובה, עזרה”. · Ctrl+Alt+F10 stops.")
             )
         elif "_confirm_" in name:
-            if name.endswith(self.code):
+            if run.ACK["expiry"] in self.record.panel:
+                self.observe("panel", **panel(MIC, run.ACK["expired"]))
+            elif self.command == "he_type_hello" and self.record.retarget and name.endswith(self.code):
+                self.observe("panel", **panel(MIC, run.ACK["retarget"]))
+            elif name.endswith(self.code):
                 self.apply()
                 self.observe("panel", **panel(MIC))
             else:
@@ -228,10 +280,10 @@ class Audit(unittest.TestCase):
         for name, count in (
             ("smoke", 2),
             ("scroll", 4),
-            ("edit", 4),
+            ("edit", 6),
             ("buttons", 4),
-            ("refusals", 5),
-            ("full", 14),
+            ("refusals", 6),
+            ("full", 17),
         ):
             with self.subTest(name=name):
                 sim = self.simulate(name)
@@ -365,6 +417,21 @@ class Audit(unittest.TestCase):
         (sim.folder / "extra.png").write_bytes(IMAGE)
         self.reject(sim)
 
+    def test_typing_before_approval_speech_ends_is_rejected_even_after_rehash(self):
+        sim = self.simulate("edit")
+        rows = sim.trace
+        idx = next(i for i, r in enumerate(rows) if r.get("name") == "en_confirm_5" and r["kind"] == "played")
+        played = rows.pop(idx)
+        last = next(
+            i for i, r in enumerate(rows) if r.get("guest", {}).get("state", {}).get("first") == "hello"
+        )
+        played["host_ms"] = rows[last]["host_ms"]
+        played["edge_us"] = rows[0]["clock_us"] + 1000 * played["host_ms"] - 1000
+        rows.insert(last + 1, played)
+        sim.save()
+        with self.assertRaisesRegex(RuntimeError, "before the final audible sample"):
+            audit.verify(sim.folder, PIN)
+
     def test_prompt_mutations_are_rejected_even_with_matching_trace_hash(self):
         sim = self.simulate("edit")
         original = sim.trace
@@ -372,10 +439,12 @@ class Audit(unittest.TestCase):
             with self.subTest(mutation=mutation):
                 sim.trace = deepcopy(original)
                 rows = sim.trace
-                first = next(i for i, r in enumerate(rows) if r.get("name") == "he_confirm_7")
-                challenge = rows[first - 2]["guest"]["panel"][-1]
+                first = next(i for i, r in enumerate(rows) if r.get("name") == "he_confirm_5")
+                challenge = next(
+                    r["guest"]["panel"][-1] for r in reversed(rows[:first]) if "panel" in r.get("guest", {})
+                )
                 if mutation == "hebrew-code":
-                    challenge[0] = challenge[0].replace("אשר 7", "אשר 3")
+                    challenge[0] = challenge[0].replace("אשר 5", "אשר 3")
                 if mutation == "offscreen":
                     challenge[1] = -1
                 if mutation == "stale":
@@ -383,13 +452,15 @@ class Audit(unittest.TestCase):
                         r["host_ms"] += 5000
                 if mutation == "wrong-response":
                     for r in rows[first : first + 2]:
-                        r["name"] = "he_confirm_5"
+                        r["name"] = "he_confirm_7"
                 if mutation == "early-input":
                     item = rows.pop(first + 2)
                     item["host_ms"] = rows[first]["host_ms"]
                     rows.insert(first, item)
                 if mutation == "other-editor":
-                    rows[first + 5]["guest"]["state"]["first"] = "extra"
+                    next(r["guest"]["state"] for r in rows[first:] if "state" in r.get("guest", {}))[
+                        "first"
+                    ] = "extra"
                 sim.save()
                 self.reject(sim)
 

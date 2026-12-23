@@ -7,6 +7,7 @@ import os
 import queue
 import struct
 import threading
+import unicodedata
 import wave
 from collections import deque
 from contextlib import contextmanager
@@ -211,21 +212,60 @@ class Boundaries:
             self.split()
 
 
-def speech(pcm, mode, terms):
+REVIEW_ENGLISH = "[Check English · בדקו אנגלית]"
+REVIEW_INSTRUCTION = (
+    "Listen to each marked line. Compare the two readings if shown. "
+    f"Keep only the correct text and remove {REVIEW_ENGLISH} before summarizing."
+)
+
+
+def _english_turn(text, decode_en, terms=()):
+    """Cross-check even a one-word English decision. Keep mixed speech for human review."""
     from .vocabulary import render
 
+    # Apply the site glossary before attaching the marker. Otherwise a custom
+    # Hebrew term could rewrite the marker and bypass the summary review.
+    text = " ".join(text.split())
+    rendered = render(text, terms)
+    if not any(unicodedata.name(c, "").startswith("LATIN ") for c in rendered):
+        return rendered
+    marked = f"{rendered}   {REVIEW_ENGLISH}"
+    # An English-only recognizer cannot arbitrate a mixed turn, including
+    # terms rendered in English from the original Hebrew spelling.
+    if decode_en is None or any(c.isalpha() and not unicodedata.name(c, "").startswith("LATIN ") for c in text):
+        return marked
+    try:
+        alternate = " ".join(decode_en().split())
+    except Exception:
+        # A failed second model must not discard the first reading or
+        # silently turn it into a successful cross-check.
+        return marked
+    if not alternate:
+        return marked
+    # The English decoder lowercases words. Never erase a question mark.
+    if alternate.removesuffix(".").casefold() == rendered.removesuffix(".").casefold():
+        return rendered
+    return f"{marked}   {alternate}"
+
+
+def speech(pcm, mode, terms):
     if mode == "whisper":
         from .voice import transcribe
 
-        text = transcribe(pcm, RATE, "he")
-    else:
-        from .listener import Decoder
-        from .stream_asr import models
+        return _english_turn(transcribe(pcm, RATE, "he"), None, terms)
 
-        decoder = Decoder(models(mode), None)
+    from .listener import Decoder
+    from .stream_asr import models
+
+    def decode(language):
+        decoder = Decoder(models(language), None)
         decoder.add(bytes(BYTES * 2) + pcm, RATE, start=True)
-        text = decoder.finish(240)[0]
-    return render(" ".join(text.split()), terms) if mode != "en" else " ".join(text.split())
+        return decoder.finish(240)[0]
+
+    text = decode(mode)
+    if mode == "he":
+        return _english_turn(text, lambda: decode("en"), terms)
+    return " ".join(text.split())
 
 
 def _decode_segment(read, at, length, mode, terms, decode):
@@ -268,10 +308,43 @@ def transcribe_segments(read, mode, terms, publish, cancel, decode):
     return work, thread, totals
 
 
+class _RecordingFile:
+    """Make short writes visible to wave, which otherwise counts the whole buffer."""
+
+    def __init__(self, raw):
+        self.raw = raw
+        self.committed = 0
+
+    def __getattr__(self, name):
+        return getattr(self.raw, name)
+
+    def write(self, data):
+        size = self.raw.write(data)
+        if size != len(data):
+            raise OSError("Incomplete recording write")
+        return size
+
+    def recover(self):
+        # Only the handle we created. Keep complete PCM blocks and drop any
+        # torn block or trailer. A trailerless import is always unverified.
+        end = 44 + self.committed
+        if self.seek(0, os.SEEK_END) < end:
+            raise OSError("Recording was shortened")
+        self.truncate(end)
+        self.seek(4)
+        self.write(struct.pack("<I", end - 8))
+        self.seek(40)
+        self.write(struct.pack("<I", self.committed))
+        self.seek(end)
+        self.flush()
+
+
 @contextmanager
 def _new_recording(path):
     try:
-        raw = path.open("x+b")
+        # A failed buffered flush could replay a torn block on close. The
+        # writer checkpoints the WAV header after every accepted block.
+        raw = path.open("x+b", buffering=0)
     except OSError as exc:
         raise UserError("Cannot create this WAV. Choose a new name in a writable local folder.") from exc
     # Only remove an empty, failed creation. Never unlink a pre-existing file,
@@ -279,7 +352,7 @@ def _new_recording(path):
     with raw:
         created = os.fstat(raw.fileno())
         try:
-            yield raw
+            yield _RecordingFile(raw)
         finally:
             raw.close()
             try:
@@ -368,6 +441,7 @@ def capture(path, controls, cancel, publish, mode="he", terms=(), *, device=None
                                 with io_lock:
                                     wav.writeframes(chunk)
                                     raw.flush()
+                                    raw.committed += len(chunk)
                                 checksum.update(chunk)
                                 flags.append(boundary | (LOST if overflow else 0))
                                 boundary = 0
@@ -403,11 +477,18 @@ def capture(path, controls, cancel, publish, mode="he", terms=(), *, device=None
                     publish("draining", str(failure) if failure else None)
                     thread.join()
                     raw.flush()
+            if failure:
+                raw.recover()
             if flags:
                 _finish_wav(raw, frames, flags, capture_interrupted, checksum)
                 raw.flush()
                 os.fsync(raw.fileno())
         except (OSError, wave.Error) as exc:
+            try:
+                raw.recover()
+            except OSError:
+                # The device may still be full or unavailable. Keep the file.
+                pass
             raise UserError(
                 "The WAV could not be finalized. Check the disk and keep any partial file."
             ) from exc

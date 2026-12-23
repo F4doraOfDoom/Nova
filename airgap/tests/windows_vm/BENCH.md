@@ -73,9 +73,9 @@ Both ends use the host's `CLOCK_MONOTONIC`. The [bridge](audio/README.md#timing-
 | Direct | Command end → effect | Yes |
 | Request | Request end → review prompt | Yes |
 | Approval | Spoken confirmation end → effect | Yes |
-| Total | Original request end → effect, including the wait and spoken reply | Shown separately |
+| Total | Original request end → effect, including the wait and spoken reply | Yes |
 
-Always read the **human-inclusive total** for approved actions. The bench substitutes a synthetic reply for a person. The full exchange includes waiting for review and playing that reply. It can exceed 500 ms even when individual responses meet the target. Spoken approval also requires **760 ms of quiet** to allow withdrawal. That deliberate guard alone exceeds the response target. Keep it in the approval interval and report the miss. Median and P95 summarize direct and post-confirmation effects only. A fast median cannot offset a slow individual response or prompt.
+Always read the **human-inclusive total** for approved actions. The bench substitutes a synthetic reply for a person. The full exchange includes waiting for review and playing that reply. It can exceed 500 ms even when individual responses meet the target. Spoken approval also requires **760 ms of quiet** to allow withdrawal. That deliberate guard alone exceeds the response target. Keep it in the approval interval and report the miss. The aggregate median and P95 summarize direct and post-confirmation effects. Each interval also has its own counts, median, P95 and worst duration. The gate includes full exchanges. A fast median cannot offset a slow individual response or prompt.
 
 Only eligible KVM or HVF trials with complete timing evidence can receive a score. TCG and icount are non-real-time even when selected automatically. `--emulated`, an unverified backend or missing measurements also leave timing unscored. `--require-latency` exits nonzero for absent or ineligible evidence or any gated interval **at or above 500 ms**. Without that flag the latency result is informational. Acceleration alone establishes no performance result.
 

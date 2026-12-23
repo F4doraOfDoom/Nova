@@ -80,7 +80,7 @@ class Board(QWidget):
             "Test my voice",
             self.microphone,
             "primary",
-            "Speak a scroll command through local E5 to the sample window",
+            "Speak a scroll command directly or through local E5 to the sample window",
         )
         self.action_button.setObjectName("")
         self.actions = QGridLayout()
@@ -556,7 +556,16 @@ class Board(QWidget):
             self.message.setText("Choose and test a microphone on Desktop first.")
             return
         microphone = panel.selected
+        options = QWidget()
+        fields = QVBoxLayout(options)
+        fields.setContentsMargins(0, 0, 0, 0)
+        engine = Combo()
+        engine.setAccessibleName("Local voice route")
+        engine.addItem("Local model · E5", "e5")
+        engine.addItem("Direct · Recognized command", "direct")
+        fields.addWidget(engine)
         repeat = Tick("Run 20 times and show the 95th percentile")
+        fields.addWidget(repeat)
         if not w.approve_request(
             "Test the microphone and scroll",
             "Measure speech to scroll",
@@ -564,22 +573,23 @@ class Board(QWidget):
             + d.language.currentText()
             + ". "
             f"Wait for Listening, then say “{en}, scroll down” or “{he}, גלול למטה”.\n\n"
-            "This uses Fast scroll in the test window. E5 runs locally. No server is used. "
+            "This uses Fast scroll in the test window. Choose direct control or the local E5 model. Both stay on this PC. "
             "The timer ends when Windows confirms a repaint. For repeated tests, pause between commands and wait for the next prompt. Press Stop to finish early.",
             "Start test",
-            repeat,
+            options,
         ):
             return
         if not panel.available or panel.selected != microphone:
             self.message.setText("The microphone changed. Check it on Desktop and try again.")
             return
         count = 20 if repeat.isChecked() else 1
+        route = engine.currentData()
         self.latest()
         w.begin(
             "scroll_test",
             "Voice test   ·   Wait for Listening",
             lambda status, stop: live(
-                stop, self.feed, status, language, word, count=count, microphone=microphone
+                stop, self.feed, status, language, word, count=count, microphone=microphone, engine=route
             ),
         )
 

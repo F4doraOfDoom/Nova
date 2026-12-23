@@ -41,56 +41,81 @@ Keep the logs private. No policy or firewall changes are made by the reader.
 
 1. Test without any server
 
-Open Nova.exe. In Offline check, clear Include my model if shown.
-Run the offline check, then Test in Nova’s sample
-window for Local typing, App controls and App images if supported. Try
-Dictate > Finish and confirm that you can edit the words before using them.
-Expect only local loopback traffic for the tests. Look for blocked attempts
-as well as completed connections. Repeat startup after saving an endpoint.
+Open Nova.exe. In Offline check, clear “Include my server in 20 more
+scrolls” if shown. Choose Run offline check and leave the test window
+visible. Then select Local typing and choose Test in Nova’s sample window.
+Repeat with App controls and App images. Record any unsupported mode.
 
-While disconnected, try Desktop voice on an empty standard-user window.
-Test both languages, F8 release, a spoken approval, Cancel and Ctrl+Alt+F10.
-Use Show screens, switch displays and target a test window on each monitor.
-If a monitor changes, voice must stop. Test the grid without app images.
-Run Benchmarking > Test scroll, then Test my voice with 20 runs. Capture
-the median, P95, misses and count under 500 ms for each language. Repeat
-under normal load. An input acknowledgement cannot establish a repaint.
-Keep the report inside the organization. Verify microphone redirection and
-Graphics Capture separately on any RDP session.
+In Desktop, select your microphone and language. Under More settings leave
+“Send ‘ask’ or ‘שאל’ requests to my server” off. Choose Start listening,
+review the permissions and choose Start voice. Use a disposable editor.
+Test Hands-free and Push to talk · F8 in both languages. For example, say
+“Nova, type hello” or hold F8, say “type hello” and release. Verify the
+target and text, wait for the prompt to finish, then confirm with the
+current digit. Try Cancel, an expired digit and Ctrl+Alt+F10. Verify that
+no cancelled or expired proposal changes the document.
+
+Try “Nova, show screens” in Hands-free, then select each display by
+number. Check the grid and targets on each monitor. A layout change
+should stop voice. Test RDP audio and Graphics Capture separately.
+After stopping voice, type “type hello” in Desktop and choose Preview.
+Check the destination in the bar before choosing Run. Repeat with Cancel.
+
+In Meetings, test the microphone and stop the test. With consent, choose
+Record meeting for a short scripted sample, then pause, resume and stop.
+Review the local transcript and save a copy. Leave summarization off.
+Expect only loopback traffic from Nova in this phase. Check for blocked
+attempts as well as completed connections. Repeat startup and local
+checks with a saved endpoint and server access still disabled.
+
+Use Benchmarking > Test scroll to compare Standard and Fast scroll with
+the bundled audio. Then choose Test my voice and select “Run 20 times
+and show the 95th percentile”. Wait for Listening before each command.
+Repeat with English and Hebrew separately, idle and under normal load.
+Record accuracy, misses, median, P95, slowest and count under 500 ms.
+Keep unscored trials and warm-ups separate. A test-window repaint does
+not establish physical display latency. An input acknowledgement alone
+cannot prove a repaint. Keep results inside the organization.
 
 2. Test only the approved internal route
 
-Allow access to the approved inference service and any required internal DNS.
-In Connection, enter the approved /v1/chat/completions URL, exact model ID
-and any required CA or session key. Choose Test and save. Check the saved
-image mode. The test uses a generated text challenge and optional colors.
+Allow access to the approved inference service and required internal DNS.
+In Connection, enter the approved Chat Completions address, exact Model ID
+and any required Access key. Use Show advanced settings for a CA certificate
+or custom path. Choose Test and save. This sends a generated challenge.
+Only enable Test image support for an approved image-capable model.
 
-Select Offline check > Include my model. Review the exact URL and model.
-Compare the two 20-trial results. Confirm 21 requests at the server, one
-warm-up and 20 timed requests. Use Copy timings to record the stages. Also
-try Benchmarking > Test model and choose 20 microphone runs for each language.
-Record missed commands along with the best, median, P95 and worst time.
-Confirm that the target window visibly changes. Repeat under normal load.
+Select Offline check > Include my server in 20 more scrolls. Choose Run
+offline check. Review the URL and model before choosing Run both checks.
+Compare the two replay series. For a complete server series confirm one
+warm-up and 20 timed requests. Choose Copy timings to record the stages.
+In Benchmarking > Test model, select “My microphone → model → repaint ·
+20 runs” for each language. Record the same metrics and repeat under load.
+The scroll test sends fixed commands. It does not test free-form Ask.
 
 Double-click diagnostics\Check model.cmd. Verify the destination, type TEST
 to proceed and enter the session key at the hidden prompt if required.
-Expect three numbered target tests and, if enabled, three image tests.
+Expect three numbered target tests per language, plus three image tests
+per language if enabled.
 The diagnostic sends only generated examples. It does not execute replies.
 Read diagnostics\README.md for details, results and troubleshooting.
 
 3. Check behavior with your applications
 
-Try Preview with a harmless task in a blank document. Preview may send app
-text or images to the internal model. Check the proposed target. Test an
-approved step, a declined step and Stop. Verify actual app behavior and
-latency before rollout. Expect only loopback and the allowed internal
-service, plus approved DNS. Investigate any other destination.
+Use a disposable document long enough to scroll. In Desktop > More settings,
+enable “Send ‘ask’ or ‘שאל’ requests to my server”. Type “ask scroll down”
+in Desktop and choose Preview. Verify the destination and text before
+choosing Send request. Expect a generated warm-up for a new model session
+and the text after “ask”. Desktop images and audio stay local. Check the
+target and proposed command. Try Cancel, then repeat with Run. Check the
+visible result and latency. Test Stop. Expect only loopback and the approved
+service plus permitted DNS. Investigate any other destination.
 
 4. Test loss of the internal route
 
-With the service unavailable, a planning request should fail without
-switching to any other provider. Local commands and voice should still
-work. Close Nova and remove the optional kit when finished.
+Make the service unavailable and retry Ask. It should fail without switching
+providers or running a command. Turn off Ask and repeat direct commands and
+local typing. Close Nova and remove the optional kit when finished.
 
 Full procedure on a connected staging machine
 https://github.com/F4doraOfDoom/Nova/blob/main/airgap/UPDATE.md

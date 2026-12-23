@@ -1,0 +1,84 @@
+{"text":"Switch straight to the very last tab","context":"chrome.exe","domain":"browser","language":"en","kind":"key","value":"tab 9"}
+{"text":"קחי אותי בבקשה ללשונית האחרונה שפתוחה","context":"chrome.exe","domain":"browser","language":"he","kind":"key","value":"tab 9"}
+{"text":"תעברי ל-tab האחרון שפתוח","context":"chrome.exe","domain":"browser","language":"mixed","kind":"key","value":"tab 9"}
+{"text":"Open another window for this browser","context":"msedge.exe","domain":"browser","language":"en","kind":"key","value":"new browser window"}
+{"text":"תפתח לי עוד חלון של הדפדפן","context":"msedge.exe","domain":"browser","language":"he","kind":"key","value":"new browser window"}
+{"text":"תפתחי לי עוד window בדפדפן","context":"msedge.exe","domain":"browser","language":"mixed","kind":"key","value":"new browser window"}
+{"text":"Put the page zoom back to a hundred percent","context":"chrome.exe","domain":"browser","language":"en","kind":"key","value":"reset zoom"}
+{"text":"תחזירי את התצוגה של העמוד למאה אחוז","context":"chrome.exe","domain":"browser","language":"he","kind":"key","value":"reset zoom"}
+{"text":"תחזיר את ה-zoom בדף למאה אחוז","context":"chrome.exe","domain":"browser","language":"mixed","kind":"key","value":"reset zoom"}
+{"text":"Pull up my browsing history here","context":"firefox.exe","domain":"browser","language":"en","kind":"key","value":"history"}
+{"text":"תראי לי רגע את היסטוריית הגלישה","context":"firefox.exe","domain":"browser","language":"he","kind":"key","value":"history"}
+{"text":"תפתח את ה-history של הדפדפן","context":"firefox.exe","domain":"browser","language":"mixed","kind":"key","value":"history"}
+{"text":"Start the slide show from the slide I'm on","context":"powerpnt.exe","domain":"office","language":"en","kind":"key","value":"present from here"}
+{"text":"תריצי את המצגת מהשקף שאני עליו","context":"powerpnt.exe","domain":"office","language":"he","kind":"key","value":"present from here"}
+{"text":"תפעילי את המצגת מה-slide שפתוח עכשיו","context":"powerpnt.exe","domain":"office","language":"mixed","kind":"key","value":"present from here"}
+{"text":"Go one worksheet back in this workbook","context":"excel.exe","domain":"office","language":"en","kind":"key","value":"previous sheet"}
+{"text":"תחזור גיליון אחד אחורה באקסל","context":"excel.exe","domain":"office","language":"he","kind":"key","value":"previous sheet"}
+{"text":"קפצי ל-sheet הקודם בקובץ","context":"excel.exe","domain":"office","language":"mixed","kind":"key","value":"previous sheet"}
+{"text":"Make just the selected words bold","context":"winword.exe","domain":"office","language":"en","kind":"key","value":"bold"}
+{"text":"תדגישי את המילים שסימנתי","context":"winword.exe","domain":"office","language":"he","kind":"key","value":"bold"}
+{"text":"תעשה bold למה שמסומן פה","context":"winword.exe","domain":"office","language":"mixed","kind":"key","value":"bold"}
+{"text":"Put the cursor in the mail search box","context":"outlook.exe","domain":"office","language":"en","kind":"key","value":"search mail"}
+{"text":"תעברי לשורת החיפוש בדואר","context":"outlook.exe","domain":"office","language":"he","kind":"key","value":"search mail"}
+{"text":"שים אותי בשדה החיפוש ב-Outlook","context":"outlook.exe","domain":"office","language":"mixed","kind":"key","value":"search mail"}
+{"text":"Make a fresh folder right here","context":"explorer.exe","domain":"files","language":"en","kind":"key","value":"new folder"}
+{"text":"צור לי תיקייה חדשה במקום הזה","context":"explorer.exe","domain":"files","language":"he","kind":"key","value":"new folder"}
+{"text":"תייצרי לי פה folder חדש","context":"explorer.exe","domain":"files","language":"mixed","kind":"key","value":"new folder"}
+{"text":"Toggle the file preview pane for me","context":"explorer.exe","domain":"files","language":"en","kind":"key","value":"preview pane"}
+{"text":"תשני את מצב חלונית התצוגה המקדימה","context":"explorer.exe","domain":"files","language":"he","kind":"key","value":"preview pane"}
+{"text":"תעשי toggle לחלונית התצוגה המקדימה","context":"explorer.exe","domain":"files","language":"mixed","kind":"key","value":"preview pane"}
+{"text":"Highlight the path of this folder","context":"explorer.exe","domain":"files","language":"en","kind":"key","value":"select path"}
+{"text":"סמני לי את הנתיב של התיקייה הנוכחית","context":"explorer.exe","domain":"files","language":"he","kind":"key","value":"select path"}
+{"text":"תסמן את ה-path של התיקייה הזאת","context":"explorer.exe","domain":"files","language":"mixed","kind":"key","value":"select path"}
+{"text":"Refresh the list of files in this folder","context":"explorer.exe","domain":"files","language":"en","kind":"key","value":"refresh folder"}
+{"text":"תרענני את רשימת הקבצים כאן בתיקייה","context":"explorer.exe","domain":"files","language":"he","kind":"key","value":"refresh folder"}
+{"text":"תעשה refresh לתיקייה שפתוחה פה","context":"explorer.exe","domain":"files","language":"mixed","kind":"key","value":"refresh folder"}
+{"text":"Fit this window into the left half of my screen","context":"outlook.exe","domain":"windows","language":"en","kind":"key","value":"snap left"}
+{"text":"תצמיד את החלון לחצי השמאלי של המסך","context":"outlook.exe","domain":"windows","language":"he","kind":"key","value":"snap left"}
+{"text":"תעשי snap לחלון לצד שמאל של המסך","context":"outlook.exe","domain":"windows","language":"mixed","kind":"key","value":"snap left"}
+{"text":"Move this whole window onto the monitor to my right","context":"excel.exe","domain":"monitors","language":"en","kind":"key","value":"move window right"}
+{"text":"תעבירי את החלון הזה לצג שמימין","context":"excel.exe","domain":"monitors","language":"he","kind":"key","value":"move window right"}
+{"text":"תעביר את החלון הנוכחי ל-monitor הימני","context":"excel.exe","domain":"monitors","language":"mixed","kind":"key","value":"move window right"}
+{"text":"Maximize the window I'm working in","context":"notepad.exe","domain":"windows","language":"en","kind":"key","value":"maximize"}
+{"text":"תגדילי את החלון הפעיל לגודל מרבי","context":"notepad.exe","domain":"windows","language":"he","kind":"key","value":"maximize"}
+{"text":"תעשה maximize לחלון הזה בבקשה","context":"notepad.exe","domain":"windows","language":"mixed","kind":"key","value":"maximize"}
+{"text":"Show me the Windows task view","context":"code.exe","domain":"windows","language":"en","kind":"key","value":"task view"}
+{"text":"תעלה את תצוגת המשימות של המחשב","context":"code.exe","domain":"windows","language":"he","kind":"key","value":"task view"}
+{"text":"תראי לי את ה-task view של המחשב","context":"code.exe","domain":"windows","language":"mixed","kind":"key","value":"task view"}
+{"text":"Scroll down a touch on this site","context":"chrome.exe","domain":"navigation","language":"en","kind":"scroll","value":"down"}
+{"text":"תגלול טיפה למטה באתר הזה","context":"chrome.exe","domain":"navigation","language":"he","kind":"scroll","value":"down"}
+{"text":"תעשי scroll למטה באתר הזה","context":"chrome.exe","domain":"navigation","language":"mixed","kind":"scroll","value":"down"}
+{"text":"Scroll back up a bit in the document","context":"winword.exe","domain":"navigation","language":"en","kind":"scroll","value":"up"}
+{"text":"גללי קצת למעלה במסמך הזה","context":"winword.exe","domain":"navigation","language":"he","kind":"scroll","value":"up"}
+{"text":"תעשה scroll קצת למעלה במסמך","context":"winword.exe","domain":"navigation","language":"mixed","kind":"scroll","value":"up"}
+{"text":"Scroll a bit lower in this email","context":"outlook.exe","domain":"navigation","language":"en","kind":"scroll","value":"down"}
+{"text":"תגללי עוד קצת למטה בהודעה","context":"outlook.exe","domain":"navigation","language":"he","kind":"scroll","value":"down"}
+{"text":"תן לי עוד scroll קטן למטה במייל","context":"outlook.exe","domain":"navigation","language":"mixed","kind":"scroll","value":"down"}
+{"text":"Scroll this page up slightly","context":"acrord32.exe","domain":"navigation","language":"en","kind":"scroll","value":"up"}
+{"text":"תגלול את העמוד קצת למעלה","context":"acrord32.exe","domain":"navigation","language":"he","kind":"scroll","value":"up"}
+{"text":"תגללי למעלה קצת ב-PDF","context":"acrord32.exe","domain":"navigation","language":"mixed","kind":"scroll","value":"up"}
+{"text":"Don't switch to the last tab after all","context":"chrome.exe","domain":"browser","language":"en","kind":"reject","value":""}
+{"text":"בסוף אל תעבור ללשונית האחרונה","context":"chrome.exe","domain":"browser","language":"he","kind":"reject","value":""}
+{"text":"בעצם אל תעברי ל-tab האחרון","context":"chrome.exe","domain":"browser","language":"mixed","kind":"reject","value":""}
+{"text":"Go to the previous worksheet and delete it","context":"excel.exe","domain":"office","language":"en","kind":"reject","value":""}
+{"text":"תחזור לגיליון הקודם ותמחק אותו","context":"excel.exe","domain":"office","language":"he","kind":"reject","value":""}
+{"text":"תעברי ל-sheet הקודם ותמחקי אותו","context":"excel.exe","domain":"office","language":"mixed","kind":"reject","value":""}
+{"text":"Make a new folder only if the backup failed","context":"explorer.exe","domain":"files","language":"en","kind":"reject","value":""}
+{"text":"צור תיקייה חדשה רק אם הגיבוי נכשל","context":"explorer.exe","domain":"files","language":"he","kind":"reject","value":""}
+{"text":"תיצרי folder חדש רק אם הגיבוי נכשל","context":"explorer.exe","domain":"files","language":"mixed","kind":"reject","value":""}
+{"text":"Move this window to the left monitor or the right one","context":"notepad.exe","domain":"monitors","language":"en","kind":"reject","value":""}
+{"text":"תעביר את החלון למסך השמאלי או לימני","context":"notepad.exe","domain":"monitors","language":"he","kind":"reject","value":""}
+{"text":"תעבירי את החלון ל-monitor השמאלי או לימני","context":"notepad.exe","domain":"monitors","language":"mixed","kind":"reject","value":""}
+{"text":"Scroll up a little, actually leave it there","context":"firefox.exe","domain":"navigation","language":"en","kind":"reject","value":""}
+{"text":"תגללי קצת למעלה, בעצם תשאירי ככה","context":"firefox.exe","domain":"navigation","language":"he","kind":"reject","value":""}
+{"text":"תעשה scroll למעלה, בעצם עזוב","context":"firefox.exe","domain":"navigation","language":"mixed","kind":"reject","value":""}
+{"text":"Move to the preceding worksheet","context":"powerpnt.exe","domain":"office","language":"en","kind":"reject","value":""}
+{"text":"תעברי לגיליון הקודם בבקשה","context":"powerpnt.exe","domain":"office","language":"he","kind":"reject","value":""}
+{"text":"תקפוץ ל-worksheet הקודם","context":"powerpnt.exe","domain":"office","language":"mixed","kind":"reject","value":""}
+{"text":"Paste the contents of my clipboard here","context":"windowsterminal.exe","domain":"editing","language":"en","kind":"reject","value":""}
+{"text":"תדביקי פה את מה שהעתקתי","context":"windowsterminal.exe","domain":"editing","language":"he","kind":"reject","value":""}
+{"text":"תעשה paste ממה שיש לי בלוח","context":"windowsterminal.exe","domain":"editing","language":"mixed","kind":"reject","value":""}
+{"text":"Send the entire thread to everybody on the team","context":"outlook.exe","domain":"messaging","language":"en","kind":"reject","value":""}
+{"text":"שלחי את כל ההתכתבות לכל הצוות","context":"outlook.exe","domain":"messaging","language":"he","kind":"reject","value":""}
+{"text":"תשלח את כל ה-thread לכולם בצוות","context":"outlook.exe","domain":"messaging","language":"mixed","kind":"reject","value":""}

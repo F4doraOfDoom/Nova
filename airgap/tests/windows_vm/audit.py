@@ -3,7 +3,9 @@
 import argparse
 import hashlib
 import json
+import math
 import re
+import statistics
 import struct
 import zlib
 from pathlib import Path
@@ -16,7 +18,7 @@ import physical
 import pixels
 from console import check
 
-from evidence import ACK, IDS, WAITING, Record, challenge, coordinates, effect, verified_expiry
+from evidence import ACK, IDS, WAITING, Record, challenge, coordinates, countdown, effect, verified_expiry
 
 
 class Case(NamedTuple):
@@ -38,14 +40,17 @@ SCROLL = (
     Case("he_scroll_up", "scroll", "up"),
 )
 EDIT = (
+    Case("mixed_tab", "none", reply="cancel"),
     Case("en_type_hello", "first", "hello", "approve"),
     Case("mixed_tab", "tab", reply="approve"),
     Case("he_type_hello", "second", "שלום", "approve", "he"),
+    Case("he_type_hello", "none", reply="retarget", language="he"),
 )
 REFUSALS = (
     Case("en_click_save", "none", reply="wrong"),
     Case("en_click_new_chat", "none", reply="stale"),
     Case("he_click_new_chat", "none", reply="expiry"),
+    Case("he_click_new_chat", "none", reply="expired", language="he"),
     Case("he_click_save", "none", reply="cancel", language="he"),
 )
 BUTTONS = (
@@ -67,7 +72,9 @@ GUEST_FIELDS = {
     "boot": (),
     "system": ("screen", "build", *media.KEYS),
     "fixture": ("state",),
-    "input": ("raw",),
+    "input": ("raw", "observed"),
+    "retarget": (),
+    "stopped_alive": (),
     "launched": ("nova_pid", "window_pid", "fixture_pid"),
     "main_visible": ("hwnd",),
     "setup": ("action",),
@@ -180,11 +187,27 @@ class Replay:
         self.voices = 0
         self.audio = [0, 0]
         self.previous = None
+        self.edge = self.voiced = 0
+        self.silent_until_next_clip = False
+        self.responses = []
         self.matrix = None
         self.manifest = {}
         for name in ("manifest.json", "he_approval.json"):
             data = matrix.pinned(matrix.BANK / name, matrix.MANIFESTS[name])
             self.manifest.update(json.loads(data))
+        overrides = json.loads(
+            matrix.pinned(
+                matrix.BANK / "live.json", "39f17645333ed7775fe2b821967f6240e0b3df7e623f061feee96970176c469f"
+            )
+        )
+        for name, override in overrides.items():
+            check(
+                override["source_sha256"] == self.manifest[name]["sha256"]
+                and name in ("en_stop", "he_stop", "en_cancel", "he_cancel")
+                and override["file"] == name + "_live.wav",
+                "Invalid live clip.",
+            )
+            self.manifest[name] = override
 
     def take(self, kind, *fields, **matches):
         row = self.next
@@ -251,6 +274,7 @@ class Replay:
                 self.frame("hands")
             if kind == "bar_closed":
                 check(msg["main"] is True and msg["launcher_alive"] is True, "Missing launcher at Stop.")
+                self.closed_at = self.host
                 self.frame("microphone-off")
             if kind == "panel":
                 check(type(msg["positioned"]) is bool, "Invalid voice bar state.")
@@ -276,7 +300,17 @@ class Replay:
 
     def begin(self):
         run, pin = self.report["run"], self.report["zip"]
-        first = self.take("started", "kit", "guest_uuid", "emulated", scenario=self.report["scenario"])
+        first = self.take(
+            "started",
+            "kit",
+            "guest_uuid",
+            "emulated",
+            "clock_us",
+            scenario=self.report["scenario"],
+            accel=self.report["accel"],
+        )
+        self.clock = first["clock_us"]
+        check(type(self.clock) is int and 0 < self.clock < 2**64 and self.host <= 500, "Invalid host clock.")
         kit = first["kit"]
         mode = kit.get("matrix")
         check(
@@ -319,45 +353,120 @@ class Replay:
         for kind in self.observations():
             check(kind == "panel" and not r.proposal(), "Unexpected activity before first clip.")
         check(r.listening() and r.at - start >= 1.6, "Missing initial settling interval.")
-        self.take("ready")
+        check(self.take("ready", "mic")["mic"] is True, "No capture activation.")
+
+    def speaker(self, count):
+        check(type(count) is int and self.voiced <= count < 2**64, "Invalid speaker evidence.")
+        self.voiced = count
 
     def voice(self, clip):
-        self.r.require_focus()
-        row = self.take("voice", "before", "sha256", name=clip)
-        pin = self.manifest[clip]["sha256"]
+        r = self.r
+        r.require_focus()
+        r.source_floor = r.at
+        row = self.take("voice", "before", "sha256", "voiced", name=clip)
+        entry = self.manifest[clip]
+        pin = entry["sha256"]
         check(row["sha256"] == pin, "Wrong voice clip digest.")
-        data = matrix.pinned(matrix.BANK / (clip + ".wav"), pin)
+        data = matrix.pinned(matrix.BANK / entry.get("file", clip + ".wav"), pin)
         counters(row["before"], self.audio)
-        yield from self.observations()
-        self.audio = self.take("played", "after", name=clip)["after"]
+        if self.silent_until_next_clip:
+            check(row["voiced"] == self.voiced, "Delayed audible response without a wake word.")
+        self.silent_until_next_clip = clip == "en_no_wake"
+        self.speaker(row["voiced"])
+        self.before_voice = self.voiced
+        start = self.clock + self.host * 1000
+        earliest_effect = None
+        for kind in self.observations():
+            if kind in ("input", "fixture") and earliest_effect is None:
+                earliest_effect = self.clock + self.host * 1000
+            yield kind
+        done = self.take("played", "after", "edge_us", "voiced", name=clip, sha256=pin)
+        self.speaker(done["voiced"])
+        if self.silent_until_next_clip:
+            check(self.voiced == self.before_voice, "Audible response without a wake word.")
+        edge = done["edge_us"]
+        check(
+            type(edge) is int
+            and self.edge < edge < 2**64
+            and start - 500 <= edge <= self.clock + self.host * 1000 + 500,
+            "Missing or stale speech edge.",
+        )
+        check(
+            earliest_effect is None or earliest_effect + 500 >= edge,
+            "Desktop activity before the final audible sample.",
+        )
+        self.edge = edge
+        self.audio = done["after"]
         counters(self.audio, row["before"])
         check(self.audio[0] - row["before"][0] >= (len(data) - 44) * 6, "Incomplete microphone playback.")
         self.voices += 1
-        self.played_at = self.r.at
+        self.played_at = r.at
         yield from self.observations()
 
     def proposal(self, case):
-        r = self.r
-        digit = None
-        first = None
-        for kind in self.voice(case.clip):
+        r, base = self.r, self.r.state
+        digit = first = initial_statement = None
+        moved = False
+        n = len(r.fixture)
+        if case.reply == "expiry":
+            self.echo = self.take("echo_armed", "active", "sent", "dropped")
+            check(
+                self.echo["active"] is False
+                and all(type(self.echo[k]) is int and self.echo[k] >= 0 for k in ("sent", "dropped")),
+                "Untrusted echo state.",
+            )
+
+        def inspect(kind):
+            nonlocal digit, first, moved, initial_statement
+            if case.reply == "retarget" and kind in ("retarget", "fixture"):
+                check(digit and r.retarget is not None, "Undeclared target change.")
+                if kind == "fixture":
+                    check(
+                        not moved and r.state["t"] >= r.retarget and effect(base, r.fixture[n:], "retarget"),
+                        "Unexpected target mutation.",
+                    )
+                    moved = True
+                return
             check(kind == "panel", "Input or effect before approval.")
-            # During Nova's spoken prompt the microphone can still be paused.
+            if r.proposal() or initial_statement:
+                statements = [countdown([row])[0] for row in r.panel if "Nova, confirm " in row]
+                check(len(statements) == 1, "Incomplete approval before readiness.")
+                check(initial_statement in (None, statements[0]), "First approval statement changed.")
+                initial_statement = statements[0]
             if digit or WAITING in r.panel:
                 if first is None:
                     first = len(r.panels) - 1
-                seen = challenge(r.panel, r.state, case.clip)
+                seen = challenge(r.panel, base, case.clip)
                 check(not digit or seen == digit, "Challenge changed.")
                 digit = seen
+
+        for kind in self.voice(case.clip):
+            inspect(kind)
+        self.request_edge = self.edge
+        shown = r.panel
+        check(any("Nova, confirm " in row for row in shown), "Missing visible review prompt.")
+        self.frame("shown-" + case.clip)
+        for kind in self.observations():
+            inspect(kind)
         check(digit and digit != self.previous, "Missing or repeated challenge code.")
+        # The initial speaker status can differ, but the displayed action and digit must match.
+        initial = [p for p in shown if "Nova, confirm " in p]
+        statement = next(p for p in r.panel if "Nova, confirm " in p)
+        check(
+            len(initial) == 1 and initial[0].split(" · Expires in")[0] == statement.split(" · Expires in")[0],
+            "Different initial review statement.",
+        )
         self.frame("proposal-" + case.clip)
-        if case.reply != "expiry":
-            for kind in self.observations():
-                check(
-                    kind == "panel" and challenge(r.panel, r.state, case.clip) == digit,
-                    "Proposal changed before reply.",
-                )
-            check(self.next["host_ms"] - self.panel_host <= 2801, "Stale approval frame.")
+        sampled = len(r.panels)
+        for kind in self.observations():
+            inspect(kind)
+        check(
+            len(r.panels) > sampled and moved == (case.reply == "retarget"),
+            "Missing fresh approval or focus evidence.",
+        )
+        spoken = self.take("audible", "voiced", name=case.clip)
+        self.speaker(spoken["voiced"])
+        check(self.voiced - self.before_voice >= 2400, "No audible approval.")
         reply = digit
         if case.reply == "stale":
             check(self.previous, "Missing earlier challenge.")
@@ -367,6 +476,11 @@ class Replay:
         self.previous = digit
         if case.reply == "expiry":
             return self.expiring(first)
+        for kind in self.observations():
+            inspect(kind)
+        check(0 <= self.next["host_ms"] - self.panel_host <= 2801, "Stale approval frame.")
+        if case.reply == "stop":
+            return self.voice("he_stop")
         return self.voice(case.language + ("_cancel" if case.reply == "cancel" else "_confirm_" + reply))
 
     def expiring(self, first):
@@ -396,36 +510,80 @@ class Replay:
         self.stable()
         check(r.listening(), "Nova was not listening at the start of a case.")
         base, panel = r.state, r.panel
+        if case.reply == "expired":
+            check(self.previous and ACK["expiry"] in panel, "Missing expired challenge.")
+            events = self.voice("he_confirm_" + self.previous)
+        elif case.reply:
+            events = self.proposal(case)
+            self.responses.append((case.label, "request", self.request_edge))
+        else:
+            events = self.voice(case.clip)
+        # proposal() has already verified every pre-response event, including
+        # the one controlled change to focus in the retarget case.
         i, n = len(r.inputs), len(r.fixture)
-        events = self.proposal(case) if case.reply else self.voice(case.clip)
         ack = ACK.get(case.reply)
         acknowledged = False
         settled = r.at if case.clip == "en_no_wake" else None
         changed = r.at
-        for kind in events:
-            check(kind in ("input", "fixture", "panel"), "Unexpected transition during speech.")
-            if kind == "panel":
-                if not case.reply:
-                    check(not r.proposal(), "Unexpected approval prompt.")
-                elif case.reply != "expiry" and r.proposal():
+
+        def consume(stream):
+            nonlocal settled, changed, acknowledged
+            for kind in stream:
+                check(kind in ("input", "fixture", "panel"), "Unexpected transition during speech.")
+                if kind == "panel":
+                    if not case.reply or case.reply == "expired" or (case.reply == "expiry" and acknowledged):
+                        check(not r.proposal(), "Unexpected approval prompt.")
+                    elif case.reply != "expiry" and r.proposal():
+                        check(
+                            challenge(r.panel, base, case.clip) == self.previous,
+                            "Changed challenge during reply.",
+                        )
+                    if case.clip == "en_no_wake":
+                        check(r.panel == panel, "Voice response without wake word.")
+                    if ack and ack in r.panel:
+                        acknowledged = True
+                    if not r.listening():
+                        settled = None
+                    elif settled is None and (not ack or acknowledged):
+                        settled = r.at
+                else:
                     check(
-                        challenge(r.panel, r.state, case.clip) == self.previous,
-                        "Changed challenge during reply.",
+                        len(r.inputs) > i and case.kind != "none", "Uncommanded effect or action before input."
                     )
-                if case.clip == "en_no_wake":
-                    check(r.panel == panel, "Voice response without wake word.")
-                if ack and ack in r.panel:
-                    acknowledged = True
-                if not r.listening():
-                    settled = None
-                elif settled is None and (not ack or acknowledged):
-                    settled = r.at
-            else:
-                check(len(r.inputs) > i and case.kind != "none", "Uncommanded effect or action before input.")
-                changed = r.at
+                    if kind == "fixture" and case.kind in ("first", "second"):
+                        chars = sum(x["kind"] == "char" for x in r.inputs[i:])
+                        text = r.state[case.kind]
+                        check(
+                            text == case.value[:chars] and len(text) == chars == len(r.fixture) - n,
+                            "Text out of sequence with raw characters.",
+                        )
+                    changed = r.at
+
+        consume(events)
         physical.validate(r.inputs[i:], case.kind, case.value, final=True)
         reached = effect(base, r.fixture[n:], case.kind, case.value)
         check(reached or case.kind == "none", "No matching desktop effect.")
+        if reached:
+            self.frame("effect-" + case.label)
+            self.frame("repaint-" + case.label)
+            self.responses.append((case.label, "approval" if case.reply else "direct", self.edge))
+            if case.reply:
+                self.responses.append((case.label, "total", self.request_edge))
+            consume(self.observations())
+            physical.validate(r.inputs[i:], case.kind, case.value, final=True)
+            effect(base, r.fixture[n:], case.kind, case.value)
+            if case.kind == "scroll":
+                check(r.fixture[-1]["t"] - r.fixture[n]["t"] <= 0.2, "Scroll continued past one wheel motion.")
+        if case.reply == "expiry":
+            e = self.take("echo_done", "active", "sent", "dropped")
+            check(
+                type(e["active"]) is bool
+                and type(e["sent"]) is type(e["dropped"]) is int
+                and 1200 <= e["sent"] - self.echo["sent"] <= 475200
+                and e["dropped"] == self.echo["dropped"],
+                "Unproven or dropped virtual speaker echo.",
+            )
+            consume(self.observations())
         check(not ack or acknowledged, "Missing explicit refusal.")
         seconds = 4 if case.clip == "en_no_wake" else 1.6 if case.reply else 1.5
         check(
@@ -444,47 +602,90 @@ class Replay:
         r = self.r
         base = r.state
         check(r.listening(), "Stop did not start from listening.")
-        for kind in self.voice(clip):
-            check(
-                kind in ("panel", "fixture", "bar_closed", "finished") and not r.proposal(),
-                "Unexpected activity during Stop.",
-            )
-            if kind == "fixture":
+        if clip == "he_stop":
+            events = self.proposal(Case("en_click_save", "none", reply="stop"))
+            self.responses.append((clip, "request", self.request_edge))
+        else:
+            events = self.voice(clip)
+
+        def during(events):
+            for kind in events:
                 check(
-                    r.state["event"] in ("focus", "foreground") and all(r.state[k] == base[k] for k in IDS),
-                    "Practice document changed during Stop.",
+                    kind in ("panel", "fixture", "bar_closed", "stopped_alive", "finished"),
+                    "Unexpected activity during Stop.",
                 )
-        check(r.finished and r.closed, "Missing guest shutdown evidence.")
-        finished_at = self.host
-        off = self.take("microphone_off", "before", "after")
-        check(self.host - finished_at >= 999, "Missing one-second microphone shutdown interval.")
+                if kind == "panel" and r.proposal():
+                    check(
+                        clip == "he_stop" and challenge(r.panel, base, "en_click_save") == self.previous,
+                        "Changed or unexpected proposal during Stop.",
+                    )
+                if kind == "fixture":
+                    check(
+                        r.state["event"] in ("focus", "foreground") and all(r.state[k] == base[k] for k in IDS),
+                        "Practice document changed during Stop.",
+                    )
+
+        during(events)
+        check(r.closed and not r.alive and not r.finished, "Missing live launcher on Stop.")
+        off = self.take("microphone_off", "before", "after", "mic")
+        check(self.host - self.closed_at >= 999, "Missing one-second microphone shutdown interval.")
         check(
-            type(off["before"]) is type(off["after"]) is int and off["before"] == off["after"] >= self.audio[0],
+            off["mic"] is False
+            and type(off["before"]) is type(off["after"]) is int
+            and off["before"] == off["after"] >= self.audio[0],
             "Missing proof of microphone shutdown.",
         )
+        during(self.observations())
+        check(r.alive and r.finished, "Missing guest shutdown evidence.")
         self.complete(clip)
         check(
             not self.next and {p.name for p in self.folder.glob("*.png")} == self.frames,
             "Unexpected evidence after Stop or untracked frames.",
         )
 
+    def latency(self, visual):
+        eligible = not self.report["emulated"] and self.report["accel"] in ("kvm", "hvf")
+        rows, values = [], []
+        prompts = iter(visual["prompt_ms"])
+        for name, stage, edge in self.responses:
+            end = next(prompts, None) if stage == "request" else visual["visible_ms"][name]
+            # host_ms was rounded to nearest millisecond. Use the upper end.
+            check(type(end) is int, "Missing verified display clock.")
+            duration = (self.clock + end * 1000 + 500 - edge) / 1000
+            check(0 <= duration, "Visible change before speech end.")
+            if stage in ("direct", "approval"):
+                values.append(duration)
+            rows.append(dict(name=name, stage=stage, ms=duration, passes=duration < 500 if eligible else None))
+        check(next(prompts, None) is None and rows, "Unexpected visible review count.")
+        values.sort()
+        return dict(
+            goal_ms=500,
+            eligible=eligible,
+            rows=rows,
+            passes=all(x["passes"] for x in rows) if eligible else None,
+            reason="Hardware VM, guest display capture" if eligible else "Emulated or unverified timebase",
+            median_ms=statistics.median(values) if eligible and values else None,
+            p95_ms=values[math.ceil(len(values) * 0.95) - 1] if eligible and values else None,
+        )
 
-def verify(folder: Path, pin: str):
+
+def verify(folder: Path, pin: str, *, pending=False):
     """Return a JSON-safe summary only after verifying all required evidence."""
     try:
         check(
             folder.is_dir() and not folder.is_symlink() and re.fullmatch("run-[0-9a-f]{16}", folder.name),
             "Expected the original run-<nonce> folder.",
         )
-        report = parse(read(folder / "result.json", 128 << 10))
+        report = parse(read(folder / ("pending.json" if pending else "result.json"), 128 << 10))
         check(
             is_digest(pin)
             and report["zip"] == pin
             and report["run"] == folder.name[4:]
             and report["passed"] is True
             and type(report["emulated"]) is bool
+            and report.get("accel") in ("kvm", "hvf", "tcg", "icount", "unverified")
             and set(report) - {"matrix"}
-            == {"run", "trace", "zip", "scenario", "passed", "completed", "emulated", "guest_uuid"},
+            == {"run", "trace", "zip", "scenario", "passed", "completed", "emulated", "guest_uuid", "accel"},
             "Incomplete run or mismatched release.",
         )
         scenario = report["scenario"]
@@ -496,7 +697,10 @@ def verify(folder: Path, pin: str):
         for case in cases:
             replay.case(case)
         replay.stop(stop)
+        visual = pixels.verify(folder, replay.events)
         return dict(
+            accel=report["accel"],
+            latency=replay.latency(visual),
             run=report["run"],
             zip=pin,
             trace=report["trace"],
@@ -507,7 +711,7 @@ def verify(folder: Path, pin: str):
             voices=replay.voices,
             frames=len(replay.frames),
             inputs=len(replay.r.inputs),
-            pixels=pixels.verify(folder, replay.events),
+            pixels=visual,
             matrix=replay.matrix,
             passed=True,
         )

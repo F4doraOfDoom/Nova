@@ -289,6 +289,19 @@ def input_stream(mic, device, cancelled):
     done = threading.Event()
     size = mic.rate // 10
 
+    def check_selected():
+        # Only the selected PortAudio row, never a device rescan. This runs
+        # in the bounded meeting worker, outside desktop voice and callbacks.
+        try:
+            if mic.index >= 0:
+                row = device.query_devices(mic.index, kind="input")
+            else:
+                row = device.query_devices(kind="input")
+            if _info(row, mic.index) != mic:
+                raise ValueError
+        except Exception as exc:
+            raise UserError(CHANGED) from exc
+
     def worker():
         opened = False
         try:
@@ -302,6 +315,7 @@ def input_stream(mic, device, cancelled):
                 samplerate=mic.rate, channels=1, dtype="int16", blocksize=size, **options
             ) as stream:
                 opened = True
+                check_selected()
                 replies.put(True)
                 while request.wait():
                     request.clear()
@@ -315,6 +329,7 @@ def input_stream(mic, device, cancelled):
                     if done.is_set() or cancelled():
                         return
                     data, overflow = stream.read(size)
+                    check_selected()
                     if len(data) != size * 2:
                         raise UserError(INTERRUPTED)
                     replies.put((bytes(data), overflow))

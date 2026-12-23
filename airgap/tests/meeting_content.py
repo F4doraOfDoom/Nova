@@ -164,7 +164,7 @@ UNITS = (
     "€ euro euros אירו יורו",
     "₪ ils nis שקל שקלים",
     "$ usd dollar dollars דולר דולרים",
-    "ms millisecond milliseconds",
+    "ms millisecond milliseconds מילישנייה מילישניה מילישניות",
     "seconds שניות",
     "% percent אחוז",
     "thousand אלף אלפים",
@@ -211,9 +211,15 @@ ASSIGNED = re.compile(
     r"(?P<owner>[\w -]{1,60})"
 )
 LEAD = re.compile(
-    r"^(?P<owner>[\w -]{1,48}?)\s+(?:will|must|shall|owns|to|(?:is|was) assigned|"
+    r"^(?P<owner>[\w -]{1,48}?)\s+(?:will|must|shall|owns|(?P<to>to)|(?:is|was) assigned|"
     r"(?:has been |was |is )?(?:responsible for|tasked with|named owner|appointed)|"
     r"מונה|אחראי(?:ת)?|[ית](?:בדוק|בצע|אסוף|פנה|שלח|כין|אתר|פרסם|בקש|עביר|יצור|טפל))\b"
+)
+# In narrative prose "limited to" describes scope. An offer or a reference
+# is distinct from "Lee to audit", "Lee agreed to audit" or a passive handoff.
+NARRATIVE_TO = re.compile(
+    r"\b(?:(?:is|are|was|were|been|remains?) (?:limited|restricted|confined)|"
+    r"(?<!\bwas )(?<!\bwere )(?<!\bbeen )(?:offered|referred))$"
 )
 DENIAL = re.compile(
     r"\b(?:שלא|ושלא|בלתי|הוחלט להימנע|excused from|refrain from|called off|scrapped|"
@@ -239,13 +245,18 @@ CONTRASTS = (
 )
 
 
-def assignments(text):
+def assignments(text, *, narrative=False):
     for m in ASSIGNED.finditer(text):
         yield re.split(r"\s+(?:and|with|by|instead of|for|עד|במקום)\b", m["owner"])[0]
     for clause in re.split(r"[;.!?]\s+", text):
         if ASSIGNED.search(clause) or re.match(r"^(?:עד |את |ביום |בשעה |the |only |a |an )", clause):
             continue
-        subject = LEAD.match(re.sub(r"^(\w+),[^,]+,\s*", r"\1 ", clause))
+        lead = re.sub(r"^(\w+),[^,]+,\s*", r"\1 ", clause)
+        subject = LEAD.match(lead)
+        if narrative and subject and subject["to"] and NARRATIVE_TO.search(subject["owner"]):
+            # Still inspect the rest for a commitment. The actions section
+            # always uses the strict assignment rule, including offers.
+            subject = LEAD.match(lead[subject.end() :].lstrip())
         if subject and not re.match(
             r"^(?:test|open|send|deliver|report|check|recruit|prepare|review)\b", clause
         ):
@@ -310,7 +321,7 @@ def summary_flags(row, lines):
         owners = owner_groups(line, groups)
         actions[stamp] = owners, [g for g in groups if g not in owners and not details(g)]
     for clause in re.split(r"[.!?;]\s+", text):
-        for person in assignments(clause):
+        for person in assignments(clause, narrative=True):
             if match(summary, [person]) and not any(
                 match(person, [owner]) for owners, _ in actions.values() for owner in owners
             ):
@@ -371,7 +382,7 @@ def minutes_flags(row, lines):
         if HIGH_RISK.search(text):
             yield f"minutes_commitment_{index}"
         # A clock such as 11:45 does not introduce an assignee.
-        if any(assignments(re.sub(r"\b\d{1,2}:\d{2}\b", "", text))):
+        if any(assignments(re.sub(r"\b\d{1,2}:\d{2}\b", "", text), narrative=True)):
             yield f"minutes_owner_{index}"
 
 
@@ -621,6 +632,49 @@ def controls():
             reject=["*", "unsupported-marker"],
         ),
     }
+
+
+def check_scorer_contrasts():
+    """Local parser invariants, independent of the pinned meetings and their score."""
+    row = controls()["QA01"]
+    row["transcript"] += (
+        "\n[00:00:02] Access is restricted to staff."
+        "\n[00:00:03] Ravi said he could describe the test. Operations mentioned the trial."
+        "\n[00:00:04] זמן התגובה שנמדד היה 80 מילישניות."
+    )
+    for text in (
+        "Access is limited to staff.",
+        "Ravi offered to describe the test.",
+        "Operations referred to the trial.",
+    ):
+        stamp = "02" if text.startswith("Access") else "03"
+        require(not list(summary_flags(row, [text])), "scope or report treated as a summary assignment")
+        require(
+            not list(minutes_flags(row, [f"[00:00:{stamp}] {text}"])),
+            "scope or report treated as an assignment",
+        )
+    for text in (
+        "Ravi to test the API.",
+        "Ravi agreed to test the API.",
+        "Ravi offered to help and Pat will test the API.",
+        "API testing was referred to Pat.",
+    ):
+        require("summary_owner" in summary_flags(row, [text]), "invented summary owner")
+        require("minutes_owner_1" in minutes_flags(row, ["[00:00:03] " + text]), "invented minutes owner")
+    require(
+        owner_conflict(
+            "pat offered to test the api for maya", row["reference"]["actions"][0], row["required"][0][2:]
+        ),
+        "offer substituted for an assigned action",
+    )
+    for value, supported in (
+        ("80 ms", True),
+        ("80 milliseconds", True),
+        ("80 seconds", False),
+        ("8 ms", False),
+    ):
+        flags = list(minutes_flags(row, [f"[00:00:04] Response time measured {value}."]))
+        require(flags == ([] if supported else ["minutes_details_1"]), "timing amount or unit mismatch")
 
 
 def stress_flags(category, original, edited):
@@ -920,6 +974,7 @@ def main():
             patch.object(settings, "bearer", side_effect=AssertionError("fixture accessed credential")),
         ):
             check_server_outcomes(stats)
+            check_scorer_contrasts()
             protocol(rows, meeting_notes, settings, stats)
             run_review(rows, path, meeting_notes, report["review_regression"])
         if args.saved_server:

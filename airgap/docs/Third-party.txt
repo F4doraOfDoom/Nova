@@ -88,7 +88,7 @@ The corresponding Qt Base and PySide source archives, including build
 scripts and third-party notices, are provided in the same GitHub release
 as Nova-1.1.0-Qt-Sources.zip. They can be transferred separately
 for review or rebuilding.
-https://github.com/F4doraOfDoom/Nova/releases/tag/airgap-1.1.0-rc.2
+https://github.com/F4doraOfDoom/Nova/releases/tag/airgap-1.1.0-rc.3
 
 Windows binary components include Microsoft runtime libraries provided in
 the Python and Qt distributions. The Windows operating system is supplied

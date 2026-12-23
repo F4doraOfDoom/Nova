@@ -140,7 +140,9 @@ def feature(line):
         "מצב לחיצה לדיבור",
     ):
         return "voice_mode", "ptt"
-    if START.fullmatch(line):
+    if START.fullmatch(re.sub(r" (?:right now|now|עכשיו|מיד)$", "", line)) or re.fullmatch(
+        r"(?:התחל|תתחיל|התחילי|תתחילי)(?: לי)? להקליט (?:מיטינג|meeting) חדש(?: עכשיו)?", line
+    ):
         return ("record", "")
     if match := OPEN.fullmatch(line):
         if key := DESTINATIONS.get(match[1]):

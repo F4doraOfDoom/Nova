@@ -149,7 +149,10 @@ class Microphone:
         return self.boundary, False
 
     def decode(self, pcm, mode, terms):
-        return (RAW, FINAL)[self.frames.index(pcm[: meeting_audio.BYTES])]
+        text = (RAW, FINAL)[self.frames.index(pcm[: meeting_audio.BYTES])]
+        if mode == "he":
+            return meeting_audio._english_turn(text, lambda: text, terms)
+        return text
 
     def commands(self, pcm):
         return [self.phrases[self.frames.index(pcm[: meeting_audio.BYTES])]]
@@ -251,16 +254,16 @@ async def scenario(app, folder, server, lang, stack, disconnect):
 
     prompts = []
 
-    def review(button, approve):
-        def decide():
-            dialog = app.activeModalWidget()
-            if isinstance(dialog, Review):
-                prompts.append((dialog.details.toPlainText(), dialog.cancel.isDefault()))
-                (dialog.approve if approve else dialog.cancel).click()
+    def decide(approve):
+        dialog = app.activeModalWidget()
+        if isinstance(dialog, Review):
+            prompts.append((dialog.details.toPlainText(), dialog.cancel.isDefault()))
+            (dialog.approve if approve else dialog.cancel).click()
 
+    def review(button, approve):
         count = len(prompts)
         check(button.isEnabled(), "review action enabled")
-        QTimer.singleShot(0, decide)
+        QTimer.singleShot(0, lambda: decide(approve))
         button.click()
         check(len(prompts) == count + 1 and prompts[-1][1], "fresh review with cancellation default")
 
@@ -334,6 +337,23 @@ async def scenario(app, folder, server, lang, stack, disconnect):
         app.processEvents()
         return
     original = f"[00:00:00] {RAW}\n[00:00:01] {FINAL}"
+    if not english:
+        pending = original + " " + meeting_audio.REVIEW_ENGLISH
+        # Decline an unexpected modal so a failed guard fails the test instead of hanging.
+        QTimer.singleShot(0, lambda: decide(False))
+        m.generate.click()
+        app.processEvents()
+        check(
+            m.generate.isEnabled()
+            and not prompts
+            and m.transcript.toPlainText() == pending
+            and m.notice.text() == meeting_audio.REVIEW_INSTRUCTION
+            and not w.job
+            and not server.requests,
+            "unverified mixed reading blocks submission until reviewed",
+        )
+        # Simulate checking the mixed reading against the scripted audio.
+        m.transcript.setPlainText(original)
     check(m.transcript.toPlainText() == original, "complete timestamped transcript")
     reviewed = original.replace(" PRIVATE_DRAFT_43", "")
     m.title.setText(TITLE)
@@ -345,7 +365,7 @@ async def scenario(app, folder, server, lang, stack, disconnect):
     w.tabs.setCurrentIndex(w.meeting_index)
     m.transcript.setPlainText(reviewed)
 
-    # One server failure with a locally edited draft. No retries without fresh consent.
+    # A busy server gets one disclosed retry of the same approved text.
     if english:
         review(m.generate, True)
         await until(lambda: w.job is None, "initial draft")
@@ -355,21 +375,26 @@ async def scenario(app, folder, server, lang, stack, disconnect):
         server.reject = True
         review(m.generate, True)
         await until(lambda: w.job is None, "summary service unavailable")
-        check(len(server.requests) == 2 and m.notes.toPlainText() == local, "failure preserves local draft")
+        check(
+            "one retry per busy request" in prompts[-1][0]
+            and len(server.requests) == 3
+            and m.notes.toPlainText() == local,
+            "failure after the disclosed retry preserves local draft",
+        )
         check(m.transcript.toPlainText() == reviewed and m.unsaved, "failure preserves corrected transcript")
         feedback = m.notice.text() + w.footer.text()
         check(server.key not in feedback and RAW not in feedback, "server echo kept out of UI")
         server.reject = False
         review(m.generate, False)
-        check(not w.job and len(server.requests) == 2, "declining retry prevents resubmission")
+        check(not w.job and len(server.requests) == 3, "declining retry prevents resubmission")
 
     review(m.generate, True)
     await until(lambda: w.job is None, "executive notes")
     check(all(cfg.url in p and server.key not in p for p, _ in prompts), "review destination")
-    expected = 3 if english else 1
+    expected = 4 if english else 1
     check(
         not (server.failure or server.redirects or server.unauthenticated) and len(server.requests) == expected,
-        "one authorized request per approval",
+        "only approved submissions and one disclosed busy retry",
     )
     for body in server.requests:
         check(body == meeting_notes.payload(cfg, lang, "transcript", reviewed), "only reviewed text sent")
@@ -392,12 +417,24 @@ async def scenario(app, folder, server, lang, stack, disconnect):
         root = ElementTree.fromstring(archive.read("word/document.xml"))
         minutes = "".join(root.itertext())
     check(
-        all(s in minutes for s in [TITLE, *meeting_notes.LABELS[lang], *(a[0] for a in ANSWER.values())])
+        all(
+            s in minutes
+            for s in [
+                TITLE,
+                meeting_notes.SPEAKERS[lang],
+                *meeting_notes.LABELS[lang],
+                *(a[0] for a in ANSWER.values()),
+            ]
+        )
         and RAW not in minutes
         and reviewed not in minutes,
         "minutes DOCX",
     )
-    check(txt.read_text(encoding="utf-8-sig") == TITLE + "\n\n" + reviewed + "\n", "transcript TXT")
+    check(
+        txt.read_text(encoding="utf-8-sig")
+        == "\n\n".join((TITLE, meeting_notes.SPEAKERS[lang], reviewed)) + "\n",
+        "transcript TXT",
+    )
     STATS["exports"] += 2
     check(not m.unsaved and len(server.requests) == expected, "local exports clear dirty flags")
     if english:

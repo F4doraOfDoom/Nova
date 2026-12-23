@@ -21,7 +21,7 @@ start.prepare()
 
 from PySide6.QtCore import QCoreApplication, QEvent, QPoint, QPointF, QRect, Qt
 from PySide6.QtGui import QFontMetrics, QImage, QKeyEvent, QWheelEvent
-from PySide6.QtWidgets import QCheckBox, QFileDialog, QLineEdit, QScrollArea
+from PySide6.QtWidgets import QCheckBox, QComboBox, QFileDialog, QLineEdit, QScrollArea
 
 from offline import RUNTIME, UserError, settings, windows
 from offline.policy import COUNTS, Settings, parse
@@ -559,8 +559,9 @@ class PortableUI(unittest.TestCase):
         self.assertEqual(board.current()[0].number, meter.number)
         table = board.table
         row = next(i for i in range(table.rowCount()) if table.item(i, 0).text() == "Wait for first text")
+        self.assertEqual(table.item(row, 1).text(), "240 ms")
         self.assertEqual(table.item(row, 2).text(), "230,000.0 ms")
-        self.assertEqual(table.item(row, 3).text(), "+229,947.0 ms")
+        self.assertEqual(table.item(row, 3).text(), "+229,760.0 ms")
         for width in (545, 640):
             w.resize(width, 480)
             pump()
@@ -831,12 +832,16 @@ class PortableUI(unittest.TestCase):
         self.assertIn("Median 60.0", board.stats.text())
         board.selector.setCurrentIndex(board.selector.findData(old.number))
         self.assertIn("1 measurement", board.stats.text())
+        self.assertIn("Median 600.0 ms", board.stats.text())
         with patch("offline.benchmark.QApplication") as qt:
             qt.instance.return_value = QCoreApplication.instance()
             board.copy()
             text = qt.clipboard.return_value.setText.call_args.args[0]
-        self.assertIn("600.0", text)
-        for unwanted in (URL, TOKEN, "private-A", "private-B", "Median", "measurements"):
+        # Copy includes the selected run and its connection's statistics.
+        self.assertIn(f"#{old.number}   {old.title}", text)
+        self.assertIn("Total\t490 ms\t600.0 ms\tTiming only", text)
+        self.assertIn(board.stats.text(), text)
+        for unwanted in (URL, TOKEN, "private-A", "private-B", first.title, "Median 60.0 ms", "measurements"):
             self.assertNotIn(unwanted, text)
 
     def test_benchmark_history_under_pressure_and_keyboard_exit(self):
@@ -1266,6 +1271,7 @@ class PortableUI(unittest.TestCase):
             patch.multiple(
                 win,
                 lock=lambda: 42,
+                desktop_guard=lambda *_: None,
                 close=releases.append,
                 register=register,
                 unregister=lambda handle, number: fake.keys.remove(number),
@@ -1433,7 +1439,7 @@ class PortableUI(unittest.TestCase):
             self.assertFalse(w.timer.isActive() or w.cancel_button.isVisible())
             self.assertTrue(all(w.tabs.isTabEnabled(i) for i in range(w.tabs.count())))
 
-    def consent(self, approve=False, *, required=(), excluded=(), repeat=None, long=False):
+    def consent(self, approve=False, *, required=(), excluded=(), repeat=None, long=False, route=None):
         def respond(dialog):
             # Open the real modal without blocking a nested event loop.
             dialog.open()
@@ -1450,6 +1456,12 @@ class PortableUI(unittest.TestCase):
                 self.assertEqual(details.horizontalScrollBar().maximum(), 0)
                 if long:
                     self.assertGreater(details.verticalScrollBar().maximum(), 0)
+                if route is not None:
+                    routes = dialog.findChild(QComboBox)
+                    self.assertTrue(routes.isVisible())
+                    self.assertEqual(routes.currentData(), "e5")
+                    routes.setCurrentIndex(routes.findData(route))
+                    self.assertEqual(routes.currentData(), route)
                 if repeat is not None:
                     option = dialog.findChild(QCheckBox)
                     self.assertTrue(option.isVisible())
@@ -1635,13 +1647,14 @@ class PortableUI(unittest.TestCase):
             with self.consent(repeat=True):
                 w.bench.microphone()
             begin.assert_not_called()
-            for count in (1, 20, 1):
-                with self.consent(True, repeat=count == 20):
+            for count, route in ((1, "e5"), (20, "direct"), (1, "e5")):
+                with self.consent(True, repeat=count == 20, route=route):
                     w.bench.microphone()
                 name, _, worker = begin.call_args.args
                 self.assertEqual(name, "scroll_test")
                 worker(lambda _: None, threading.Event())
                 self.assertEqual(fake_live.call_args.kwargs["count"], count)
+                self.assertEqual(fake_live.call_args.kwargs["engine"], route)
                 self.assertEqual(fake_live.call_args.kwargs["microphone"], room)
             self.assertEqual(fake_live.call_count, 3)
             self.assertIsNone(w.job)
@@ -1684,9 +1697,9 @@ class PortableUI(unittest.TestCase):
                 notify("heard", SimpleNamespace(command=command, meter=meter, text="scroll " + command.value))
 
         def painted(meter, index, stop):
-            # Deterministic 10–200 ms scores exercise nearest-rank P95.
+            # Nine paints below 500 ms, one exactly at the limit, ten above.
             meter.enter("paint")
-            meter.finish("painted", at=meter.start + 0.010 * (index + 1))
+            meter.finish("painted", at=meter.start + 0.050 * (index + 1))
             return meter.result()
 
         with (
@@ -1706,8 +1719,10 @@ class PortableUI(unittest.TestCase):
             self.assertEqual(len([r for r in w.bench.runs.values() if r.profile == "mic_e5_scroll"]), 21)
             for label in (w.bench.stats, w.bench.message):
                 self.assertIn("P95 unverified", label.text())
-                self.assertIn("9/21 attempts", label.text())
-                self.assertNotIn("P95 190.0", label.text())
+                self.assertIn("9/21 attempts under 500 ms · 20 timed", label.text())
+                self.assertIn("20/21 observed", label.text())
+                self.assertIn("Median 525.0 ms", label.text())
+                self.assertNotIn("P95 950.0", label.text())
                 self.assertIn("1 missed", label.text())
 
     def test_escape_return_and_close_cannot_grant_reusable_permission(self):

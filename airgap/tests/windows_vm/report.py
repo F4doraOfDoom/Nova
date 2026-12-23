@@ -3,6 +3,7 @@
 import math
 import re
 import signal
+import statistics
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
@@ -194,7 +195,7 @@ def latency_section(bench, data):
     hardware = bench["accel"] in ("kvm", "hvf") and not bench["emulated"]
     eligible = hardware and data["eligible"] is True
     aggregate = [row for row in data["rows"] if row["stage"] in ("direct", "approval")]
-    gated = [row for row in data["rows"] if row["stage"] != "total"]
+    gated = data["rows"]
     # Apply a second strict comparison. A rounded value at 500 cannot earn a pass.
     valid = eligible and bool(gated) and type(data["passes"]) is bool
     outputs = []
@@ -207,12 +208,9 @@ def latency_section(bench, data):
         text = duration(value)
         check(value is not None and stage in STAGES, "Incomplete interval")
         name = row["name"] if row["name"] in names else f"case-{n}"
-        if stage == "total":
-            verdict = "Includes human wait"
-            if value >= 500:
-                totals_over += 1
-                verdict = "≥500 ms including human wait"
-        elif not eligible:
+        if stage == "total" and eligible and value >= 500:
+            totals_over += 1
+        if not eligible:
             verdict = "Unscored"
         elif value >= 500 or row["passes"] is False:
             verdict = "🔴 Missed"
@@ -250,8 +248,22 @@ def latency_section(bench, data):
             "These totals include the spoken approval exchange and human wait.",
             "",
         ]
-        if met:
-            status += " · FULL EXCHANGE ≥500 MS"
+    if valid:
+        lines += [
+            "| Interval | Under 500 ms | Misses | Median | P95 | Worst |",
+            "| --- | ---: | ---: | ---: | ---: | ---: |",
+        ]
+        for stage, label in STAGES.items():
+            group = [r for r in gated if r["stage"] == stage]
+            values = sorted(r["ms"] for r in group)
+            count = len(values)
+            if count:
+                fast = sum(r["passes"] is True and r["ms"] < 500 for r in group)
+                lines.append(
+                    f"| {label} | {fast}/{count} | {count - fast} | {duration(statistics.median(values))} | "
+                    f"{duration(values[math.ceil(0.95 * count) - 1])} | {duration(values[-1])} |"
+                )
+        lines += ["", "P95 uses the nearest rank. With fewer than 20 samples it equals the worst result.", ""]
     if valid and aggregate:
         lines += [
             f"Direct actions and post-confirmation effects · {len(aggregate)} samples · "
@@ -269,8 +281,7 @@ def latency_section(bench, data):
         "The review prompt is measured before the spoken prompt. Post-confirmation time begins at the "
         "last spoken digit and includes the withdrawal safeguard. The full exchange is shown separately. "
         "Only direct and post-confirmation effects contribute to the median and P95. The strict timing "
-        "check also requires timely review prompts. Full exchanges include human time and are excluded "
-        "from that check.",
+        "check also requires timely review prompts and includes the complete spoken exchange.",
         "",
     ]
     return status, lines, met

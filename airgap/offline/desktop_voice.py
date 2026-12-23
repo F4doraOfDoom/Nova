@@ -13,6 +13,7 @@ from PySide6.QtCore import QObject, Qt, QTimer, Signal
 from PySide6.QtWidgets import QApplication, QLineEdit, QVBoxLayout, QWidget
 
 from . import UserError, destinations, media, settings
+from .display_guard import DISPLAY, DispatchStop
 from .glass import Combo, Tick
 from .intent import Assistant
 from .listener import listen
@@ -140,6 +141,7 @@ def caption(name):
 
 
 class Desktop(QObject):
+    display_guard = None
     arrived = Signal(object, str, object)
     typed_only = False
     destination = None
@@ -746,6 +748,8 @@ class Desktop(QObject):
             self.screen = displays()[max(0, self.monitor_box.currentIndex())]
             self.area = win.screen_rect(self.screen)
             self.bar = Bar(self)
+            if hasattr(win, "desktop_guard"):
+                self.display_guard = win.desktop_guard(int(self.bar.winId()), self.topology)
             self.bar.mode_buttons[self.mode].setChecked(True)
             if self.typed_only:
                 for btn in self.bar.mode_buttons.values():
@@ -936,6 +940,9 @@ class Desktop(QObject):
             self.destination = None
         self.clear_markers()
         self.active = None
+        if self.display_guard:
+            self.display_guard.close()
+            self.display_guard = None
         self.assistant = None
         self.ready = False
         if self.bar:
@@ -1015,6 +1022,17 @@ class Desktop(QObject):
         self.bar.mic.setText(label)
         self.state.setText(label + "   ·   Ctrl+Alt+F10 stops desktop control")
 
+    def check_display(self):
+        try:
+            if self.display_guard:
+                self.display_guard.check()
+            if self.screen not in QApplication.screens() or layout_stamp() != self.topology:
+                raise UserError(DISPLAY)
+        except UserError as exc:
+            self.stop(issue=str(exc))
+            return False
+        return True
+
     def watch(self):
         if not self.active:
             return
@@ -1024,16 +1042,13 @@ class Desktop(QObject):
         if self.active.stop.is_set():
             self.finish_if_ready()
             return
-        if not self.ready:
+        if not self.check_display() or not self.ready:
             return
         # Only playback and its fixed echo guard pause the countdown. Speech
         # in the interrupt monitor cannot extend an approval indefinitely.
         paused = self.replies.stop is not None or time.perf_counter() < getattr(self.active, "listen_after", 0)
         if not self.typed_only:
             self.indicator()
-        if self.screen not in QApplication.screens() or layout_stamp() != self.topology:
-            self.stop(issue="Display layout or scale changed. Start listening again.")
-            return
         if self.pending:
             self.bar.approve.setEnabled(self.mouse_approval_ready())
             if paused or self.pending.meter.active:
@@ -1169,6 +1184,8 @@ class Desktop(QObject):
                 value[0].meter.finish("stopped")
             return
         if kind == "ready":
+            if not self.check_display():
+                return
             self.ready = True
             self.window.hide()
             self.indicator()
@@ -1186,6 +1203,19 @@ class Desktop(QObject):
                 and (self.pending or self.asking or self.checking)
             ):
                 self.cancel_pending()
+            return
+        if kind == "capture_lost":
+            generation, warning = value
+            if generation != session.setting[1] or not self.ready or self.typed_only:
+                return
+            if self.pending or self.asking or self.checking:
+                # A missing frame could have been a refusal. Revoke both the
+                # current challenge and any permission already in the queue.
+                self.cancel_message()
+                self.paint()
+                self.message("Approval cancelled. " + warning + "\nהאישור בוטל. חזרו על הפקודה המקורית.")
+            elif not self.executing and not (self.painted and self.painted.active):
+                self.message(warning)
             return
         if kind == "warning":
             if self.pending and not self.typed_only:
@@ -1223,6 +1253,9 @@ class Desktop(QObject):
                 self.discard()
                 self.paint()
                 self.message("That command arrived too late. Please repeat it.")
+                return
+            if self.display_guard and not self.check_display():
+                meter.finish("stopped")
                 return
             if kind == "field":
                 if self.checking is not heard:
@@ -1304,6 +1337,10 @@ class Desktop(QObject):
                 p.plan.command, heard.origin, p.plan.origin
             ):
                 raise UserError("Target changed. Repeat the original command.")
+            if getattr(p.plan, "point_bounds", None):
+                if self.overlay.painted_cross != p.plan.point:
+                    raise UserError("The marker was not painted. Repeat the command.")
+                self.display_guard.marker(int(self.overlay.winId()), p.plan.point)
             meter.connect(p.meter.result())
             if p.plan.command.kind == "record":
                 mic = self.window.meetings.mic
@@ -1677,6 +1714,8 @@ class Desktop(QObject):
         if point is not None and self.area.contains(point):
             self.bar.keep_clear(self.screen, self.area, point)
         plan = self.win.plan(cmd, heard.origin, point, chosen)
+        if getattr(self, "display_guard", None):
+            plan = self.display_guard.bind(plan)
         if point is not None and cmd.kind == "scroll" and not self.area.contains(point):
             self.display_point(point)
             self.bar.keep_clear(self.screen, self.area, point)
@@ -1694,6 +1733,8 @@ class Desktop(QObject):
         self.request_approval(heard, plan, from_model)
 
     def request_approval(self, heard, plan, from_model):
+        if getattr(self, "display_guard", None):
+            plan = self.display_guard.bind(plan)
         fresh = [d for d in CHALLENGE if d != getattr(self, "last_digit", "")]
         choices = [d for d in fresh if d not in plan.command.value]
         digit = self.last_digit = secrets.choice(choices or fresh)
@@ -1755,12 +1796,22 @@ class Desktop(QObject):
             self.grid = None
             self.history = []
         self.overlay.hide()
-        cancel = self.action_cancel = threading.Event()
+        cancel = self.action_cancel = (
+            DispatchStop(self.display_guard, plan.point_bounds)
+            if getattr(self, "display_guard", None)
+            else threading.Event()
+        )
         notify = self.report
         meter = heard.meter
         meter.enter("dispatch")
         if plan.command.kind == "type":
             self.message("Typing… Say “cancel” to stop.")
+        elif heard.command.kind == "confirm":
+            # The code is consumed. Clear the prompt and hide its approval
+            # button before the worker can send any input, including clicks.
+            self.message("Applying the action… Say “cancel” to stop.")
+            if plan.point:
+                self.bar.keep_clear(self.screen, self.area, plan.point)
 
         def run():
             issue = ""

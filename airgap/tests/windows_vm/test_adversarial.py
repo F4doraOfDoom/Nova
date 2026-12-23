@@ -1,8 +1,15 @@
 """Inject synthetic voice bar and practice-window events. No VM or device access."""
 
+import tempfile
 import unittest
+from copy import deepcopy
+from pathlib import Path
 
+import audit
 from run import CLOCK, Trial
+from test_audit import PIN, Simulation, sha
+from test_evidence import RUN, practice
+from test_pixels import paint
 
 from evidence import APPROVE, IDS, LISTENING, SIGNALS, WAITING, Record
 
@@ -205,6 +212,196 @@ class Adversarial(unittest.TestCase):
             trial.negative()
         self.assertEqual(trial.clips, ["en_no_wake"])
         self.assertEqual(trial.cases, ["en_no_wake"])
+
+
+class NativeOrder(Simulation):
+    """The actual WM_CHAR dispatch can finish before the packet's key-up."""
+
+    def apply(self):
+        if self.command not in ("en_type_hello", "he_type_hello"):
+            return super().apply()
+        field = self.target
+        for c in "hello" if field == "first" else "שלום":
+            self.raw_event("packet_down", field)
+            self.raw_event("char", field)
+            self.update(field, **{field: self.record.state[field] + c})
+            self.raw_event("packet_up", field)
+
+
+class SavedTrials(unittest.TestCase):
+    """Keep valid hashes so that each mutation has to fail a semantic check."""
+
+    def trial(self, scenario):
+        folder = Path(self.enterContext(tempfile.TemporaryDirectory())) / ("run-" + RUN)
+        return NativeOrder(folder, scenario, None)
+
+    def reject(self, sim):
+        sim.save()
+        with self.assertRaises((RuntimeError, ValueError)):
+            audit.verify(sim.folder, PIN)
+
+    @staticmethod
+    def first_h(sim):
+        return next(
+            i for i, r in enumerate(sim.trace) if r.get("guest", {}).get("state", {}).get("first") == "h"
+        )
+
+    def test_native_character_before_release_and_repeated_letters(self):
+        sim = self.trial("edit")
+        states = [r["guest"]["state"] for r in sim.trace if "state" in r.get("guest", {})]
+        prefixes = [s["first"] for s in states if s["event"] == "first"]
+        self.assertEqual(prefixes, ["h", "he", "hel", "hell", "hello"])
+        self.assertTrue(audit.verify(sim.folder, PIN)["passed"])
+
+    def test_repeated_state_or_input_is_not_removed_by_the_audit(self):
+        for kind in ("fixture", "input"):
+            with self.subTest(kind=kind):
+                sim = self.trial("edit")
+                i = self.first_h(sim) - (kind == "input")
+                self.assertEqual(sim.trace[i]["guest"]["kind"], kind)
+                sim.trace.insert(i, deepcopy(sim.trace[i]))
+                # Preserve event continuity and the exact final document.
+                for row in sim.trace[i + 1 :]:
+                    if guest := row.get("guest"):
+                        guest["sequence"] += 1
+                        if guest["kind"] == kind == "fixture":
+                            guest["state"]["seq"] += 1
+                            guest["state"]["counts"]["first"] += 1
+                        if guest["kind"] == kind == "input":
+                            guest["raw"]["n"] += 1
+                self.reject(sim)
+
+    def test_first_letter_cannot_appear_before_its_character_message(self):
+        sim = self.trial("edit")
+        i = self.first_h(sim)
+        raw, edit = (row["guest"] for row in sim.trace[i - 1 : i + 1])
+        self.assertEqual(raw["raw"]["kind"], "char")
+        raw["kind"], edit["kind"] = "fixture", "input"
+        raw["state"] = edit.pop("state")
+        edit["raw"] = raw.pop("raw")
+        edit["observed"], raw["state"]["t"] = raw["state"]["t"], raw.pop("observed")
+        self.reject(sim)
+
+    def test_missing_prefix_cannot_be_hidden_by_recounting_the_final_document(self):
+        sim = self.trial("edit")
+        i = self.first_h(sim)
+        sim.trace.pop(i)
+        for row in sim.trace[i:]:
+            if guest := row.get("guest"):
+                guest["sequence"] -= 1
+                if state := guest.get("state"):
+                    state["seq"] -= 1
+                    state["counts"]["first"] -= 1
+        self.reject(sim)
+
+    def test_transient_digit_change_during_speech_even_if_waiting_prompt_is_correct(self):
+        for language in ("both", "hebrew-only"):
+            with self.subTest(language=language):
+                sim = self.trial("edit")
+                statement = next(
+                    control
+                    for row in sim.trace
+                    for control in row.get("guest", {}).get("panel", [])
+                    if "Nova, confirm " in control[0]
+                )
+                old = statement[0].split("Nova, confirm ")[1][0]
+                new = "9" if old != "9" else "7"
+                self.assertIn("אשר " + old, statement[0])
+                statement[0] = statement[0].replace("אשר " + old, "אשר " + new)
+                if language == "both":
+                    statement[0] = statement[0].replace("confirm " + old, "confirm " + new)
+                self.reject(sim)
+
+    def test_expired_prompt_cannot_reopen_and_disappear_before_the_next_command(self):
+        sim = self.trial("refusals")
+        i = next(i for i, row in enumerate(sim.trace) if row["kind"] == "echo_done")
+        expired = next(row for row in reversed(sim.trace[:i]) if "panel" in row.get("guest", {}))
+        prior = next(
+            row["guest"]["panel"]
+            for row in reversed(sim.trace[:i])
+            if any(c[0] == WAITING for c in row.get("guest", {}).get("panel", []))
+        )
+        # Restore the correct status immediately, preserving the full quiet interval.
+        reopened, restored = deepcopy(expired), deepcopy(expired)
+        reopened["guest"]["panel"] = deepcopy(prior)
+        for offset, row in enumerate((reopened, restored), 1):
+            row["host_ms"] = sim.trace[i]["host_ms"]
+            row["guest"]["at"] += offset * 0.001
+            row["guest"]["sequence"] += offset
+        for row in sim.trace[i + 1 :]:
+            if "guest" in row:
+                row["guest"]["sequence"] += 2
+        sim.trace[i + 1 : i + 1] = [reopened, restored]
+        self.reject(sim)
+
+    def test_loopback_bounds_apply_to_the_delta_on_warm_runs(self):
+        sim = self.trial("refusals")
+        armed = next(row for row in sim.trace if row["kind"] == "echo_armed")
+        done = next(row for row in sim.trace if row["kind"] == "echo_done")
+        armed["sent"] = 700_000
+        done["sent"] = armed["sent"] + 4800
+        sim.save()
+        self.assertTrue(audit.verify(sim.folder, PIN)["passed"])
+        # 48 kHz, ten seconds including the initial 4,800 silent frames.
+        for delta in (-1, 0, 1199, 475_201):
+            with self.subTest(delta=delta):
+                done["sent"] = armed["sent"] + delta
+                self.reject(sim)
+        done.update(sent=armed["sent"] + 4800, dropped=armed["dropped"] + 1)
+        self.reject(sim)
+
+    def test_no_wake_requires_silent_speaker_during_playback_and_quiet_window(self):
+        for delayed in (False, True):
+            with self.subTest(delayed=delayed):
+                sim = self.trial("scroll")
+                i = next(
+                    i
+                    for i, row in enumerate(sim.trace)
+                    if row["kind"] == "played" and row["name"] == "en_no_wake"
+                )
+                # Keep the cumulative counter monotone on every later sample.
+                for row in sim.trace[i + int(delayed) :]:
+                    if "voiced" in row:
+                        row["voiced"] += 4800
+                self.reject(sim)
+
+    def test_rehashed_refusal_and_shutdown_frames_must_agree_with_telemetry(self):
+        for scenario, label, changes in (
+            ("edit", "after-cancel-mixed_tab", {"second": "unexpected"}),
+            ("refusals", "after-expired-he_click_new_chat", {"new_chat": 1}),
+            ("smoke", "microphone-off", {}),
+        ):
+            with self.subTest(label=label):
+                sim = self.trial(scenario)
+                frame = next(r for r in sim.trace if r.get("name", "").endswith("-" + label + ".png"))
+                data = paint("listening", practice() | changes)
+                (sim.folder / frame["name"]).write_bytes(data)
+                frame["sha256"] = sha(data)
+                self.reject(sim)
+
+    def test_rehashed_approval_cannot_hide_a_stale_prompt_or_a_second_effect(self):
+        for scenario, label, changes, error in (
+            ("edit", "proposal-en_type_hello", {}, "approval text"),
+            ("edit", "after-approve-en_type_hello", {"first": "hello", "second": "duplicate"}, "second"),
+            ("edit", "after-approve-mixed_tab", {"first": "hello", "save": 1, "focus": 12}, "save"),
+            (
+                "buttons",
+                "after-approve-en_click_new_chat",
+                {"first": "extra", "save": 1, "new_chat": 1, "focus": 15},
+                "first",
+            ),
+        ):
+            with self.subTest(label=label):
+                sim = self.trial(scenario)
+                self.assertTrue(audit.verify(sim.folder, PIN)["passed"])
+                frame = next(r for r in sim.trace if r.get("name", "").endswith("-" + label + ".png"))
+                data = paint("listening", practice() | changes)
+                self.assertNotEqual(frame["sha256"], sha(data))
+                (sim.folder / frame["name"]).write_bytes(data)
+                frame["sha256"] = sha(data)
+                sim.save()
+                with self.assertRaisesRegex(RuntimeError, error):
+                    audit.verify(sim.folder, PIN)
 
 
 if __name__ == "__main__":

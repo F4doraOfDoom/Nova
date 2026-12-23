@@ -421,7 +421,7 @@ class Clocks(unittest.TestCase):
         self.assertIn("1,800.0 ms", title)
         self.assertTrue(board.line.call_args.kwargs["provisional"])
 
-    def live(self, sequence, count):
+    def live(self, sequence, count, engine="e5"):
         self.messages = []
         self.records = []
 
@@ -450,14 +450,25 @@ class Clocks(unittest.TestCase):
             patch.object(listener, "listen", listen),
         ):
             return action_test.live(
-                threading.Event(), self.records.append, self.messages.append, "en", "nova", count=count
+                threading.Event(),
+                self.records.append,
+                self.messages.append,
+                "en",
+                "nova",
+                count=count,
+                engine=engine,
             )
 
     def test_live_stats_keep_missed_attempts_visible(self):
         report = self.live(("miss", "ok", "ok"), 2)
         self.assertIn("1 missed", report)
+        self.assertIn("Worst 50.0 ms", report)
         self.assertRegex(report, r"2/3|3 attempts|3 trials")
         self.assertEqual([r.outcome for r in self.records if not r.active], ["miss", "painted", "painted"])
+        report = self.live(("miss", "ok"), 1, "direct")
+        self.assertTrue(report.startswith(timings.PROFILES["live_test"][0]))
+        self.assertEqual({r.profile for r in self.records}, {"live_test"})
+        self.assertIn("1/2 attempts", report)
 
     def test_wheel_acknowledgement_requires_an_active_trial(self):
         def trial(fault, outcome, sends):

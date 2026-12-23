@@ -17,6 +17,7 @@ else:
 ROOT = Path(__file__).resolve().parents[1]
 AUDIO_ROOT = ROOT.parent / ".work/research/speech"
 FROZEN = {
+    "next": ("tests/next.jsonl", "6784c5a97483cdad6436a4c7c1fe6321da22a3aec6d38daa53e30fa389203bec", 84),
     "home": ("benchmarks/home.jsonl", "aa861395ce9b6ee62ac69a40abfc65ee0432e5dbc4a25d7cc6fb45cdf24526da", 170),
     "opus": ("benchmarks/opus.jsonl", "efc996457d1a62272812b833c8edbc8f411bab90860788d6c50c4bde5cddd624", 72),
     "workday": (
@@ -25,7 +26,7 @@ FROZEN = {
         450,
     ),
     "pairs": ("benchmarks/pairs.jsonl", "e292912472690266662d3304f3336eaf40e78b56ac00cfaf9caff11cbe9bc143", 30),
-    "fresh": ("tests/fresh.jsonl", "7823a9f31acd065816fe7e247488a10ac2837f92b627da96fda72b5ed97867ef",144),
+    "fresh": ("tests/fresh.jsonl", "7823a9f31acd065816fe7e247488a10ac2837f92b627da96fda72b5ed97867ef", 144),
     "general": (
         "tests/general_holdout.jsonl",
         "8e9476b960d89c19f0b87d7eb2dff89116b722944ff50b68dec11afe154dca62",

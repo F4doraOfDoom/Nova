@@ -170,16 +170,39 @@ Investigate any outside destination, app name resolution, unrecognized process o
 
 ## 6. Verify on an isolated Windows test desktop
 
-Use an approved, signed-in Windows 10/11 x64 test PC or VM. Keep production apps and documents closed. Start with the network disconnected except for loopback. Use a new standard-user profile. Verify the ZIP's SHA-256 against the approved builder digest before and after transfer. Right-click **Extract All**. Transfer the matching `airgap/tests` and `airgap/diagnostics` directories separately for QA. They must remain siblings outside the program. Generate temporary TLS test files on the builder with `python airgap/tests/certificates.py airgap/.work/tls` and transfer them only to the test machine. Do not install the test CA.
+**Use a disposable Windows 10/11 x64 desktop.** The native tests send real keyboard, pointer and wheel input. Read [the native precautions](tests/NATIVE-JOURNEYS.md#native-desktop-precautions) first. Start disconnected except for loopback, with a new standard-user profile, no private files, clipboard sharing or unrelated applications. Use one display at 100% scale, at least 900 × 640, an English keyboard without an active IME and a visible, unlocked session. Run from a foreground, non-elevated PowerShell window and leave the keyboard and mouse alone during verification.
 
-Use the following layout for the commands below. The normal desktop needs only `Nova`. The disposable TLS certificates expire after two days. Generate fresh fixtures for a delayed acceptance test.
+On the builder, stage the **Windows QA kit** from the exact reviewed checkout used for the ZIP. Use the verifier’s file list so the scripts see the packaged runtime and all required fixtures. From the repository root run
+
+```bash
+QA=$(mktemp -d)
+python -B - "$QA" <<'PYTHON'
+import runpy
+import sys
+from pathlib import Path
+
+source = Path("airgap")
+kit = runpy.run_path(str(source / "tests/verify_release.py"))
+kit["stage_kit"](source, Path(sys.argv[1]))
+PYTHON
+python -B airgap/tests/certificates.py "$QA/tls"
+```
+
+Stop if either command fails. Transfer the complete contents of `$QA` to a fresh local folder on the isolated test machine. Use your approved integrity checks for the kit and verify the ZIP’s SHA-256 against the approved builder digest before and after transfer. Choose **Extract All** for the ZIP in that same folder. For example, the layout includes
 
 ```text
 C:\Test\Nova\Nova.exe
-C:\Test\tests\verify_release.py
-C:\Test\diagnostics\Check model.cmd
+C:\Test\tests\*.py
+C:\Test\tests\acceptance_baseline.json
+C:\Test\tests\fonts\Inter.ttf, Inter-OFL.txt, Manrope.ttf, Manrope-OFL.txt
+C:\Test\diagnostics\check_model.py
+C:\Test\benchmarks\meeting_content.jsonl
+C:\Test\benchmarks\meeting_review.jsonl
+C:\Test\docs\Windows practice.html
 C:\Test\tls\ca.pem, ca.cer, chain.pem, tls.key
 ```
+
+Keep everything except the app outside `Nova`. The verifier compares the practice page byte for byte with the one in `Nova\Info`. The disposable server certificate expires one day after generation. Generate a fresh set for a delayed test. Never install the test CA or put these keys into the release or optional site kit.
 
 ```powershell
 Set-Location C:\Test
@@ -190,11 +213,11 @@ if ($LASTEXITCODE -ne 0) { throw 'Windows verification failed' }
 if ($LASTEXITCODE -ne 0) { throw 'Diagnostic tests failed' }
 ```
 
-The application paths in this example include no spaces. Also extract a second time to a path containing a space and non-ASCII characters, and repeat startup and the offline check. `--windows` adds real UI Automation and Windows Graphics Capture to the disposable input tests. Use **Offline check → Test in Nova’s sample window** and verify the text in the test editor. Test the microphone in **Desktop** and **Meetings**. Verify a hands-free command, an F8 command, a typed preview, a correct approval, a stale approval, a cancellation and an emergency stop. Use [native journeys](tests/NATIVE-JOURNEYS.md) and [bilingual latency](tests/BILINGUAL-LATENCY.md). Confirm the package opens without a system Python or external model cache. Check **Check offline.cmd** separately. Delete disposable keys after the run.
+Inspect each result. A completed validation with exit code 3 reports a missed 500 ms replay target. Record the miss and investigate. Keep incomplete runs separate from completed results. The application paths in this example include no spaces. Also extract a second time to a path containing a space and non-ASCII characters, and repeat startup and the offline check. `--windows` adds real UI Automation and Windows Graphics Capture to the disposable input tests. Use **Offline check → Test in Nova’s sample window** and verify the text in the test editor. Test the microphone in **Desktop** and **Meetings**. Verify a hands-free command, an F8 command, a typed preview, a correct approval, a stale approval, a cancellation and an emergency stop. Use [native journeys](tests/NATIVE-JOURNEYS.md) and [bilingual latency](tests/BILINGUAL-LATENCY.md). Confirm the package opens without a system Python or external model cache. Check **Check offline.cmd** separately. Delete disposable keys after the run.
 
-**Verify outbound attempts at the Windows boundary.** Use your organization's existing process-aware egress and DNS logs for the test window. With Windows Filtering Platform auditing enabled, inspect Security events [5156 for allowed connections](https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-5156) and [5157 for blocked attempts](https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-5157). If [Sysmon](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon) is already configured, events 3 and 22 add process network and DNS context. Missing events with auditing disabled give no evidence. Confirm logging coverage with IT. Correlate app paths, process IDs, time and destinations across `Freefall.exe`, embedded `python.exe` and `pythonw.exe`, `FreefallControls.exe`, `freefall-windows.exe` and `FreefallTestPad.exe`. Include the controlled application and model server in the site's own review.
+**Verify outbound attempts at the Windows boundary.** Use your organization's existing process-aware egress and DNS logs for the test window. With Windows Filtering Platform auditing enabled, inspect Security events [5156 for allowed connections](https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-5156) and [5157 for blocked attempts](https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-5157). If [Sysmon](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon) is already configured, events 3 and 22 add process network and DNS context. Missing events with auditing disabled give no evidence. Confirm logging coverage with IT. Correlate app paths, process IDs, time and destinations across `Nova.exe`, `NovaModel.exe`, legacy `Freefall.exe`, embedded `python.exe` and `pythonw.exe`, `FreefallControls.exe`, `freefall-windows.exe` and `FreefallTestPad.exe`. Include the controlled application and model server in the site's own review.
 
-For an optional read-only query, transfer [Read-FreefallNetwork.ps1](maintenance/Read-FreefallNetwork.ps1) to `C:\Test` separately. Use a PowerShell session already authorized to read the relevant logs. Keep Freefall itself running as a regular user. If script policy prevents this check, use the same event IDs in Event Viewer or the approved monitoring system. The script never changes audit or firewall settings.
+For an optional read-only query, transfer [Read-FreefallNetwork.ps1](maintenance/Read-FreefallNetwork.ps1) to `C:\Test` separately. Use a PowerShell session already authorized to read the relevant logs. Keep Nova itself running as a regular user. If script policy prevents this check, use the same event IDs in Event Viewer or the approved monitoring system. The script never changes audit or firewall settings.
 
 ```powershell
 Set-Location C:\Test
@@ -206,18 +229,18 @@ $until = Get-Date
 .\Read-FreefallNetwork.ps1 -StartTime $from -EndTime $until -Sysmon | Format-List *
 ```
 
-Run this in phases. Set `$from` just before testing and `$until` after each phase. [Get-WinEvent](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.diagnostics/get-winevent?view=powershell-5.1) reads existing records. Check program paths and process IDs for unrelated Python processes. Security records can use device paths. Review the direction in Event Viewer and correlate other processes separately. The reader filters by the six executable names, without following child processes. No matching rows, denied log access or no audit data is **inconclusive**. Keep the results inside the organization.
+Run this in phases. Set `$from` just before testing and `$until` after each phase. [Get-WinEvent](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.diagnostics/get-winevent?view=powershell-5.1) reads existing records. Check program paths and process IDs for unrelated Python processes. Security records can use device paths. Review the direction in Event Viewer and correlate other processes separately. The reader filters by executable name, without following child processes. No matching rows, denied log access or no audit data is **inconclusive**. Keep the results inside the organization.
 
 | Phase | Expected traffic |
 | --- | --- |
 | Start with a saved endpoint, then stay idle | No model request or lookup. Repeat with no saved settings. |
 | Local commands, voice, offline checks and the test editor | Loopback client and simulator traffic only. No external attempt, even one blocked by policy. |
-| Test and save, diagnostic and AI Preview | Only loopback and the approved internal endpoint on its configured port. Verify any system DNS traffic against the approved internal resolver. |
+| Test and save, diagnostic, server timing and Ask | Only loopback and the approved internal endpoint on its configured port. Verify any system DNS traffic against the approved internal resolver. |
 | Inference server unavailable | The request may try the configured server. No alternate destination or provider. Local tasks still work. |
 
 Review any unexpected connection or DNS name before deployment. Check coverage using known events from your monitoring team. The separate Wine negative control is for the sandboxed builder only. For a maintenance check of the reader itself, run `.\airgap\maintenance\Test-FreefallNetworkReader.ps1` from the repo root in PowerShell. It uses synthetic records without accessing logs.
 
-**Test the actual deployment.** Restore access only to the approved inference host and port and any required internal resolver. Keep internet egress blocked for the workstation and inference server. Enter the exact internal model alias and private `/v1/chat/completions` URL. Check the CA and use **Test and save**. It checks a generated text challenge and, if selected, three color bands. Run [the optional model diagnostic](diagnostics/README.md) for randomized target selection. Compare controls-only and image modes where supported. Then try representative non-sensitive tasks in Preview and measure success and latency. Disconnect the internal service again. A planning request should fail locally with no alternate provider, and built-in commands and dictation should continue working.
+**Test the actual deployment.** Restore access only to the approved inference host and port and any required internal resolver. Keep internet egress blocked for the workstation and inference server. Enter the exact internal model alias and private `/v1/chat/completions` URL. Check the CA and use **Test and save**. It checks a generated text challenge and, if selected, three color bands. Run [the optional model diagnostic](diagnostics/README.md) for randomized target selection. Compare the generated controls and image tests where supported. On **Desktop → More settings**, enable **Send “ask” or “שאל” requests to my server**. Type `ask scroll down` in Desktop, choose **Preview** and review the destination and text before choosing **Send request**. Check the proposal and target before **Run**. Repeat with **Cancel**. Measure accuracy and visible response time separately. Disconnect the internal service again. Ask should fail without contacting another provider. Direct commands and local typing should continue working.
 
 Keep the release record precise. Distinguish checks on the tested ZIP, upstream CI, Wine, native Windows and the real model. If a desktop, microphone, model or audit source is unavailable, mark that check unverified and describe how to complete it. Do not silently treat a simulator as on-site acceptance.
 

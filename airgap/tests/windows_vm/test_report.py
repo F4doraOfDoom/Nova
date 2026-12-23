@@ -92,7 +92,7 @@ class ReportTest(unittest.TestCase):
         self.assertNotIn("Nova, confirm", md)
         self.assertEqual(xml.get("failures"), "0")
         self.assertEqual(xml.get("time"), "100.000")
-        self.assertEqual(len(xml.findall("testcase[@classname='desktop']")), 14)
+        self.assertEqual(len(xml.findall("testcase[@classname='desktop']")), 17)
 
     def test_attached_pass_and_first_effect(self):
         self.simulate()
@@ -112,7 +112,7 @@ class ReportTest(unittest.TestCase):
         md, xml = self.render()
         self.assertIn("Existing Windows VM", md)
         self.assertNotIn("ACPI shutdown", md)
-        self.assertIn("`en_scroll_down` | 700 | 300 | — | 400", md)
+        self.assertIn("`en_scroll_down` | 1,100 | 300 | — | 800", md)
         self.assertEqual(xml.get("failures"), "0")
 
     def test_declared_simulation_cannot_certify_a_run(self):
@@ -232,14 +232,15 @@ class LatencyTest(unittest.TestCase):
                 dict(name="en_scroll_down", stage="direct", ms=100, passes=True),
                 dict(name="approve-en_type_hello", stage="request", ms=410, passes=True),
                 dict(name="approve-en_type_hello", stage="approval", ms=300, passes=True),
-                dict(name="approve-en_type_hello", stage="total", ms=2134, passes=None),
+                dict(name="approve-en_type_hello", stage="total", ms=2134, passes=False),
             ],
         )
 
-    def test_total_is_visible_but_excluded_from_gate(self):
+    def test_total_is_visible_and_required_for_end_to_end(self):
         status, lines, met = report.latency_verdict(self.bench, self.data)
-        self.assertIs(met, True)
-        self.assertIn("FULL EXCHANGE ≥500 MS", status)
+        self.assertIs(met, False)
+        self.assertEqual("LATENCY MISSED", status)
+        self.assertIn("including approval | 0/1 | 1 | 2,134.000 ms", "\n".join(lines))
         text = "\n".join(lines)
         self.assertIn("2,134.000 ms", text)
         self.assertIn("2 samples", text)
@@ -247,8 +248,9 @@ class LatencyTest(unittest.TestCase):
         self.assertIn("P95 **Unavailable**", text)
         self.assertNotIn("private", text)
 
-    def test_each_nonhuman_segment_must_strictly_beat_500(self):
-        for index in range(3):
+    def test_all_segments_and_total_must_strictly_beat_500(self):
+        self.data["rows"][-1].update(ms=480, passes=True)
+        for index in range(4):
             with self.subTest(index=index):
                 row = self.data["rows"][index]
                 previous = row["ms"]

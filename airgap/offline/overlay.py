@@ -50,11 +50,13 @@ class Display(QWidget):
         self.setWindowTitle("Nova desktop grid")
         self.grid = None
         self.cross = None
+        self.painted_cross = None
         self.items = []
         self.after = None
 
     def draw(self, screen, area, grid=None, cross=None, items=(), painted=None):
         self.area, self.grid, self.cross, self.items = area, grid, cross, items
+        self.painted_cross = None
         self.after = painted
         if not (grid or cross or items):
             self.hide()
@@ -138,6 +140,7 @@ class Display(QWidget):
                     p.drawLine(center - QPointF(0, 23), center + QPointF(0, 23))
         finally:
             p.end()
+        self.painted_cross = self.cross
         if self.after:
             after, self.after = self.after, None
             after()
@@ -284,6 +287,10 @@ class Bar(QWidget):
 
     def nativeEvent(self, kind, message):
         msg = wintypes.MSG.from_address(int(message))
+        controller = getattr(self, "controller", None)
+        guard = getattr(controller, "display_guard", None)
+        if guard and controller.bar is self:
+            guard.changed(msg.message)
         if msg.message == 0x312 and msg.wParam in (701, 702):
             if msg.wParam == 701:
                 self.controller.stop()

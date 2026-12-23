@@ -1,5 +1,6 @@
 """Small tests of the release checkers. No Windows, network, credentials or release directory needed."""
 
+import ast
 import json
 import unittest
 from pathlib import Path
@@ -214,6 +215,65 @@ class ReleasePlan(unittest.TestCase):
         self.assertEqual({p.stem for p in (APP / "tests").glob("*.py")} - set(native), separate)
         self.assertEqual(len(private), len(list(plan(desktop=True))))
 
+    def test_packaged_case_counts_match_source_without_importing_windows(self):
+        # Guard against drift on a non-Windows builder. Keep the release
+        # allowlist independent and require the actual output at run time.
+        expected = self.kit["UNIT_COUNTS"].copy()
+        expected["strokes"] += 1  # test_real_windows_only is removed without --windows
+        # Only these benchmark reports count unittest methods as checks.
+        for script in (
+            "launch_env",
+            "gateway_edges",
+            "acceptance",
+            "utterance_safety",
+            "latency_clocks",
+            "bilingual_guards",
+            "capture_guards",
+            "everyday",
+            "destinations",
+            "microphones",
+            "visual_guards",
+        ):
+            expected[script] = self.kit["EXPECTED"][self.kit["REPORTS"][script]]
+        for script, count in expected.items():
+            with self.subTest(script=script):
+                path = APP / "tests" / (script + ".py")
+                module = ast.parse(path.read_bytes(), filename=str(path))
+                if script in self.kit["BASIC"]:
+                    # The release gate requires every fully qualified test ID.
+                    # Dot-only unittest output is insufficient, even with exit 0.
+                    self.assertTrue(
+                        any(
+                            isinstance(node, ast.Call)
+                            and ast.unparse(node.func) == "unittest.main"
+                            and any(
+                                kw.arg == "verbosity" and ast.unparse(kw.value) == "2" for kw in node.keywords
+                            )
+                            for node in ast.walk(module)
+                        ),
+                        "Use unittest.main(verbosity=2) to report each case",
+                    )
+                cases = [
+                    (cls.name, method.name)
+                    for cls in module.body
+                    if isinstance(cls, ast.ClassDef)
+                    for method in cls.body
+                    if isinstance(method, (ast.FunctionDef, ast.AsyncFunctionDef))
+                    and method.name.startswith("test_")
+                ]
+                self.assertEqual(len(cases), len(set(cases)), "Duplicate test definition")
+                self.assertEqual(len(cases), count)
+
+    def test_capture_guard_report_requires_all_cases(self):
+        def grade(count):
+            data = dict(suite="capture-guards", synthetic=True, checks=count, failures=0)
+            return self.kit["summary"]("NOVA_BENCHMARK " + json.dumps(data), "capture-guards")
+
+        self.assertEqual(grade(15), 15)
+        for count in (11, 14, 16):
+            with self.subTest(count=count), self.assertRaises(ValueError):
+                grade(count)
+
     def test_empty_and_short_suites_cannot_pass_with_a_zero_exit_code(self):
         parse = self.kit["summary"]
 
@@ -277,6 +337,17 @@ class ReleasePlan(unittest.TestCase):
                 {root / "benchmarks/meeting_content.jsonl", root / "benchmarks/meeting_review.jsonl"},
             )
             self.assertTrue((root / "tests/acceptance_baseline.json").is_file())
+            self.assertEqual(
+                (root / "docs/Windows practice.html").read_bytes(),
+                (APP / "docs/Windows practice.html").read_bytes(),
+            )
+            # The Windows verifier stages the transferred kit a second time
+            # before it runs. It must not depend on the builder checkout.
+            with TemporaryDirectory() as scratch:
+                copy = Path(scratch)
+                self.kit["stage_kit"](root, copy)
+                for name, _, _ in self.kit["plan"]("tls", windows=True):
+                    self.assertTrue((copy / "tests" / (name + ".py")).is_file())
 
     def test_fail_closed_without_hiding_advisory_misses(self):
         parse = self.kit["summary"]
@@ -579,6 +650,15 @@ class ReleasePlan(unittest.TestCase):
         counts = {k: n for k, n in self.kit["EXPECTED"].items() if k != "native-journeys"}
         log = "NOVA_RELEASE " + json.dumps(counts)
         self.assertEqual(release_counts(log), counts)
+        for suite, old in (
+            ("unit-flow_stress", 29),
+            ("capture-guards", 11),
+            ("capture-guards", 14),
+            ("voice-boundary", 299),
+            ("voice-boundary", 304),
+        ):
+            with self.subTest(suite=suite), self.assertRaises(ValueError):
+                release_counts("NOVA_RELEASE " + json.dumps(counts | {suite: old}))
         del counts["resources"]
         for broken in ("", log * 2, "NOVA_RELEASE " + json.dumps(counts), log.replace(": 6538", ": 1")):
             with self.assertRaises(ValueError):

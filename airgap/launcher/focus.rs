@@ -603,6 +603,56 @@ fn state_word(
     read().filter(|value| (0..=maximum).contains(value))
 }
 
+// A custom mute button can keep its caption and runtime ID while silently
+// changing state. Treat common English and Hebrew privacy switches as
+// requiring real binary state. Don't match unrelated names like "Commute",
+// "Camera settings" or "Open microphone preferences".
+fn privacy_switch(name: &str) -> bool {
+    let stem = label_stem(name).to_ascii_lowercase();
+    let words = stem
+        .split(|c: char| !c.is_alphanumeric())
+        .filter(|word| !word.is_empty());
+    let mut device = false;
+    let mut change = false;
+    for word in words {
+        match word {
+            "mute" | "unmute" | "muted" | "unmuted" | "השתק" | "השתקה" | "ההשתקה" | "השתקת"
+            | "מיוט" => return true,
+            "mic" | "microphone" | "camera" | "מיקרופון" | "המיקרופון" | "מצלמה" | "המצלמה" =>
+            {
+                // A plain device name can be followed by a keyboard shortcut.
+                if stem.split('(').next().unwrap_or("").trim() == word {
+                    return true;
+                }
+                device = true;
+            }
+            "toggle" | "enable" | "disable" | "on" | "off" | "start" | "stop" | "הפעל" | "כבה"
+            | "הפסק" | "כיבוי" | "הפעלה" => change = true,
+            _ => {}
+        }
+    }
+    device && change
+}
+
+fn no_uia_match<T>(labels: &str) -> Option<Lookup<T>> {
+    // OCR can verify a label's pixels, never the switch state.
+    (!labels.lines().any(privacy_switch)).then_some(Lookup::Empty)
+}
+
+fn toggle_word(
+    available: Option<bool>,
+    checkbox: bool,
+    sensitive: bool,
+    read: impl FnOnce() -> Option<i32>,
+) -> Option<i32> {
+    state_word(
+        available,
+        checkbox || sensitive,
+        if sensitive { 1 } else { 2 },
+        read,
+    )
+}
+
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 struct ActionState {
     toggle: i32,
@@ -649,16 +699,34 @@ fn link_digest(value: &str) -> Option<[i32; 8]> {
 fn action_state(
     el: &IUIAutomationElement,
     role: windows::Win32::UI::Accessibility::UIA_CONTROLTYPE_ID,
+    name: &str,
 ) -> Option<ActionState> {
     use windows::Win32::UI::Accessibility::*;
     // SAFETY: owned patterns on this MTA. Query only the chosen control.
     unsafe {
-        let available = |key| explicit_bool(&el.GetCurrentPropertyValueEx(key, true).ok()?);
+        // Native buttons often leave unsupported interaction patterns unset.
+        // Ask UIA for its boolean availability default for these optional
+        // patterns only. Known check/radio roles still require their pattern,
+        // and failures, non-booleans and unreadable states remain a veto.
+        let available = |key| {
+            let optional = key == UIA_IsTogglePatternAvailablePropertyId
+                || key == UIA_IsSelectionItemPatternAvailablePropertyId
+                || key == UIA_IsExpandCollapsePatternAvailablePropertyId;
+            explicit_bool(&el.GetCurrentPropertyValueEx(key, !optional).ok()?)
+        };
         let mut state = ActionState {
-            toggle: state_word(
+            toggle: toggle_word(
                 available(UIA_IsTogglePatternAvailablePropertyId),
                 role == UIA_CheckBoxControlTypeId,
-                2,
+                [
+                    UIA_ButtonControlTypeId,
+                    UIA_SplitButtonControlTypeId,
+                    UIA_MenuItemControlTypeId,
+                    UIA_CheckBoxControlTypeId,
+                    UIA_HyperlinkControlTypeId,
+                ]
+                .contains(&role)
+                    && privacy_switch(name),
                 || {
                     Some(
                         el.GetCurrentPatternAs::<IUIAutomationTogglePattern>(UIA_TogglePatternId)
@@ -831,7 +899,7 @@ pub fn locate() -> i32 {
             let hits = root.FindAll(TreeScope_Descendants, &cond).ok()?;
             let n = hits.Length().ok()?;
             if n == 0 && GetForegroundWindow() == hwnd {
-                return Some(Lookup::Empty);
+                return no_uia_match(text);
             }
             if !(1..=12).contains(&n) {
                 return None;
@@ -893,7 +961,7 @@ pub fn locate() -> i32 {
                 let state = if hint {
                     None
                 } else {
-                    Some(action_state(el, role)?)
+                    Some(action_state(el, role, name)?)
                 };
                 let center = POINT {
                     x: midpoint(r.left, r.right),
@@ -903,7 +971,7 @@ pub fn locate() -> i32 {
                 if role == UIA_EditControlTypeId {
                     check_edit(el)?;
                 }
-                if (!hint && Some(action_state(el, role)?) != state)
+                if (!hint && Some(action_state(el, role, name)?) != state)
                     || GetForegroundWindow() != hwnd
                     || el.CurrentControlType().ok()? != role
                     || el.CurrentBoundingRectangle().ok()? != r
@@ -1123,6 +1191,55 @@ mod tests {
     }
 
     #[test]
+    fn privacy_controls_need_binary_state_but_regular_buttons_do_not() {
+        for name in [
+            "Mute",
+            "Unmute…",
+            "MUTE (Ctrl M)",
+            "השתקה",
+            "בטל השתקת מיקרופון",
+            "Turn off camera",
+            "Microphone (Ctrl M)",
+            "מיקרופון",
+            "כבה את המצלמה",
+            "Toggle mic",
+        ] {
+            let sensitive = privacy_switch(name);
+            assert!(sensitive, "{name}");
+            assert_eq!(
+                toggle_word(Some(false), false, sensitive, || panic!()),
+                None
+            );
+            assert_eq!(toggle_word(Some(true), false, sensitive, || Some(2)), None);
+            for state in 0..=1 {
+                assert_eq!(
+                    toggle_word(Some(true), false, sensitive, || Some(state)),
+                    Some(state)
+                );
+            }
+        }
+        for name in [
+            "Save",
+            "New Chat",
+            "שמור",
+            "שיחה חדשה",
+            "Commute",
+            "Camera settings",
+            "Camera-settings",
+            "Preferences (microphone)",
+            "Open microphone preferences",
+        ] {
+            assert_eq!(
+                toggle_word(Some(false), false, privacy_switch(name), || panic!()),
+                Some(-1),
+                "{name}"
+            );
+        }
+        assert_eq!(toggle_word(Some(false), true, false, || panic!()), None);
+        assert_eq!(toggle_word(Some(true), true, false, || Some(2)), Some(2));
+    }
+
+    #[test]
     fn stable_name_and_id_do_not_mask_state_or_link_changes() {
         let base = ActionState::default();
         let names = variants("Open");
@@ -1299,7 +1416,9 @@ mod tests {
         let mut sent = vec![];
         for (result, code) in [
             (None, 6),
-            (Some(Lookup::Empty), 5),
+            (no_uia_match("Save\nשמור"), 5),
+            (no_uia_match("Mute"), 6),
+            (no_uia_match("Sound\nהשתקה"), 6),
             (Some(Lookup::Matched(42)), 0),
         ] {
             assert_eq!(report(result, false, |r| sent.push(r)), code);

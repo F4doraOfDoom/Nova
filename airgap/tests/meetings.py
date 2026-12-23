@@ -446,7 +446,7 @@ def inspect_doc(path, title, body, transcript, lang):
     )
     paragraphs = xml.findall(".//" + ns + "p")
     strings = ["".join(t.text or "" for t in p.iter(ns + "t")) for p in paragraphs]
-    expected = ["NOVA     /     MEETINGS", title]
+    expected = ["NOVA     /     MEETINGS", title, notes.SPEAKERS[lang]]
     if body:
         expected += [
             "טיוטה לעיון ואימות" if lang == "he" else "Draft for review and verification",
@@ -493,9 +493,10 @@ def export_tests(folder):
             expected = [re.sub("[\u202e\0\x02]", "", x) for x in (title, body, transcript)]
             data = path.read_bytes()
             if ext == ".txt":
+                expected.insert(1, notes.SPEAKERS[lang])
                 if body:
                     expected.insert(
-                        1, "טיוטה לעיון ואימות" if lang == "he" else "Draft for review and verification"
+                        2, "טיוטה לעיון ואימות" if lang == "he" else "Draft for review and verification"
                     )
                 require(
                     data

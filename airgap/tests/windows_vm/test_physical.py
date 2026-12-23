@@ -24,6 +24,8 @@ from physical import (
     validate,
 )
 
+from evidence import Record, effect
+
 
 def stream(target, *kinds):
     return [dict(n=n, target=target, kind=kind) for n, kind in enumerate(kinds, 8)]
@@ -134,19 +136,40 @@ def simulated_fixture():
         patch.object(ctypes, "WINFUNCTYPE", ctypes.CFUNCTYPE, create=True),
     ):
         spec.loader.exec_module(module)
-    practice = module.Practice.__new__(module.Practice)
+    module.os = Mock()
+    module.os._exit.side_effect = SystemExit
+    module.user.GetSystemMetrics.side_effect = (1280, 800)
+    practice = module.Practice()
     practice.root = 10
-    practice.handles = {"first": 11, "second": 12, "save": 13}
+    practice.handles = {key: i for i, key in enumerate(module.IDS, 11)}
+    practice.rects = {key: [i * 20, 20, i * 20 + 10, 30] for key, i in practice.handles.items()}
     practice.active = True
-    practice.input_number = 0
     practice.create = Mock()
-    practice.record = Mock()
     return module, practice
+
+
+def queue(module, messages):
+    def get_message(pointer, *_):
+        row = next(messages, None)
+        if row is None:
+            return 0
+        message = pointer._obj
+        # ctypes accepts arbitrary Python attributes. Write the real SDK
+        # field by offset, so a misspelled attribute cannot forge test data.
+        ctypes.c_void_p.from_address(ctypes.addressof(message)).value = row[0]
+        message.message, message.wParam = row[1:]
+        message.lParam = 1
+        return 1
+
+    module.user.GetMessageW.side_effect = get_message
+    module.user.GetFocus.return_value = 11
+    module.user.GetKeyState.return_value = 0
 
 
 class Fixture(unittest.TestCase):
     def test_only_own_queue_and_button_notifications(self):
         module, practice = simulated_fixture()
+        practice.record = Mock()
         messages = iter(
             [
                 (99, KEY_DOWN, 13),  # unknown destination
@@ -158,27 +181,18 @@ class Fixture(unittest.TestCase):
             ]
         )
 
-        def get_message(pointer, *_):
-            row = next(messages, None)
-            if row is None:
-                return 0
-            message = pointer._obj
-            # ctypes accepts arbitrary Python attributes. Write the real SDK
-            # field by offset, so a misspelled attribute cannot forge test data.
-            ctypes.c_void_p.from_address(ctypes.addressof(message)).value = row[0]
-            message.message, message.wParam = row[1:]
-            message.lParam = 1
-            return 1
-
-        module.user.GetMessageW.side_effect = get_message
-        module.user.GetFocus.return_value = 11
-        module.user.GetKeyState.return_value = 0
+        queue(module, messages)
         out = io.StringIO()
         with patch.object(sys, "path", sys.path.copy()), contextlib.redirect_stdout(out):
             practice.run()
             practice.window_proc(10, 0x111, 103 | (5 << 16), 13)  # BN_DOUBLECLICKED
         rows = [json.loads(line) for line in out.getvalue().splitlines()]
-        self.assertTrue(all(set(row) == {"event", "raw", "observed"} and row["observed"] > 0 and row["event"] == "input" for row in rows))
+        self.assertTrue(
+            all(
+                set(row) == {"event", "raw", "observed"} and row["observed"] > 0 and row["event"] == "input"
+                for row in rows
+            )
+        )
         raw = [row["raw"] for row in rows]
         self.assertEqual([row["n"] for row in raw], list(range(1, 7)))
         self.assertTrue(validate(raw[:3], "first", "x", final=True))
@@ -188,11 +202,120 @@ class Fixture(unittest.TestCase):
 
     def test_reactivate_previous_child(self):
         module, practice = simulated_fixture()
+        practice.record = Mock()
         practice.last_focus = "second"
         practice.window_proc(10, 6, 0, 0)
         module.user.SetFocus.assert_not_called()
         practice.window_proc(10, 6, 1, 0)
         module.user.SetFocus.assert_called_once_with(12)
+
+    def test_supervisor_cannot_supply_actions(self):
+        module, practice = simulated_fixture()
+        for command in (b"h", b"\t", b"\r", b"1"):
+            module.os.read.side_effect = [command]
+            with self.subTest(command=command), self.assertRaises(SystemExit):
+                module.monitor_parent(practice)
+            module.os._exit.assert_called_with(2)
+        module.user.PostMessageW.assert_not_called()
+        module.os.read.side_effect = [b"R", b"R"]
+        with self.assertRaises(SystemExit):
+            module.monitor_parent(practice)
+        module.os._exit.assert_called_with(2)
+        module.user.PostMessageW.assert_called_once_with(practice.root, module.SHIFT_FIELD, 0, 0)
+        module.user.SendMessageW.assert_not_called()
+
+
+class Observations(unittest.TestCase):
+    def setUp(self):
+        self.module, self.practice = simulated_fixture()
+        self.user = self.module.user
+        self.user.GetForegroundWindow.return_value = self.practice.root
+        self.user.GetFocus.return_value = self.practice.handles["first"]
+        self.user.SendMessageW.return_value = 0
+        self.text = {self.practice.handles[key]: "" for key in ("first", "second")}
+        self.module.read_edit = self.text.__getitem__
+        self.out = self.enterContext(contextlib.redirect_stdout(io.StringIO()))
+        self.practice.record("ready")
+
+    def notify(self, key, code):
+        wp = self.module.IDS[key] | (code << 16)
+        self.practice.window_proc(self.practice.root, 0x111, wp, self.practice.handles[key])
+
+    def observations(self):
+        record = Record({})
+        record.frame = (1280, 800)
+        inputs = []
+        for line in self.out.getvalue().splitlines():
+            row = json.loads(line)
+            if row["event"] == "input":
+                inputs.append(row["raw"])
+            else:
+                record.update(row)
+        return record.fixture[0], record.fixture[1:], inputs
+
+    def test_repeated_letters_and_duplicate_edit_notifications(self):
+        target = self.practice.handles["first"]
+        messages = (
+            (target, msg, value)
+            for c in "hello"
+            for msg, value in ((KEY_DOWN, PACKET), (CHAR, ord(c)), (KEY_UP, PACKET))
+        )
+
+        def dispatch(pointer):
+            msg = pointer._obj
+            if msg.message == CHAR:
+                self.text[target] += chr(msg.wParam)
+                self.notify("first", 0x400)  # EN_UPDATE already sees the new text
+                self.notify("first", 0x300)  # EN_CHANGE, then the loop samples again
+
+        queue(self.module, messages)
+        self.user.DispatchMessageW.side_effect = dispatch
+        with patch.object(sys, "path", sys.path.copy()):
+            self.practice.run()
+        before, rows, raw = self.observations()
+        self.assertEqual([r["first"] for r in rows], ["h", "he", "hel", "hell", "hello"])
+        self.assertTrue(effect(before, rows, "first", "hello"))
+        self.assertEqual([r["n"] for r in raw], list(range(1, 16)))
+        self.assertTrue(validate(raw, "first", "hello", final=True))
+        self.user.SetFocus.assert_not_called()
+        self.user.PostMessageW.assert_not_called()
+        for args, _ in self.user.SendMessageW.call_args_list:
+            self.assertEqual(args, (self.practice.handles["scroll"], 0xCE, 0, 0))
+
+    def test_unchanged_editor_cannot_mask_transient_wrong_target(self):
+        for value in ("ש", ""):
+            self.text[self.practice.handles["second"]] = value
+            self.notify("first", 0x300)
+        self.text[self.practice.handles["first"]] = "h"
+        self.notify("first", 0x300)
+        self.notify("first", 0x300)
+        before, rows, _ = self.observations()
+        self.assertEqual([r["event"] for r in rows], ["second", "second", "first"])
+        self.assertTrue(effect(before, rows[-1:], "first", "h"))
+        with self.assertRaises(RuntimeError):
+            effect(before, rows, "first", "h")
+
+    def test_unchanged_text_cannot_mask_extra_input(self):
+        queue(self.module, iter([(11, KEY_DOWN, PACKET), (11, CHAR, ord("h")), (11, KEY_UP, PACKET)] * 2))
+        self.user.DispatchMessageW.side_effect = lambda _: self.notify("first", 0x300)
+        with patch.object(sys, "path", sys.path.copy()):
+            self.practice.run()
+        _, rows, raw = self.observations()
+        self.assertEqual(rows, [])
+        self.assertEqual(len(raw), 6)
+        with self.assertRaises(RuntimeError):
+            validate(raw, "first", "h", final=True)
+
+    def test_each_native_click_counts_even_without_state_change(self):
+        self.user.GetFocus.return_value = self.practice.handles["save"]
+        self.practice.record()
+        self.notify("save", 0)
+        self.notify("save", 0)
+        before, rows, _ = self.observations()
+        self.assertEqual([r["save"] for r in rows], [0, 1, 2])
+        self.assertTrue(effect(before, rows[:-1], "save"))
+        with self.assertRaises(RuntimeError):
+            effect(before, rows, "save")
 
 
 if __name__ == "__main__":

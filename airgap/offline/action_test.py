@@ -408,7 +408,9 @@ def measure(stop, post, status, *, count=5):
     return f"Fast scroll · Audio → E5 → scroll paint   ·   {result.summary}\nBundled English and Hebrew recordings. Excludes microphone, display scan-out and RDP transport."
 
 
-def live(stop, post, status, language, word, *, device=None, count=1, server=None, microphone=None):
+def live(
+    stop, post, status, language, word, *, device=None, count=1, server=None, microphone=None, engine="e5"
+):
     """One opt-in hands-free test session. A fixed scroll is the only permitted input."""
     from types import SimpleNamespace
 
@@ -436,7 +438,7 @@ def live(stop, post, status, language, word, *, device=None, count=1, server=Non
     results = []
     finished = []
     issue = ""
-    profile = "mic_model_scroll" if server else "mic_e5_scroll"
+    profile = "mic_model_scroll" if server else "live_test" if engine == "direct" else "mic_e5_scroll"
 
     def sample(row):
         from dataclasses import replace
@@ -483,7 +485,7 @@ def live(stop, post, status, language, word, *, device=None, count=1, server=Non
             status("Try again. Say the wake word and “scroll down” or “גלול למטה”.")
 
     status("Opening the local recognizer. Wait for the listening prompt.")
-    with model_session(server, stop, post, status) as session, Target() as pad:
+    with model_session(server, stop, post, status, engine=engine) as session, Target() as pad:
         if session and session[0] is None:
             control.local_model = session[1]
         listen(control, language, notify, sample, local, device=device)
@@ -491,7 +493,9 @@ def live(stop, post, status, language, word, *, device=None, count=1, server=Non
         raise UserError(
             issue or f"Test timed out after {len(results)} of {count} scrolls. Check the microphone and retry."
         )
-    label = "Fast scroll · Mic → model → scroll paint" if server else "Fast scroll · Mic → E5 → scroll paint"
+    from .timings import PROFILES
+
+    label = PROFILES[profile][0]
     if count > 1 or len(finished) > 1:
         return f"{label}   ·   {statistics_for(finished, results[-1])}\nExcludes monitor refresh and RDP transport."
     result = results[-1]

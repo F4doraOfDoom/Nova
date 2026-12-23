@@ -347,11 +347,16 @@ class Flows(unittest.TestCase):
         self.start()
         self.d.bar.status.setUpdatesEnabled(False)
         h = self.deliver("key", "enter", wait_for_result=False)
+        # Focus verification completes on a worker. Wait for this proposal
+        # to reach the bar while its paint acknowledgement remains blocked.
+        wait(lambda: self.d.pending and self.d.pending.meter is h.meter)
+        self.assertTrue(h.meter.active)
         self.assertEqual(self.d.bar.mic.text(), "Mic paused · resuming…")
         self.d.dock()
         self.d.bar.status.setUpdatesEnabled(True)
-        pump()
-        self.assertFalse(h.meter.active, "The visible approval never completed painting")
+        wait(lambda: not h.meter.active)
+        self.assertEqual(h.meter.outcome, "proposal")
+        wait(lambda: self.d.bar.mic.text() == "Waiting for approval")
 
     def test_audio_warning_does_not_strand_measurement(self):
         self.start()

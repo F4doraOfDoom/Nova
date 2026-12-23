@@ -326,7 +326,12 @@ def inspect_trace(label, log):
         "Inspect WinINet or WinHTTP requests",
     )
     tests = sum(map(int, re.findall(r"Ran (\d+) tests? in ", log)))
-    minimum = {"suite": 186, "model-simulator": 12}.get(label, 0)
+    # Every unittest-only suite runs in --desktop mode. Some benchmark
+    # reports also print unittest summaries, so this is only a lower bound.
+    # release_counts independently verifies the exact count of each suite.
+    minimum = {"model-simulator": 12}.get(label, 0)
+    if label == "suite":
+        minimum = sum(validation_kit()["UNIT_COUNTS"].values())
     require(tests >= minimum, f"{label}: only {tests} tests ran, expected at least {minimum}")
     totals = {
         "scenario": label,

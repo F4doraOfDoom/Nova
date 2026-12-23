@@ -46,7 +46,7 @@ class Receiver(unittest.TestCase):
         for module in listener, timings:
             self.enterContext(patch.object(module, "time", SimpleNamespace(perf_counter=lambda: self.now)))
 
-    def listen(self, mode, produce, text="Nova confirm seven", *, mic=None, device=None):
+    def listen(self, mode, produce, text="Nova confirm seven", *, mic=None, device=None, on_resumed=None):
         self.events = []
         self.readiness = []
         self.heard = []
@@ -85,8 +85,12 @@ class Receiver(unittest.TestCase):
 
         class Drain(queue.Queue):
             def get(q, **_):
+                nonlocal on_resumed
                 # Snapshot before the first frame and after each consumed block.
                 self.readiness.append(self.session.ready_generation)
+                if on_resumed and self.session.ready_generation == self.session.setting[1]:
+                    on_resumed()
+                    on_resumed = None
                 if q.empty():
                     self.session.stop.set()
                     raise queue.Empty()
@@ -267,6 +271,64 @@ class Receiver(unittest.TestCase):
         self.assertFalse(self.heard)
         self.assertIn("Audio dropped", str(self.events))
 
+        # Unflagged faults. Arrival time and callback frequency look normal,
+        # including when the device clock jumps forward with the ADC clock.
+        tone = b"\x05\x00" * 320
+        for fault in ("count", "clock", "zero", "boundary", "near-end", "none", "digital silence", "fade"):
+            with self.subTest(fault=fault):
+
+                def capture(fault=fault):
+                    self.session.review_veto = True
+                    for i in range(45):
+                        self.now += 0.020
+                        pcm = VOICE if i < 6 else tone
+                        if (
+                            (fault == "digital silence" and i >= 6)
+                            or (fault == "zero" and 15 <= i < 26)
+                            or (fault == "boundary" and i == 25)
+                            or (fault == "near-end" and i >= 43)
+                        ):
+                            pcm = SILENCE
+                        if fault == "fade" and i >= 6:
+                            pcm = (96 >> (i - 6)).to_bytes(2, "little") * 320
+                        adc = 10 + i / 50 + (0.120 if fault == "clock" and i >= 26 else 0)
+                        stamp = SimpleNamespace(inputBufferAdcTime=adc, currentTime=adc + 0.020)
+                        self.callback(pcm, 300 if fault == "count" and i == 26 else 320, stamp, False)
+                        counts["callbacks"] += 1
+
+                self.listen("hands", capture)
+                if fault in ("none", "digital silence", "fade"):
+                    self.assertEqual(self.heard, [Command("confirm", "7")])
+                else:
+                    self.assertFalse(self.heard)
+                    if fault in ("zero", "boundary", "near-end"):
+                        self.assertEqual([kind for kind, _ in self.events], ["declined"])
+                    else:
+                        self.assertEqual([kind for kind, _ in self.events], ["capture_lost"])
+                        self.assertEqual(self.events[0][1][0], 0)
+                        self.assertIn("Audio dropped", str(self.events))
+
+        def playback_drop():
+            self.session.review_veto = True
+            self.session.listen_after = float("inf")
+            self.emit(SILENCE, overflow=True)
+
+        self.listen("hands", playback_drop)
+        self.assertFalse(self.events)
+
+        def held_drop():
+            self.session.review_veto = True
+            self.gate.sample(0, False, self.now)
+            self.gate.sample(0, True, self.now + 0.001)
+            for pcm in [VOICE] * 8 + [tone] * 6 + [SILENCE] * 4:
+                self.emit(pcm)
+            self.gate.sample(0, False, self.now)
+            self.emit(SILENCE)
+
+        self.listen("ptt", held_drop, "אשר שבע")
+        self.assertFalse(self.heard)
+        self.assertEqual([kind for kind, _ in self.events], ["declined"])
+
     def test_mic_benchmark_cannot_drop_failed_attempts(self):
         def late():
             self.session.count_all = True
@@ -352,6 +414,29 @@ class Receiver(unittest.TestCase):
         # The monitor keeps the command through its 380 ms endpoint. Only
         # the next block reaches the main decoder in the new generation.
         self.assertEqual(self.readiness, [None] * 26 + [2])
+
+    def test_immediate_approval_after_first_resumed_frame(self):
+        # Simulate a reply across the nominal playback gate. Send the user's
+        # approval on the very next callback after readiness is published.
+        for estimated in (False, True):
+            with self.subTest(estimated=estimated):
+
+                def produce(estimated=estimated):
+                    self.session.listen_after = self.now + 0.010
+                    self.session.setting = ("hands", 2)
+                    self.session.capture = ("hands", 2, self.now)
+                    for _ in range(40 if estimated else 4):
+                        if estimated:
+                            self.now += 0.020
+                            self.callback(SILENCE, 320, SimpleNamespace(), False)
+                            counts["callbacks"] += 1
+                        else:
+                            self.emit(SILENCE)
+
+                self.listen("hands", produce, "נובה אשר חמש", on_resumed=self.phrase)
+                self.assertEqual(self.heard, [Command("confirm", "5")])
+                self.assertEqual([kind for kind, _ in self.events], ["heard"])
+                self.assertEqual(self.events[0][1].generation, 2)
 
     def test_partial_or_dropped_audio_cannot_signal_readiness(self):
         def partial():

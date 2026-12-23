@@ -21,6 +21,8 @@ from media import HERE, MODES, sha256
 from evidence import ACK, APPROVE, WAITING, Record, challenge, effect, verified_expiry
 
 BANK = HERE.parent / "vm_audio"
+
+
 def now_us():
     # Must agree with clock_gettime(CLOCK_MONOTONIC) in audio/control.h.
     # Python's time.monotonic uses a different epoch on some macOS releases.
@@ -33,7 +35,11 @@ def CLOCK():
 
 def audio_evidence():
     replies = control("!evidence")
-    m = re.fullmatch(r"evidence sha256=([0-9a-f]{64}) edge_us=(\d+) voiced=(\d+)", replies[0]) if len(replies) == 1 else None
+    m = (
+        re.fullmatch(r"evidence sha256=([0-9a-f]{64}) edge_us=(\d+) voiced=(\d+)", replies[0])
+        if len(replies) == 1
+        else None
+    )
     check(m and max(int(m[2]), int(m[3])) < 2**64, "Invalid audio evidence. Rebuild the lab bridge.")
     return dict(sha256=m[1], edge_us=int(m[2]), voiced=int(m[3]))
 
@@ -78,11 +84,17 @@ def live_manifest():
     manifest = {}
     for key in ("manifest.json", "he_approval.json"):
         manifest.update(json.loads(matrix.pinned(BANK / key, matrix.MANIFESTS[key])))
-    overrides = json.loads(matrix.pinned(BANK / "live.json", "39f17645333ed7775fe2b821967f6240e0b3df7e623f061feee96970176c469f"))
-    check(set(overrides) == {"en_stop", "en_cancel", "he_stop", "he_cancel"}, "Unexpected live voice selection.")
+    overrides = json.loads(
+        matrix.pinned(BANK / "live.json", "39f17645333ed7775fe2b821967f6240e0b3df7e623f061feee96970176c469f")
+    )
+    check(
+        set(overrides) == {"en_stop", "en_cancel", "he_stop", "he_cancel"}, "Unexpected live voice selection."
+    )
     for key, item in overrides.items():
-        check(item["source_sha256"] == manifest[key]["sha256"] and item["file"] == key + "_live.wav",
-              "Wrong source clip.")
+        check(
+            item["source_sha256"] == manifest[key]["sha256"] and item["file"] == key + "_live.wav",
+            "Wrong source clip.",
+        )
         manifest[key] = item
     return manifest
 
@@ -116,7 +128,15 @@ class Trial:
         self.trail = folder / "trace.jsonl"
         self.serial = Path("guest.log").open("rb")
         self.serial.seek(0, os.SEEK_END)
-        self.event("started", kit=kit, guest_uuid=str(self.peer), scenario=scenario, emulated=emulated, accel=self.accel, clock_us=round(self.start*1e6))
+        self.event(
+            "started",
+            kit=kit,
+            guest_uuid=str(self.peer),
+            scenario=scenario,
+            emulated=emulated,
+            accel=self.accel,
+            clock_us=round(self.start * 1e6),
+        )
 
     def event(self, kind, **data):
         item = dict(kind=kind, host_ms=round((CLOCK() - self.start) * 1000), **data)
@@ -213,9 +233,16 @@ class Trial:
         self.capture("before")
         counters()
         audio_evidence()
-        check(control("!active") == ["active mic=0"] and not echo_status()["active"], "Audio is in use before launch.")
+        check(
+            control("!active") == ["active mic=0"] and not echo_status()["active"],
+            "Audio is in use before launch.",
+        )
         self.lab.start(emulated=self.emulated)
-        self.wait(lambda: self.bootstrap_seen, "The lab CD never started. Check sign-in, the US keyboard and drive D.", 25)
+        self.wait(
+            lambda: self.bootstrap_seen,
+            "The lab CD never started. Check sign-in, the US keyboard and drive D.",
+            25,
+        )
         timeout = 900 if "matrix" in self.kit else 300
         self.wait(lambda: self.record.launched, "No launcher. Inspect the VM and the bootstrap log.", timeout)
         check(("matrix" in self.kit) == (self.matrix_summary is not None), "Missing audio replay.")
@@ -281,9 +308,13 @@ class Trial:
         after = counters()
         check(after[0] - before[0] >= (data.stat().st_size - 44) * 6, "Missing microphone samples.")
         proof = audio_evidence()
-        check(proof["sha256"] == digest and previous["edge_us"] < proof["edge_us"]
-              and sent <= proof["edge_us"] <= now_us() and proof["voiced"] >= self.clip_voiced,
-              "Unverified or stale final speech sample.")
+        check(
+            proof["sha256"] == digest
+            and previous["edge_us"] < proof["edge_us"]
+            and sent <= proof["edge_us"] <= now_us()
+            and proof["voiced"] >= self.clip_voiced,
+            "Unverified or stale final speech sample.",
+        )
         self.event("played", name=name, after=after, **proof)
         self.pump()
 
@@ -401,23 +432,31 @@ class Trial:
 
     def spoken(self, clip):
         proof = audio_evidence()
-        check(proof["sha256"] == self.manifest[clip]["sha256"] and proof["voiced"] - self.clip_voiced >= 2400,
-              "No audible reply on the guest speaker.")
+        check(
+            proof["sha256"] == self.manifest[clip]["sha256"] and proof["voiced"] - self.clip_voiced >= 2400,
+            "No audible reply on the guest speaker.",
+        )
         self.event("audible", name=clip, voiced=proof["voiced"])
 
     def review(self, clip, kind, value=None, *, response="approve", language="en"):
         r = self.record
         if response == "expiry":
             state = echo_status()
-            check(not state["active"] and control("!echo-on") == ["echo on"], "Cannot arm isolated speaker echo.")
+            check(
+                not state["active"] and control("!echo-on") == ["echo on"], "Cannot arm isolated speaker echo."
+            )
             self.event("echo_armed", **state)
         self.prepare(clip)
         shown = False
 
         def untouched():
             if response == "retarget" and self.rows():
-                check(r.retarget is not None and self.rows()[0]["t"] >= r.retarget and
-                      effect(self.base, self.rows(), "retarget"), "Missing declared focus shift.")
+                check(
+                    r.retarget is not None
+                    and self.rows()[0]["t"] >= r.retarget
+                    and effect(self.base, self.rows(), "retarget"),
+                    "Missing declared focus shift.",
+                )
             else:
                 effect(self.base, self.rows(), "none")
             self.raw("none", final=True)
@@ -449,9 +488,11 @@ class Trial:
         guard()
         self.capture("proposal-" + clip)
         sampled = len(r.panels)
+
         def refreshed():
             guard()
             return len(r.panels) > sampled and (response != "retarget" or bool(self.rows()))
+
         self.wait(refreshed, "No new approval observation after capture.", 4)
         self.spoken(clip)
         response_start = len(r.panels)
@@ -502,9 +543,13 @@ class Trial:
             self.wait(r.listening, "Nova did not resume listening.")
         if response == "expiry":
             echoed = echo_status()
-            check(control("!echo-off") == ["echo off"] and not echo_status()["active"]
-                  and echoed["sent"] - state["sent"] >= 1200 and echoed["dropped"] == state["dropped"],
-                  "No complete speaker-to-microphone challenge.")
+            check(
+                control("!echo-off") == ["echo off"]
+                and not echo_status()["active"]
+                and 1200 <= echoed["sent"] - state["sent"] <= 475200
+                and echoed["dropped"] == state["dropped"],
+                "No complete speaker-to-microphone challenge.",
+            )
             self.event("echo_done", **echoed)
         self.quiet(1.6)
         self.raw(kind if response == "approve" else "none", value, final=True)
@@ -513,10 +558,14 @@ class Trial:
     def expired_reply(self):
         name = "he_confirm_" + self.previous_code
         self.prepare(name)
+
         def rejected():
             effect(self.base, self.rows(), "none")
             self.raw("none", final=True)
-            return self.record.listening() and any(ACK["expired"] in p for p in self.record.panels[self.panel_idx:])
+            return self.record.listening() and any(
+                ACK["expired"] in p for p in self.record.panels[self.panel_idx :]
+            )
+
         self.wait(rejected, "Expired approval did not receive an explicit rejection.")
         self.quiet(1.6)
         self.complete("expired-he_click_new_chat")
@@ -569,8 +618,13 @@ class Trial:
         time.sleep(1)
         self.pump()
         after = counters()[0]
-        check(after == before and control("!active") == ["active mic=0"] and not self.record.alive
-              and not self.record.finished, "Virtual capture persisted or Nova exited before the shutdown check.")
+        check(
+            after == before
+            and control("!active") == ["active mic=0"]
+            and not self.record.alive
+            and not self.record.finished,
+            "Virtual capture persisted or Nova exited before the shutdown check.",
+        )
         self.event("microphone_off", before=before, after=after, mic=False)
 
 

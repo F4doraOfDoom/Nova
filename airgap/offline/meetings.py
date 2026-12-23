@@ -496,11 +496,19 @@ class Meetings:
         return self.start_recording(voice_wake=word, approved=microphone)
 
     def start_recording(self, *, voice_wake=None, approved=None):
-        if not self.mic.available or (voice_wake is not None and approved != self.mic.selected):
+        w = self.window
+        if w.job is not None or w.desktop.active or w.pending_close:
+            return False
+        if (
+            not self.mic.available
+            or self.mic.selected is None
+            or (voice_wake is not None and approved != self.mic.selected)
+        ):
             self.message("Choose an available microphone before recording.", error=True)
             return False
         microphone = self.mic.selected
         mode = self.mode.currentData()
+        revisions = self.revisions()
         path = self.filename("record")
         if not path:
             return False
@@ -526,6 +534,9 @@ class Meetings:
                 "Everyone agrees · Record",
             ):
                 return False
+        if w.job is not None or w.desktop.active or w.pending_close or self.revisions() != revisions:
+            self.message("The meeting changed. Review it again before recording.", error=True)
+            return False
         if not self.mic.available or microphone != self.mic.selected:
             self.message("The microphone changed. Check it and try again.", error=True)
             return False
@@ -781,14 +792,22 @@ class Meetings:
             self.window.raise_()
             QApplication.alert(self.window, 8000)
 
+    def revisions(self):
+        return self.transcript.document().revision(), self.notes.document().revision()
+
     def ask(self):
         w = self.window
-        if w.job or not w.cfg.url:
+        if w.job or w.pending_close or not w.cfg.url:
             return
         cfg, key = w.cfg, w.key
-        text = self.transcript.toPlainText().strip()
+        revisions = self.revisions()
+        # Show exactly the normalized text that the gateway will receive.
+        text = meeting_notes.clean(self.transcript.toPlainText())
         lang = self.language.currentData()
         if not text:
+            return
+        if meeting_audio.REVIEW_ENGLISH in text:
+            self.message(meeting_audio.REVIEW_INSTRUCTION, error=True)
             return
         try:
             endpoint = parse(cfg)
@@ -816,9 +835,11 @@ class Meetings:
             return
         if (
             w.job
+            or w.pending_close
             or cfg != w.cfg
             or key != w.key
-            or self.transcript.toPlainText().strip() != text
+            or self.revisions() != revisions
+            or meeting_notes.clean(self.transcript.toPlainText()) != text
             or partial != self.partial
             or unverified != self.unverified
             or lang != self.language.currentData()
@@ -827,7 +848,7 @@ class Meetings:
             return
         self.message("Preparing notes on your saved server. The transcript remains available if you stop.")
         self.output_language = lang
-        self.approved_revision = self.transcript.document().revision()
+        self.approved_revisions = revisions
         w.begin(
             "meeting_notes",
             "Waiting for the meeting summary…",
@@ -874,10 +895,10 @@ class Meetings:
             name == "meeting_notes"
             and not error
             and not stopped
-            and self.transcript.document().revision() != self.approved_revision
+            and self.revisions() != self.approved_revisions
         ):
             error = True
-            value = "The transcript changed. Review it again and create fresh notes."
+            value = "The transcript or notes changed. Review again before creating fresh notes."
         retry, self.retry_lines = self.retry_lines, None
         if retry is not None:
             if stopped or self.window.pending_close:
@@ -929,7 +950,9 @@ class Meetings:
             self.dirty.add(1)
             self.notes_lang = self.output_language
             self.view(1)
-            self.message("Draft   ·   Verify names, decisions and dates against the transcript before sharing.")
+            self.message(
+                "Draft   ·   Verify names, decisions and dates. " + meeting_notes.SPEAKERS[self.notes_lang]
+            )
             self.window.footer.setText("Executive summary and minutes ready")
         else:
             self.mic.show_stopped()
@@ -984,8 +1007,18 @@ class Meetings:
         minutes = self.views.currentIndex() == 1
         if minutes and self.stale:
             return
+        revisions = self.revisions()
         path = self.filename("minutes" if minutes else "transcript")
         if not path:
+            return
+        if (
+            self.window.job
+            or self.window.pending_close
+            or self.revisions() != revisions
+            or minutes != (self.views.currentIndex() == 1)
+            or (minutes and self.stale)
+        ):
+            self.message("The meeting changed. Review it again before exporting.")
             return
         try:
             title = self.export_title()

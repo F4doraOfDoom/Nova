@@ -3,10 +3,10 @@
 <h1 align="center">Control Windows by voice in Hebrew and English</h1>
 
 <p align="center">
-  <strong><a href="https://github.com/F4doraOfDoom/Nova/releases/download/airgap-1.1.0-rc.2/Nova-1.1.0-Windows-x64.zip">Download the Windows x64 ZIP</a></strong> &nbsp; · &nbsp;
-  <a href="https://github.com/F4doraOfDoom/Nova/releases/download/airgap-1.1.0-rc.2/SHA256SUMS.txt">Checksums</a> &nbsp; · &nbsp;
+  <strong><a href="https://github.com/F4doraOfDoom/Nova/releases/download/airgap-1.1.0-rc.3/Nova-1.1.0-Windows-x64.zip">Download the Windows x64 ZIP</a></strong> &nbsp; · &nbsp;
+  <a href="https://github.com/F4doraOfDoom/Nova/releases/download/airgap-1.1.0-rc.3/SHA256SUMS.txt">Checksums</a> &nbsp; · &nbsp;
   <a href="#your-first-command">Quick start</a> &nbsp; · &nbsp;
-  <a href="../airgap/VALIDATION-RC2.md">Results and known issues</a>
+  <a href="../WHATS-NEXT.md">What’s next and known issues</a>
 </p>
 
 Say **“Nova, click Save”** with a Save button in view. Nova highlights the match in the active window. Check the marker and say the confirmation code to click. On a Hebrew interface, try **“נובה, תלחצי על שמור”**.
@@ -15,7 +15,9 @@ Nova can switch apps, move between displays and type into the field you’ve sel
 
 ![Nova opening Desktop in a Windows 11 virtual machine](../airgap/docs/artwork/nova-desktop.gif)
 
-> **Windows 10 and 11 x64 · 1.1.0 RC2**
+> **Windows 10 and 11 x64 · 1.1.0 RC3 · Lab use only**
+> Spoken commands and dictation are unreliable. Keep the keyboard within reach. Press **Ctrl+Alt+F10** to stop desktop control.
+>
 > This unsigned preview can control the whole desktop. Start on an isolated test PC with disposable files. Full Windows coverage, room audio and private DeepSeek validation remain open. Use **Ctrl+Alt+F10** if voice Stop fails.
 
 ## Your first command
@@ -74,7 +76,7 @@ For an approved OpenAI-compatible service such as a private DeepSeek deployment,
 
 Standard hands-free mode waits for **380 ms of silence** to allow corrections. With **Fast scroll** enabled, a short scroll command can trigger after a **72 ms pause**, even if you’re about to correct it. Total response time also includes recognition, command processing and the display update.
 
-In **Benchmarking**, compare **Replay audio** with **Test my voice**. A replay skips the physical microphone and monitor refresh. Use **Test model** separately for server timing. See the [validation report](../airgap/VALIDATION-RC2.md) for results and limitations.
+In **Benchmarking**, compare **Replay audio** with **Test my voice**. A replay skips the physical microphone and monitor refresh. Use **Test model** separately for server timing. See [What’s next](../WHATS-NEXT.md) for RC3 results and the [earlier RC2 checklist](../airgap/VALIDATION-RC2.md) for the original test criteria.
 
 ## Guides and development
 

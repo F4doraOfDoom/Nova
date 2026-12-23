@@ -116,7 +116,7 @@ def check(page):
         for phrase, wake, value, labels in zip(
             prompts, ("Nova", "נובה"), (en, he), (fixture.english, fixture.hebrew), strict=True
         ):
-            command = Command(kind, value)
+            command = Command(kind, value, role="button" if kind == "label" else "")
             require(parse(phrase) == command, "Unexpected push-to-talk command: " + phrase)
             require(
                 parse(f"{wake}, {phrase}", hands_free=True) == command, "Unexpected wake command: " + phrase

@@ -38,7 +38,7 @@ Check the scenario, release digest, boot UUID, accelerator, emulation setting an
 
 The [timing report](BENCH.md#measure-visible-feedback) uses the same host `CLOCK_MONOTONIC` for the bridge and controller. Start just before the virtual HDA block containing the last audible millisecond is delivered. End at the first independently verified QMP screenshot of the expected visible response. This gives a conservative upper bound that includes capture overhead. Do not time from clip start, playback completion, a guest log line or a movie frame.
 
-Check each direct effect, request-to-review prompt and post-confirmation effect against **strictly under 500 ms**. Spoken approval deliberately waits for 760 ms of quiet to permit withdrawal. This delay counts. Always report the original request through the approved effect as well, including the wait and spoken reply. That human-inclusive total is separate from the strict check.
+Check each direct effect, request-to-review prompt and post-confirmation effect against **strictly under 500 ms**. Spoken approval deliberately waits for 760 ms of quiet to permit withdrawal. This delay counts. Always report the original request through the approved effect as well, including the wait and spoken reply. The strict check includes that human-inclusive total. Report it separately alongside latency for each stage.
 
 Use `bench.py --require-latency` with the [normal bench arguments](BENCH.md#measure-visible-feedback) to fail on missing or ineligible evidence or any gated interval of 500 ms or longer. TCG, icount, `--emulated` and unverified backends are unscored. A successful standalone evidence audit does not enforce this performance requirement.
 

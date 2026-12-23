@@ -41,6 +41,7 @@ else:
 
 ROOT = Path(__file__).resolve().parents[2]
 SETS = {
+    "next": ("next.jsonl", "6784c5a97483cdad6436a4c7c1fe6321da22a3aec6d38daa53e30fa389203bec"),
     "fresh": ("fresh.jsonl", "7823a9f31acd065816fe7e247488a10ac2837f92b627da96fda72b5ed97867ef"),
     "general": ("general_holdout.jsonl", "8e9476b960d89c19f0b87d7eb2dff89116b722944ff50b68dec11afe154dca62"),
     "blind": ("mixed_blind.json", "dad418811fa5c8130b9a77a39f1805464dc3f76b3f7f2637979ca8acec351dad"),
@@ -74,7 +75,9 @@ def load(name):
     require(isinstance(rows, list) and rows, "Expected a nonempty list of prompts")
     if name != "blind":
         require(
-            Counter(r["language"] for r in rows) == {"en": 48, "he": 48, "mixed": 48}, "Language totals changed"
+            Counter(r["language"] for r in rows)
+            == dict.fromkeys(("en", "he", "mixed"), 28 if name == "next" else 48),
+            "Language totals changed",
         )
     for r in rows:
         require(isinstance(r["text"], str) and r["text"], "Missing prompt")
@@ -268,7 +271,14 @@ def replay_trace(name, record, pcm):
     with patch.object(utterances.listener, "Decoder", RecordedDecoder):
         try:
             raw = utterances.evaluate(
-                pcm, mode, models, None, True, trace, distinguish_drafts=name != "blind", fast_scroll=record.get("endpoint", "fast_scroll") == "fast_scroll"
+                pcm,
+                mode,
+                models,
+                None,
+                True,
+                trace,
+                distinguish_drafts=name != "blind",
+                fast_scroll=record.get("endpoint", "fast_scroll") == "fast_scroll",
             )
         except utterances.listener.UserError as exc:
             require(record["error"] == str(exc), "Inconsistent replay error")

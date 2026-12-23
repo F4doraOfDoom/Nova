@@ -376,6 +376,46 @@ class Boundary(unittest.TestCase):
             self.assertIsNone(result.command)
             self.assertTrue(result.rejected)
 
+    def test_steady_noise_endpoint_requires_full_measured_guard(self):
+        # The VAD terminates after 380 ms of steady fan noise, without one
+        # unvoiced frame. Preserve the true speech end for the latency meter
+        # but start counting uninterrupted quiet only at that endpoint.
+        for ending in (
+            "quiet",
+            "continued fan",
+            "withdraw",
+            "soft correction",
+            "lost block",
+            "clock compression",
+        ):
+            with self.subTest(ending=ending):
+                segment, _ = self.spoken("he", "נובה אשר שבע")
+                speech_end = self.now
+                for _ in range(19):
+                    self.assertIsNone(self.block(segment, FAN))
+                step = 0.015 if ending == "clock compression" else 0.020
+                tail = FAN if ending == "continued fan" else QUIET
+                for _ in range(37):
+                    self.assertIsNone(self.block(segment, tail, step=step))
+                # The same energy as the learned fan is speech evidence after
+                # the background has fallen back to silence.
+                last = {"withdraw": VOICE, "soft correction": FAN}.get(ending, tail)
+                result = self.block(
+                    segment,
+                    last,
+                    step=0.040 if ending == "lost block" else step,
+                )
+                if ending in ("quiet", "continued fan"):
+                    self.assertEqual(result.command, Command("confirm", "7"))
+                    self.assertFalse(result.rejected)
+                    self.assertAlmostEqual(result.meter.start, speech_end)
+                    self.assertAlmostEqual(result.meter.stages["end"], 1140)
+                else:
+                    self.assertIsNone(result.command)
+                    self.assertTrue(result.rejected)
+                for _ in range(40):
+                    self.assertIsNone(self.block(segment))
+
     def test_confirmation_guard_excludes_ptt_and_scroll(self):
         for lang, text in (("en", "confirm five"), ("he", "אשר חמש")):
             segment, _ = self.spoken(lang, text, mode="ptt")

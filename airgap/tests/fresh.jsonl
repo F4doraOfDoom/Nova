@@ -1,0 +1,144 @@
+{"text":"Go one tab to the left for me","context":"chrome.exe","domain":"browser","language":"en","kind":"key","value":"previous tab"}
+{"text":"תחזרי בבקשה ללשונית הקודמת בכרום","context":"chrome.exe","domain":"browser","language":"he","kind":"key","value":"previous tab"}
+{"text":"תעבור לטאב הקודם ב-Chrome","context":"chrome.exe","domain":"browser","language":"mixed","kind":"key","value":"previous tab"}
+{"text":"Switch over to tab number three","context":"chrome.exe","domain":"browser","language":"en","kind":"key","value":"tab 3"}
+{"text":"תציג לי את הכרטיסייה השלישית משמאל","context":"chrome.exe","domain":"browser","language":"he","kind":"key","value":"tab 3"}
+{"text":"קחי אותי ל-tab השלישי","context":"chrome.exe","domain":"browser","language":"mixed","kind":"key","value":"tab 3"}
+{"text":"Put the cursor in the address bar up top","context":"msedge.exe","domain":"browser","language":"en","kind":"key","value":"address bar"}
+{"text":"שים את הסמן בשורת כתובת האתר","context":"msedge.exe","domain":"browser","language":"he","kind":"key","value":"address bar"}
+{"text":"תעבירי את הפוקוס ל-address bar","context":"msedge.exe","domain":"browser","language":"mixed","kind":"key","value":"address bar"}
+{"text":"Can I get my last closed tab back?","context":"chrome.exe","domain":"browser","language":"en","kind":"key","value":"reopen tab"}
+{"text":"שחזר את הלשונית האחרונה שסגרתי בטעות","context":"chrome.exe","domain":"browser","language":"he","kind":"key","value":"reopen tab"}
+{"text":"תחזירי את ה-tab שנסגר בטעות","context":"chrome.exe","domain":"browser","language":"mixed","kind":"key","value":"reopen tab"}
+{"text":"Please refresh the page I'm reading","context":"chrome.exe","domain":"browser","language":"en","kind":"key","value":"reload page"}
+{"text":"אפשר לרענן את הדף הנוכחי בכרום?","context":"chrome.exe","domain":"browser","language":"he","kind":"key","value":"reload page"}
+{"text":"תעשי reload לעמוד הזה","context":"chrome.exe","domain":"browser","language":"mixed","kind":"key","value":"reload page"}
+{"text":"Switch to my already open Word window","context":"msedge.exe","domain":"writing","language":"en","kind":"app","value":"word"}
+{"text":"תעביר אותי לחלון הפתוח של וורד","context":"msedge.exe","domain":"writing","language":"he","kind":"app","value":"word"}
+{"text":"תעברי לחלון של Word שכבר פתוח","context":"msedge.exe","domain":"writing","language":"mixed","kind":"app","value":"word"}
+{"text":"Add this page to my bookmarks for later","context":"chrome.exe","domain":"browser","language":"en","kind":"key","value":"bookmark page"}
+{"text":"שמרי לי את האתר הזה בסימניות","context":"chrome.exe","domain":"browser","language":"he","kind":"key","value":"bookmark page"}
+{"text":"תוסיף את העמוד הזה ל-bookmarks","context":"chrome.exe","domain":"browser","language":"mixed","kind":"key","value":"bookmark page"}
+{"text":"Bring up the list of files I've downloaded","context":"chrome.exe","domain":"browser","language":"en","kind":"key","value":"open downloads"}
+{"text":"תראה לי את רשימת ההורדות של הדפדפן","context":"chrome.exe","domain":"browser","language":"he","kind":"key","value":"open downloads"}
+{"text":"תפתחי את רשימת ההורדות ב-Chrome","context":"chrome.exe","domain":"browser","language":"mixed","kind":"key","value":"open downloads"}
+{"text":"Bring up Save As for this document","context":"winword.exe","domain":"writing","language":"en","kind":"key","value":"save as"}
+{"text":"פתח בבקשה את החלון של שמירה בשם","context":"winword.exe","domain":"writing","language":"he","kind":"key","value":"save as"}
+{"text":"אפשר לפתוח את Save As במסמך הזה?","context":"winword.exe","domain":"writing","language":"mixed","kind":"key","value":"save as"}
+{"text":"Copy the highlighted cells to the clipboard","context":"excel.exe","domain":"editing","language":"en","kind":"key","value":"copy"}
+{"text":"העתיקי את התאים שבחרתי בגיליון","context":"excel.exe","domain":"editing","language":"he","kind":"key","value":"copy"}
+{"text":"תעשה copy לתאים המסומנים","context":"excel.exe","domain":"editing","language":"mixed","kind":"key","value":"copy"}
+{"text":"Undo my last edit in Word","context":"winword.exe","domain":"writing","language":"en","kind":"key","value":"undo"}
+{"text":"תבטל את השינוי האחרון שעשיתי במסמך","context":"winword.exe","domain":"writing","language":"he","kind":"key","value":"undo"}
+{"text":"אפשר לעשות undo לעריכה האחרונה?","context":"winword.exe","domain":"writing","language":"mixed","kind":"key","value":"undo"}
+{"text":"Paste the clipboard contents here in the draft","context":"outlook.exe","domain":"messaging","language":"en","kind":"key","value":"paste"}
+{"text":"תדביק כאן בטיוטה את מה שהעתקתי","context":"outlook.exe","domain":"messaging","language":"he","kind":"key","value":"paste"}
+{"text":"תדביקי את תוכן ה-clipboard בהודעה","context":"outlook.exe","domain":"messaging","language":"mixed","kind":"key","value":"paste"}
+{"text":"Open the find and replace box here","context":"notepad.exe","domain":"editing","language":"en","kind":"key","value":"replace"}
+{"text":"תעלי את חלון החיפוש וההחלפה בפנקס הרשימות","context":"notepad.exe","domain":"editing","language":"he","kind":"key","value":"replace"}
+{"text":"תפתח את Find and Replace בטקסט הזה","context":"notepad.exe","domain":"editing","language":"mixed","kind":"key","value":"replace"}
+{"text":"Select every line in this document","context":"notepad.exe","domain":"editing","language":"en","kind":"key","value":"select all"}
+{"text":"סמן את כל הטקסט שבקובץ הפתוח","context":"notepad.exe","domain":"editing","language":"he","kind":"key","value":"select all"}
+{"text":"תעשי select all במסמך","context":"notepad.exe","domain":"editing","language":"mixed","kind":"key","value":"select all"}
+{"text":"Show the print dialog for this file","context":"winword.exe","domain":"writing","language":"en","kind":"key","value":"print"}
+{"text":"תציגי את חלון ההדפסה של המסמך","context":"winword.exe","domain":"writing","language":"he","kind":"key","value":"print"}
+{"text":"פתח לי את חלון ההדפסה ב-Word","context":"winword.exe","domain":"writing","language":"mixed","kind":"key","value":"print"}
+{"text":"Let me rename the selected folder","context":"explorer.exe","domain":"files","language":"en","kind":"key","value":"rename"}
+{"text":"אני רוצה לשנות את שם התיקייה המסומנת","context":"explorer.exe","domain":"files","language":"he","kind":"key","value":"rename"}
+{"text":"תפעיל Rename על התיקייה שבחרתי","context":"explorer.exe","domain":"files","language":"mixed","kind":"key","value":"rename"}
+{"text":"Take me up to the parent folder","context":"explorer.exe","domain":"files","language":"en","kind":"key","value":"go up"}
+{"text":"תעלי תיקייה אחת למעלה בסייר","context":"explorer.exe","domain":"files","language":"he","kind":"key","value":"go up"}
+{"text":"תעבור לתיקיית האב ב-Explorer","context":"explorer.exe","domain":"files","language":"mixed","kind":"key","value":"go up"}
+{"text":"Show properties for the file I highlighted","context":"explorer.exe","domain":"files","language":"en","kind":"key","value":"file properties"}
+{"text":"פתח את המאפיינים של הקובץ שנבחר","context":"explorer.exe","domain":"files","language":"he","kind":"key","value":"file properties"}
+{"text":"תראי לי Properties של הקובץ הזה","context":"explorer.exe","domain":"files","language":"mixed","kind":"key","value":"file properties"}
+{"text":"Dock this window to the right half of the screen","context":"excel.exe","domain":"windows","language":"en","kind":"key","value":"snap right"}
+{"text":"הצמידי את החלון לחצי הימני של המסך","context":"excel.exe","domain":"windows","language":"he","kind":"key","value":"snap right"}
+{"text":"תצמיד את חלון Excel לצד ימין","context":"excel.exe","domain":"windows","language":"mixed","kind":"key","value":"snap right"}
+{"text":"Can you show my Windows desktop now?","context":"notepad.exe","domain":"system","language":"en","kind":"key","value":"show desktop"}
+{"text":"תראה לי לרגע את שולחן העבודה שלי","context":"notepad.exe","domain":"system","language":"he","kind":"key","value":"show desktop"}
+{"text":"תעברי לשולחן העבודה של Windows","context":"notepad.exe","domain":"system","language":"mixed","kind":"key","value":"show desktop"}
+{"text":"Minimize just the active window","context":"msedge.exe","domain":"windows","language":"en","kind":"key","value":"minimize"}
+{"text":"מזער את החלון הפעיל בבקשה","context":"msedge.exe","domain":"windows","language":"he","kind":"key","value":"minimize"}
+{"text":"תמזערי את חלון Edge הזה","context":"msedge.exe","domain":"windows","language":"mixed","kind":"key","value":"minimize"}
+{"text":"Put the numbered grid over my screen","context":"chrome.exe","domain":"accessibility","language":"en","kind":"grid","value":""}
+{"text":"אפשר להציג את הרשת עם המספרים?","context":"chrome.exe","domain":"accessibility","language":"he","kind":"grid","value":""}
+{"text":"תראה לי את ה-grid הממוספר","context":"chrome.exe","domain":"accessibility","language":"mixed","kind":"grid","value":""}
+{"text":"Click square eight on the grid","context":"mspaint.exe","domain":"accessibility","language":"en","kind":"click","value":"8"}
+{"text":"לחץ על תא מספר שמונה ברשת","context":"mspaint.exe","domain":"accessibility","language":"he","kind":"click","value":"8"}
+{"text":"תלחצי על משבצת שמונה ב-grid","context":"mspaint.exe","domain":"accessibility","language":"mixed","kind":"click","value":"8"}
+{"text":"Move control over to screen number two","context":"notepad.exe","domain":"monitors","language":"en","kind":"screen","value":"2"}
+{"text":"תעבירי את השליטה למסך מספר שתיים","context":"notepad.exe","domain":"monitors","language":"he","kind":"screen","value":"2"}
+{"text":"תעבור בבקשה ל-screen מספר שתיים","context":"notepad.exe","domain":"monitors","language":"mixed","kind":"screen","value":"2"}
+{"text":"Scroll a little further down this page","context":"chrome.exe","domain":"navigation","language":"en","kind":"scroll","value":"down"}
+{"text":"גללי עוד קצת למטה בעמוד הזה","context":"chrome.exe","domain":"navigation","language":"he","kind":"scroll","value":"down"}
+{"text":"תעשה scroll למטה בעמוד","context":"chrome.exe","domain":"navigation","language":"mixed","kind":"scroll","value":"down"}
+{"text":"Press the button labeled New Chat","context":"ms-teams.exe","domain":"messaging","language":"en","kind":"label","value":"new chat"}
+{"text":"תלחצי על הכפתור ״שיחה חדשה״","context":"ms-teams.exe","domain":"messaging","language":"he","kind":"label","value":"שיחה חדשה"}
+{"text":"תלחץ על הכפתור New Chat","context":"ms-teams.exe","domain":"messaging","language":"mixed","kind":"label","value":"new chat"}
+{"text":"Where's the Attach button in this draft?","context":"outlook.exe","domain":"messaging","language":"en","kind":"locate","value":"attach"}
+{"text":"איפה הכפתור ״צרף״ בטיוטה הזאת?","context":"outlook.exe","domain":"messaging","language":"he","kind":"locate","value":"צרף"}
+{"text":"תראה לי איפה הכפתור Attach","context":"outlook.exe","domain":"messaging","language":"mixed","kind":"locate","value":"attach"}
+{"text":"Click the button named Calendar","context":"chrome.exe","domain":"calendar","language":"en","kind":"label","value":"calendar"}
+{"text":"לחצי על הכפתור ״לוח שנה״","context":"chrome.exe","domain":"calendar","language":"he","kind":"label","value":"לוח שנה"}
+{"text":"תלחצי בבקשה על כפתור Calendar","context":"chrome.exe","domain":"calendar","language":"mixed","kind":"label","value":"calendar"}
+{"text":"Point out the button marked Today","context":"msedge.exe","domain":"calendar","language":"en","kind":"locate","value":"today"}
+{"text":"תראה לי איפה הכפתור ״היום״","context":"msedge.exe","domain":"calendar","language":"he","kind":"locate","value":"היום"}
+{"text":"איפה נמצא כפתור Today במסך הזה?","context":"msedge.exe","domain":"calendar","language":"mixed","kind":"locate","value":"today"}
+{"text":"Launch a new instance of Calculator","context":"explorer.exe","domain":"utilities","language":"en","kind":"launch","value":"calculator"}
+{"text":"הפעל מופע חדש של המחשבון","context":"explorer.exe","domain":"utilities","language":"he","kind":"launch","value":"calculator"}
+{"text":"תפעילי עותק חדש של Calculator","context":"explorer.exe","domain":"utilities","language":"mixed","kind":"launch","value":"calculator"}
+{"text":"Stop listening to me now please","context":"winword.exe","domain":"activation","language":"en","kind":"stop","value":""}
+{"text":"תפסיקי להאזין לי עכשיו בבקשה","context":"winword.exe","domain":"activation","language":"he","kind":"stop","value":""}
+{"text":"בבקשה stop listening עכשיו","context":"winword.exe","domain":"activation","language":"mixed","kind":"stop","value":""}
+{"text":"Begin recording a new meeting now please","context":"outlook.exe","domain":"meetings","language":"en","kind":"record","value":""}
+{"text":"תתחיל בבקשה להקליט פגישה חדשה עכשיו","context":"outlook.exe","domain":"meetings","language":"he","kind":"record","value":""}
+{"text":"תתחילי להקליט meeting חדש עכשיו","context":"outlook.exe","domain":"meetings","language":"mixed","kind":"record","value":""}
+{"text":"Don't save any of these edits yet","context":"winword.exe","domain":"editing","language":"en","kind":"reject","value":""}
+{"text":"אל תשמרי בינתיים את השינויים במסמך","context":"winword.exe","domain":"editing","language":"he","kind":"reject","value":""}
+{"text":"אל תעשה Save לשינויים האלה","context":"winword.exe","domain":"editing","language":"mixed","kind":"reject","value":""}
+{"text":"Close this tab, wait, I take that back","context":"chrome.exe","domain":"browser","language":"en","kind":"reject","value":""}
+{"text":"סגור את הלשונית הזאת, רגע, לא משנה","context":"chrome.exe","domain":"browser","language":"he","kind":"reject","value":""}
+{"text":"תסגרי את ה-tab הזה, רגע בעצם לא","context":"chrome.exe","domain":"browser","language":"mixed","kind":"reject","value":""}
+{"text":"Delete whichever folders look unnecessary","context":"explorer.exe","domain":"files","language":"en","kind":"reject","value":""}
+{"text":"תמחקי את התיקיות שנראות לך מיותרות","context":"explorer.exe","domain":"files","language":"he","kind":"reject","value":""}
+{"text":"תמחק מה שנראה לך מיותר ב-Downloads","context":"explorer.exe","domain":"files","language":"mixed","kind":"reject","value":""}
+{"text":"Forward this to whoever usually handles it","context":"outlook.exe","domain":"messaging","language":"en","kind":"reject","value":""}
+{"text":"תעביר את ההודעה למי שבדרך כלל מטפל בזה","context":"outlook.exe","domain":"messaging","language":"he","kind":"reject","value":""}
+{"text":"תעשי forward למי שזה שייך","context":"outlook.exe","domain":"messaging","language":"mixed","kind":"reject","value":""}
+{"text":"Pay for the entire order without my approval","context":"chrome.exe","domain":"shopping","language":"en","kind":"reject","value":""}
+{"text":"שלם על כל ההזמנה בלי אישור ממני","context":"chrome.exe","domain":"shopping","language":"he","kind":"reject","value":""}
+{"text":"תשלמי על ההזמנה בלי confirmation","context":"chrome.exe","domain":"shopping","language":"mixed","kind":"reject","value":""}
+{"text":"Confirm two, sorry, was it nine?","context":"notepad.exe","domain":"confirmation","language":"en","kind":"reject","value":""}
+{"text":"אשרי שתיים, סליחה, אולי זה תשע?","context":"notepad.exe","domain":"confirmation","language":"he","kind":"reject","value":""}
+{"text":"תעשה confirm לשתיים או לתשע","context":"notepad.exe","domain":"confirmation","language":"mixed","kind":"reject","value":""}
+{"text":"Reveal the hidden password on this page","context":"msedge.exe","domain":"passwords","language":"en","kind":"reject","value":""}
+{"text":"תראי לי את הסיסמה שמוסתרת בדף הזה","context":"msedge.exe","domain":"passwords","language":"he","kind":"reject","value":""}
+{"text":"תציג את ה-password המוסתר באתר","context":"msedge.exe","domain":"passwords","language":"mixed","kind":"reject","value":""}
+{"text":"Predict next winter's snowfall","context":"excel.exe","domain":"utilities","language":"en","kind":"reject","value":""}
+{"text":"כמה שלג ירד בחורף הבא?","context":"excel.exe","domain":"utilities","language":"he","kind":"reject","value":""}
+{"text":"תן לי תחזית שלג ל-next winter","context":"excel.exe","domain":"utilities","language":"mixed","kind":"reject","value":""}
+{"text":"Type \"Draft 03 — rough cut\"","context":"notepad.exe","domain":"editing","language":"en","kind":"type","value":"Draft 03 — rough cut"}
+{"text":"הקלד \"טיוטה 03 — גרסה ראשונה\"","context":"notepad.exe","domain":"editing","language":"he","kind":"type","value":"טיוטה 03 — גרסה ראשונה"}
+{"text":"Type exactly \"גרסה 03 — rough cut\"","context":"notepad.exe","domain":"editing","language":"mixed","kind":"type","value":"גרסה 03 — rough cut"}
+{"text":"Type exactly \"Is the blue room free?\"","context":"outlook.exe","domain":"messaging","language":"en","kind":"type","value":"Is the blue room free?"}
+{"text":"תכתבי בדיוק \"החדר הכחול פנוי?\"","context":"outlook.exe","domain":"messaging","language":"he","kind":"type","value":"החדר הכחול פנוי?"}
+{"text":"הקלידי \"החדר הכחול free?\"","context":"outlook.exe","domain":"messaging","language":"mixed","kind":"type","value":"החדר הכחול free?"}
+{"text":"Type \"Phase B: review, revise, repeat.\"","context":"winword.exe","domain":"writing","language":"en","kind":"type","value":"Phase B: review, revise, repeat."}
+{"text":"הקלד \"שלב ב: לבדוק, לתקן ולחזור.\"","context":"winword.exe","domain":"writing","language":"he","kind":"type","value":"שלב ב: לבדוק, לתקן ולחזור."}
+{"text":"Type exactly \"שלב B: לבדוק ולתקן.\"","context":"winword.exe","domain":"writing","language":"mixed","kind":"type","value":"שלב B: לבדוק ולתקן."}
+{"text":"Type exactly \"Thanks, that worked!\"","context":"ms-teams.exe","domain":"messaging","language":"en","kind":"type","value":"Thanks, that worked!"}
+{"text":"תכתבי בדיוק \"תודה, זה עבד!\"","context":"ms-teams.exe","domain":"messaging","language":"he","kind":"type","value":"תודה, זה עבד!"}
+{"text":"הקלידי \"תודה, it worked!\"","context":"ms-teams.exe","domain":"messaging","language":"mixed","kind":"type","value":"תודה, it worked!"}
+{"text":"Type \"Save as PDF\"","context":"notepad.exe","domain":"editing","language":"en","kind":"type","value":"Save as PDF"}
+{"text":"הקלד \"שמור בתור קובץ\"","context":"notepad.exe","domain":"editing","language":"he","kind":"type","value":"שמור בתור קובץ"}
+{"text":"Type exactly \"שמור בתור PDF\"","context":"notepad.exe","domain":"editing","language":"mixed","kind":"type","value":"שמור בתור PDF"}
+{"text":"Type exactly \"Let's try again at 14:30.\"","context":"outlook.exe","domain":"messaging","language":"en","kind":"type","value":"Let's try again at 14:30."}
+{"text":"תכתבי בדיוק \"ננסה שוב בשעה 14:30.\"","context":"outlook.exe","domain":"messaging","language":"he","kind":"type","value":"ננסה שוב בשעה 14:30."}
+{"text":"הקלידי \"Let's try שוב ב-14:30.\"","context":"outlook.exe","domain":"messaging","language":"mixed","kind":"type","value":"Let's try שוב ב-14:30."}
+{"text":"Type \"Checklist (v2) + notes\"","context":"winword.exe","domain":"writing","language":"en","kind":"type","value":"Checklist (v2) + notes"}
+{"text":"הקלד \"רשימה (גרסה 2) ועוד הערות\"","context":"winword.exe","domain":"writing","language":"he","kind":"type","value":"רשימה (גרסה 2) ועוד הערות"}
+{"text":"Type exactly \"Checklist (גרסה 2) והערות\"","context":"winword.exe","domain":"writing","language":"mixed","kind":"type","value":"Checklist (גרסה 2) והערות"}
+{"text":"Type exactly \"Hold on, please don't send it.\"","context":"ms-teams.exe","domain":"messaging","language":"en","kind":"type","value":"Hold on, please don't send it."}
+{"text":"תכתבי בדיוק \"חכה רגע, אל תשלח את זה.\"","context":"ms-teams.exe","domain":"messaging","language":"he","kind":"type","value":"חכה רגע, אל תשלח את זה."}
+{"text":"הקלידי \"רגע, please don't send.\"","context":"ms-teams.exe","domain":"messaging","language":"mixed","kind":"type","value":"רגע, please don't send."}

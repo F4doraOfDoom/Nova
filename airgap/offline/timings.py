@@ -403,6 +403,7 @@ def statistics_for(rows, result):
         summary += "    ·    P95 unverified (incomplete attempts)"
     elif count >= 20:
         summary += f"    ·    P95 {amount(values[math.ceil(0.95 * count) - 1], GOAL_MS, total=True)}"
+    summary += f"    ·    Worst {amount(values[-1], GOAL_MS, total=True)}"
     if result.origin:
         post = sorted(r.total for r in timed)
         follow = f"After confirmation · Median {amount(statistics.median(post), GOAL_MS, total=True)}"
@@ -411,5 +412,6 @@ def statistics_for(rows, result):
         if result.observed:
             fast = sum(fits(v, GOAL_MS, total=True) for v in post)
             follow += f" · {fast}/{len(attempts)} under {GOAL_MS} ms"
+        follow += f" · Worst {amount(post[-1], GOAL_MS, total=True)}"
         summary = "Full total · " + summary + "\n" + follow
     return summary + "\n" + counts

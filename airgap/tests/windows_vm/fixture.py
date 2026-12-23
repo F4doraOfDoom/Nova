@@ -60,20 +60,6 @@ class Paint(ct.Structure):
     ]
 
 
-class DrawItem(ct.Structure):
-    _fields_ = [
-        ("kind", U),
-        ("id", U),
-        ("item", U),
-        ("action", U),
-        ("state", U),
-        ("hwnd", H),
-        ("dc", H),
-        ("rect", w.RECT),
-        ("data", w.WPARAM),
-    ]
-
-
 user = ct.WinDLL("user32", use_last_error=True)
 gdi = ct.WinDLL("gdi32", use_last_error=True)
 kernel = ct.WinDLL("kernel32", use_last_error=True)
@@ -118,8 +104,6 @@ bind(gdi.RoundRect, INT, H, INT, INT, INT, INT, INT, INT)
 bind(gdi.SetTextColor, U, H, U)
 bind(gdi.SetBkColor, U, H, U)
 bind(gdi.SetBkMode, INT, H, INT)
-bind(gdi.SaveDC, INT, H)
-bind(gdi.RestoreDC, INT, H, INT)
 
 
 def checked(value):
@@ -134,7 +118,7 @@ def rgb(hex_color):
 
 SKY, PANEL, INK = rgb("091123"), rgb("121F37"), rgb("09162B")
 WHITE, MUTED, CYAN = rgb("F3F8FF"), rgb("B1C3DF"), rgb("6DE3FA")
-EDGE, BLUE = rgb("344A69"), rgb("366992")
+EDGE = rgb("344A69")
 
 
 def read_edit(hwnd):
@@ -157,9 +141,7 @@ class Practice:
         self.scale = min(self.width / 1120, (self.height - 145) / 616)
         self.left = (self.width - self.px(1040)) // 2
         self.top = 145 + (self.height - 145 - self.px(592)) // 2
-        self.brushes = {
-            color: checked(gdi.CreateSolidBrush(color)) for color in (SKY, PANEL, INK, EDGE, CYAN, BLUE)
-        }
+        self.brushes = {color: checked(gdi.CreateSolidBrush(color)) for color in (SKY, PANEL, INK, EDGE, CYAN)}
         self.fonts = {}
         for name, size, weight in (
             ("title", 43, 650),
@@ -199,15 +181,19 @@ class Practice:
         )
         notes = "\r\n".join(f"{i + 1:03}     {NOTES[i % len(NOTES)]}" for i in range(180))
         # Native EDIT controls. The reading pane is multiline, read-only and vertically scrollable.
+        # Use the stock push-button provider and captions for UI Automation.
+        # BS_OWNERDRAW forbids other button styles. Keep BS_NOTIFY for focus
+        # notifications and independently audit physical clicks in run().
+        push_button = 0x4000  # BS_NOTIFY | BS_PUSHBUTTON
         for key, box, flags, value, font in (
             ("first", (43, 238, 464, 34), 0x80, "", "field"),
             ("second", (43, 353, 464, 34), 0x80, "", "field"),
             ("scroll", (606, 187, 406, 330), 0x00200844, notes, "body"),
-            ("save", (28, 446, 235, 58), 0x400B, BUTTONS["save"], "button"),
-            ("new_chat", (287, 446, 235, 58), 0x400B, BUTTONS["new_chat"], "button"),
+            ("save", (28, 446, 235, 58), push_button, BUTTONS["save"], "button"),
+            ("new_chat", (287, 446, 235, 58), push_button, BUTTONS["new_chat"], "button"),
         ):
             r = self.box(*box)
-            kind = "BUTTON" if key in BUTTONS else "EDIT"  # BS_NOTIFY | BS_OWNERDRAW
+            kind = "BUTTON" if key in BUTTONS else "EDIT"
             child = checked(
                 user.CreateWindowExW(
                     0,
@@ -251,11 +237,11 @@ class Practice:
             if state["focus"] == child:
                 self.last_focus = key
                 break
-        # EN_CHANGE and BN_CLICKED are synchronous. Focus and scroll notifications
-        # can arrive before the change, so also sample after dispatch.
-        events = [event] if event else []
+        # EN_UPDATE, EN_CHANGE and the post-dispatch sample can all see the
+        # same text. Count state transitions once, but every BN_CLICKED matters.
+        events = [event] if event == "ready" or event in BUTTONS else []
         if self.previous is not None:
-            events.extend(k for k, v in state.items() if v != self.previous[k] and k != event)
+            events.extend(k for k, v in state.items() if v != self.previous[k])
         self.previous = state
         for name in events:
             if name != "ready":
@@ -314,8 +300,13 @@ class Practice:
     def window_proc(self, hwnd, msg, wp, lp):
         try:
             if msg == SHIFT_FIELD:
-                if (hwnd != self.root or not self.active or user.GetForegroundWindow() != self.root
-                        or user.GetFocus() != self.handles["second"] or self.shifted):
+                if (
+                    hwnd != self.root
+                    or not self.active
+                    or user.GetForegroundWindow() != self.root
+                    or user.GetFocus() != self.handles["second"]
+                    or self.shifted
+                ):
                     os._exit(2)
                 self.shifted = True
                 user.SetFocus(self.handles["first"])
@@ -334,16 +325,6 @@ class Practice:
                 gdi.SetTextColor(wp, WHITE)
                 gdi.SetBkColor(wp, bg)
                 return self.brushes[bg]
-            if msg == 0x2B:  # WM_DRAWITEM only changes the native button's appearance.
-                item = ct.cast(lp, ct.POINTER(DrawItem)).contents
-                key = next(k for k in BUTTONS if IDS[k] == wp)
-                saved = gdi.SaveDC(item.dc)
-                bg = CYAN if key == "save" else EDGE
-                self.fill(item.dc, item.rect, PANEL, 0)
-                self.fill(item.dc, item.rect, BLUE if item.state & 1 else bg)
-                self.text(item.dc, item.rect, BUTTONS[key], "button", INK if bg == CYAN else WHITE, 1)
-                gdi.RestoreDC(item.dc, saved)
-                return 1
             if msg == 0x111 and lp:  # WM_COMMAND from a child, never a menu or accelerator
                 code = wp >> 16
                 for key, child in self.handles.items():
@@ -352,8 +333,6 @@ class Practice:
                             self.record(key)
                         elif key in BUTTONS and code == 5:  # BN_DOUBLECLICKED
                             self.input_event("double", key)
-                        elif key in ("first", "second") and code == 0x300:  # EN_CHANGE
-                            self.record(key)
                         else:
                             self.record()
                         break
@@ -378,7 +357,10 @@ class Practice:
             return
         self.input_number += 1
         raw = dict(n=self.input_number, kind=kind, target=target)
-        print(json.dumps(dict(event="input", raw=raw, observed=time.perf_counter()), separators=(",", ":")), flush=True)
+        print(
+            json.dumps(dict(event="input", raw=raw, observed=time.perf_counter()), separators=(",", ":")),
+            flush=True,
+        )
 
     def run(self):
         # The isolated interpreter omits the script directory by default.
@@ -417,7 +399,11 @@ def monitor_parent(practice):
     # to this window. This pipe cannot supply a key, click, target or text.
     signal = os.read(0, 1)
     if signal:
-        if signal != b"R" or not getattr(practice, "root", None) or not user.PostMessageW(practice.root, SHIFT_FIELD, 0, 0):
+        if (
+            signal != b"R"
+            or not getattr(practice, "root", None)
+            or not user.PostMessageW(practice.root, SHIFT_FIELD, 0, 0)
+        ):
             os._exit(2)
         if os.read(0, 1):
             os._exit(2)

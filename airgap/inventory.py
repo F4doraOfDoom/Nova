@@ -18,7 +18,7 @@ from stage import CACHE, PY, ROOT, SRC, TARGET, VERSION, digest, verified, write
 INFO = TARGET / "Info"
 LICENSES = INFO / "Licenses"
 FORK = "https://github.com/F4doraOfDoom/Nova"
-RELEASE_TAG = "airgap-1.1.0-rc.2"
+RELEASE_TAG = "airgap-1.1.0-rc.3"
 SOURCE = "https://github.com/walidboulanouar/freefall"
 TRIPLE = "x86_64-pc-windows-gnu"
 

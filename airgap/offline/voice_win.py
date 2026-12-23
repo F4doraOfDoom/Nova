@@ -12,6 +12,7 @@ from dataclasses import dataclass, replace
 from functools import lru_cache
 
 from . import RUNTIME, UserError, destinations, media
+from .display_guard import DispatchStop, Guard
 from .everyday import EDITOR, PAGE_STEP, READING, key_for
 from .voice_commands import BROWSER_KEYS, CHORDS, Command
 from .workplace import BROWSERS, RESTRICTED, allows, check_field, same_target
@@ -145,6 +146,10 @@ def lock():
             close(handle)
         raise UserError("Another Desktop Voice session may already be running.")
     return handle
+
+
+def desktop_guard(bar, screens):
+    return Guard(bar, screens)
 
 
 def held(vk):
@@ -330,6 +335,7 @@ class Plan:
     application: str = ""
     foreground: Identity | None = None
     output_device: str = ""
+    point_bounds: tuple | None = None
 
 
 _field = threading.local()
@@ -637,6 +643,10 @@ DIRTY_MARKERS = {"notepad.exe": "*", "notepad++.exe": "*", "code.exe": "● ", "
 
 def guard(p, cancel, moved=False, writing=False):
     check_interference(cancel)
+    # Capture and session queries can yield. Always recheck the target,
+    # pointer, modifiers and stop state after those queries.
+    if isinstance(cancel, DispatchStop):
+        cancel.verify()
     expected = (p.origin[0], p.origin[1], p.point if moved else p.origin[2])
     if (
         not p.origin[1]
@@ -762,6 +772,8 @@ def execute(p, cancel, accepted=lambda: None):
             restore(p.target.hwnd, 9)
             if cancel.wait(0.05):
                 raise UserError("Stopped.")
+        if isinstance(cancel, DispatchStop):
+            cancel.verify()
         if cancel.is_set() or identify(p.target.hwnd) != p.target:
             raise UserError("Stopped before switching windows.")
         check_cancel(cancel)
@@ -847,9 +859,11 @@ def execute(p, cancel, accepted=lambda: None):
     elif cmd.kind == "scroll":
         if p.point != pointer():
             check_interference(cancel)
+            check_cancel(cancel)
             if not move_mouse(*p.point):
                 raise UserError("The pointer could not reach the scroll target.")
             guard(p, cancel, moved=True)
+        check_cancel(cancel)
         batch([mouse(0x0800, 360 if cmd.value == "up" else -360)])
     elif cmd.kind in {"move", "click", "double", "right"}:
         if not move_mouse(*p.point):

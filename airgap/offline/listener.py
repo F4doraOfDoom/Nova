@@ -175,6 +175,17 @@ def audible_bin(pcm, rate, floor):
     return False
 
 
+def lost_room_tone(levels, pcm, floor):
+    """An established quiet signal suddenly turning to digital zeros can mask a withdrawal."""
+    # A digitally silent source and speech fading to silence are both valid.
+    # Require four steady nonzero background frames (80 ms) before flagging
+    # a whole zero frame. No PCM test can distinguish all losses from silence.
+    if len(levels) < 4 or not pcm or any(pcm):
+        return False
+    lo, hi = min(levels), max(levels)
+    return -95 < lo and hi <= floor and hi - lo <= 6
+
+
 def _predict_local(future, model, word, benchmark):
     """Run only on this recognition pass. No approved action, network or desktop access."""
     from .matching import predict, scroll_query
@@ -273,6 +284,9 @@ class Segmenter:
         self.previous_texts = ()
 
     def feed(self, block):
+        levels = self.levels
+        if self.mode in ("hands", "ptt") and lost_room_tone(levels, block.pcm, self.vad.min_db):
+            self.capture_break = block.end
         if self.mode == "hands":
             last = self.capture_edge
             # The permission utterance may start with an incomplete wake
@@ -289,27 +303,34 @@ class Segmenter:
                 self.capture_break = block.end if math.isfinite(block.end) else float("inf")
             self.capture_edge = (block.end, block.generation)
         if self.confirmation is not None:
-            heard, floor, quiet_start, remaining = self.confirmation
+            heard, floor, quiet_start, remaining, min_floor = self.confirmation
             self.confirmation = None
+            level = rms_dbfs(block.pcm)
             # Do not let a capture gap, an interrupted session or a clock jump
             # stand in for actual quiet microphone samples.
             if (
                 block.generation != heard.generation
                 or self.capture_break is not None
-                or rms_dbfs(block.pcm) > floor
+                or level > floor
                 or (
                     remaining == BLOCK_MS
                     and block.end - quiet_start < (self.hangover + CONFIRM_GUARD_MS - 6) / 1000
                 )
             ):
                 self.capture_break = None
+                self.levels.clear()
                 heard.command, heard.text, heard.rejected = None, "", True
                 heard.meter.post = self.post
                 return heard
             remaining -= BLOCK_MS
             if remaining > 0:
-                self.confirmation = heard, floor, quiet_start, remaining
+                # Once the fan falls quiet, do not let its previously high
+                # level mask a softer correction. Never raise the threshold.
+                floor = min(floor, max(min_floor, level + 6))
+                self.levels.append(level)
+                self.confirmation = heard, floor, quiet_start, remaining, min_floor
                 return None
+            self.levels.clear()
             heard.meter.enter("route", block.arrived)
             heard.meter.post = self.post
             return heard
@@ -321,18 +342,32 @@ class Segmenter:
         result = self._advance(block)
         if self.prefix is not None:
             self.capture_edge, self.capture_break = edge, gap
-        if self.mode == "hands" and result and result.command and result.command.kind == "confirm":
+        if self.mode in ("hands", "ptt") and result and result.command and result.command.kind == "confirm":
             if last_voiced is None or result.began is None or (gap is not None and gap >= result.began):
                 result.command, result.text, result.rejected = None, "", True
                 return result
+            if self.mode == "ptt":
+                return result
             self.capture_edge = edge
             self.capture_break = None
+            # _advance reset the segment. Keep the quiet history across the
+            # boundary between the recognition endpoint and the reply guard.
+            self.levels = levels
             floor = max(previous_gate.min_db, previous_gate.noise_db + 6)
             # A reset discards this speculative result. Publish nothing to the
             # benchmark UI until a full approval or withdrawal is available.
             result.meter.post = lambda _: None
             result.meter.enter("end")
-            self.confirmation = result, floor, last_voiced.end, CONFIRM_GUARD_MS
+            quiet_start, remaining = last_voiced.end, CONFIRM_GUARD_MS
+            min_floor = floor
+            if previous_gate._steady_samples * 1000 >= previous_gate.noise_escape_ms * self.rate:
+                # A steady-noise endpoint can finish decoding while the VAD
+                # still considers every frame voiced. Credit none of those
+                # frames as quiet. Require the whole window on the new floor.
+                quiet_start = block.end
+                min_floor = previous_gate.min_db
+                remaining += math.ceil(self.hangover / BLOCK_MS) * BLOCK_MS
+            self.confirmation = result, floor, quiet_start, remaining, min_floor
             return None
         return result
 
@@ -970,10 +1005,13 @@ def listen(control, language, notify, post, win, *, device=None):
     # Bound the fault record and check it even when the queue is empty.
     lost = threading.Event()
     first_drop = [None]
+    live_drops = deque(maxlen=1)
 
-    def drop(at):
+    def drop(at, generation):
         if first_drop[0] is None:
             first_drop[0] = at
+        if generation is not None:
+            live_drops.append(generation)
         lost.set()
 
     try:
@@ -1006,9 +1044,11 @@ def listen(control, language, notify, post, win, *, device=None):
         pending = bytearray()
         prior = None
         uncertain = False
+        adc_end = None
+        regular_ticks = 0
 
         def read(data, n, clock, status):
-            nonlocal prior, uncertain
+            nonlocal prior, uncertain, adc_end, regular_ticks
             arrived = time.perf_counter()
             last_callback[0] = arrived
             if hasattr(control, "capture"):
@@ -1029,7 +1069,7 @@ def listen(control, language, notify, post, win, *, device=None):
             lag = now - adc - n / rate if valid else -1
             if lag >= 2:
                 pending.clear()
-                drop(arrived)
+                drop(arrived, generation if arrived >= getattr(control, "listen_after", 0) else None)
                 return
             estimated = lag < -1e-8
             if estimated:
@@ -1047,14 +1087,32 @@ def listen(control, language, notify, post, win, *, device=None):
             if interrupt_only and not (mode == "hands" and getattr(control, "interrupt_playback", False)):
                 pending.clear()
                 return
-            if status:
+            live = None if interrupt_only else generation
+            if status or n <= 0 or len(data) != 2 * n:
                 pending.clear()
-                drop(arrived)
+                adc_end, regular_ticks = None, 0
+                drop(arrived, live)
                 return
             scope = mode, generation, interrupt_only
             if prior != scope:
                 pending.clear()
                 prior = scope
+                adc_end, regular_ticks = None, 0
+            # A jump of an entire 20 ms capture frame can be hidden when
+            # currentTime and inputBufferAdcTime jump together. Require an
+            # established sample clock first. Some devices have no clock or
+            # supply a coarse timestamp shared by several callbacks.
+            if estimated:
+                adc_end, regular_ticks = None, 0
+            else:
+                skew = abs(adc - adc_end) if adc_end is not None else 0
+                if regular_ticks >= 4 and skew >= 0.015:
+                    pending.clear()
+                    adc_end, regular_ticks = None, 0
+                    drop(arrived, live)
+                    return
+                regular_ticks = min(4, regular_ticks + 1) if skew < 0.001 else 0
+                adc_end = adc + n / rate
             if not pending:
                 uncertain = False
             uncertain |= estimated
@@ -1062,7 +1120,7 @@ def listen(control, language, notify, post, win, *, device=None):
             n = len(pending) // 2
             if n > rate // 50:
                 pending.clear()
-                drop(arrived)
+                drop(arrived, live)
                 return
             try:
                 if n < rate // 50:
@@ -1081,7 +1139,7 @@ def listen(control, language, notify, post, win, *, device=None):
                 frames.put_nowait(Frame(pcm, end, arrived, pressed, generation, estimated, interrupt_only))
                 first_drop[0] = None
             except queue.Full:
-                drop(arrived)
+                drop(arrived, live)
 
         stream = device.RawInputStream(
             samplerate=rate, channels=1, dtype="int16", blocksize=chunk, latency="low", callback=read, **options
@@ -1120,18 +1178,24 @@ def listen(control, language, notify, post, win, *, device=None):
                     # Lost audio can hide an unknown number of attempts.
                     raise UserError("Microphone audio dropped. No complete speed score. Restart the test.")
                 lost.clear()
+                affected = live_drops.popleft() if live_drops else None
                 control.ready_generation = None
                 monitor = None
                 if segment:
                     segment.reset()
                 now = time.perf_counter()
-                if now >= closed_until:
-                    notify(
-                        "warning",
-                        "Audio dropped. Release F8 and repeat the command."
-                        if control.setting[0] == "ptt"
-                        else "Audio dropped. Repeat the command.",
-                    )
+                warning = (
+                    "Audio dropped. Release F8 and repeat the command."
+                    if control.setting[0] == "ptt"
+                    else "Audio dropped. Repeat the command."
+                )
+                if getattr(control, "review_veto", False):
+                    # Never throttle revocation or attribute a dropped reply
+                    # monitor frame to a later, live approval.
+                    if affected is not None:
+                        notify("capture_lost", (affected, warning))
+                elif now >= closed_until:
+                    notify("warning", warning)
                 closed_until = now + 0.25
                 release = control.setting[0] == "ptt"
 
