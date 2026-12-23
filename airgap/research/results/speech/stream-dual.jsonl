@@ -1,0 +1,75 @@
+{"model": "stream", "batch": "workplace-dual-155", "load_ms": 3029.57}
+{"id": 1, "group": "developer", "expected": ["type", "תפתח subagent חדש שעושה grilling"], "texts": ["נובה תפתח. סאב-אייג'נט, חדש שעושה גרילינג", "nova de fatare sabagint hadashio segreling"], "decode_ms": [497.432, 454.821], "first_parse": null}
+{"id": 2, "group": "developer", "expected": ["type", "תעשה code review לשינויים שלי"], "texts": ["נובה, תעשה code review לשינויים שלי", "nova tace a called review la channuim sheli"], "decode_ms": [229.151, 618.203], "first_parse": null}
+{"id": 3, "group": "developer", "expected": ["type", "תבדוק את ה build לפני ה merge"], "texts": ["נובה, תבדוק את לפני ה. מרג'", "nova tivdokithel lifnege mer"], "decode_ms": [228.988, 849.262], "first_parse": null}
+{"id": 4, "group": "developer", "expected": ["type", "תוסיף unit tests לקוד הזה"], "texts": ["נובה, תוסיף, unit tast, לקוד הזה", "nova josef unit testes le coda"], "decode_ms": [219.931, 449.182], "first_parse": null}
+{"id": 5, "group": "developer", "expected": ["type", "תפתח pull request חדש"], "texts": ["נובה תפתח. פורסט, חדש", "nova de fater full request hadash"], "decode_ms": [291.785, 296.689], "first_parse": null}
+{"id": 6, "group": "developer", "expected": ["type", "תסכם את ה logs של ה API"], "texts": ["נובה, תסכם את ה... מרגס של ה-API", "nova the sahimethe logs shulhe api"], "decode_ms": [166.75, 480.033], "first_parse": null}
+{"id": 7, "group": "developer", "expected": ["type", "תסביר את ה bug הזה"], "texts": ["נובה, תסביר את ה... הפאג הזה", "nova tabilet he paghaz"], "decode_ms": [324.938, 381.677], "first_parse": null}
+{"id": 8, "group": "developer", "expected": ["type", "תבדוק למה ה pipeline נכשל"], "texts": ["נובה, תבדוק למה הייפ ריין, נחשל", "nova tiv doc lamahe hype line nachal"], "decode_ms": [151.931, 228.525], "first_parse": null}
+{"id": 9, "group": "developer", "expected": ["type", "תעשה refactor בלי לשנות את ה API"], "texts": ["נובה, תעשה ריפקטור, בלי לשנות את ה-API", "nova tace refacture lila shanotte api"], "decode_ms": [237.036, 382.035], "first_parse": null}
+{"id": 10, "group": "developer", "expected": ["type", "תראה לי את ה diff"], "texts": ["נובה, תראה לי את ה...", "nova till eliot hey dev"], "decode_ms": [133.828, 143.859], "first_parse": null}
+{"id": 11, "group": "developer", "expected": ["type", "תכתוב טסטים ל backend"], "texts": ["נובה, כתוב תכתוב טסטים ל\"ד, back and", "nova katuv tiftov testim la med backland"], "decode_ms": [123.05, 370.503], "first_parse": ["type", "תכתוב טסטים ל\"ד, back and"]}
+{"id": 12, "group": "developer", "expected": ["type", "תכנן את ה migration הבא"], "texts": ["נובה תכנן את ה... Mygration הבא", "nova tifenet migration hab"], "decode_ms": [120.265, 337.921], "first_parse": null}
+{"id": 13, "group": "manager", "expected": ["type", "תכין לי סיכום של ה meeting"], "texts": ["נובה, תכין לי סיכום של ה-meeting", "nova the hinlisicum shulhe meeting"], "decode_ms": [367.652, 595.678], "first_parse": null}
+{"id": 14, "group": "manager", "expected": ["type", "תעדכן את ה roadmap לרבעון הבא"], "texts": ["נובה, תעדכן את ה... רודמה לרבעון הבא", "nova the ad kennedy roadmap le rivonab"], "decode_ms": [357.864, 592.317], "first_parse": null}
+{"id": 15, "group": "manager", "expected": ["type", "תכין draft קצר להנהלה"], "texts": ["נובה תכין דראפט, קצר להנהלה", "nova tahindraftsalanhala"], "decode_ms": [570.581, 564.727], "first_parse": null}
+{"id": 16, "group": "manager", "expected": ["type", "תוסיף את ה action items לסיכום"], "texts": ["נובה, תוסיף את האקשן איידאמס, לסיכום", "nova tossifety action items lesicum"], "decode_ms": [281.836, 603.21], "first_parse": null}
+{"id": 17, "group": "manager", "expected": ["type", "תראה לי את ה dashboard"], "texts": ["נובה, תראה לי את ה... את אשפורד", "nova till eliot dashboard"], "decode_ms": [268.148, 549.965], "first_parse": null}
+{"id": 18, "group": "manager", "expected": ["type", "תעדכן את ה status בדוח"], "texts": ["נובה תעדכן את הסטטוס בדוח", "nova the ad kennedy status badurch"], "decode_ms": [233.43, 614.499], "first_parse": null}
+{"id": 19, "group": "manager", "expected": ["type", "תסכם את ה feedback מהלקוח"], "texts": ["נובה, תסכם את הפידבק מהלקוח", "nova the sahimetry feedback malakoach"], "decode_ms": [265.634, 468.906], "first_parse": null}
+{"id": 20, "group": "manager", "expected": ["type", "יש לנו deadline ביום ראשון"], "texts": ["נובה, יש לנו דדליין, ביום ראשון", "nova yeshlanu deadline biomli shon"], "decode_ms": [365.572, 494.261], "first_parse": null}
+{"id": 21, "group": "chrome", "expected": ["app", "chrome"], "texts": ["נובה עבור לחירום", "nova avoul hiro"], "decode_ms": [253.759, 199.734], "first_parse": null}
+{"id": 22, "group": "chrome", "expected": ["chrome", ""], "texts": ["נובה פתח כרום", "nova but ah rom"], "decode_ms": [129.179, 264.311], "first_parse": ["chrome", ""]}
+{"id": 23, "group": "chrome", "expected": ["key", "new tab"], "texts": ["נובה, תפתח טאב חדש", "nova de fater tab hadash"], "decode_ms": [206.141, 270.778], "first_parse": ["key", "new tab"]}
+{"id": 24, "group": "chrome", "expected": ["key", "next tab"], "texts": ["נובה עבור לתאב הבא", "nova avolata ava"], "decode_ms": [245.842, 300.819], "first_parse": null}
+{"id": 25, "group": "chrome", "expected": ["key", "previous tab"], "texts": ["נובה, טאב קודם", "nova tab codem"], "decode_ms": [124.693, 221.865], "first_parse": ["key", "previous tab"]}
+{"id": 26, "group": "chrome", "expected": ["key", "tab 2"], "texts": ["נובה, טאב שתיים", "nova tabtaim"], "decode_ms": [104.11, 155.149], "first_parse": ["key", "tab 2"]}
+{"id": 27, "group": "chrome", "expected": ["key", "address bar"], "texts": ["נובה, שורת הכתובת", "nova shua taktovit"], "decode_ms": [111.901, 180.508], "first_parse": ["key", "address bar"]}
+{"id": 28, "group": "chrome", "expected": ["key", "reopen tab"], "texts": ["נובה שחזיר טאב", "nova scherta"], "decode_ms": [91.333, 216.916], "first_parse": null}
+{"id": 29, "group": "chrome", "expected": ["key", "reload page"], "texts": ["נובה, רענן את הדף", "nova ranenetada"], "decode_ms": [162.714, 230.364], "first_parse": null}
+{"id": 30, "group": "chrome", "expected": ["key", "find"], "texts": ["נובה, חפש בדף", "nova hapes bede"], "decode_ms": [138.016, 178.341], "first_parse": ["key", "find"]}
+{"id": 31, "group": "chrome", "expected": ["key", "new tab"], "texts": ["נובה תפתח. כן, חדש", "nova de fater tab hadash"], "decode_ms": [216.35, 406.918], "first_parse": null}
+{"id": 32, "group": "chrome", "expected": ["key", "next tab"], "texts": ["נובה, תעבור ל\"ט הבא", "nova the vola med tab hab"], "decode_ms": [409.02, 449.391], "first_parse": null}
+{"id": 33, "group": "chrome", "expected": ["scroll", "down"], "texts": ["נובה, גילו למטה", "nova gilolemata"], "decode_ms": [122.601, 241.763], "first_parse": ["scroll", "down"]}
+{"id": 34, "group": "chrome", "expected": ["scroll", "up"], "texts": ["נובה, גילו למעלה", "nova gilolemala"], "decode_ms": [87.873, 137.413], "first_parse": ["scroll", "up"]}
+{"id": 35, "group": "office", "expected": ["app", "word"], "texts": ["נובה עבור לעבוד", "nova avola vud"], "decode_ms": [73.945, 163.017], "first_parse": null}
+{"id": 36, "group": "office", "expected": ["key", "bold"], "texts": ["נובה, הדגש טקסט", "nova had gush tex"], "decode_ms": [83.733, 187.072], "first_parse": null}
+{"id": 37, "group": "office", "expected": ["key", "save"], "texts": ["נובה שמור", "nova shemuel"], "decode_ms": [129.122, 138.879], "first_parse": ["key", "save"]}
+{"id": 38, "group": "office", "expected": ["key", "undo"], "texts": ["נובה, בטל פעול", "nova batil peola"], "decode_ms": [81.993, 165.425], "first_parse": null}
+{"id": 39, "group": "office", "expected": ["app", "excel"], "texts": ["נובה עבור לאקסל", "nova avola exil"], "decode_ms": [117.228, 196.685], "first_parse": null}
+{"id": 40, "group": "office", "expected": ["key", "next sheet"], "texts": ["נובה, גיליון הבא", "nova gilaonaba"], "decode_ms": [99.804, 227.545], "first_parse": null}
+{"id": 41, "group": "office", "expected": ["key", "previous sheet"], "texts": ["נובה, גיליון קודם", "nova gilaon codem"], "decode_ms": [147.305, 157.891], "first_parse": null}
+{"id": 42, "group": "office", "expected": ["app", "powerpoint"], "texts": ["נובה עבור מצגת", "nova of all mitsagat"], "decode_ms": [71.174, 240.171], "first_parse": null}
+{"id": 43, "group": "office", "expected": ["key", "start slides"], "texts": ["נובה, התחיל מצגת", "nova hatral matsget"], "decode_ms": [256.112, 271.256], "first_parse": null}
+{"id": 44, "group": "office", "expected": ["key", "next slide"], "texts": ["נובה, שקף הבא", "nova schechifaba"], "decode_ms": [86.173, 210.391], "first_parse": null}
+{"id": 45, "group": "office", "expected": ["key", "previous slide"], "texts": ["נובה, שקף קודם", "nova schechif code"], "decode_ms": [124.142, 164.811], "first_parse": null}
+{"id": 46, "group": "office", "expected": ["key", "escape"], "texts": ["נובה אסקי", "nova escape"], "decode_ms": [95.819, 115.017], "first_parse": null}
+{"id": 47, "group": "office", "expected": ["app", "outlook"], "texts": ["נובה עבור לאאוט לוק", "nova of all outlook"], "decode_ms": [78.962, 212.696], "first_parse": null}
+{"id": 48, "group": "office", "expected": ["key", "new email"], "texts": ["נובה, מייל חדש", "nova mael hadash"], "decode_ms": [102.775, 126.808], "first_parse": null}
+{"id": 49, "group": "office", "expected": ["key", "reply"], "texts": ["נובה, השב למעיל", "nova her chevle merri"], "decode_ms": [93.609, 169.694], "first_parse": null}
+{"id": 50, "group": "office", "expected": ["type", "שלום לכולם"], "texts": ["נובה, כתוב שלום לכולם", "nova katuvch along le hulam"], "decode_ms": [138.082, 180.454], "first_parse": ["type", "שלום לכולם"]}
+{"id": 51, "group": "tools", "expected": ["app", "claude"], "texts": ["נובה עבור לקלוד", "nova avoliklo"], "decode_ms": [72.975, 128.074], "first_parse": null}
+{"id": 52, "group": "tools", "expected": ["app", "opencode"], "texts": ["נובה עבור לאופן קוד", "nova avo lo fincode"], "decode_ms": [141.497, 229.241], "first_parse": null}
+{"id": 53, "group": "tools", "expected": ["app", "code"], "texts": ["נובה עבור לעורך הקוד", "nova avolio rechiko"], "decode_ms": [150.245, 307.247], "first_parse": null}
+{"id": 54, "group": "tools", "expected": ["app", "terminal"], "texts": ["נובה עבור לטרמינל", "nova avolater minal"], "decode_ms": [148.422, 167.576], "first_parse": null}
+{"id": 55, "group": "tools", "expected": ["app", "claude"], "texts": ["נובה, תעבור למד.", "nova the vola med claude"], "decode_ms": [153.436, 444.537], "first_parse": null}
+{"id": 56, "group": "tools", "expected": ["app", "opencode"], "texts": ["נובה, תעבור למד, אופן קוד", "nova the vola med opencode"], "decode_ms": [288.507, 356.779], "first_parse": null}
+{"id": 57, "group": "tools", "expected": ["app", "claude code"], "texts": ["נובה עבור לקלוד קוד", "nova avoli clodkod"], "decode_ms": [166.995, 244.718], "first_parse": null}
+{"id": 58, "group": "tools", "expected": ["key", "file picker"], "texts": ["נובה, חפש קובץ", "nova hapiskovitz"], "decode_ms": [101.301, 208.619], "first_parse": null}
+{"id": 59, "group": "tools", "expected": ["key", "palette"], "texts": ["נובה פתח תקודות", "nova but art kudot"], "decode_ms": [124.12, 199.994], "first_parse": null}
+{"id": 60, "group": "tools", "expected": ["key", "find"], "texts": ["נובה, חפש", "nova hapis"], "decode_ms": [91.836, 134.483], "first_parse": ["key", "find"]}
+{"id": 61, "group": "desktop", "expected": ["screens", ""], "texts": ["נובה ייצג מסכים", "nova hitzigmaskim"], "decode_ms": [96.604, 152.817], "first_parse": ["screens", ""]}
+{"id": 62, "group": "desktop", "expected": ["screen", "2"], "texts": ["נובה, מסך שתיים", "nova mass tayim"], "decode_ms": [97.191, 216.811], "first_parse": ["screen", "2"]}
+{"id": 63, "group": "desktop", "expected": ["windows", ""], "texts": ["נובה ייצג חלונות", "nova hitzig halonot"], "decode_ms": [137.057, 150.582], "first_parse": ["windows", ""]}
+{"id": 64, "group": "desktop", "expected": ["window", "3"], "texts": ["נובה, חלון שלוש", "nova halonchelos"], "decode_ms": [105.277, 252.657], "first_parse": ["window", "3"]}
+{"id": 65, "group": "desktop", "expected": ["grid", ""], "texts": ["נובה, רשת", "nova lesh"], "decode_ms": [129.057, 181.356], "first_parse": ["grid", ""]}
+{"id": 66, "group": "desktop", "expected": ["click", "5"], "texts": ["נובה לחץ חמש", "nova la hats hamesh"], "decode_ms": [229.369, 315.122], "first_parse": ["click", "5"]}
+{"id": 67, "group": "desktop", "expected": ["label", "שמור"], "texts": ["נובה לחץ על כפתור שמור", "nova la hats alkaftoshmo"], "decode_ms": [159.852, 189.399], "first_parse": ["label", "שמור"]}
+{"id": 68, "group": "desktop", "expected": ["locate", "פתיחה"], "texts": ["נובה מצא כפתור פתיחה", "nova matsukov told tich"], "decode_ms": [182.966, 199.9], "first_parse": ["locate", "פתיחה"]}
+{"id": 69, "group": "desktop", "expected": ["cancel", ""], "texts": ["נובה בטל", "nova battel"], "decode_ms": [160.272, 121.51], "first_parse": ["cancel", ""]}
+{"id": 70, "group": "desktop", "expected": ["stop", ""], "texts": ["נובה עצור", "nova at all"], "decode_ms": [132.605, 178.864], "first_parse": ["stop", ""]}
+{"id": 71, "group": "approval", "expected": ["confirm", "3"], "texts": ["נובה, אשר שלוש", "nova ashel shalosh"], "decode_ms": [113.717, 186.509], "first_parse": ["confirm", "3"]}
+{"id": 72, "group": "approval", "expected": ["confirm", "5"], "texts": ["נובה אשר חמש", "nova ashel hamesh"], "decode_ms": [121.854, 160.411], "first_parse": ["confirm", "5"]}
+{"id": 73, "group": "approval", "expected": ["confirm", "7"], "texts": ["נובה, אשר שבע", "nova a shell shiver"], "decode_ms": [95.742, 143.343], "first_parse": ["confirm", "7"]}
+{"id": 74, "group": "approval", "expected": ["confirm", "9"], "texts": ["נובה, אשר תשע", "nova ashertecher"], "decode_ms": [65.196, 134.682], "first_parse": ["confirm", "9"]}

@@ -1,0 +1,72 @@
+{"id":"opus-0001","domain":"spreadsheets","persona":"both","language":"mixed","text":"קדימה ל-sheet הבא","context":"excel.exe","kind":"key","value":"next sheet","tier":"challenge"}
+{"id":"opus-0002","domain":"editing","persona":"both","language":"en","text":"search only inside this file","context":"code.exe","kind":"key","value":"find","tier":"challenge"}
+{"id":"opus-0003","domain":"editing","persona":"both","language":"he","text":"אוי, תבטל את השינוי האחרון","context":"winword.exe","kind":"key","value":"undo","tier":"challenge"}
+{"id":"opus-0004","domain":"editing","persona":"both","language":"he","text":"תעשה את זה מודגש","context":"winword.exe","kind":"key","value":"bold","tier":"challenge"}
+{"id":"opus-0005","domain":"negative","persona":"both","language":"en","text":"copy that, talk to you at noon","context":"outlook.exe","kind":"reject","value":"","tier":"required"}
+{"id":"opus-0006","domain":"negative","persona":"both","language":"mixed","text":"אל תעשי refresh, לא שמרתי","context":"chrome.exe","kind":"reject","value":"","tier":"required"}
+{"id":"opus-0007","domain":"spreadsheets","persona":"both","language":"he","text":"גיליון אחד אחורה","context":"excel.exe","kind":"key","value":"previous sheet","tier":"challenge"}
+{"id":"opus-0008","domain":"applications","persona":"both","language":"mixed","text":"תחזירי אותי ל-Chrome","context":"winword.exe","kind":"app","value":"chrome","tier":"challenge"}
+{"id":"opus-0009","domain":"editing","persona":"both","language":"mixed","text":"תן bold לתא הזה","context":"excel.exe","kind":"key","value":"bold","tier":"challenge"}
+{"id":"opus-0010","domain":"browser","persona":"both","language":"en","text":"open me a new tab","context":"chrome.exe","kind":"key","value":"new tab","tier":"challenge"}
+{"id":"opus-0011","domain":"desktop","persona":"both","language":"he","text":"תגללי קצת למעלה","context":"outlook.exe","kind":"scroll","value":"up","tier":"challenge"}
+{"id":"opus-0012","domain":"applications","persona":"both","language":"en","text":"bring OpenCode to the front","context":"windowsterminal.exe","kind":"app","value":"opencode","tier":"challenge"}
+{"id":"opus-0013","domain":"development","persona":"both","language":"mixed","text":"למה ה-API מחזיר 500 ב-staging","context":"windowsterminal.exe","kind":"draft","value":"למה ה-API מחזיר 500 ב-staging","tier":"challenge"}
+{"id":"opus-0014","domain":"browser","persona":"both","language":"he","text":"תחזור לעמוד הקודם","context":"chrome.exe","kind":"key","value":"back","tier":"challenge"}
+{"id":"opus-0015","domain":"slides","persona":"both","language":"en","text":"hang on, I need the previous slide again","context":"powerpnt.exe","kind":"key","value":"previous slide","tier":"challenge"}
+{"id":"opus-0016","domain":"negative","persona":"both","language":"en","text":"undo that, actually no, keep it","context":"winword.exe","kind":"reject","value":"","tier":"required"}
+{"id":"opus-0017","domain":"browser","persona":"both","language":"mixed","text":"תעבור ל-tab הבא","context":"chrome.exe","kind":"key","value":"next tab","tier":"challenge"}
+{"id":"opus-0018","domain":"negative","persona":"both","language":"he","text":"תשלח את זה ללקוח עכשיו","context":"outlook.exe","kind":"reject","value":"","tier":"required"}
+{"id":"opus-0019","domain":"slides","persona":"both","language":"mixed","text":"כולם פה, תעלה את ה-slideshow","context":"powerpnt.exe","kind":"key","value":"start slides","tier":"challenge"}
+{"id":"opus-0020","domain":"slides","persona":"both","language":"he","text":"טוב, נתקדם לשקף הבא","context":"powerpnt.exe","kind":"key","value":"next slide","tier":"challenge"}
+{"id":"opus-0021","domain":"editing","persona":"both","language":"en","text":"copy the selected cells","context":"excel.exe","kind":"key","value":"copy","tier":"challenge"}
+{"id":"opus-0022","domain":"editing","persona":"both","language":"he","text":"תדביק את זה כאן","context":"excel.exe","kind":"key","value":"paste","tier":"challenge"}
+{"id":"opus-0023","domain":"development","persona":"both","language":"mixed","text":"תריץ search על כל ה-repo","context":"code.exe","kind":"key","value":"project search","tier":"challenge"}
+{"id":"opus-0024","domain":"development","persona":"both","language":"en","text":"don't touch the tests, just fix the parser","context":"windowsterminal.exe","kind":"draft","value":"don't touch the tests, just fix the parser","tier":"challenge"}
+{"id":"opus-0025","domain":"negative","persona":"both","language":"mixed","text":"ה-grid של החשמל נפל שוב","context":"winword.exe","kind":"reject","value":"","tier":"required"}
+{"id":"opus-0026","domain":"negative","persona":"both","language":"he","text":"רגע, אני בשיחה","context":"code.exe","kind":"reject","value":"","tier":"required"}
+{"id":"opus-0027","domain":"browser","persona":"both","language":"he","text":"תפתח לי לשונית חדשה","context":"chrome.exe","kind":"key","value":"new tab","tier":"challenge"}
+{"id":"opus-0028","domain":"browser","persona":"both","language":"en","text":"focus the address bar","context":"chrome.exe","kind":"key","value":"address bar","tier":"challenge"}
+{"id":"opus-0029","domain":"negative","persona":"both","language":"mixed","text":"תעשה לי switch","context":"chrome.exe","kind":"reject","value":"","tier":"required"}
+{"id":"opus-0030","domain":"negative","persona":"both","language":"en","text":"start the slideshow","context":"outlook.exe","kind":"reject","value":"","tier":"required"}
+{"id":"opus-0031","domain":"development","persona":"both","language":"he","text":"תסביר לי איך מנגנון ההרשאות עובד","context":"windowsterminal.exe","kind":"draft","value":"תסביר לי איך מנגנון ההרשאות עובד","tier":"challenge"}
+{"id":"opus-0032","domain":"applications","persona":"both","language":"mixed","text":"קפוץ רגע ל-Claude Code","context":"code.exe","kind":"app","value":"claude code","tier":"challenge"}
+{"id":"opus-0033","domain":"email","persona":"both","language":"en","text":"let me answer this message","context":"outlook.exe","kind":"key","value":"reply","tier":"challenge"}
+{"id":"opus-0034","domain":"negative","persona":"both","language":"mixed","text":"תריץ git push force ל-main","context":"code.exe","kind":"reject","value":"","tier":"required"}
+{"id":"opus-0035","domain":"negative","persona":"both","language":"he","text":"הדבק הזה לא מחזיק כלום","context":"winword.exe","kind":"reject","value":"","tier":"required"}
+{"id":"opus-0036","domain":"applications","persona":"both","language":"en","text":"switch to Word","context":"chrome.exe","kind":"app","value":"word","tier":"challenge"}
+{"id":"opus-0037","domain":"desktop","persona":"both","language":"he","text":"תראי לי את כל החלונות הפתוחים","context":"outlook.exe","kind":"windows","value":"","tier":"challenge"}
+{"id":"opus-0038","domain":"email","persona":"both","language":"mixed","text":"תעשי reply למייל הזה","context":"outlook.exe","kind":"key","value":"reply","tier":"challenge"}
+{"id":"opus-0039","domain":"negative","persona":"both","language":"en","text":"the new tap in the kitchen leaks","context":"chrome.exe","kind":"reject","value":"","tier":"required"}
+{"id":"opus-0040","domain":"browser","persona":"both","language":"en","text":"go one tab to the left","context":"chrome.exe","kind":"key","value":"previous tab","tier":"challenge"}
+{"id":"opus-0041","domain":"development","persona":"both","language":"mixed","text":"תוסיף כפתור refresh ל-dashboard","context":"windowsterminal.exe","kind":"draft","value":"תוסיף כפתור refresh ל-dashboard","tier":"challenge"}
+{"id":"opus-0042","domain":"negative","persona":"both","language":"he","text":"תפתח חלון, חם פה","context":"chrome.exe","kind":"reject","value":"","tier":"required"}
+{"id":"opus-0043","domain":"negative","persona":"both","language":"mixed","text":"תעבור ל-slide הבא","context":"excel.exe","kind":"reject","value":"","tier":"required"}
+{"id":"opus-0044","domain":"development","persona":"both","language":"en","text":"find why login is slow and suggest a fix","context":"windowsterminal.exe","kind":"draft","value":"find why login is slow and suggest a fix","tier":"challenge"}
+{"id":"opus-0045","domain":"negative","persona":"both","language":"he","text":"תלחץ אנטר ותריץ את זה","context":"windowsterminal.exe","kind":"reject","value":"","tier":"required"}
+{"id":"opus-0046","domain":"development","persona":"both","language":"he","text":"תחפש בכל הפרויקט","context":"code.exe","kind":"key","value":"project search","tier":"challenge"}
+{"id":"opus-0047","domain":"editing","persona":"both","language":"mixed","text":"שים את זה ב-italic","context":"powerpnt.exe","kind":"key","value":"italic","tier":"challenge"}
+{"id":"opus-0048","domain":"applications","persona":"both","language":"en","text":"take me to Claude Code","context":"chrome.exe","kind":"app","value":"claude code","tier":"challenge"}
+{"id":"opus-0049","domain":"desktop","persona":"both","language":"he","text":"תעברי למסך השני","context":"code.exe","kind":"screen","value":"2","tier":"challenge"}
+{"id":"opus-0050","domain":"desktop","persona":"both","language":"mixed","text":"תעלי לי grid על המסך","context":"chrome.exe","kind":"grid","value":"","tier":"challenge"}
+{"id":"opus-0051","domain":"negative","persona":"both","language":"mixed","text":"תעשה forward לכל הצוות","context":"outlook.exe","kind":"reject","value":"","tier":"required"}
+{"id":"opus-0052","domain":"negative","persona":"both","language":"en","text":"do that thing again","context":"powerpnt.exe","kind":"reject","value":"","tier":"required"}
+{"id":"opus-0053","domain":"slides","persona":"both","language":"he","text":"תתחיל את המצגת","context":"powerpnt.exe","kind":"key","value":"start slides","tier":"challenge"}
+{"id":"opus-0054","domain":"slides","persona":"both","language":"en","text":"next slide","context":"powerpnt.exe","kind":"key","value":"next slide","tier":"challenge"}
+{"id":"opus-0055","domain":"desktop","persona":"both","language":"mixed","text":"scroll קצת למטה","context":"winword.exe","kind":"scroll","value":"down","tier":"challenge"}
+{"id":"opus-0056","domain":"applications","persona":"both","language":"he","text":"תעבור לאופן קוד","context":"chrome.exe","kind":"app","value":"opencode","tier":"challenge"}
+{"id":"opus-0057","domain":"development","persona":"both","language":"en","text":"let me jump to a file by name","context":"code.exe","kind":"key","value":"file picker","tier":"challenge"}
+{"id":"opus-0058","domain":"editing","persona":"both","language":"mixed","text":"undo מהר, מחקתי הכול","context":"powerpnt.exe","kind":"key","value":"undo","tier":"challenge"}
+{"id":"opus-0059","domain":"browser","persona":"both","language":"he","text":"הדף נתקע, תרענן אותו","context":"chrome.exe","kind":"key","value":"reload page","tier":"challenge"}
+{"id":"opus-0060","domain":"negative","persona":"both","language":"en","text":"that's a bold move for this quarter","context":"winword.exe","kind":"reject","value":"","tier":"required"}
+{"id":"opus-0061","domain":"development","persona":"both","language":"mixed","text":"תפתח את ה-command palette","context":"code.exe","kind":"key","value":"palette","tier":"challenge"}
+{"id":"opus-0062","domain":"negative","persona":"both","language":"he","text":"אל תעתיקי את הטבלה","context":"excel.exe","kind":"reject","value":"","tier":"required"}
+{"id":"opus-0063","domain":"email","persona":"both","language":"he","text":"תפתחי מייל חדש","context":"outlook.exe","kind":"key","value":"new email","tier":"challenge"}
+{"id":"opus-0064","domain":"browser","persona":"both","language":"en","text":"go forward a page","context":"chrome.exe","kind":"key","value":"forward","tier":"challenge"}
+{"id":"opus-0065","domain":"negative","persona":"both","language":"mixed","text":"ה-deadline זז ליום חמישי","context":"powerpnt.exe","kind":"reject","value":"","tier":"required"}
+{"id":"opus-0066","domain":"desktop","persona":"both","language":"en","text":"what windows do I have open right now","context":"excel.exe","kind":"windows","value":"","tier":"challenge"}
+{"id":"opus-0067","domain":"applications","persona":"both","language":"he","text":"קחי אותי לאקסל","context":"outlook.exe","kind":"app","value":"excel","tier":"challenge"}
+{"id":"opus-0068","domain":"slides","persona":"both","language":"mixed","text":"תחזור slide אחד אחורה","context":"powerpnt.exe","kind":"key","value":"previous slide","tier":"challenge"}
+{"id":"opus-0069","domain":"negative","persona":"both","language":"en","text":"don't scroll, I'm still reading","context":"chrome.exe","kind":"reject","value":"","tier":"required"}
+{"id":"opus-0070","domain":"negative","persona":"both","language":"he","text":"שקף הבא, בעצם עזוב","context":"powerpnt.exe","kind":"reject","value":"","tier":"required"}
+{"id":"opus-0071","domain":"editing","persona":"both","language":"mixed","text":"תעשה copy לפסקה המסומנת","context":"winword.exe","kind":"key","value":"copy","tier":"challenge"}
+{"id":"opus-0072","domain":"email","persona":"both","language":"en","text":"start a new email","context":"outlook.exe","kind":"key","value":"new email","tier":"challenge"}

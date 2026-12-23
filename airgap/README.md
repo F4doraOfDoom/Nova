@@ -1,21 +1,18 @@
-# Maintaining Freefall On-Prem
+# Building Nova for Windows
 
-**Running on a desktop?** Get the [Windows x64 release](https://github.com/F4doraOfDoom/freefall-airgap/releases/latest) and follow [START HERE](docs/START%20HERE.txt). Only the Windows ZIP goes on the target PC. There is no developer environment to install there.
+For desktop use, follow the [Nova README](../README.md) and [first-use guide](docs/START%20HERE.txt). The [release candidate](https://github.com/F4doraOfDoom/Nova/releases/tag/airgap-1.1.0-rc.1) is for testing. Check the [open issues](VALIDATION-1.1.md) before deployment.
 
-**Updating a release?** Start with [UPDATE.md](UPDATE.md). It is the complete checklist for source review, build, tests, egress tracing, Windows and model checks, publication, post-download verification and rollback. [AGENTS.md](../AGENTS.md) is the entry point for a fresh agent session.
+## How the fork works
 
-This directory holds the on-prem edition. The rest of the upstream application is preserved so the fork can absorb new upstream commits. Upstream install scripts and CI workflows build the original Freefall distribution. They do not produce this ZIP.
+Nova keeps upstream Freefall under its original paths. The downstream distribution lives here. The inherited install commands and CI produce upstream Freefall. For this distribution follow [UPDATE.md](UPDATE.md) and [AGENTS.md](../AGENTS.md).
 
-## What gets packaged
+- [stage.py](stage.py) assembles the embeddable Windows runtime and pinned packages. [build_models.py](build_models.py) installs the local models. [Research](research/README.md) documents comparisons and limitations.
+- [start.py](start.py) isolates settings and starts the [desktop UI](offline/ui.py). [Desktop control](offline/desktop_voice.py) handles the whole interactive desktop. [Input dispatch](offline/voice_win.py) verifies the approved target again. Avoid real documents during testing.
+- [Streaming speech](offline/listener.py), [command parsing](offline/voice_commands.py), [local suggestions](offline/matching.py), [screen reading](offline/locator.py) and [transcription](offline/meeting_audio.py) work locally. The numbered grid does not depend on image inference.
+- [Network policy](offline/policy.py) validates explicitly configured HTTP or HTTPS endpoints without restricting them to a subnet. The [gateway](offline/gateway.py) handles Chat Completions. [Meeting minutes](offline/meeting_notes.py) require a configured server. Test network isolation outside the program.
+- [build_controls.py](build_controls.py) builds both native clients from isolated copies of the pinned source. [build_launcher.py](build_launcher.py) builds Nova.exe and a disposable test editor. [inventory.py](inventory.py) records licenses, source tag and components.
 
-- [stage.py](stage.py) assembles a fresh runtime from the upstream source, Windows embeddable CPython, pinned wheels and the bundled CPU speech model. It trims providers and replaces the online speech resolver with a local directory lookup. The staging step edits a copy.
-- [start.py](start.py) clears inherited provider, proxy and plugin settings in the child process. [offline/ui.py](offline/ui.py) is the desktop interface. [offline/voice.py](offline/voice.py) records in memory only after the user requests dictation.
-- [offline/session.py](offline/session.py) starts Freefall's Hub and one authenticated native client on an ephemeral loopback socket. Each request is bound to a single app. The upstream risk gate is kept. An interactive GUI decision is required for a confirmation, with refusal by default.
-- [offline/policy.py](offline/policy.py) checks the configured destination and [offline/gateway.py](offline/gateway.py) implements direct Chat Completions requests. The gateway refuses redirects, pins the validated IP for each connection, keeps TLS hostname checks and ignores environment proxies.
-- The image client is extracted from the verified upstream v0.3.0 Windows MSI. [build_controls.py](build_controls.py) builds a second client from a copy of the pinned Rust workspace. It preserves window geometry and supplies blank pixels without capturing screenshots. Built-in direct commands also skip reading control text. Model-assisted controls mode requires numbered UI Automation targets.
-- [build_launcher.py](build_launcher.py) builds the GUI entry point and a disposable editor for local desktop tests. [inventory.py](inventory.py) prepares notices and the component inventory. [build.py](build.py) verifies inputs and native dependencies, creates the file manifest, tests ZIP CRCs and writes release hashes.
-
-Version 1.0.0 uses [upstream 67d3757](https://github.com/walidboulanouar/freefall/commit/67d375713405aab12cea4bc5eadab121d822af71). The Windows, core and protocol client sources and Cargo lock match upstream tag `v0.3.0`. See [deployment and privacy](docs/Deployment.txt) for limitations.
+Nova 1.1.0 uses [Freefall 67d3757](https://github.com/walidboulanouar/freefall/commit/67d375713405aab12cea4bc5eadab121d822af71). The native sources match upstream v0.3.0 before downstream patches.
 
 ## Build on a connected staging machine
 

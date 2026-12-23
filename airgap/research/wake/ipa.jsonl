@@ -1,0 +1,48 @@
+{"id": 0, "speaker": "noa", "language": "he", "sex": "f", "wake": "nova", "group": "mixed", "kind": "confirm", "value": "3", "text": "נובה confirm three", "he": "נובה", "en": "confirm three"}
+{"id": 1, "speaker": "noa", "language": "he", "sex": "f", "wake": "nova", "group": "mixed_number", "kind": "confirm", "value": "3", "text": "נובה אשר three", "he": "נובה אשר", "en": "three"}
+{"id": 2, "speaker": "noa", "language": "he", "sex": "f", "wake": "nova", "group": "mixed", "kind": "confirm", "value": "5", "text": "נובה confirm five", "he": "נובה", "en": "confirm five"}
+{"id": 3, "speaker": "noa", "language": "he", "sex": "f", "wake": "nova", "group": "mixed_number", "kind": "confirm", "value": "5", "text": "נובה אשר five", "he": "נובה אשר", "en": "five"}
+{"id": 4, "speaker": "noa", "language": "he", "sex": "f", "wake": "nova", "group": "mixed", "kind": "confirm", "value": "6", "text": "נובה confirm six", "he": "נובה", "en": "confirm six"}
+{"id": 5, "speaker": "noa", "language": "he", "sex": "f", "wake": "nova", "group": "mixed_number", "kind": "confirm", "value": "6", "text": "נובה אשר six", "he": "נובה אשר", "en": "six"}
+{"id": 6, "speaker": "noa", "language": "he", "sex": "f", "wake": "nova", "group": "mixed", "kind": "confirm", "value": "7", "text": "נובה confirm seven", "he": "נובה", "en": "confirm seven"}
+{"id": 7, "speaker": "noa", "language": "he", "sex": "f", "wake": "nova", "group": "mixed_number", "kind": "confirm", "value": "7", "text": "נובה אשר seven", "he": "נובה אשר", "en": "seven"}
+{"id": 8, "speaker": "noa", "language": "he", "sex": "f", "wake": "nova", "group": "mixed", "kind": "confirm", "value": "9", "text": "נובה confirm nine", "he": "נובה", "en": "confirm nine"}
+{"id": 9, "speaker": "noa", "language": "he", "sex": "f", "wake": "nova", "group": "mixed_number", "kind": "confirm", "value": "9", "text": "נובה אשר nine", "he": "נובה אשר", "en": "nine"}
+{"id": 10, "speaker": "noa", "language": "he", "sex": "f", "wake": "nova", "group": "negative", "kind": "deny", "value": "", "text": "נובה לא confirm seven", "he": "נובה לא", "en": "confirm seven"}
+{"id": 11, "speaker": "noa", "language": "he", "sex": "f", "wake": "nova", "group": "negative", "kind": "deny", "value": "", "text": "נובה אל תאשר five", "he": "נובה אל תאשר", "en": "five"}
+{"id": 12, "speaker": "noa", "language": "he", "sex": "f", "wake": "computer", "group": "mixed", "kind": "confirm", "value": "3", "text": "מחשב confirm three", "he": "מחשב", "en": "confirm three"}
+{"id": 13, "speaker": "noa", "language": "he", "sex": "f", "wake": "computer", "group": "mixed_number", "kind": "confirm", "value": "3", "text": "מחשב אשר three", "he": "מחשב אשר", "en": "three"}
+{"id": 14, "speaker": "noa", "language": "he", "sex": "f", "wake": "computer", "group": "mixed", "kind": "confirm", "value": "5", "text": "מחשב confirm five", "he": "מחשב", "en": "confirm five"}
+{"id": 15, "speaker": "noa", "language": "he", "sex": "f", "wake": "computer", "group": "mixed_number", "kind": "confirm", "value": "5", "text": "מחשב אשר five", "he": "מחשב אשר", "en": "five"}
+{"id": 16, "speaker": "noa", "language": "he", "sex": "f", "wake": "computer", "group": "mixed", "kind": "confirm", "value": "6", "text": "מחשב confirm six", "he": "מחשב", "en": "confirm six"}
+{"id": 17, "speaker": "noa", "language": "he", "sex": "f", "wake": "computer", "group": "mixed_number", "kind": "confirm", "value": "6", "text": "מחשב אשר six", "he": "מחשב אשר", "en": "six"}
+{"id": 18, "speaker": "noa", "language": "he", "sex": "f", "wake": "computer", "group": "mixed", "kind": "confirm", "value": "7", "text": "מחשב confirm seven", "he": "מחשב", "en": "confirm seven"}
+{"id": 19, "speaker": "noa", "language": "he", "sex": "f", "wake": "computer", "group": "mixed_number", "kind": "confirm", "value": "7", "text": "מחשב אשר seven", "he": "מחשב אשר", "en": "seven"}
+{"id": 20, "speaker": "noa", "language": "he", "sex": "f", "wake": "computer", "group": "mixed", "kind": "confirm", "value": "9", "text": "מחשב confirm nine", "he": "מחשב", "en": "confirm nine"}
+{"id": 21, "speaker": "noa", "language": "he", "sex": "f", "wake": "computer", "group": "mixed_number", "kind": "confirm", "value": "9", "text": "מחשב אשר nine", "he": "מחשב אשר", "en": "nine"}
+{"id": 22, "speaker": "noa", "language": "he", "sex": "f", "wake": "computer", "group": "negative", "kind": "deny", "value": "", "text": "מחשב לא confirm seven", "he": "מחשב לא", "en": "confirm seven"}
+{"id": 23, "speaker": "noa", "language": "he", "sex": "f", "wake": "computer", "group": "negative", "kind": "deny", "value": "", "text": "מחשב אל תאשר five", "he": "מחשב אל תאשר", "en": "five"}
+{"id": 24, "speaker": "daniel", "language": "he", "sex": "m", "wake": "nova", "group": "mixed", "kind": "confirm", "value": "3", "text": "נובה confirm three", "he": "נובה", "en": "confirm three"}
+{"id": 25, "speaker": "daniel", "language": "he", "sex": "m", "wake": "nova", "group": "mixed_number", "kind": "confirm", "value": "3", "text": "נובה אשר three", "he": "נובה אשר", "en": "three"}
+{"id": 26, "speaker": "daniel", "language": "he", "sex": "m", "wake": "nova", "group": "mixed", "kind": "confirm", "value": "5", "text": "נובה confirm five", "he": "נובה", "en": "confirm five"}
+{"id": 27, "speaker": "daniel", "language": "he", "sex": "m", "wake": "nova", "group": "mixed_number", "kind": "confirm", "value": "5", "text": "נובה אשר five", "he": "נובה אשר", "en": "five"}
+{"id": 28, "speaker": "daniel", "language": "he", "sex": "m", "wake": "nova", "group": "mixed", "kind": "confirm", "value": "6", "text": "נובה confirm six", "he": "נובה", "en": "confirm six"}
+{"id": 29, "speaker": "daniel", "language": "he", "sex": "m", "wake": "nova", "group": "mixed_number", "kind": "confirm", "value": "6", "text": "נובה אשר six", "he": "נובה אשר", "en": "six"}
+{"id": 30, "speaker": "daniel", "language": "he", "sex": "m", "wake": "nova", "group": "mixed", "kind": "confirm", "value": "7", "text": "נובה confirm seven", "he": "נובה", "en": "confirm seven"}
+{"id": 31, "speaker": "daniel", "language": "he", "sex": "m", "wake": "nova", "group": "mixed_number", "kind": "confirm", "value": "7", "text": "נובה אשר seven", "he": "נובה אשר", "en": "seven"}
+{"id": 32, "speaker": "daniel", "language": "he", "sex": "m", "wake": "nova", "group": "mixed", "kind": "confirm", "value": "9", "text": "נובה confirm nine", "he": "נובה", "en": "confirm nine"}
+{"id": 33, "speaker": "daniel", "language": "he", "sex": "m", "wake": "nova", "group": "mixed_number", "kind": "confirm", "value": "9", "text": "נובה אשר nine", "he": "נובה אשר", "en": "nine"}
+{"id": 34, "speaker": "daniel", "language": "he", "sex": "m", "wake": "nova", "group": "negative", "kind": "deny", "value": "", "text": "נובה לא confirm seven", "he": "נובה לא", "en": "confirm seven"}
+{"id": 35, "speaker": "daniel", "language": "he", "sex": "m", "wake": "nova", "group": "negative", "kind": "deny", "value": "", "text": "נובה אל תאשר five", "he": "נובה אל תאשר", "en": "five"}
+{"id": 36, "speaker": "daniel", "language": "he", "sex": "m", "wake": "computer", "group": "mixed", "kind": "confirm", "value": "3", "text": "מחשב confirm three", "he": "מחשב", "en": "confirm three"}
+{"id": 37, "speaker": "daniel", "language": "he", "sex": "m", "wake": "computer", "group": "mixed_number", "kind": "confirm", "value": "3", "text": "מחשב אשר three", "he": "מחשב אשר", "en": "three"}
+{"id": 38, "speaker": "daniel", "language": "he", "sex": "m", "wake": "computer", "group": "mixed", "kind": "confirm", "value": "5", "text": "מחשב confirm five", "he": "מחשב", "en": "confirm five"}
+{"id": 39, "speaker": "daniel", "language": "he", "sex": "m", "wake": "computer", "group": "mixed_number", "kind": "confirm", "value": "5", "text": "מחשב אשר five", "he": "מחשב אשר", "en": "five"}
+{"id": 40, "speaker": "daniel", "language": "he", "sex": "m", "wake": "computer", "group": "mixed", "kind": "confirm", "value": "6", "text": "מחשב confirm six", "he": "מחשב", "en": "confirm six"}
+{"id": 41, "speaker": "daniel", "language": "he", "sex": "m", "wake": "computer", "group": "mixed_number", "kind": "confirm", "value": "6", "text": "מחשב אשר six", "he": "מחשב אשר", "en": "six"}
+{"id": 42, "speaker": "daniel", "language": "he", "sex": "m", "wake": "computer", "group": "mixed", "kind": "confirm", "value": "7", "text": "מחשב confirm seven", "he": "מחשב", "en": "confirm seven"}
+{"id": 43, "speaker": "daniel", "language": "he", "sex": "m", "wake": "computer", "group": "mixed_number", "kind": "confirm", "value": "7", "text": "מחשב אשר seven", "he": "מחשב אשר", "en": "seven"}
+{"id": 44, "speaker": "daniel", "language": "he", "sex": "m", "wake": "computer", "group": "mixed", "kind": "confirm", "value": "9", "text": "מחשב confirm nine", "he": "מחשב", "en": "confirm nine"}
+{"id": 45, "speaker": "daniel", "language": "he", "sex": "m", "wake": "computer", "group": "mixed_number", "kind": "confirm", "value": "9", "text": "מחשב אשר nine", "he": "מחשב אשר", "en": "nine"}
+{"id": 46, "speaker": "daniel", "language": "he", "sex": "m", "wake": "computer", "group": "negative", "kind": "deny", "value": "", "text": "מחשב לא confirm seven", "he": "מחשב לא", "en": "confirm seven"}
+{"id": 47, "speaker": "daniel", "language": "he", "sex": "m", "wake": "computer", "group": "negative", "kind": "deny", "value": "", "text": "מחשב אל תאשר five", "he": "מחשב אל תאשר", "en": "five"}

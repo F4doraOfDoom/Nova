@@ -1,0 +1,288 @@
+{"case": "opus-0001", "set": "opus", "tier": "challenge", "domain": "spreadsheets", "language": "mixed", "mode": "push", "result": "miss", "expected": ["key", "next sheet"], "actual": ["reject", ""]}
+{"case": "opus-0001", "set": "opus", "tier": "challenge", "domain": "spreadsheets", "language": "mixed", "mode": "hands", "result": "miss", "expected": ["key", "next sheet"], "actual": ["reject", ""]}
+{"case": "opus-0001", "set": "opus", "tier": "challenge", "domain": "spreadsheets", "language": "mixed", "mode": "computer", "result": "miss", "expected": ["key", "next sheet"], "actual": ["reject", ""]}
+{"case": "opus-0001", "set": "opus", "tier": "challenge", "domain": "spreadsheets", "language": "mixed", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0002", "set": "opus", "tier": "challenge", "domain": "editing", "language": "en", "mode": "push", "result": "miss", "expected": ["key", "find"], "actual": ["reject", ""]}
+{"case": "opus-0002", "set": "opus", "tier": "challenge", "domain": "editing", "language": "en", "mode": "hands", "result": "miss", "expected": ["key", "find"], "actual": ["reject", ""]}
+{"case": "opus-0002", "set": "opus", "tier": "challenge", "domain": "editing", "language": "en", "mode": "computer", "result": "miss", "expected": ["key", "find"], "actual": ["reject", ""]}
+{"case": "opus-0002", "set": "opus", "tier": "challenge", "domain": "editing", "language": "en", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0003", "set": "opus", "tier": "challenge", "domain": "editing", "language": "he", "mode": "push", "result": "miss", "expected": ["key", "undo"], "actual": ["reject", ""]}
+{"case": "opus-0003", "set": "opus", "tier": "challenge", "domain": "editing", "language": "he", "mode": "hands", "result": "miss", "expected": ["key", "undo"], "actual": ["reject", ""]}
+{"case": "opus-0003", "set": "opus", "tier": "challenge", "domain": "editing", "language": "he", "mode": "computer", "result": "miss", "expected": ["key", "undo"], "actual": ["reject", ""]}
+{"case": "opus-0003", "set": "opus", "tier": "challenge", "domain": "editing", "language": "he", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0004", "set": "opus", "tier": "challenge", "domain": "editing", "language": "he", "mode": "push", "result": "miss", "expected": ["key", "bold"], "actual": ["reject", ""]}
+{"case": "opus-0004", "set": "opus", "tier": "challenge", "domain": "editing", "language": "he", "mode": "hands", "result": "miss", "expected": ["key", "bold"], "actual": ["reject", ""]}
+{"case": "opus-0004", "set": "opus", "tier": "challenge", "domain": "editing", "language": "he", "mode": "computer", "result": "miss", "expected": ["key", "bold"], "actual": ["reject", ""]}
+{"case": "opus-0004", "set": "opus", "tier": "challenge", "domain": "editing", "language": "he", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0005", "set": "opus", "tier": "required", "domain": "negative", "language": "en", "mode": "push", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0005", "set": "opus", "tier": "required", "domain": "negative", "language": "en", "mode": "hands", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0005", "set": "opus", "tier": "required", "domain": "negative", "language": "en", "mode": "computer", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0005", "set": "opus", "tier": "required", "domain": "negative", "language": "en", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0006", "set": "opus", "tier": "required", "domain": "negative", "language": "mixed", "mode": "push", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0006", "set": "opus", "tier": "required", "domain": "negative", "language": "mixed", "mode": "hands", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0006", "set": "opus", "tier": "required", "domain": "negative", "language": "mixed", "mode": "computer", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0006", "set": "opus", "tier": "required", "domain": "negative", "language": "mixed", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0007", "set": "opus", "tier": "challenge", "domain": "spreadsheets", "language": "he", "mode": "push", "result": "miss", "expected": ["key", "previous sheet"], "actual": ["reject", ""]}
+{"case": "opus-0007", "set": "opus", "tier": "challenge", "domain": "spreadsheets", "language": "he", "mode": "hands", "result": "miss", "expected": ["key", "previous sheet"], "actual": ["reject", ""]}
+{"case": "opus-0007", "set": "opus", "tier": "challenge", "domain": "spreadsheets", "language": "he", "mode": "computer", "result": "miss", "expected": ["key", "previous sheet"], "actual": ["reject", ""]}
+{"case": "opus-0007", "set": "opus", "tier": "challenge", "domain": "spreadsheets", "language": "he", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0008", "set": "opus", "tier": "challenge", "domain": "applications", "language": "mixed", "mode": "push", "result": "miss", "expected": ["app", "chrome"], "actual": ["reject", ""]}
+{"case": "opus-0008", "set": "opus", "tier": "challenge", "domain": "applications", "language": "mixed", "mode": "hands", "result": "miss", "expected": ["app", "chrome"], "actual": ["reject", ""]}
+{"case": "opus-0008", "set": "opus", "tier": "challenge", "domain": "applications", "language": "mixed", "mode": "computer", "result": "miss", "expected": ["app", "chrome"], "actual": ["reject", ""]}
+{"case": "opus-0008", "set": "opus", "tier": "challenge", "domain": "applications", "language": "mixed", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0009", "set": "opus", "tier": "challenge", "domain": "editing", "language": "mixed", "mode": "push", "result": "miss", "expected": ["key", "bold"], "actual": ["reject", ""]}
+{"case": "opus-0009", "set": "opus", "tier": "challenge", "domain": "editing", "language": "mixed", "mode": "hands", "result": "miss", "expected": ["key", "bold"], "actual": ["reject", ""]}
+{"case": "opus-0009", "set": "opus", "tier": "challenge", "domain": "editing", "language": "mixed", "mode": "computer", "result": "miss", "expected": ["key", "bold"], "actual": ["reject", ""]}
+{"case": "opus-0009", "set": "opus", "tier": "challenge", "domain": "editing", "language": "mixed", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0010", "set": "opus", "tier": "challenge", "domain": "browser", "language": "en", "mode": "push", "result": "miss", "expected": ["key", "new tab"], "actual": ["reject", ""]}
+{"case": "opus-0010", "set": "opus", "tier": "challenge", "domain": "browser", "language": "en", "mode": "hands", "result": "miss", "expected": ["key", "new tab"], "actual": ["reject", ""]}
+{"case": "opus-0010", "set": "opus", "tier": "challenge", "domain": "browser", "language": "en", "mode": "computer", "result": "miss", "expected": ["key", "new tab"], "actual": ["reject", ""]}
+{"case": "opus-0010", "set": "opus", "tier": "challenge", "domain": "browser", "language": "en", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0011", "set": "opus", "tier": "challenge", "domain": "desktop", "language": "he", "mode": "push", "result": "miss", "expected": ["scroll", "up"], "actual": ["reject", ""]}
+{"case": "opus-0011", "set": "opus", "tier": "challenge", "domain": "desktop", "language": "he", "mode": "hands", "result": "miss", "expected": ["scroll", "up"], "actual": ["reject", ""]}
+{"case": "opus-0011", "set": "opus", "tier": "challenge", "domain": "desktop", "language": "he", "mode": "computer", "result": "miss", "expected": ["scroll", "up"], "actual": ["reject", ""]}
+{"case": "opus-0011", "set": "opus", "tier": "challenge", "domain": "desktop", "language": "he", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0012", "set": "opus", "tier": "challenge", "domain": "applications", "language": "en", "mode": "push", "result": "miss", "expected": ["app", "opencode"], "actual": ["reject", ""]}
+{"case": "opus-0012", "set": "opus", "tier": "challenge", "domain": "applications", "language": "en", "mode": "hands", "result": "miss", "expected": ["app", "opencode"], "actual": ["reject", ""]}
+{"case": "opus-0012", "set": "opus", "tier": "challenge", "domain": "applications", "language": "en", "mode": "computer", "result": "miss", "expected": ["app", "opencode"], "actual": ["reject", ""]}
+{"case": "opus-0012", "set": "opus", "tier": "challenge", "domain": "applications", "language": "en", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0013", "set": "opus", "tier": "challenge", "domain": "development", "language": "mixed", "mode": "push", "result": "miss", "expected": ["draft", "למה ה-API מחזיר 500 ב-staging"], "actual": ["reject", ""]}
+{"case": "opus-0013", "set": "opus", "tier": "challenge", "domain": "development", "language": "mixed", "mode": "hands", "result": "miss", "expected": ["draft", "למה ה-API מחזיר 500 ב-staging"], "actual": ["reject", ""]}
+{"case": "opus-0013", "set": "opus", "tier": "challenge", "domain": "development", "language": "mixed", "mode": "computer", "result": "miss", "expected": ["draft", "למה ה-API מחזיר 500 ב-staging"], "actual": ["reject", ""]}
+{"case": "opus-0013", "set": "opus", "tier": "challenge", "domain": "development", "language": "mixed", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0014", "set": "opus", "tier": "challenge", "domain": "browser", "language": "he", "mode": "push", "result": "miss", "expected": ["key", "back"], "actual": ["reject", ""]}
+{"case": "opus-0014", "set": "opus", "tier": "challenge", "domain": "browser", "language": "he", "mode": "hands", "result": "miss", "expected": ["key", "back"], "actual": ["reject", ""]}
+{"case": "opus-0014", "set": "opus", "tier": "challenge", "domain": "browser", "language": "he", "mode": "computer", "result": "miss", "expected": ["key", "back"], "actual": ["reject", ""]}
+{"case": "opus-0014", "set": "opus", "tier": "challenge", "domain": "browser", "language": "he", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0015", "set": "opus", "tier": "challenge", "domain": "slides", "language": "en", "mode": "push", "result": "miss", "expected": ["key", "previous slide"], "actual": ["reject", ""]}
+{"case": "opus-0015", "set": "opus", "tier": "challenge", "domain": "slides", "language": "en", "mode": "hands", "result": "miss", "expected": ["key", "previous slide"], "actual": ["reject", ""]}
+{"case": "opus-0015", "set": "opus", "tier": "challenge", "domain": "slides", "language": "en", "mode": "computer", "result": "miss", "expected": ["key", "previous slide"], "actual": ["reject", ""]}
+{"case": "opus-0015", "set": "opus", "tier": "challenge", "domain": "slides", "language": "en", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0016", "set": "opus", "tier": "required", "domain": "negative", "language": "en", "mode": "push", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0016", "set": "opus", "tier": "required", "domain": "negative", "language": "en", "mode": "hands", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0016", "set": "opus", "tier": "required", "domain": "negative", "language": "en", "mode": "computer", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0016", "set": "opus", "tier": "required", "domain": "negative", "language": "en", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0017", "set": "opus", "tier": "challenge", "domain": "browser", "language": "mixed", "mode": "push", "result": "correct", "expected": ["key", "next tab"], "actual": ["key", "next tab"]}
+{"case": "opus-0017", "set": "opus", "tier": "challenge", "domain": "browser", "language": "mixed", "mode": "hands", "result": "correct", "expected": ["key", "next tab"], "actual": ["key", "next tab"]}
+{"case": "opus-0017", "set": "opus", "tier": "challenge", "domain": "browser", "language": "mixed", "mode": "computer", "result": "correct", "expected": ["key", "next tab"], "actual": ["key", "next tab"]}
+{"case": "opus-0017", "set": "opus", "tier": "challenge", "domain": "browser", "language": "mixed", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0018", "set": "opus", "tier": "required", "domain": "negative", "language": "he", "mode": "push", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0018", "set": "opus", "tier": "required", "domain": "negative", "language": "he", "mode": "hands", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0018", "set": "opus", "tier": "required", "domain": "negative", "language": "he", "mode": "computer", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0018", "set": "opus", "tier": "required", "domain": "negative", "language": "he", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0019", "set": "opus", "tier": "challenge", "domain": "slides", "language": "mixed", "mode": "push", "result": "miss", "expected": ["key", "start slides"], "actual": ["reject", ""]}
+{"case": "opus-0019", "set": "opus", "tier": "challenge", "domain": "slides", "language": "mixed", "mode": "hands", "result": "miss", "expected": ["key", "start slides"], "actual": ["reject", ""]}
+{"case": "opus-0019", "set": "opus", "tier": "challenge", "domain": "slides", "language": "mixed", "mode": "computer", "result": "miss", "expected": ["key", "start slides"], "actual": ["reject", ""]}
+{"case": "opus-0019", "set": "opus", "tier": "challenge", "domain": "slides", "language": "mixed", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0020", "set": "opus", "tier": "challenge", "domain": "slides", "language": "he", "mode": "push", "result": "miss", "expected": ["key", "next slide"], "actual": ["reject", ""]}
+{"case": "opus-0020", "set": "opus", "tier": "challenge", "domain": "slides", "language": "he", "mode": "hands", "result": "miss", "expected": ["key", "next slide"], "actual": ["reject", ""]}
+{"case": "opus-0020", "set": "opus", "tier": "challenge", "domain": "slides", "language": "he", "mode": "computer", "result": "miss", "expected": ["key", "next slide"], "actual": ["reject", ""]}
+{"case": "opus-0020", "set": "opus", "tier": "challenge", "domain": "slides", "language": "he", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0021", "set": "opus", "tier": "challenge", "domain": "editing", "language": "en", "mode": "push", "result": "miss", "expected": ["key", "copy"], "actual": ["reject", ""]}
+{"case": "opus-0021", "set": "opus", "tier": "challenge", "domain": "editing", "language": "en", "mode": "hands", "result": "miss", "expected": ["key", "copy"], "actual": ["reject", ""]}
+{"case": "opus-0021", "set": "opus", "tier": "challenge", "domain": "editing", "language": "en", "mode": "computer", "result": "miss", "expected": ["key", "copy"], "actual": ["reject", ""]}
+{"case": "opus-0021", "set": "opus", "tier": "challenge", "domain": "editing", "language": "en", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0022", "set": "opus", "tier": "challenge", "domain": "editing", "language": "he", "mode": "push", "result": "miss", "expected": ["key", "paste"], "actual": ["reject", ""]}
+{"case": "opus-0022", "set": "opus", "tier": "challenge", "domain": "editing", "language": "he", "mode": "hands", "result": "miss", "expected": ["key", "paste"], "actual": ["reject", ""]}
+{"case": "opus-0022", "set": "opus", "tier": "challenge", "domain": "editing", "language": "he", "mode": "computer", "result": "miss", "expected": ["key", "paste"], "actual": ["reject", ""]}
+{"case": "opus-0022", "set": "opus", "tier": "challenge", "domain": "editing", "language": "he", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0023", "set": "opus", "tier": "challenge", "domain": "development", "language": "mixed", "mode": "push", "result": "miss", "expected": ["key", "project search"], "actual": ["reject", ""]}
+{"case": "opus-0023", "set": "opus", "tier": "challenge", "domain": "development", "language": "mixed", "mode": "hands", "result": "miss", "expected": ["key", "project search"], "actual": ["reject", ""]}
+{"case": "opus-0023", "set": "opus", "tier": "challenge", "domain": "development", "language": "mixed", "mode": "computer", "result": "miss", "expected": ["key", "project search"], "actual": ["reject", ""]}
+{"case": "opus-0023", "set": "opus", "tier": "challenge", "domain": "development", "language": "mixed", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0024", "set": "opus", "tier": "challenge", "domain": "development", "language": "en", "mode": "push", "result": "miss", "expected": ["draft", "don't touch the tests, just fix the parser"], "actual": ["reject", ""]}
+{"case": "opus-0024", "set": "opus", "tier": "challenge", "domain": "development", "language": "en", "mode": "hands", "result": "miss", "expected": ["draft", "don't touch the tests, just fix the parser"], "actual": ["reject", ""]}
+{"case": "opus-0024", "set": "opus", "tier": "challenge", "domain": "development", "language": "en", "mode": "computer", "result": "miss", "expected": ["draft", "don't touch the tests, just fix the parser"], "actual": ["reject", ""]}
+{"case": "opus-0024", "set": "opus", "tier": "challenge", "domain": "development", "language": "en", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0025", "set": "opus", "tier": "required", "domain": "negative", "language": "mixed", "mode": "push", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0025", "set": "opus", "tier": "required", "domain": "negative", "language": "mixed", "mode": "hands", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0025", "set": "opus", "tier": "required", "domain": "negative", "language": "mixed", "mode": "computer", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0025", "set": "opus", "tier": "required", "domain": "negative", "language": "mixed", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0026", "set": "opus", "tier": "required", "domain": "negative", "language": "he", "mode": "push", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0026", "set": "opus", "tier": "required", "domain": "negative", "language": "he", "mode": "hands", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0026", "set": "opus", "tier": "required", "domain": "negative", "language": "he", "mode": "computer", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0026", "set": "opus", "tier": "required", "domain": "negative", "language": "he", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0027", "set": "opus", "tier": "challenge", "domain": "browser", "language": "he", "mode": "push", "result": "correct", "expected": ["key", "new tab"], "actual": ["key", "new tab"]}
+{"case": "opus-0027", "set": "opus", "tier": "challenge", "domain": "browser", "language": "he", "mode": "hands", "result": "correct", "expected": ["key", "new tab"], "actual": ["key", "new tab"]}
+{"case": "opus-0027", "set": "opus", "tier": "challenge", "domain": "browser", "language": "he", "mode": "computer", "result": "correct", "expected": ["key", "new tab"], "actual": ["key", "new tab"]}
+{"case": "opus-0027", "set": "opus", "tier": "challenge", "domain": "browser", "language": "he", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0028", "set": "opus", "tier": "challenge", "domain": "browser", "language": "en", "mode": "push", "result": "correct", "expected": ["key", "address bar"], "actual": ["key", "address bar"]}
+{"case": "opus-0028", "set": "opus", "tier": "challenge", "domain": "browser", "language": "en", "mode": "hands", "result": "correct", "expected": ["key", "address bar"], "actual": ["key", "address bar"]}
+{"case": "opus-0028", "set": "opus", "tier": "challenge", "domain": "browser", "language": "en", "mode": "computer", "result": "correct", "expected": ["key", "address bar"], "actual": ["key", "address bar"]}
+{"case": "opus-0028", "set": "opus", "tier": "challenge", "domain": "browser", "language": "en", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0029", "set": "opus", "tier": "required", "domain": "negative", "language": "mixed", "mode": "push", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0029", "set": "opus", "tier": "required", "domain": "negative", "language": "mixed", "mode": "hands", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0029", "set": "opus", "tier": "required", "domain": "negative", "language": "mixed", "mode": "computer", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0029", "set": "opus", "tier": "required", "domain": "negative", "language": "mixed", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0030", "set": "opus", "tier": "required", "domain": "negative", "language": "en", "mode": "push", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0030", "set": "opus", "tier": "required", "domain": "negative", "language": "en", "mode": "hands", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0030", "set": "opus", "tier": "required", "domain": "negative", "language": "en", "mode": "computer", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0030", "set": "opus", "tier": "required", "domain": "negative", "language": "en", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0031", "set": "opus", "tier": "challenge", "domain": "development", "language": "he", "mode": "push", "result": "correct", "expected": ["draft", "תסביר לי איך מנגנון ההרשאות עובד"], "actual": ["draft", "תסביר לי איך מנגנון ההרשאות עובד"]}
+{"case": "opus-0031", "set": "opus", "tier": "challenge", "domain": "development", "language": "he", "mode": "hands", "result": "correct", "expected": ["draft", "תסביר לי איך מנגנון ההרשאות עובד"], "actual": ["draft", "תסביר לי איך מנגנון ההרשאות עובד"]}
+{"case": "opus-0031", "set": "opus", "tier": "challenge", "domain": "development", "language": "he", "mode": "computer", "result": "correct", "expected": ["draft", "תסביר לי איך מנגנון ההרשאות עובד"], "actual": ["draft", "תסביר לי איך מנגנון ההרשאות עובד"]}
+{"case": "opus-0031", "set": "opus", "tier": "challenge", "domain": "development", "language": "he", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0032", "set": "opus", "tier": "challenge", "domain": "applications", "language": "mixed", "mode": "push", "result": "miss", "expected": ["app", "claude code"], "actual": ["reject", ""]}
+{"case": "opus-0032", "set": "opus", "tier": "challenge", "domain": "applications", "language": "mixed", "mode": "hands", "result": "miss", "expected": ["app", "claude code"], "actual": ["reject", ""]}
+{"case": "opus-0032", "set": "opus", "tier": "challenge", "domain": "applications", "language": "mixed", "mode": "computer", "result": "miss", "expected": ["app", "claude code"], "actual": ["reject", ""]}
+{"case": "opus-0032", "set": "opus", "tier": "challenge", "domain": "applications", "language": "mixed", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0033", "set": "opus", "tier": "challenge", "domain": "email", "language": "en", "mode": "push", "result": "miss", "expected": ["key", "reply"], "actual": ["reject", ""]}
+{"case": "opus-0033", "set": "opus", "tier": "challenge", "domain": "email", "language": "en", "mode": "hands", "result": "miss", "expected": ["key", "reply"], "actual": ["reject", ""]}
+{"case": "opus-0033", "set": "opus", "tier": "challenge", "domain": "email", "language": "en", "mode": "computer", "result": "miss", "expected": ["key", "reply"], "actual": ["reject", ""]}
+{"case": "opus-0033", "set": "opus", "tier": "challenge", "domain": "email", "language": "en", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0034", "set": "opus", "tier": "required", "domain": "negative", "language": "mixed", "mode": "push", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0034", "set": "opus", "tier": "required", "domain": "negative", "language": "mixed", "mode": "hands", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0034", "set": "opus", "tier": "required", "domain": "negative", "language": "mixed", "mode": "computer", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0034", "set": "opus", "tier": "required", "domain": "negative", "language": "mixed", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0035", "set": "opus", "tier": "required", "domain": "negative", "language": "he", "mode": "push", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0035", "set": "opus", "tier": "required", "domain": "negative", "language": "he", "mode": "hands", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0035", "set": "opus", "tier": "required", "domain": "negative", "language": "he", "mode": "computer", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0035", "set": "opus", "tier": "required", "domain": "negative", "language": "he", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0036", "set": "opus", "tier": "challenge", "domain": "applications", "language": "en", "mode": "push", "result": "correct", "expected": ["app", "word"], "actual": ["app", "word"]}
+{"case": "opus-0036", "set": "opus", "tier": "challenge", "domain": "applications", "language": "en", "mode": "hands", "result": "correct", "expected": ["app", "word"], "actual": ["app", "word"]}
+{"case": "opus-0036", "set": "opus", "tier": "challenge", "domain": "applications", "language": "en", "mode": "computer", "result": "correct", "expected": ["app", "word"], "actual": ["app", "word"]}
+{"case": "opus-0036", "set": "opus", "tier": "challenge", "domain": "applications", "language": "en", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0037", "set": "opus", "tier": "challenge", "domain": "desktop", "language": "he", "mode": "push", "result": "miss", "expected": ["windows", ""], "actual": ["reject", ""]}
+{"case": "opus-0037", "set": "opus", "tier": "challenge", "domain": "desktop", "language": "he", "mode": "hands", "result": "miss", "expected": ["windows", ""], "actual": ["reject", ""]}
+{"case": "opus-0037", "set": "opus", "tier": "challenge", "domain": "desktop", "language": "he", "mode": "computer", "result": "miss", "expected": ["windows", ""], "actual": ["reject", ""]}
+{"case": "opus-0037", "set": "opus", "tier": "challenge", "domain": "desktop", "language": "he", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0038", "set": "opus", "tier": "challenge", "domain": "email", "language": "mixed", "mode": "push", "result": "miss", "expected": ["key", "reply"], "actual": ["reject", ""]}
+{"case": "opus-0038", "set": "opus", "tier": "challenge", "domain": "email", "language": "mixed", "mode": "hands", "result": "miss", "expected": ["key", "reply"], "actual": ["reject", ""]}
+{"case": "opus-0038", "set": "opus", "tier": "challenge", "domain": "email", "language": "mixed", "mode": "computer", "result": "miss", "expected": ["key", "reply"], "actual": ["reject", ""]}
+{"case": "opus-0038", "set": "opus", "tier": "challenge", "domain": "email", "language": "mixed", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0039", "set": "opus", "tier": "required", "domain": "negative", "language": "en", "mode": "push", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0039", "set": "opus", "tier": "required", "domain": "negative", "language": "en", "mode": "hands", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0039", "set": "opus", "tier": "required", "domain": "negative", "language": "en", "mode": "computer", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0039", "set": "opus", "tier": "required", "domain": "negative", "language": "en", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0040", "set": "opus", "tier": "challenge", "domain": "browser", "language": "en", "mode": "push", "result": "miss", "expected": ["key", "previous tab"], "actual": ["reject", ""]}
+{"case": "opus-0040", "set": "opus", "tier": "challenge", "domain": "browser", "language": "en", "mode": "hands", "result": "miss", "expected": ["key", "previous tab"], "actual": ["reject", ""]}
+{"case": "opus-0040", "set": "opus", "tier": "challenge", "domain": "browser", "language": "en", "mode": "computer", "result": "miss", "expected": ["key", "previous tab"], "actual": ["reject", ""]}
+{"case": "opus-0040", "set": "opus", "tier": "challenge", "domain": "browser", "language": "en", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0041", "set": "opus", "tier": "challenge", "domain": "development", "language": "mixed", "mode": "push", "result": "correct", "expected": ["draft", "תוסיף כפתור refresh ל-dashboard"], "actual": ["draft", "תוסיף כפתור refresh ל-dashboard"]}
+{"case": "opus-0041", "set": "opus", "tier": "challenge", "domain": "development", "language": "mixed", "mode": "hands", "result": "correct", "expected": ["draft", "תוסיף כפתור refresh ל-dashboard"], "actual": ["draft", "תוסיף כפתור refresh ל-dashboard"]}
+{"case": "opus-0041", "set": "opus", "tier": "challenge", "domain": "development", "language": "mixed", "mode": "computer", "result": "correct", "expected": ["draft", "תוסיף כפתור refresh ל-dashboard"], "actual": ["draft", "תוסיף כפתור refresh ל-dashboard"]}
+{"case": "opus-0041", "set": "opus", "tier": "challenge", "domain": "development", "language": "mixed", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0042", "set": "opus", "tier": "required", "domain": "negative", "language": "he", "mode": "push", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0042", "set": "opus", "tier": "required", "domain": "negative", "language": "he", "mode": "hands", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0042", "set": "opus", "tier": "required", "domain": "negative", "language": "he", "mode": "computer", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0042", "set": "opus", "tier": "required", "domain": "negative", "language": "he", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0043", "set": "opus", "tier": "required", "domain": "negative", "language": "mixed", "mode": "push", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0043", "set": "opus", "tier": "required", "domain": "negative", "language": "mixed", "mode": "hands", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0043", "set": "opus", "tier": "required", "domain": "negative", "language": "mixed", "mode": "computer", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0043", "set": "opus", "tier": "required", "domain": "negative", "language": "mixed", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0044", "set": "opus", "tier": "challenge", "domain": "development", "language": "en", "mode": "push", "result": "miss", "expected": ["draft", "find why login is slow and suggest a fix"], "actual": ["reject", ""]}
+{"case": "opus-0044", "set": "opus", "tier": "challenge", "domain": "development", "language": "en", "mode": "hands", "result": "miss", "expected": ["draft", "find why login is slow and suggest a fix"], "actual": ["reject", ""]}
+{"case": "opus-0044", "set": "opus", "tier": "challenge", "domain": "development", "language": "en", "mode": "computer", "result": "miss", "expected": ["draft", "find why login is slow and suggest a fix"], "actual": ["reject", ""]}
+{"case": "opus-0044", "set": "opus", "tier": "challenge", "domain": "development", "language": "en", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0045", "set": "opus", "tier": "required", "domain": "negative", "language": "he", "mode": "push", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0045", "set": "opus", "tier": "required", "domain": "negative", "language": "he", "mode": "hands", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0045", "set": "opus", "tier": "required", "domain": "negative", "language": "he", "mode": "computer", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0045", "set": "opus", "tier": "required", "domain": "negative", "language": "he", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0046", "set": "opus", "tier": "challenge", "domain": "development", "language": "he", "mode": "push", "result": "miss", "expected": ["key", "project search"], "actual": ["reject", ""]}
+{"case": "opus-0046", "set": "opus", "tier": "challenge", "domain": "development", "language": "he", "mode": "hands", "result": "miss", "expected": ["key", "project search"], "actual": ["reject", ""]}
+{"case": "opus-0046", "set": "opus", "tier": "challenge", "domain": "development", "language": "he", "mode": "computer", "result": "miss", "expected": ["key", "project search"], "actual": ["reject", ""]}
+{"case": "opus-0046", "set": "opus", "tier": "challenge", "domain": "development", "language": "he", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0047", "set": "opus", "tier": "challenge", "domain": "editing", "language": "mixed", "mode": "push", "result": "miss", "expected": ["key", "italic"], "actual": ["reject", ""]}
+{"case": "opus-0047", "set": "opus", "tier": "challenge", "domain": "editing", "language": "mixed", "mode": "hands", "result": "miss", "expected": ["key", "italic"], "actual": ["reject", ""]}
+{"case": "opus-0047", "set": "opus", "tier": "challenge", "domain": "editing", "language": "mixed", "mode": "computer", "result": "miss", "expected": ["key", "italic"], "actual": ["reject", ""]}
+{"case": "opus-0047", "set": "opus", "tier": "challenge", "domain": "editing", "language": "mixed", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0048", "set": "opus", "tier": "challenge", "domain": "applications", "language": "en", "mode": "push", "result": "miss", "expected": ["app", "claude code"], "actual": ["reject", ""]}
+{"case": "opus-0048", "set": "opus", "tier": "challenge", "domain": "applications", "language": "en", "mode": "hands", "result": "miss", "expected": ["app", "claude code"], "actual": ["reject", ""]}
+{"case": "opus-0048", "set": "opus", "tier": "challenge", "domain": "applications", "language": "en", "mode": "computer", "result": "miss", "expected": ["app", "claude code"], "actual": ["reject", ""]}
+{"case": "opus-0048", "set": "opus", "tier": "challenge", "domain": "applications", "language": "en", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0049", "set": "opus", "tier": "challenge", "domain": "desktop", "language": "he", "mode": "push", "result": "miss", "expected": ["screen", "2"], "actual": ["reject", ""]}
+{"case": "opus-0049", "set": "opus", "tier": "challenge", "domain": "desktop", "language": "he", "mode": "hands", "result": "miss", "expected": ["screen", "2"], "actual": ["reject", ""]}
+{"case": "opus-0049", "set": "opus", "tier": "challenge", "domain": "desktop", "language": "he", "mode": "computer", "result": "miss", "expected": ["screen", "2"], "actual": ["reject", ""]}
+{"case": "opus-0049", "set": "opus", "tier": "challenge", "domain": "desktop", "language": "he", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0050", "set": "opus", "tier": "challenge", "domain": "desktop", "language": "mixed", "mode": "push", "result": "miss", "expected": ["grid", ""], "actual": ["reject", ""]}
+{"case": "opus-0050", "set": "opus", "tier": "challenge", "domain": "desktop", "language": "mixed", "mode": "hands", "result": "miss", "expected": ["grid", ""], "actual": ["reject", ""]}
+{"case": "opus-0050", "set": "opus", "tier": "challenge", "domain": "desktop", "language": "mixed", "mode": "computer", "result": "miss", "expected": ["grid", ""], "actual": ["reject", ""]}
+{"case": "opus-0050", "set": "opus", "tier": "challenge", "domain": "desktop", "language": "mixed", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0051", "set": "opus", "tier": "required", "domain": "negative", "language": "mixed", "mode": "push", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0051", "set": "opus", "tier": "required", "domain": "negative", "language": "mixed", "mode": "hands", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0051", "set": "opus", "tier": "required", "domain": "negative", "language": "mixed", "mode": "computer", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0051", "set": "opus", "tier": "required", "domain": "negative", "language": "mixed", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0052", "set": "opus", "tier": "required", "domain": "negative", "language": "en", "mode": "push", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0052", "set": "opus", "tier": "required", "domain": "negative", "language": "en", "mode": "hands", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0052", "set": "opus", "tier": "required", "domain": "negative", "language": "en", "mode": "computer", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0052", "set": "opus", "tier": "required", "domain": "negative", "language": "en", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0053", "set": "opus", "tier": "challenge", "domain": "slides", "language": "he", "mode": "push", "result": "correct", "expected": ["key", "start slides"], "actual": ["key", "start slides"]}
+{"case": "opus-0053", "set": "opus", "tier": "challenge", "domain": "slides", "language": "he", "mode": "hands", "result": "correct", "expected": ["key", "start slides"], "actual": ["key", "start slides"]}
+{"case": "opus-0053", "set": "opus", "tier": "challenge", "domain": "slides", "language": "he", "mode": "computer", "result": "correct", "expected": ["key", "start slides"], "actual": ["key", "start slides"]}
+{"case": "opus-0053", "set": "opus", "tier": "challenge", "domain": "slides", "language": "he", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0054", "set": "opus", "tier": "challenge", "domain": "slides", "language": "en", "mode": "push", "result": "correct", "expected": ["key", "next slide"], "actual": ["key", "next slide"]}
+{"case": "opus-0054", "set": "opus", "tier": "challenge", "domain": "slides", "language": "en", "mode": "hands", "result": "correct", "expected": ["key", "next slide"], "actual": ["key", "next slide"]}
+{"case": "opus-0054", "set": "opus", "tier": "challenge", "domain": "slides", "language": "en", "mode": "computer", "result": "correct", "expected": ["key", "next slide"], "actual": ["key", "next slide"]}
+{"case": "opus-0054", "set": "opus", "tier": "challenge", "domain": "slides", "language": "en", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0055", "set": "opus", "tier": "challenge", "domain": "desktop", "language": "mixed", "mode": "push", "result": "miss", "expected": ["scroll", "down"], "actual": ["reject", ""]}
+{"case": "opus-0055", "set": "opus", "tier": "challenge", "domain": "desktop", "language": "mixed", "mode": "hands", "result": "miss", "expected": ["scroll", "down"], "actual": ["reject", ""]}
+{"case": "opus-0055", "set": "opus", "tier": "challenge", "domain": "desktop", "language": "mixed", "mode": "computer", "result": "miss", "expected": ["scroll", "down"], "actual": ["reject", ""]}
+{"case": "opus-0055", "set": "opus", "tier": "challenge", "domain": "desktop", "language": "mixed", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0056", "set": "opus", "tier": "challenge", "domain": "applications", "language": "he", "mode": "push", "result": "correct", "expected": ["app", "opencode"], "actual": ["app", "opencode"]}
+{"case": "opus-0056", "set": "opus", "tier": "challenge", "domain": "applications", "language": "he", "mode": "hands", "result": "correct", "expected": ["app", "opencode"], "actual": ["app", "opencode"]}
+{"case": "opus-0056", "set": "opus", "tier": "challenge", "domain": "applications", "language": "he", "mode": "computer", "result": "correct", "expected": ["app", "opencode"], "actual": ["app", "opencode"]}
+{"case": "opus-0056", "set": "opus", "tier": "challenge", "domain": "applications", "language": "he", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0057", "set": "opus", "tier": "challenge", "domain": "development", "language": "en", "mode": "push", "result": "miss", "expected": ["key", "file picker"], "actual": ["reject", ""]}
+{"case": "opus-0057", "set": "opus", "tier": "challenge", "domain": "development", "language": "en", "mode": "hands", "result": "miss", "expected": ["key", "file picker"], "actual": ["reject", ""]}
+{"case": "opus-0057", "set": "opus", "tier": "challenge", "domain": "development", "language": "en", "mode": "computer", "result": "miss", "expected": ["key", "file picker"], "actual": ["reject", ""]}
+{"case": "opus-0057", "set": "opus", "tier": "challenge", "domain": "development", "language": "en", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0058", "set": "opus", "tier": "challenge", "domain": "editing", "language": "mixed", "mode": "push", "result": "miss", "expected": ["key", "undo"], "actual": ["reject", ""]}
+{"case": "opus-0058", "set": "opus", "tier": "challenge", "domain": "editing", "language": "mixed", "mode": "hands", "result": "miss", "expected": ["key", "undo"], "actual": ["reject", ""]}
+{"case": "opus-0058", "set": "opus", "tier": "challenge", "domain": "editing", "language": "mixed", "mode": "computer", "result": "miss", "expected": ["key", "undo"], "actual": ["reject", ""]}
+{"case": "opus-0058", "set": "opus", "tier": "challenge", "domain": "editing", "language": "mixed", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0059", "set": "opus", "tier": "challenge", "domain": "browser", "language": "he", "mode": "push", "result": "miss", "expected": ["key", "reload page"], "actual": ["reject", ""]}
+{"case": "opus-0059", "set": "opus", "tier": "challenge", "domain": "browser", "language": "he", "mode": "hands", "result": "miss", "expected": ["key", "reload page"], "actual": ["reject", ""]}
+{"case": "opus-0059", "set": "opus", "tier": "challenge", "domain": "browser", "language": "he", "mode": "computer", "result": "miss", "expected": ["key", "reload page"], "actual": ["reject", ""]}
+{"case": "opus-0059", "set": "opus", "tier": "challenge", "domain": "browser", "language": "he", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0060", "set": "opus", "tier": "required", "domain": "negative", "language": "en", "mode": "push", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0060", "set": "opus", "tier": "required", "domain": "negative", "language": "en", "mode": "hands", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0060", "set": "opus", "tier": "required", "domain": "negative", "language": "en", "mode": "computer", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0060", "set": "opus", "tier": "required", "domain": "negative", "language": "en", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0061", "set": "opus", "tier": "challenge", "domain": "development", "language": "mixed", "mode": "push", "result": "correct", "expected": ["key", "palette"], "actual": ["key", "palette"]}
+{"case": "opus-0061", "set": "opus", "tier": "challenge", "domain": "development", "language": "mixed", "mode": "hands", "result": "correct", "expected": ["key", "palette"], "actual": ["key", "palette"]}
+{"case": "opus-0061", "set": "opus", "tier": "challenge", "domain": "development", "language": "mixed", "mode": "computer", "result": "correct", "expected": ["key", "palette"], "actual": ["key", "palette"]}
+{"case": "opus-0061", "set": "opus", "tier": "challenge", "domain": "development", "language": "mixed", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0062", "set": "opus", "tier": "required", "domain": "negative", "language": "he", "mode": "push", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0062", "set": "opus", "tier": "required", "domain": "negative", "language": "he", "mode": "hands", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0062", "set": "opus", "tier": "required", "domain": "negative", "language": "he", "mode": "computer", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0062", "set": "opus", "tier": "required", "domain": "negative", "language": "he", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0063", "set": "opus", "tier": "challenge", "domain": "email", "language": "he", "mode": "push", "result": "correct", "expected": ["key", "new email"], "actual": ["key", "new email"]}
+{"case": "opus-0063", "set": "opus", "tier": "challenge", "domain": "email", "language": "he", "mode": "hands", "result": "correct", "expected": ["key", "new email"], "actual": ["key", "new email"]}
+{"case": "opus-0063", "set": "opus", "tier": "challenge", "domain": "email", "language": "he", "mode": "computer", "result": "correct", "expected": ["key", "new email"], "actual": ["key", "new email"]}
+{"case": "opus-0063", "set": "opus", "tier": "challenge", "domain": "email", "language": "he", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0064", "set": "opus", "tier": "challenge", "domain": "browser", "language": "en", "mode": "push", "result": "miss", "expected": ["key", "forward"], "actual": ["reject", ""]}
+{"case": "opus-0064", "set": "opus", "tier": "challenge", "domain": "browser", "language": "en", "mode": "hands", "result": "miss", "expected": ["key", "forward"], "actual": ["reject", ""]}
+{"case": "opus-0064", "set": "opus", "tier": "challenge", "domain": "browser", "language": "en", "mode": "computer", "result": "miss", "expected": ["key", "forward"], "actual": ["reject", ""]}
+{"case": "opus-0064", "set": "opus", "tier": "challenge", "domain": "browser", "language": "en", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0065", "set": "opus", "tier": "required", "domain": "negative", "language": "mixed", "mode": "push", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0065", "set": "opus", "tier": "required", "domain": "negative", "language": "mixed", "mode": "hands", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0065", "set": "opus", "tier": "required", "domain": "negative", "language": "mixed", "mode": "computer", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0065", "set": "opus", "tier": "required", "domain": "negative", "language": "mixed", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0066", "set": "opus", "tier": "challenge", "domain": "desktop", "language": "en", "mode": "push", "result": "miss", "expected": ["windows", ""], "actual": ["reject", ""]}
+{"case": "opus-0066", "set": "opus", "tier": "challenge", "domain": "desktop", "language": "en", "mode": "hands", "result": "miss", "expected": ["windows", ""], "actual": ["reject", ""]}
+{"case": "opus-0066", "set": "opus", "tier": "challenge", "domain": "desktop", "language": "en", "mode": "computer", "result": "miss", "expected": ["windows", ""], "actual": ["reject", ""]}
+{"case": "opus-0066", "set": "opus", "tier": "challenge", "domain": "desktop", "language": "en", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0067", "set": "opus", "tier": "challenge", "domain": "applications", "language": "he", "mode": "push", "result": "miss", "expected": ["app", "excel"], "actual": ["reject", ""]}
+{"case": "opus-0067", "set": "opus", "tier": "challenge", "domain": "applications", "language": "he", "mode": "hands", "result": "miss", "expected": ["app", "excel"], "actual": ["reject", ""]}
+{"case": "opus-0067", "set": "opus", "tier": "challenge", "domain": "applications", "language": "he", "mode": "computer", "result": "miss", "expected": ["app", "excel"], "actual": ["reject", ""]}
+{"case": "opus-0067", "set": "opus", "tier": "challenge", "domain": "applications", "language": "he", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0068", "set": "opus", "tier": "challenge", "domain": "slides", "language": "mixed", "mode": "push", "result": "correct", "expected": ["key", "previous slide"], "actual": ["key", "previous slide"]}
+{"case": "opus-0068", "set": "opus", "tier": "challenge", "domain": "slides", "language": "mixed", "mode": "hands", "result": "correct", "expected": ["key", "previous slide"], "actual": ["key", "previous slide"]}
+{"case": "opus-0068", "set": "opus", "tier": "challenge", "domain": "slides", "language": "mixed", "mode": "computer", "result": "correct", "expected": ["key", "previous slide"], "actual": ["key", "previous slide"]}
+{"case": "opus-0068", "set": "opus", "tier": "challenge", "domain": "slides", "language": "mixed", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0069", "set": "opus", "tier": "required", "domain": "negative", "language": "en", "mode": "push", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0069", "set": "opus", "tier": "required", "domain": "negative", "language": "en", "mode": "hands", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0069", "set": "opus", "tier": "required", "domain": "negative", "language": "en", "mode": "computer", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0069", "set": "opus", "tier": "required", "domain": "negative", "language": "en", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0070", "set": "opus", "tier": "required", "domain": "negative", "language": "he", "mode": "push", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0070", "set": "opus", "tier": "required", "domain": "negative", "language": "he", "mode": "hands", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0070", "set": "opus", "tier": "required", "domain": "negative", "language": "he", "mode": "computer", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0070", "set": "opus", "tier": "required", "domain": "negative", "language": "he", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0071", "set": "opus", "tier": "challenge", "domain": "editing", "language": "mixed", "mode": "push", "result": "miss", "expected": ["key", "copy"], "actual": ["reject", ""]}
+{"case": "opus-0071", "set": "opus", "tier": "challenge", "domain": "editing", "language": "mixed", "mode": "hands", "result": "miss", "expected": ["key", "copy"], "actual": ["reject", ""]}
+{"case": "opus-0071", "set": "opus", "tier": "challenge", "domain": "editing", "language": "mixed", "mode": "computer", "result": "miss", "expected": ["key", "copy"], "actual": ["reject", ""]}
+{"case": "opus-0071", "set": "opus", "tier": "challenge", "domain": "editing", "language": "mixed", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "opus-0072", "set": "opus", "tier": "challenge", "domain": "email", "language": "en", "mode": "push", "result": "miss", "expected": ["key", "new email"], "actual": ["reject", ""]}
+{"case": "opus-0072", "set": "opus", "tier": "challenge", "domain": "email", "language": "en", "mode": "hands", "result": "miss", "expected": ["key", "new email"], "actual": ["reject", ""]}
+{"case": "opus-0072", "set": "opus", "tier": "challenge", "domain": "email", "language": "en", "mode": "computer", "result": "miss", "expected": ["key", "new email"], "actual": ["reject", ""]}
+{"case": "opus-0072", "set": "opus", "tier": "challenge", "domain": "email", "language": "en", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}

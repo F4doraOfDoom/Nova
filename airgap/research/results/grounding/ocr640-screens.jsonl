@@ -1,0 +1,28 @@
+{"id": 0, "kind": "icon", "ok": false, "ms": 77.009, "xy": null, "extra": ""}
+{"id": 1, "kind": "icon", "ok": false, "ms": 95.339, "xy": null, "extra": ""}
+{"id": 2, "kind": "icon", "ok": false, "ms": 102.975, "xy": null, "extra": ""}
+{"id": 3, "kind": "icon", "ok": false, "ms": 89.224, "xy": null, "extra": ""}
+{"id": 4, "kind": "text", "ok": true, "ms": 101.853, "xy": [0.7224719101123596, 0.16923076923076924], "extra": ""}
+{"id": 5, "kind": "text", "ok": true, "ms": 83.751, "xy": [0.0853932584269663, 0.9288461538461539], "extra": ""}
+{"id": 6, "kind": "text", "ok": true, "ms": 73.603, "xy": [0.7595505617977528, 0.9288461538461539], "extra": ""}
+{"id": 7, "kind": "Hebrew", "ok": true, "ms": 79.379, "xy": [0.7595505617977528, 0.9288461538461539], "extra": ""}
+{"id": 8, "kind": "text", "ok": true, "ms": 73.768, "xy": [0.9123595505617977, 0.9307692307692308], "extra": ""}
+{"id": 9, "kind": "absent", "ok": true, "ms": 74.59, "xy": null, "extra": ""}
+{"id": 10, "kind": "icon", "ok": false, "ms": 86.651, "xy": null, "extra": ""}
+{"id": 11, "kind": "icon", "ok": false, "ms": 134.951, "xy": null, "extra": ""}
+{"id": 12, "kind": "icon", "ok": false, "ms": 120.182, "xy": null, "extra": ""}
+{"id": 13, "kind": "text", "ok": true, "ms": 89.4, "xy": [0.7220973782771536, 0.16538461538461538], "extra": ""}
+{"id": 14, "kind": "text", "ok": true, "ms": 78.489, "xy": [0.08764044943820225, 0.9346153846153846], "extra": ""}
+{"id": 15, "kind": "text", "ok": true, "ms": 124.278, "xy": [0.7580524344569288, 0.9320512820512821], "extra": ""}
+{"id": 16, "kind": "text", "ok": true, "ms": 78.688, "xy": [0.9108614232209737, 0.9307692307692308], "extra": ""}
+{"id": 17, "kind": "Hebrew", "ok": true, "ms": 79.691, "xy": [0.9108614232209737, 0.9307692307692308], "extra": ""}
+{"id": 18, "kind": "absent", "ok": true, "ms": 85.562, "xy": null, "extra": ""}
+{"id": 19, "kind": "icon", "ok": false, "ms": 102.515, "xy": null, "extra": ""}
+{"id": 20, "kind": "icon", "ok": false, "ms": 108.539, "xy": null, "extra": ""}
+{"id": 21, "kind": "icon", "ok": false, "ms": 124.795, "xy": null, "extra": ""}
+{"id": 22, "kind": "text", "ok": true, "ms": 119.152, "xy": [0.7222222222222222, 0.16666666666666666], "extra": ""}
+{"id": 23, "kind": "text", "ok": true, "ms": 114.006, "xy": [0.08614232209737828, 0.9305555555555556], "extra": ""}
+{"id": 24, "kind": "text", "ok": true, "ms": 107.751, "xy": [0.6086142322097379, 0.9305555555555556], "extra": ""}
+{"id": 25, "kind": "Hebrew", "ok": true, "ms": 73.767, "xy": [0.6086142322097379, 0.9305555555555556], "extra": ""}
+{"id": 26, "kind": "text", "ok": true, "ms": 74.24, "xy": [0.7590511860174781, 0.9316239316239316], "extra": ""}
+{"id": 27, "kind": "absent", "ok": true, "ms": 75.985, "xy": null, "extra": ""}

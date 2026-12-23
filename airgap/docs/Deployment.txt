@@ -1,161 +1,240 @@
-FREEFALL ON-PREM 1.0.0
-Administrator and operator notes
+Nova 1.1.0   |   Windows x64 deployment and support
 
-Deployment
+Installation and updates
+------------------------
+Transfer Nova-1.1.0-Windows-x64.zip and an independently trusted copy
+of SHA256SUMS.txt. Compare Get-FileHash -Algorithm SHA256 on the ZIP with
+its published digest before opening it. The package is unsigned. Follow
+your normal application control process. Do not disable endpoint protection.
 
-Use a signed-in, unlocked Windows 10 or 11 x64 desktop. Target Windows 10
-1903 or newer for app images. Windows Graphics Capture requires a working
-display driver and permission to capture the selected application's windows.
-Windows UI Automation must be available for controls-only inference. Some
-custom canvases, remote sessions, elevated apps and protected windows will
-not expose usable controls or images. Use a regular Windows user account.
+Extract the whole ZIP to a fresh short local folder. The full path to the
+Nova directory must fit in 148 characters. Launch Nova.exe with a standard
+user account. No separate installer, package manager, GPU, Windows speech
+pack, Internet login, ports to configure or Wine installation is required.
+Allow local executable files, loopback and microphone access for desktop
+apps. Nova runs in the signed-in, unlocked, interactive desktop. The target
+is Windows 10 or 11 x64. Test both editions and your app policies on site.
 
-On the transfer station, download the Windows x64 ZIP and verify its SHA-256
-against the approved release record. Scan the ZIP under your organization's
-policy. The separate Qt source archive and component inventory are for
-review. You do not need them to run the program. On the offline PC verify
-the digest again. In PowerShell, from the directory containing the ZIP, run
+Plan about 2 GB of free disk space for extraction plus space for the ZIP,
+exports and recordings. Each hour of mono audio uses about 115 MB. Reserve
+at least 4 GB of free memory as a planning allowance on a 16 GB machine.
+The inference server has separate requirements. The shipped speech,
+screen text and command models use CPU. Cold startup can take seconds.
 
-    Get-FileHash .\Freefall-Airgap-1.0.0-Windows-x64.zip -Algorithm SHA256
+Close Nova before updating. Keep the old folder intact and back up the
+per-user settings. Extract a new folder. Re-run Offline check and a short
+practice session. To roll back, close the new copy, restore the settings
+backup and open the previous folder. Avoid mixing files from two versions.
+The original Freefall Task screen has been removed. Desktop is now the
+single place to control the whole desktop by voice or typed command.
 
-Extract All to a new short local folder. Keep about 1 GB available for the
-archive, extraction and checks. The launcher runs as the current user and
-uses the included interpreter, native libraries, CPU speech model and UI.
-It does not invoke a package manager. Allow the specific approved binaries
-using your normal application control process. This release is unsigned.
+What can leave this PC
+----------------------
+Local speech, commands, mixed-language drafts, the E5 matcher, numbered
+grid, window list, voice replies, button lookup and recording run here.
+No public service is required. An endpoint is optional for desktop control.
+Nova has no built-in address-range firewall. It can contact any configured
+HTTP(S) address your network permits, including public-looking ranges.
+Enforce permitted routes and DNS at the site. Hostnames use Windows DNS.
+Direct model connections ignore proxy environment settings and refuse
+redirects. System services, TLS infrastructure, Chrome and apps operated
+by the user can have separate network behavior. Chrome uses normal site
+settings, including available proxy settings, without Nova's service key.
 
-Network boundary
+Startup loads preferences locally. The following can contact the saved
+inference server when selected or approved.
 
-Keep the organization's egress firewall, network separation and internal DNS
-in place. The program does not change firewall or proxy settings. Restrict
-outbound access to loopback, internal DNS if names are used, and your
-approved inference address and port. Isolate the inference service itself
-from external routing. Other Windows services, security products, and the
-app being controlled have their own network behavior.
+* Test and save or --check-model sends generated samples.
+* Ask or שאל sends one warm-up on enabling the model session and the
+  request after the prefix. Select it on Desktop before listening.
+* Test model and the extra server section of Offline check send fixed
+  text. A server speed series uses one warm-up and 20 scroll requests.
+* Review and summarize sends the transcript you approve and, for longer
+  meetings, intermediate notes. The server may retain these requests.
+* The optional site diagnostics use generated challenges.
 
-Startup does not test the saved server, check for updates or fetch models.
-A task uses a short-lived, authenticated local WebSocket on 127.0.0.1 at
-an ephemeral port. The GUI's offline check also opens a temporary simulated
-Chat Completions service on loopback. No listening service remains after
-the check or task ends. Do not disable loopback.
+No hosted fallback or automatic model download is included. A separate
+Windows diagnostic uses an authenticated local WebSocket on 127.0.0.1
+with a temporary OS-assigned port. There is no always-on local service.
 
-The model transport is a direct POST to your configured Chat Completions
-path. It ignores environment proxies and disables redirects. IP literals
-avoid DNS. Names use the Windows resolver, so supply an internal name served
-by isolated DNS. Use an internal CA whose certificate matches the hostname
-or IP. The host is resolved for each request, mixed private/public answers
-are refused, and the connection uses a validated numeric address while
-retaining the original Host and TLS server name. Permitted destinations
-are IPv4 loopback, 10/8, 172.16/12, 192.168/16, 100.64/10, IPv6 loopback
-and fc00::/7. A private range alone cannot establish the server's identity.
+Set up the internal model
+-------------------------
+Use Connection. Enter an API base such as https://inference.example/v1,
+a full Chat Completions URL or the exact route with Use URL as entered.
+Replace deepseek-v4.1-flash-1214 with the alias your service actually serves.
+The bare host defaults to /v1/chat/completions. A base prefix gets
+/chat/completions appended. IPv6 literals need brackets. Do not add a
+query, fragment or credentials to the URL. 127.0.0.1 means this PC only.
 
-Configure the inference service
+Use HTTPS with a trusted certificate that matches the hostname. The
+Windows trust store is used by default. A selected local CA replaces it
+for this connection. HTTP beyond loopback requires explicit approval and
+exposes data and credentials in transit. Use the final destination directly.
+A DNS or TLS failure needs a working route or a matching certificate.
 
-Use Connection > Test and save. A typical private endpoint is
-https://inference.internal/v1/chat/completions. You can also enter the /v1
-base or a path with your gateway's prefix. Root URLs default to /v1.
-Query strings, fragments and embedded credentials are rejected.
+Paste the optional bearer token without the word Bearer. The key is held
+in memory. Changing the address, custom route or CA clears the draft key
+and displays a warning. Re-enter it or use Revert. The previous tested
+connection stays active until a successful Test and save.
 
-Replace deepseek-v4.1-flash-1214 if the deployment uses a different ID.
-The ID is a starting value. No DeepSeek weights are included. The service
-must return OpenAI Chat Completions JSON or server-sent events. The app
-reads the first choice's final text, ignores separate reasoning fields,
-and buffers the reply before passing commands to Freefall. Function calls,
-tool calls and truncated replies are refused.
+For unattended launch, inject NOVA_BEARER and NOVA_ENDPOINT into the
+launcher process through your organization's secret manager. Pair the key
+with the full normalized saved URL, including /chat/completions. The saved
+base is also accepted for standard paths. An incorrect pair won't load.
+Do not put keys in command lines, settings, scripts, logs or the ZIP.
 
-The bearer key is optional. Paste the token alone. After reopening Freefall
-you must enter the key again and use Test and save if required. Do not put
-a secret in a URL, the model ID or a file name. If the organization uses a
-private CA, install it through normal IT procedures or browse to a local PEM
-bundle or DER certificate. An explicit file replaces the default trust
-roots for this connection. TLS verification stays on. HTTP outside loopback
-requires explicit opt-in and exposes the bearer key, task, and any shared
-controls or images to observers on that network. Prefer HTTPS.
+Begin with server defaults and the image test off. Test image support
+uses generated bands. A failed test means this endpoint did not show
+usable image input. Desktop and meeting notes work with a text model.
+Nova can use local controls and OCR when permitted. A text model has
+no live view of arbitrary icons, images, games or canvas contents.
 
-Test and save checks a generated text challenge. When images are selected
-it also sends a generated JPEG of colored bands. A rejected or misidentified
-image can switch the configuration to controls only. If a gateway returns
-an error for images, uncheck app images and retry. If the server rejects
-streaming, uncheck streaming. Request disabled thinking only if supported
-by your gateway. It adds the thinking object with type disabled. Server
-errors remain on the selected service. There is no fallback cloud account.
+Show advanced settings for vLLM. The vLLM disable-thinking option requests
+chat_template_kwargs.enable_thinking=false. The deployed chat template
+must support it. Other choices request reasoning_effort=none or the
+DeepSeek-specific thinking.type=disabled. Only one form is sent. Status
+200 and absent reasoning fields cannot prove that the option took effect.
+Compare measured first reply, completion and reasoning counts at the
+server. Constrain replies with vLLM requires structured_outputs support.
+Turn it off if the gateway rejects that field. Disable streaming for a
+JSON-only server. Streaming exposes first content timing. Nova validates
+the complete response before offering an action. A malformed, truncated
+or reasoning-only command cannot execute. Max tokens defaults to 8192,
+including reasoning. Adjust to the deployed model's context window.
 
-What is shared
+Desktop controls
+----------------
+Choose English + Hebrew for mixed speech. Start listening requests consent
+each time. No automatic recording starts on opening Nova. Hands-free uses
+Nova or נובה by default. Change Wake before starting. In push to talk hold
+F8 throughout speech and release it to finish. Switch modes on the voice
+bar. If F8 is taken, use hands-free or free the shortcut in the other app.
+Use Panel to return. During spoken replies hands-free mode listens only
+for Stop and Cancel. Wait for the listening indicator before answering.
+Cancel discards a pending proposal.
+Stop or Ctrl+Alt+F10 ends control. A stop cannot reverse input already sent.
 
-* Built-in typing, scrolling and key commands can run without a model.
-  They use the selected app's window geometry and input backend directly.
-* Controls only uses UI Automation on the bound app and sends text, labels,
-  field values and task context to the configured model. The local protocol
-  uses a blank placeholder for geometry. No screenshot is taken in this
-  mode. Actions from the model must refer to numbered controls. An app
-  that exposes no controls may need a vision-capable model.
-* With images enabled, the model can also receive JPEGs of visible windows
-  belonging to the selected app instance. This may include other documents
-  in that process. Close sensitive documents and keep the intended instance
-  visible and topmost among instances of the same executable. App images
-  can include sensitive pixels even where accessible passwords are hidden.
-* Preview can use the model. It sends no input. Run in app uses Freefall's
-  background mode and may change data. It does not drive the system mouse.
-  Avoid overlapping windows when using coordinate clicks. Shortcuts with
-  modifiers may be refused. Direct app launching, clipboard commands, Drive
-  and opening URLs through the command language are disabled.
-* Freefall applies local safety rules. Some steps ask you to review the
-  action again. No response, timeout or a declined prompt rejects that step.
-  Hard denials cannot be approved. Stay present and use a test document
-  before allowing access to sensitive apps. Stop cannot undo completed work.
-* Voice uses multilingual Whisper Small on the CPU. Dictate records up to
-  25 seconds from the default microphone. Wait until Recording is shown.
-  Finish transcribes locally into the task field. No microphone audio is sent
-  to the model. Review and edit the transcript. Like typed text it can reach
-  your model only after you confirm an AI task. Windows microphone privacy
-  settings and enterprise policies must permit desktop recording.
+Show command examples lists short phrases. Speak one step, wait for the
+result and continue. In hands-free mode precede each step with the wake
+word. The command “show screens” displays Nova's numbers, primary first.
+“Screen two” selects the grid for that monitor. Zoom, click or move by
+cell number. Changing display layout or scale ends the session. Restart
+after reconnecting displays. “Move bar” changes its position. Leave a
+target uncovered. Scrolling acts at the pointer in the foreground app.
 
-Local state
+Movement, the grid and scrolling are immediate. Optional switches allow
+instant app or tab changes. Check the destination before approval. The
+displayed digit changes for each proposal and expires. Say “Nova, confirm
+seven” only for code 7, or hold F8 and say “confirm seven”. A proposed
+key, click, draft, suggestion or recording needs explicit approval. Enter
+after a draft is a separate command. For typed commands choose Preview,
+review the non-activating bar over your destination and choose Run.
+An input acknowledgement means Windows accepted it. Check the actual app.
 
-Connection, model, language and certificate path are saved per user at
-%LOCALAPPDATA%\Freefall On-Prem\settings.json. The app does not save keys,
-raw audio, prompt history, action logs, or captured frames. Freefall uses
-%USERPROFILE%\.freefall\acting.lock to keep live tasks from overlapping.
-Windows and the inference service have independent logging and retention
-policies. Clear removes the visible request and activity. Forget connection
-removes the saved preferences and in-memory bearer key.
+“Find buttons by name” enables on-device Windows accessibility lookup and
+local OCR when needed. Name an exact visible button. If Nova finds two
+matches, the target moves, or it cannot read one safely, use the numbered
+grid. A box around text alone does not prove it is a button. Check the
+marker before clicking. Avoid elevated, sensitive or password windows.
+Pressing keys, changing focus or moving the mouse may cancel approval.
 
-Troubleshooting and validation
+Use “show windows” with running apps. Named switches normally activate
+existing windows. Open Chrome can start the installed browser. Open my
+website uses a separate saved URL. Open this page in Chrome needs a
+verified browser page with a simple address. Private-looking parameters,
+tokens and some paths are refused. Check every URL. Grid operation works
+without any browser extension. Browser, Office and editor commands depend
+on the actual app, foreground focus and its normal Windows shortcuts.
+For terminal-hosted tools, use a session-only window name when available.
+A mixed request such as “תפתח subagent חדש שעושה grilling” can be a
+reviewable draft in the focused chat field. It does not create an agent
+by itself. Use an explicit “type” or “כתוב” if Nova needs more context.
+Command matching is bounded. Suggest uses multilingual E5 locally.
+Ask uses the server to propose one of 24 actions or decline.
 
-1. Run Offline check > Run offline check with the network disconnected.
-   The model is preinstalled. Missing or changed files require a fresh
-   extraction from a verified archive. Verify the archive hash separately
-   because a replaced archive can also contain a replaced manifest.
-2. Run Test a real window for Local typing, App controls and, if available,
-   App images. Each opens a temporary blank app and checks its final text.
-   No production server is used. These are separate from the simulated test.
-3. Test the default microphone in a quiet room. Choose the voice language
-   if automatic recognition is unreliable. For Hebrew choose Hebrew.
-4. Restore access only to the internal service. Test and save, then use
-   Preview with a harmless task. Confirm the target and destination before
-   Run in app. Try asking which controls are visible. For image checks try
-   asking the model to describe a shape in an unsaved document.
-5. Stop or press Esc twice during a test task. Elevated windows can intercept
-   keyboard events. Use the on-screen Stop button if needed. A Stop request
-   cannot reverse actions already performed.
+Meetings
+--------
+Use Meetings, select the room microphone and Test mic. Check the level
+before recording. Refresh after connecting or removing a device. Recording
+uses a single room mic and can capture several voices. It does not label
+speakers or record system audio. Place the mic where everyone can be heard.
+Headphones and remote participants can be missed. Get everyone's agreement.
 
-If the app will not start, check the folder length, full extraction and
-application policy. The diagnostic command from the extracted folder is
+Record meeting shows the microphone and saved location before recording.
+Change folder applies to the next manual recording. A voice start uses the
+default folder, checks for unsaved work and asks for a new approval if the
+microphone changes. Desktop voice ends before recording begins. Use Pause,
+Resume and Stop on the recorder. If started by voice, the narrow recorder
+listener can also recognize the chosen wake word with “pause recording”
+or “stop recording”. Resume on screen. Pausing turns the microphone off.
 
-    .\runtime\python.exe -I -B -u -X utf8 .\runtime\start.py --self-test
+Show folder locates the WAV. Reopen a recording with Import WAV. Use
+uncompressed 16-bit mono PCM, 8–96 kHz. Keep files outside synchronized
+folders. A local file can still be synchronized, backed up or read by
+other software. Recordings and exports remain until you remove them.
+A red warning means audio or transcript content may be missing. Check
+the WAV, use Retry transcript if available, and correct the transcript.
 
-It returns 0 on success. It needs no microphone, desktop capture or model
-server. If an app cannot be found, restore it from the taskbar and enter the
-executable name from Task Manager. Avoid Windows Terminal and the shared
-ApplicationFrameHost. For a gateway error check routing, certificate name
-and time, server model alias, optional key and chosen response format.
+For an executive summary, configure your organization's DeepSeek endpoint.
+Choose Hebrew or English for the notes. Review the full text, destination,
+model and any partial-transcript warning before sending. There is no local
+fallback for summary generation. Long transcripts are processed in parts.
+Verify names, numbers, owners, dates and decisions. A draft can contain
+mistakes. Save the transcript and summary separately in Word or plain text.
+Changing a transcript can make existing notes stale. Keep or export the
+prior draft before regenerating.
 
-Updating and removal
+Storage and customization
+-------------------------
+Nova retains the existing %LOCALAPPDATA%\Freefall On-Prem directory.
+Settings are UTF-8 JSON, with or without a BOM. A damaged file is left
+intact. Back it up before using Forget connection. Forget clears the key
+and removes the saved connection, preserving readable voice preferences.
+The website, recordings, custom vocabulary and voice pack are separate.
 
-Download and review a new release on a connected station. Verify checksums,
-transfer and extract side by side. Never overlay two versions. Quit the
-old app before starting the new one. Settings are per user. Keep the old
-folder until checks pass. To remove, forget the connection, close Freefall
-and delete the extracted folder. The upstream shared lock file is harmless
-when no process holds it. Do not remove another Freefall installation's
-profile or data.
+Place terms.txt beside settings.json. Use one Hebrew spelling = English
+term per line, up to 300 terms, for example פרודקשן = production. These
+replacements affect drafts. Always check mixed-script text before use.
+
+Spoken replies are generated local audio clips for confirmations and action
+categories. They do not read arbitrary drafts aloud. Choose Approvals only,
+All actions or Off. Match speech chooses Hebrew or British English. To use
+your own voice, mirror runtime\replies\en and runtime\replies\he under
+%LOCALAPPDATA%\Freefall On-Prem\Voices\Custom\en and \he. Use the same
+filenames and meanings, especially the codes. Supply preview.wav for each
+preview language. Use local mono 16-bit PCM WAV, 8–48 kHz, 0.1–6 seconds,
+at most 500,000 bytes. Missing phrases use the built-in voice. Select Custom
+voice and Play sample. Keep the original package unchanged.
+
+Performance and validation
+--------------------------
+Benchmarking compares the selected run with a strict under-100 ms goal.
+Green indicates within budget. Red identifies overspent time or failure.
+Unscored means the audio clock was unavailable. First use loads models.
+The bundled recordings and a microphone measure different paths. A
+generated scroll measures from a 1 ms audio-energy reference through the
+selected inference path to the temporary window repaint. Screen refresh,
+RDP and real application response are outside that measurement. A real
+command can include approval and may end at input delivery. The benchmark
+identifies what was measured. Check p95 and slowest along with the median.
+
+Use Test my voice in a quiet room. Wait for Listening. Say “Nova, scroll
+down” or “נובה, גלול למטה”. Use Test model for the saved-server path.
+If speech is slow, try one language and a local microphone. If server
+time dominates, compare the local test, check reasoning and template
+support, request queue, prompt length, and output limits with your operator.
+Use the local grid for slow button recognition. For speech recognition
+errors, use push to talk or type. Try a local console if RDP interferes
+with focus, keyboard hooks, audio, scaling, capture or response times.
+
+Nova.exe --help lists console tests. Use a waiting shell or pipe PowerShell
+output to Out-Host. Exit 0 means the requested checks passed. Exit 1 means
+failure, 2 indicates invalid arguments or path, 3 means the timed tests
+completed but missed the speed target. Codes 4 and 5 indicate launcher
+or missing runtime files. Use a new extraction for a checksum failure.
+Never regenerate the manifest to make a modified copy pass.
+
+Built-in checks do not prove network isolation or model accuracy. Use
+the separate site kit, observe endpoint and DNS attempts with your own
+Windows logging, and compare the ZIP before and after testing. Read the
+fork's validation report for the tested environments and limitations.

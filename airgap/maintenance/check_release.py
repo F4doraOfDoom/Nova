@@ -37,6 +37,22 @@ def pin(file, key):
     raise ValueError(f"Review missing {file} pin {key}")
 
 
+def builder():
+    sys.path.insert(0, str(APP))
+    try:
+        import stage
+
+        return stage
+    finally:
+        sys.path.pop(0)
+
+
+def release_tag(version):
+    tag = pin("inventory.py", "RELEASE_TAG")
+    require(re.fullmatch("airgap-" + re.escape(version) + r"(?:-rc\.[1-9][0-9]*)?", tag), "Check release tag")
+    return tag
+
+
 def source():
     version = pin("offline/__init__.py", "VERSION")
     upstream = pin("stage.py", "VERSION")
@@ -69,6 +85,13 @@ def source():
             subprocess.run(cmd, cwd=ROOT).returncode == 0,
             "Source drift. Fetch tags and compare the reviewed upstream SHA, native MSI tag and local inputs.",
         )
+    # git diff alone does not cover untracked or ignored inputs. Reconstruct
+    # the code directly from the checked-out upstream files and checked edits.
+    stage = builder()
+    for _ in stage.application_files():
+        pass
+    for _ in stage.local_files():
+        pass
     rc = (APP / "launcher/app.rc").read_text()
     for key in ("FileVersion", "ProductVersion"):
         require(
@@ -78,12 +101,12 @@ def source():
     require(f'version="{version}.0"' in (APP / "launcher/app.manifest").read_text(), "Review app.manifest")
     landing = (ROOT / ".github/README.md").read_text(encoding="utf-8")
     require(
-        f"/releases/download/airgap-{version}/Freefall-Airgap-{version}-Windows-x64.zip" in landing,
+        f"/releases/download/{release_tag(version)}/Nova-{version}-Windows-x64.zip" in landing,
         "Check the Windows download link on the fork landing page",
     )
     for path in sorted((APP / "docs").glob("*.txt")):
         require(version in path.read_text(), f"Missing release version in {path.name}")
-    print(f"Source   airgap-{version}   upstream {upstream}   native {native}")
+    print(f"Source   {release_tag(version)}   upstream {upstream}   native {native}")
     return version, upstream, native
 
 
@@ -131,9 +154,25 @@ def hash_file(path):
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
-def check_model(payload, inventory, spec):
+def check_model(payload, inventory, spec, stream=()):
     directory, _, revision, expected = spec
     paths = {f"runtime/models/{directory}/{name}" for name in expected}
+    streamed = {r["name"]: r for r in inventory if r["name"].startswith("Stream/")}
+    require(
+        len(streamed) == len(stream) == sum(r["name"].startswith("Stream/") for r in inventory),
+        "Streaming speech inventory count",
+    )
+    for item in stream:
+        path = "runtime/models/stream/" + item["name"]
+        paths.add(path)
+        rec = streamed.get("Stream/" + item["name"], {})
+        require(
+            payload.get(path) == (item["size"], item["sha256"])
+            and rec.get("type") == "file"
+            and rec.get("version") == item["url"].split("/resolve/")[1].split("/")[0]
+            and rec.get("hashes") == [{"alg": "SHA-256", "content": item["sha256"]}],
+            f"Streaming speech file differs: {path}",
+        )
     require({p for p in payload if p.startswith("runtime/models/")} == paths, "Unexpected speech model files")
     rows = [c for c in inventory if c["name"].startswith("Whisper/")]
     files = {c["name"].removeprefix("Whisper/"): c for c in rows}
@@ -149,19 +188,125 @@ def check_model(payload, inventory, spec):
         )
 
 
+# These are verified separately against asset pins, the SBOM or native checks.
+SEPARATE = {
+    "Nova.png",
+    "galaxy.jpg",
+    "stream-lock.json",
+    "InstrumentSans.ttf",
+    "Newsreader.ttf",
+    "JetBrainsMono.ttf",
+    "Heebo.ttf",
+    "FreefallControls.exe",
+    "FreefallTestPad.exe",
+    "freefall-windows.exe",
+}
+
+
+def check_runtime(sums, collections):
+    """Reconstruct the expected bytes, irrespective of checksums supplied by the ZIP."""
+    actual = {
+        name.removeprefix("runtime/"): sha
+        for name, sha in sums.items()
+        if name.startswith("runtime/") and not name.startswith(("runtime/models/", "runtime/brain/"))
+    }
+    for name in SEPARATE:
+        actual.pop(name, None)
+    for files in collections:
+        for name, data in files:
+            require(
+                actual.pop(name, None) == hashlib.sha256(data).hexdigest(),
+                f"Missing, duplicate or changed runtime input: {name}",
+            )
+    require(not actual, f"Unexpected runtime inputs: {sorted(actual)[:3]}")
+
+
+def brain_files(pins):
+    models = {
+        "e5.onnx": ("matching", "MODEL_SHA"),
+        "tokenizer.json": ("matching", "TOKEN_SHA"),
+        "detect.onnx": ("sight", "DET"),
+        "read.onnx": ("sight", "REC"),
+        "read-he.onnx": ("sight", "HE_REC"),
+        "alphabet-he.txt": ("sight", "HE_CHARS"),
+    }
+    brain = {}
+    for name, (module, constant) in models.items():
+        digest = pins["local/" + name]["sha256"]
+        require(digest == pin(f"offline/{module}.py", constant), f"Runtime model pin mismatch: {name}")
+        brain["runtime/brain/" + name] = digest
+    for item in ("commands.bin", "alphabet.txt"):
+        brain["runtime/brain/" + item] = hash_file(APP / "assets" / item)
+    require(brain["runtime/brain/alphabet.txt"] == pin("offline/sight.py", "LETTERS"), "OCR alphabet mismatch")
+    return brain
+
+
 def check_inputs(z, base, sums, doc):
     # Load the builder's local pins only after checking the upstream commit.
     sys.path.insert(0, str(APP))
     try:
-        from inputs import ARTIFACTS, model
+        from inputs import ARTIFACTS, model, streaming
     finally:
         sys.path.pop(0)
 
     pins = {name: {"url": url, "sha256": sha} for name, (url, sha) in ARTIFACTS.items()}
     require(json.loads(z.read(base + "Info/build-inputs.json")) == pins, "Build input record differs")
     entries = doc["components"]
+    for name in ("InstrumentSans", "Newsreader", "JetBrainsMono", "Heebo"):
+        sha = pins["fonts/" + name + ".ttf"]["sha256"]
+        matches = [r for r in entries if r["name"] == "Font/" + name]
+        require(
+            sums.get("runtime/" + name + ".ttf") == sha
+            and len(matches) == 1
+            and matches[0]["hashes"] == [{"alg": "SHA-256", "content": sha}],
+            "Font pin mismatch",
+        )
     payload = {path: (z.getinfo(base + path).file_size, sha) for path, sha in sums.items()}
-    check_model(payload, entries, model())
+    check_model(payload, entries, model(), streaming())
+    brain = brain_files(pins)
+    require(
+        {k: v for k, v in sums.items() if k.startswith("runtime/brain/")} == brain,
+        "Local inference inputs changed",
+    )
+    brain_records = [c for c in entries if c["name"].startswith("runtime/brain/")]
+    require(len(brain_records) == len(brain), "Missing or duplicate brain inventory records")
+    for name, digest in brain.items():
+        require(
+            any(
+                c["name"] == name
+                and c["type"] == "file"
+                and c["hashes"] == [{"alg": "SHA-256", "content": digest}]
+                for c in brain_records
+            ),
+            f"Model missing from inventory: {name}",
+        )
+    stage = builder()
+    check_runtime(sums, (stage.package_files(), stage.application_files(), stage.local_files()))
+    for name, rec in pins.items():
+        if name.startswith("notices/"):
+            require(sums.get("Info/Licenses/" + name.split("/")[1]) == rec["sha256"], f"Notice changed: {name}")
+    require(sums.get("Info/Freefall-LICENSE.txt") == hash_file(ROOT / "LICENSE"), "Freefall license changed")
+    for component, archive in (
+        ("CPython Windows embeddable", stage.PY),
+        ("Qt Base", pin("inputs.py", "QT")),
+        ("Qt for Python", pin("inputs.py", "PYSIDE")),
+    ):
+        records = [c for c in entries if c["name"] == component]
+        require(
+            len(records) == 1
+            and records[0]["hashes"] == [{"alg": "SHA-256", "content": pins[archive]["sha256"]}],
+            f"Unpinned source inventory: {component}",
+        )
+    require(not any("ggml-rpc" in n or "llama-server" in n for n in sums), "Unexpected network backend")
+    require(
+        z.read(base + "runtime/stream-lock.json") == (APP / "stream-lock.json").read_bytes(),
+        "Streaming speech lock differs",
+    )
+    for src, out in (("Nova-128.png", "Nova.png"), ("galaxy.jpg", "galaxy.jpg")):
+        require(
+            z.read(base + "runtime/" + out) == (APP / "assets" / src).read_bytes(),
+            "Artwork differs from source",
+        )
     wheels = json.loads((APP / "win-lock.json").read_bytes())
     records = [c for c in entries if c.get("purl", "").startswith("pkg:pypi/")]
     expected = {f"pkg:pypi/{w['name']}@{w['version']}": w for w in wheels}
@@ -175,6 +320,10 @@ def check_inputs(z, base, sums, doc):
             and record["hashes"] == [{"alg": "SHA-256", "content": wheel["sha256"]}],
             f"Wheel inventory mismatch for {wheel['name']}",
         )
+    require(
+        z.read(base + "Info/Windows practice.html") == (APP / "docs/Windows practice.html").read_bytes(),
+        "Windows practice page differs from source",
+    )
     for source_file in sorted((APP / "docs").glob("*.txt")):
         dest = source_file.name if source_file.name == "START HERE.txt" else "Info/" + source_file.name
         require(z.read(base + dest) == source_file.read_bytes(), f"Packaged instructions differ: {dest}")
@@ -183,7 +332,7 @@ def check_inputs(z, base, sums, doc):
 
 
 def verify_package(path, doc, raw_sbom, version, upstream, native):
-    base = "Freefall/"
+    base = "Nova/"
     index = "Info/files.sha256"
     with ZipFile(path) as z:
         names = z.namelist()
@@ -216,18 +365,19 @@ def verify_package(path, doc, raw_sbom, version, upstream, native):
         check_inputs(z, base, sums, doc)
         text = z.read(base + "Info/Version.txt").decode()
         for token in (
-            f"On-Prem {version}\n",
+            f"Nova {version}\n",
             f"Upstream commit {upstream}\n",
             f"/download/{native}/",
-            f"/tree/airgap-{version}/",
+            f"/tree/{release_tag(version)}/",
         ):
             require(token in text, "Check the embedded version record")
         require(
-            sums["runtime/freefall-windows.exe"] == pin("stage.py", "EXE_SHA"), "Native client digest mismatch"
+            sums["runtime/freefall-windows.exe"] != pin("stage.py", "EXE_SHA"),
+            "Unmodified reference client packaged instead of the Nova build",
         )
         files = {c["name"]: c for c in doc["components"] if c["type"] == "file"}
         for name in (
-            "Freefall.exe",
+            "Nova.exe",
             "runtime/FreefallControls.exe",
             "runtime/FreefallTestPad.exe",
             "runtime/freefall-windows.exe",
@@ -237,16 +387,12 @@ def verify_package(path, doc, raw_sbom, version, upstream, native):
                 f"Inventory mismatch for {name}",
             )
         require(
-            files["runtime/freefall-windows.exe"]["version"] == native[1:], "Inventory native version mismatch"
+            files["runtime/freefall-windows.exe"]["version"] == version, "Inventory native version mismatch"
         )
-        for file in (APP / "offline").glob("*.py"):
-            require(
-                z.read(base + "runtime/app/offline/" + file.name) == file.read_bytes(),
-                f"Packaged {file.name} differs",
-            )
-        require(
-            z.read(base + "runtime/start.py") == (APP / "start.py").read_bytes(), "Packaged start.py differs"
-        )
+        for name in ("FreefallControls.exe", "freefall-windows.exe"):
+            binary = z.read(base + "runtime/" + name)
+            for marker in (b"nova_focus_changed", b"nova-checked-button", b"NOVA_FOREGROUND"):
+                require(marker in binary, "Missing guarded client input in " + name)
         print(f"Payload   {len(sums)} verified files")
 
 
@@ -274,7 +420,7 @@ def main():
         return
     folder = args.directory
     program, qt, sbom = [
-        f"Freefall-Airgap-{version}-{part}" for part in ("Windows-x64.zip", "Qt-Sources.zip", "SBOM.cdx.json")
+        f"Nova-{version}-{part}" for part in ("Windows-x64.zip", "Qt-Sources.zip", "SBOM.cdx.json")
     ]
     sums = manifest((folder / "SHA256SUMS.txt").read_bytes())
     require(set(sums) == {program, qt, sbom}, "Expected exactly three versioned entries in SHA256SUMS.txt")

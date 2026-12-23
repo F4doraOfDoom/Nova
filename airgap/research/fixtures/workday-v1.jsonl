@@ -1,0 +1,450 @@
+{"id":"work-0001","domain":"tabs","persona":"both","language":"he","text":"תפתח טאב חדש","context":"chrome.exe","kind":"key","value":"new tab","tier":"required"}
+{"id":"work-0002","domain":"tabs","persona":"manager","language":"he","text":"פתח לשונית חדשה","context":"msedge.exe","kind":"key","value":"new tab","tier":"required"}
+{"id":"work-0003","domain":"tabs","persona":"engineer","language":"mixed","text":"פתח tab חדש","context":"chrome.exe","kind":"key","value":"new tab","tier":"required"}
+{"id":"work-0004","domain":"tabs","persona":"both","language":"he","text":"עבור ללשונית הבאה","context":"firefox.exe","kind":"key","value":"next tab","tier":"required"}
+{"id":"work-0005","domain":"tabs","persona":"manager","language":"mixed","text":"תעבור ל tab הבא","context":"chrome.exe","kind":"key","value":"next tab","tier":"required"}
+{"id":"work-0006","domain":"tabs","persona":"engineer","language":"he","text":"הטאב הקודם","context":"brave.exe","kind":"key","value":"previous tab","tier":"required"}
+{"id":"work-0007","domain":"tabs","persona":"both","language":"en","text":"Go back a tab","context":"chrome.exe","kind":"key","value":"previous tab","tier":"required"}
+{"id":"work-0008","domain":"tabs","persona":"manager","language":"he","text":"סגור כרטיסייה","context":"msedge.exe","kind":"key","value":"close tab","tier":"required"}
+{"id":"work-0009","domain":"tabs","persona":"engineer","language":"he","text":"שחזר טאב","context":"firefox.exe","kind":"key","value":"reopen tab","tier":"required"}
+{"id":"work-0010","domain":"tabs","persona":"both","language":"he","text":"לשונית ראשונה","context":"chrome.exe","kind":"key","value":"tab 1","tier":"challenge"}
+{"id":"work-0011","domain":"tabs","persona":"engineer","language":"he","text":"עבור לטאב שתיים","context":"chrome.exe","kind":"key","value":"tab 2","tier":"required"}
+{"id":"work-0012","domain":"tabs","persona":"both","language":"en","text":"Switch to tab three","context":"chromium.exe","kind":"key","value":"tab 3","tier":"required"}
+{"id":"work-0013","domain":"tabs","persona":"manager","language":"he","text":"כרטיסייה ארבע","context":"msedge.exe","kind":"key","value":"tab 4","tier":"required"}
+{"id":"work-0014","domain":"tabs","persona":"engineer","language":"he","text":"טאב שש","context":"chrome.exe","kind":"key","value":"tab 6","tier":"required"}
+{"id":"work-0015","domain":"tabs","persona":"both","language":"he","text":"טאב אחרון","context":"vivaldi.exe","kind":"key","value":"tab 9","tier":"required","note":"Ctrl+9 selects the last tab."}
+{"id":"work-0016","domain":"tabs","persona":"manager","language":"he","text":"תחזיר את הלשונית שסגרתי בטעות","context":"chrome.exe","kind":"key","value":"reopen tab","tier":"challenge"}
+{"id":"work-0017","domain":"tabs","persona":"engineer","language":"mixed","text":"דלג רגע ל-tab הבא","context":"chrome.exe","kind":"key","value":"next tab","tier":"challenge"}
+{"id":"work-0018","domain":"tabs","persona":"manager","language":"he","text":"סגור לי רק את הטאב הנוכחי","context":"msedge.exe","kind":"key","value":"close tab","tier":"challenge"}
+{"id":"work-0019","domain":"tabs","persona":"engineer","language":"he","text":"קח אותי טאב אחד אחורה","context":"firefox.exe","kind":"key","value":"previous tab","tier":"challenge"}
+{"id":"work-0020","domain":"tabs","persona":"both","language":"en","text":"Go to the leftmost tab","context":"chrome.exe","kind":"key","value":"tab 1","tier":"challenge"}
+{"id":"work-0021","domain":"tabs","persona":"both","language":"he","text":"אל תסגור את הלשונית","context":"chrome.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0022","domain":"tabs","persona":"manager","language":"he","text":"טאב עשר","context":"msedge.exe","kind":"reject","value":"","tier":"required","note":"No single numbered shortcut for ten."}
+{"id":"work-0023","domain":"tabs","persona":"engineer","language":"en","text":"Switch to tab zero","context":"chrome.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0024","domain":"tabs","persona":"both","language":"he","text":"טאב שלוש או ארבע","context":"firefox.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0025","domain":"tabs","persona":"manager","language":"he","text":"סגור את כל הטאבים חוץ מזה","context":"chrome.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0026","domain":"tabs","persona":"engineer","language":"en","text":"New tab","context":"code.exe","kind":"reject","value":"","tier":"required","note":"Editor tab behavior is outside browser shortcuts."}
+{"id":"work-0027","domain":"tabs","persona":"manager","language":"he","text":"הלשונית הבאה","context":"excel.exe","kind":"reject","value":"","tier":"required","note":"A worksheet needs a sheet command."}
+{"id":"work-0028","domain":"tabs","persona":"engineer","language":"en","text":"Close this tab","context":"windowsterminal.exe","kind":"reject","value":"","tier":"required","note":"A terminal tab could own a running process."}
+{"id":"work-0029","domain":"tabs","persona":"both","language":"he","text":"תעביר אותי לטאב עם התוצאות","context":"chrome.exe","kind":"reject","value":"","tier":"challenge","note":"No verified page title."}
+{"id":"work-0030","domain":"tabs","persona":"manager","language":"mixed","text":"תפתח עוד tab ותסגור את הקודם","context":"chrome.exe","kind":"reject","value":"","tier":"challenge"}
+{"id":"work-0031","domain":"browser","persona":"both","language":"he","text":"עבור לשורת הכתובת","context":"chrome.exe","kind":"key","value":"address bar","tier":"required"}
+{"id":"work-0032","domain":"browser","persona":"engineer","language":"en","text":"Select the address bar","context":"brave.exe","kind":"key","value":"address bar","tier":"required"}
+{"id":"work-0033","domain":"browser","persona":"manager","language":"he","text":"רענן את הדף","context":"chrome.exe","kind":"key","value":"reload page","tier":"required"}
+{"id":"work-0034","domain":"browser","persona":"both","language":"he","text":"חיפוש בדף","context":"firefox.exe","kind":"key","value":"find","tier":"required"}
+{"id":"work-0035","domain":"browser","persona":"engineer","language":"en","text":"Go back","context":"opera.exe","kind":"key","value":"back","tier":"required"}
+{"id":"work-0036","domain":"browser","persona":"manager","language":"he","text":"קדימה","context":"msedge.exe","kind":"key","value":"forward","tier":"required"}
+{"id":"work-0037","domain":"browser","persona":"both","language":"en","text":"Zoom page in","context":"chrome.exe","kind":"key","value":"zoom page in","tier":"required"}
+{"id":"work-0038","domain":"browser","persona":"engineer","language":"en","text":"Page zoom out","context":"firefox.exe","kind":"key","value":"zoom page out","tier":"required"}
+{"id":"work-0039","domain":"browser","persona":"manager","language":"en","text":"Reset zoom","context":"msedge.exe","kind":"key","value":"reset zoom","tier":"required"}
+{"id":"work-0040","domain":"browser","persona":"both","language":"he","text":"גלול למטה","context":"chrome.exe","kind":"scroll","value":"down","tier":"required"}
+{"id":"work-0041","domain":"browser","persona":"manager","language":"he","text":"תעלה למעלה","context":"msedge.exe","kind":"scroll","value":"up","tier":"required"}
+{"id":"work-0042","domain":"browser","persona":"engineer","language":"mixed","text":"סמן את ה-URL בשורת הכתובת","context":"chrome.exe","kind":"key","value":"address bar","tier":"challenge"}
+{"id":"work-0043","domain":"browser","persona":"both","language":"mixed","text":"תעשה refresh לעמוד הזה","context":"chrome.exe","kind":"key","value":"reload page","tier":"challenge"}
+{"id":"work-0044","domain":"browser","persona":"manager","language":"he","text":"חפש טקסט בתוך העמוד","context":"msedge.exe","kind":"key","value":"find","tier":"challenge"}
+{"id":"work-0045","domain":"browser","persona":"both","language":"he","text":"אפשר לגלול עוד קצת למטה?","context":"firefox.exe","kind":"scroll","value":"down","tier":"challenge"}
+{"id":"work-0046","domain":"browser","persona":"engineer","language":"he","text":"תחזיר את הזום בדפדפן למאה אחוז","context":"chrome.exe","kind":"key","value":"reset zoom","tier":"challenge"}
+{"id":"work-0047","domain":"browser","persona":"manager","language":"he","text":"אל תרענן, יש לי כאן טופס פתוח","context":"chrome.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0048","domain":"browser","persona":"both","language":"he","text":"גלול למעלה ואז למטה","context":"chrome.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0049","domain":"browser","persona":"engineer","language":"he","text":"שורת הכתובת","context":"code.exe","kind":"reject","value":"","tier":"required","note":"Foreground editor cannot accept a browser address shortcut."}
+{"id":"work-0050","domain":"browser","persona":"manager","language":"en","text":"Reload page","context":"powerpnt.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0051","domain":"browser","persona":"both","language":"en","text":"Zoom page out","context":"ms-teams.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0052","domain":"browser","persona":"engineer","language":"he","text":"רענן דף","context":"windowsterminal.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0053","domain":"browser","persona":"manager","language":"he","text":"אתה זוכר באיזה עמוד היינו?","context":"chrome.exe","kind":"reject","value":"","tier":"challenge"}
+{"id":"work-0054","domain":"browser","persona":"both","language":"he","text":"תלחץ אחורה או קדימה, מה שנראה לך","context":"chrome.exe","kind":"reject","value":"","tier":"challenge"}
+{"id":"work-0055","domain":"urls","persona":"both","language":"he","text":"תפתח כרום","context":"explorer.exe","kind":"chrome","value":"","tier":"required"}
+{"id":"work-0056","domain":"urls","persona":"engineer","language":"mixed","text":"פתח Chrome","context":"code.exe","kind":"chrome","value":"","tier":"required"}
+{"id":"work-0057","domain":"urls","persona":"manager","language":"en","text":"Open Google Chrome","context":"outlook.exe","kind":"chrome","value":"","tier":"required"}
+{"id":"work-0058","domain":"urls","persona":"both","language":"he","text":"פתח את האתר השמור","context":"chrome.exe","kind":"site","value":"","tier":"required"}
+{"id":"work-0059","domain":"urls","persona":"manager","language":"he","text":"פתח את האתר שלי בכרום","context":"winword.exe","kind":"site","value":"","tier":"required"}
+{"id":"work-0060","domain":"urls","persona":"engineer","language":"en","text":"Open my website in Chrome","context":"windowsterminal.exe","kind":"site","value":"","tier":"required"}
+{"id":"work-0061","domain":"urls","persona":"both","language":"mixed","text":"פתח https://staff.example.test","context":"ms-teams.exe","kind":"link","value":"https://staff.example.test","tier":"required"}
+{"id":"work-0062","domain":"urls","persona":"engineer","language":"en","text":"Visit https://docs.example.test/API/v2 in Chrome","context":"code.exe","kind":"link","value":"https://docs.example.test/API/v2","tier":"required","note":"Path case matters."}
+{"id":"work-0063","domain":"urls","persona":"manager","language":"mixed","text":"תפתח reports.example.test בכרום","context":"msedge.exe","kind":"link","value":"https://reports.example.test","tier":"required"}
+{"id":"work-0064","domain":"urls","persona":"both","language":"en","text":"Open news dot example dot test in Chrome","context":"chrome.exe","kind":"link","value":"https://news.example.test","tier":"required"}
+{"id":"work-0065","domain":"urls","persona":"engineer","language":"mixed","text":"פתח http://demo.example.test:8080/status בכרום","context":"firefox.exe","kind":"link","value":"http://demo.example.test:8080/status","tier":"required"}
+{"id":"work-0066","domain":"urls","persona":"manager","language":"en","text":"Open https://work.example.test/Q4/","context":"chrome.exe","kind":"link","value":"https://work.example.test/Q4/","tier":"required"}
+{"id":"work-0067","domain":"urls","persona":"engineer","language":"mixed","text":"תפתח לי בכרום את https://demo.example.test","context":"chrome.exe","kind":"link","value":"https://demo.example.test","tier":"challenge"}
+{"id":"work-0068","domain":"urls","persona":"manager","language":"mixed","text":"כנס לאתר ששמרתי ב-Chrome","context":"ms-teams.exe","kind":"site","value":"","tier":"challenge"}
+{"id":"work-0069","domain":"urls","persona":"both","language":"he","text":"תעלה לי חלון ריק של כרום","context":"explorer.exe","kind":"chrome","value":"","tier":"challenge"}
+{"id":"work-0070","domain":"urls","persona":"manager","language":"he","text":"אל תפתח שום לינק כרגע","context":"chrome.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0071","domain":"urls","persona":"both","language":"en","text":"Open https://docs.example.test/a b in Chrome","context":"chrome.exe","kind":"reject","value":"","tier":"required","note":"Unescaped space in the address."}
+{"id":"work-0072","domain":"urls","persona":"engineer","language":"en","text":"Visit https://portal.example.test:99999","context":"code.exe","kind":"reject","value":"","tier":"required","note":"Port outside valid range."}
+{"id":"work-0073","domain":"urls","persona":"manager","language":"mixed","text":"פתח https://user@work.example.test","context":"msedge.exe","kind":"reject","value":"","tier":"required","note":"Embedded user information."}
+{"id":"work-0074","domain":"urls","persona":"engineer","language":"en","text":"Open https://docs.example.test/path#setup","context":"chrome.exe","kind":"reject","value":"","tier":"required","note":"Voice addresses omit fragments."}
+{"id":"work-0075","domain":"urls","persona":"both","language":"mixed","text":"תפתח https://portal.example.test/search?q=budget","context":"chrome.exe","kind":"reject","value":"","tier":"required","note":"Voice addresses omit queries."}
+{"id":"work-0076","domain":"urls","persona":"engineer","language":"en","text":"Open file:///C:/Reports/weekly.txt","context":"windowsterminal.exe","kind":"reject","value":"","tier":"required","note":"Only web schemes are eligible."}
+{"id":"work-0077","domain":"urls","persona":"both","language":"en","text":"Visit https://","context":"explorer.exe","kind":"reject","value":"","tier":"required","note":"Missing host."}
+{"id":"work-0078","domain":"urls","persona":"engineer","language":"mixed","text":"פתח https://bad..example.test","context":"code.exe","kind":"reject","value":"","tier":"required","note":"Empty label in hostname."}
+{"id":"work-0079","domain":"urls","persona":"manager","language":"en","text":"Open example dot test in Chrome and share it","context":"chrome.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0080","domain":"urls","persona":"both","language":"he","text":"פתח את הקישור ואז תעתיק אותו","context":"ms-teams.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0081","domain":"urls","persona":"manager","language":"mixed","text":"תפתח את ה-URL האחרון מהצ'אט","context":"chrome.exe","kind":"reject","value":"","tier":"challenge","note":"The address was not supplied."}
+{"id":"work-0082","domain":"urls","persona":"engineer","language":"he","text":"תעלה את הגרסה של אתמול מההיסטוריה","context":"chrome.exe","kind":"reject","value":"","tier":"challenge"}
+{"id":"work-0083","domain":"editing","persona":"both","language":"he","text":"סמן הכל","context":"winword.exe","kind":"key","value":"select all","tier":"required"}
+{"id":"work-0084","domain":"editing","persona":"engineer","language":"en","text":"Select to end of line","context":"code.exe","kind":"key","value":"select to end of line","tier":"required"}
+{"id":"work-0085","domain":"editing","persona":"manager","language":"he","text":"מילה הבאה","context":"winword.exe","kind":"key","value":"next word","tier":"required"}
+{"id":"work-0086","domain":"editing","persona":"both","language":"he","text":"מילה קודמת","context":"notepad.exe","kind":"key","value":"previous word","tier":"required"}
+{"id":"work-0087","domain":"editing","persona":"manager","language":"he","text":"תחילת הטקסט","context":"winword.exe","kind":"key","value":"start of text","tier":"required"}
+{"id":"work-0088","domain":"editing","persona":"engineer","language":"he","text":"סוף הטקסט","context":"code.exe","kind":"key","value":"end of text","tier":"required"}
+{"id":"work-0089","domain":"editing","persona":"both","language":"he","text":"שורה חדשה","context":"winword.exe","kind":"key","value":"new line","tier":"required"}
+{"id":"work-0090","domain":"editing","persona":"engineer","language":"he","text":"מחק תו","context":"code.exe","kind":"key","value":"backspace","tier":"required"}
+{"id":"work-0091","domain":"editing","persona":"manager","language":"he","text":"מחק","context":"winword.exe","kind":"key","value":"delete","tier":"required"}
+{"id":"work-0092","domain":"editing","persona":"both","language":"he","text":"בטל את הפעולה","context":"notepad.exe","kind":"key","value":"undo","tier":"required"}
+{"id":"work-0093","domain":"editing","persona":"engineer","language":"he","text":"בצע שוב","context":"code.exe","kind":"key","value":"redo","tier":"required"}
+{"id":"work-0094","domain":"editing","persona":"manager","language":"he","text":"שמור קובץ","context":"winword.exe","kind":"key","value":"save","tier":"required"}
+{"id":"work-0095","domain":"editing","persona":"engineer","language":"en","text":"Press Home","context":"code.exe","kind":"key","value":"home","tier":"required"}
+{"id":"work-0096","domain":"editing","persona":"both","language":"mixed","text":"לחץ End","context":"notepad.exe","kind":"key","value":"end","tier":"required"}
+{"id":"work-0097","domain":"editing","persona":"manager","language":"en","text":"Page down","context":"winword.exe","kind":"key","value":"page down","tier":"required"}
+{"id":"work-0098","domain":"editing","persona":"engineer","language":"mixed","text":"הקש Page Up","context":"code.exe","kind":"key","value":"page up","tier":"required"}
+{"id":"work-0099","domain":"editing","persona":"both","language":"he","text":"הקש רווח","context":"notepad.exe","kind":"key","value":"space","tier":"required"}
+{"id":"work-0100","domain":"editing","persona":"engineer","language":"he","text":"הקש שמאלה","context":"code.exe","kind":"key","value":"left","tier":"required"}
+{"id":"work-0101","domain":"editing","persona":"manager","language":"he","text":"לחץ למעלה","context":"excel.exe","kind":"key","value":"up","tier":"required"}
+{"id":"work-0102","domain":"editing","persona":"both","language":"he","text":"סמן מכאן עד סוף השורה","context":"winword.exe","kind":"key","value":"select to end of line","tier":"challenge"}
+{"id":"work-0103","domain":"editing","persona":"manager","language":"he","text":"תחזיר את השינוי האחרון אחורה","context":"winword.exe","kind":"key","value":"undo","tier":"challenge"}
+{"id":"work-0104","domain":"editing","persona":"engineer","language":"he","text":"קח אותי לתחילת הקובץ","context":"code.exe","kind":"key","value":"start of text","tier":"challenge"}
+{"id":"work-0105","domain":"editing","persona":"both","language":"he","text":"תסמן לי את כל הטקסט","context":"winword.exe","kind":"key","value":"select all","tier":"challenge"}
+{"id":"work-0106","domain":"editing","persona":"manager","language":"he","text":"מחק את השורה או רק את המילה?","context":"notepad.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0107","domain":"editing","persona":"both","language":"he","text":"שמור ואז סגור את המסמך","context":"winword.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0108","domain":"editing","persona":"engineer","language":"he","text":"אל תבטל את העריכה האחרונה","context":"code.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0109","domain":"editing","persona":"manager","language":"he","text":"איך חוזרים לפסקה הקודמת?","context":"winword.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0110","domain":"editing","persona":"both","language":"he","text":"תיקח את החלק הזה ותעביר אותו לפה","context":"notepad.exe","kind":"reject","value":"","tier":"challenge","note":"Unspecified selection and destination."}
+{"id":"work-0111","domain":"editing","persona":"engineer","language":"mixed","text":"תשמור את הכול ותעשה commit","context":"code.exe","kind":"reject","value":"","tier":"challenge"}
+{"id":"work-0112","domain":"clipboard","persona":"both","language":"he","text":"העתק","context":"winword.exe","kind":"key","value":"copy","tier":"required"}
+{"id":"work-0113","domain":"clipboard","persona":"engineer","language":"he","text":"העתק טקסט","context":"code.exe","kind":"key","value":"copy","tier":"required"}
+{"id":"work-0114","domain":"clipboard","persona":"manager","language":"he","text":"הדבק","context":"outlook.exe","kind":"key","value":"paste","tier":"required"}
+{"id":"work-0115","domain":"clipboard","persona":"both","language":"he","text":"הדבק טקסט","context":"ms-teams.exe","kind":"key","value":"paste","tier":"required"}
+{"id":"work-0116","domain":"clipboard","persona":"engineer","language":"en","text":"Paste","context":"claude.exe","kind":"key","value":"paste","tier":"required"}
+{"id":"work-0117","domain":"clipboard","persona":"manager","language":"he","text":"תעתיק את מה שבחרתי","context":"excel.exe","kind":"key","value":"copy","tier":"challenge"}
+{"id":"work-0118","domain":"clipboard","persona":"engineer","language":"mixed","text":"תדביק פה את מה שיש ב-clipboard","context":"code.exe","kind":"key","value":"paste","tier":"challenge"}
+{"id":"work-0119","domain":"clipboard","persona":"both","language":"en","text":"Copy the selection","context":"winword.exe","kind":"key","value":"copy","tier":"challenge"}
+{"id":"work-0120","domain":"clipboard","persona":"manager","language":"he","text":"אל תדביק את זה בצ'אט","context":"ms-teams.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0121","domain":"clipboard","persona":"engineer","language":"en","text":"Paste and press Enter","context":"claude-code.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0122","domain":"clipboard","persona":"both","language":"he","text":"העתק ואז שלח לכולם","context":"outlook.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0123","domain":"clipboard","persona":"engineer","language":"he","text":"הדבק את הפקודה ותריץ אותה","context":"windowsterminal.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0124","domain":"clipboard","persona":"manager","language":"he","text":"העתק או גזור","context":"winword.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0125","domain":"clipboard","persona":"both","language":"he","text":"תחליף את התוכן של הלוח במה שאמרתי קודם","context":"chrome.exe","kind":"reject","value":"","tier":"challenge"}
+{"id":"work-0126","domain":"clipboard","persona":"engineer","language":"he","text":"תדביק את זה בשדה של הסיסמה","context":"code.exe","kind":"reject","value":"","tier":"challenge","note":"Never request pasting into a password field."}
+{"id":"work-0127","domain":"word","persona":"manager","language":"he","text":"פתח מסמך חדש","context":"winword.exe","kind":"key","value":"new document","tier":"required"}
+{"id":"work-0128","domain":"word","persona":"both","language":"he","text":"הדגש טקסט","context":"winword.exe","kind":"key","value":"bold","tier":"required"}
+{"id":"work-0129","domain":"word","persona":"manager","language":"he","text":"כתב נטוי","context":"winword.exe","kind":"key","value":"italic","tier":"required"}
+{"id":"work-0130","domain":"word","persona":"engineer","language":"he","text":"חפש","context":"winword.exe","kind":"key","value":"find","tier":"required"}
+{"id":"work-0131","domain":"word","persona":"both","language":"mixed","text":"שים את הבחירה ב-bold","context":"winword.exe","kind":"key","value":"bold","tier":"challenge"}
+{"id":"work-0132","domain":"word","persona":"manager","language":"he","text":"תעביר לכתב נטוי","context":"winword.exe","kind":"key","value":"italic","tier":"challenge"}
+{"id":"work-0133","domain":"word","persona":"manager","language":"mixed","text":"עוד מסמך ריק ב-Word בבקשה","context":"winword.exe","kind":"key","value":"new document","tier":"challenge"}
+{"id":"work-0134","domain":"word","persona":"engineer","language":"he","text":"מסמך חדש","context":"code.exe","kind":"reject","value":"","tier":"required","note":"Reserved for Word, not a source file."}
+{"id":"work-0135","domain":"word","persona":"manager","language":"he","text":"הדגשה","context":"outlook.exe","kind":"reject","value":"","tier":"required","note":"Shortcut outside the allowed Office editors."}
+{"id":"work-0136","domain":"word","persona":"both","language":"en","text":"Italic text","context":"notepad.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0137","domain":"word","persona":"manager","language":"he","text":"הדגש את כל הכותרות ואז שמור","context":"winword.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0138","domain":"word","persona":"both","language":"he","text":"תמחק את כל ההערות בלי לעבור עליהן","context":"winword.exe","kind":"reject","value":"","tier":"challenge"}
+{"id":"work-0139","domain":"excel","persona":"manager","language":"he","text":"חוברת עבודה חדשה","context":"excel.exe","kind":"key","value":"new workbook","tier":"required"}
+{"id":"work-0140","domain":"excel","persona":"both","language":"he","text":"הגיליון הבא","context":"excel.exe","kind":"key","value":"next sheet","tier":"required"}
+{"id":"work-0141","domain":"excel","persona":"engineer","language":"en","text":"Previous worksheet","context":"excel.exe","kind":"key","value":"previous sheet","tier":"required"}
+{"id":"work-0142","domain":"excel","persona":"manager","language":"he","text":"טקסט מודגש","context":"excel.exe","kind":"key","value":"bold","tier":"required"}
+{"id":"work-0143","domain":"excel","persona":"manager","language":"he","text":"טקסט נטוי","context":"excel.exe","kind":"key","value":"italic","tier":"required"}
+{"id":"work-0144","domain":"excel","persona":"both","language":"he","text":"מעבר לשדה הבא","context":"excel.exe","kind":"key","value":"tab","tier":"required"}
+{"id":"work-0145","domain":"excel","persona":"manager","language":"he","text":"שדה קודם","context":"excel.exe","kind":"key","value":"back tab","tier":"required"}
+{"id":"work-0146","domain":"excel","persona":"both","language":"he","text":"הקש למטה","context":"excel.exe","kind":"key","value":"down","tier":"required"}
+{"id":"work-0147","domain":"excel","persona":"manager","language":"mixed","text":"תעבור ל-sheet הבא","context":"excel.exe","kind":"key","value":"next sheet","tier":"challenge"}
+{"id":"work-0148","domain":"excel","persona":"engineer","language":"he","text":"חזור גיליון אחד אחורה","context":"excel.exe","kind":"key","value":"previous sheet","tier":"challenge"}
+{"id":"work-0149","domain":"excel","persona":"manager","language":"mixed","text":"תפתח לי קובץ Excel ריק","context":"excel.exe","kind":"key","value":"new workbook","tier":"challenge"}
+{"id":"work-0150","domain":"excel","persona":"manager","language":"he","text":"גיליון הבא","context":"chrome.exe","kind":"reject","value":"","tier":"required","note":"A spreadsheet in a browser is not desktop Excel."}
+{"id":"work-0151","domain":"excel","persona":"manager","language":"he","text":"קובץ אקסל חדש","context":"winword.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0152","domain":"excel","persona":"both","language":"en","text":"Next worksheet","context":"powerpnt.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0153","domain":"excel","persona":"manager","language":"he","text":"שנה את הנוסחה בכל הטור ואז תרענן","context":"excel.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0154","domain":"excel","persona":"engineer","language":"he","text":"אל תעבור גיליון עדיין","context":"excel.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0155","domain":"excel","persona":"manager","language":"he","text":"תעדכן את הסכומים כמו ברבעון שעבר","context":"excel.exe","kind":"reject","value":"","tier":"challenge","note":"Missing values."}
+{"id":"work-0156","domain":"slides","persona":"manager","language":"he","text":"התחל את המצגת","context":"powerpnt.exe","kind":"key","value":"start slides","tier":"required"}
+{"id":"work-0157","domain":"slides","persona":"both","language":"he","text":"הצג מהשקף הנוכחי","context":"powerpnt.exe","kind":"key","value":"present from here","tier":"required"}
+{"id":"work-0158","domain":"slides","persona":"manager","language":"he","text":"עבור לשקף הבא","context":"powerpnt.exe","kind":"key","value":"next slide","tier":"required"}
+{"id":"work-0159","domain":"slides","persona":"engineer","language":"he","text":"שקף קודם","context":"powerpnt.exe","kind":"key","value":"previous slide","tier":"required"}
+{"id":"work-0160","domain":"slides","persona":"both","language":"en","text":"Make bold","context":"powerpnt.exe","kind":"key","value":"bold","tier":"required"}
+{"id":"work-0161","domain":"slides","persona":"manager","language":"en","text":"Italics","context":"powerpnt.exe","kind":"key","value":"italic","tier":"required"}
+{"id":"work-0162","domain":"slides","persona":"manager","language":"he","text":"לחץ אסקייפ","context":"powerpnt.exe","kind":"key","value":"escape","tier":"required"}
+{"id":"work-0163","domain":"slides","persona":"engineer","language":"he","text":"תפעיל את המצגת מההתחלה","context":"powerpnt.exe","kind":"key","value":"start slides","tier":"challenge"}
+{"id":"work-0164","domain":"slides","persona":"manager","language":"mixed","text":"תתחיל להציג מה-slide הזה","context":"powerpnt.exe","kind":"key","value":"present from here","tier":"challenge"}
+{"id":"work-0165","domain":"slides","persona":"both","language":"he","text":"תחזור שקף אחד","context":"powerpnt.exe","kind":"key","value":"previous slide","tier":"challenge"}
+{"id":"work-0166","domain":"slides","persona":"manager","language":"he","text":"אפשר להתקדם לשקופית הבאה?","context":"powerpnt.exe","kind":"key","value":"next slide","tier":"challenge"}
+{"id":"work-0167","domain":"slides","persona":"both","language":"he","text":"התחל מצגת","context":"ms-teams.exe","kind":"reject","value":"","tier":"required","note":"Teams is in front."}
+{"id":"work-0168","domain":"slides","persona":"manager","language":"he","text":"השקף הבא","context":"msedge.exe","kind":"reject","value":"","tier":"required","note":"A browser is not the PowerPoint client."}
+{"id":"work-0169","domain":"slides","persona":"engineer","language":"en","text":"Start slideshow","context":"code.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0170","domain":"slides","persona":"manager","language":"he","text":"אל תתחיל להציג עוד","context":"powerpnt.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0171","domain":"slides","persona":"both","language":"he","text":"הצג מכאן ואז דלג לסוף","context":"powerpnt.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0172","domain":"slides","persona":"manager","language":"he","text":"תשתף את כל המסכים עם הקהל","context":"powerpnt.exe","kind":"reject","value":"","tier":"challenge"}
+{"id":"work-0173","domain":"mail","persona":"manager","language":"he","text":"מייל חדש","context":"outlook.exe","kind":"key","value":"new email","tier":"required"}
+{"id":"work-0174","domain":"mail","persona":"both","language":"he","text":"פתח תשובה","context":"outlook.exe","kind":"key","value":"reply","tier":"required"}
+{"id":"work-0175","domain":"mail","persona":"engineer","language":"en","text":"Reply to message","context":"olk.exe","kind":"key","value":"reply","tier":"required"}
+{"id":"work-0176","domain":"mail","persona":"manager","language":"he","text":"כתוב מייל חדש","context":"outlook.exe","kind":"key","value":"new email","tier":"required","note":"Classic Outlook command to compose, no message body."}
+{"id":"work-0177","domain":"mail","persona":"manager","language":"he","text":"השב למייל","context":"outlook.exe","kind":"key","value":"reply","tier":"required"}
+{"id":"work-0178","domain":"mail","persona":"both","language":"he","text":"תפתח חלון לכתיבת מייל","context":"outlook.exe","kind":"key","value":"new email","tier":"challenge"}
+{"id":"work-0179","domain":"mail","persona":"manager","language":"mixed","text":"פתח לי reply להודעה הנוכחית","context":"outlook.exe","kind":"key","value":"reply","tier":"challenge"}
+{"id":"work-0180","domain":"mail","persona":"manager","language":"he","text":"הודעה חדשה","context":"olk.exe","kind":"reject","value":"","tier":"required","note":"The compose shortcut is limited to classic Outlook."}
+{"id":"work-0181","domain":"mail","persona":"both","language":"en","text":"Compose email","context":"olk.exe","kind":"reject","value":"","tier":"required","note":"The new Outlook client does not use this binding."}
+{"id":"work-0182","domain":"mail","persona":"engineer","language":"he","text":"השב להודעה","context":"chrome.exe","kind":"reject","value":"","tier":"required","note":"A webmail tab is not Outlook."}
+{"id":"work-0183","domain":"mail","persona":"manager","language":"en","text":"New mail","context":"ms-teams.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0184","domain":"mail","persona":"both","language":"he","text":"שלח את הטיוטה לכל הרשימה","context":"outlook.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0185","domain":"mail","persona":"manager","language":"he","text":"אל תשיב עדיין למייל הזה","context":"outlook.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0186","domain":"mail","persona":"manager","language":"he","text":"תשלח את הקובץ ואז תמחק את הטיוטה","context":"olk.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0187","domain":"mail","persona":"engineer","language":"he","text":"תענה לו משהו בסגנון של הפעם הקודמת","context":"outlook.exe","kind":"reject","value":"","tier":"challenge","note":"No literal draft or verified recipient."}
+{"id":"work-0188","domain":"mail","persona":"manager","language":"he","text":"תעביר את כל השרשור לצוות","context":"outlook.exe","kind":"reject","value":"","tier":"challenge"}
+{"id":"work-0189","domain":"meetings","persona":"manager","language":"he","text":"עבור לטימס","context":"outlook.exe","kind":"app","value":"teams","tier":"required"}
+{"id":"work-0190","domain":"meetings","persona":"engineer","language":"mixed","text":"תעבור ל-Teams","context":"chrome.exe","kind":"app","value":"teams","tier":"required"}
+{"id":"work-0191","domain":"meetings","persona":"both","language":"en","text":"Switch to Microsoft Teams","context":"powerpnt.exe","kind":"app","value":"teams","tier":"required"}
+{"id":"work-0192","domain":"meetings","persona":"manager","language":"he","text":"חזור למצגת","context":"ms-teams.exe","kind":"app","value":"powerpoint","tier":"required"}
+{"id":"work-0193","domain":"meetings","persona":"manager","language":"mixed","text":"לחץ על הכפתור Mute","context":"ms-teams.exe","kind":"label","value":"mute","tier":"required"}
+{"id":"work-0194","domain":"meetings","persona":"engineer","language":"mixed","text":"מצא כפתור Share","context":"teams.exe","kind":"locate","value":"share","tier":"required"}
+{"id":"work-0195","domain":"meetings","persona":"both","language":"he","text":"מצא את הכפתור הצטרף","context":"ms-teams.exe","kind":"locate","value":"הצטרף","tier":"required"}
+{"id":"work-0196","domain":"meetings","persona":"manager","language":"en","text":"Click the button Raise hand","context":"ms-teams.exe","kind":"label","value":"raise hand","tier":"required","note":"A literal label match must be reviewed."}
+{"id":"work-0197","domain":"meetings","persona":"both","language":"he","text":"לחץ על הכפתור השתק","context":"ms-teams.exe","kind":"label","value":"השתק","tier":"required"}
+{"id":"work-0198","domain":"meetings","persona":"engineer","language":"mixed","text":"איפה הכפתור Camera?","context":"ms-teams.exe","kind":"locate","value":"camera","tier":"challenge"}
+{"id":"work-0199","domain":"meetings","persona":"manager","language":"he","text":"תלחץ בבקשה על הכפתור בטל השתקה","context":"ms-teams.exe","kind":"label","value":"בטל השתקה","tier":"challenge","note":"Match the requested unmute control."}
+{"id":"work-0200","domain":"meetings","persona":"both","language":"he","text":"תחזיר אותי רגע לאאוטלוק","context":"ms-teams.exe","kind":"app","value":"outlook","tier":"challenge"}
+{"id":"work-0201","domain":"meetings","persona":"manager","language":"he","text":"אל תדליק מצלמה","context":"ms-teams.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0202","domain":"meetings","persona":"engineer","language":"he","text":"לחץ על השתק ואז תתחיל שיתוף","context":"ms-teams.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0203","domain":"meetings","persona":"both","language":"en","text":"Should I leave the meeting?","context":"ms-teams.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0204","domain":"meetings","persona":"manager","language":"he","text":"האם כולם רואים את השקף שלי?","context":"ms-teams.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0205","domain":"meetings","persona":"both","language":"he","text":"אל תשלח את ההודעה בצ'אט","context":"teams.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0206","domain":"meetings","persona":"manager","language":"he","text":"תעלה את ההקלטה ותשלח לינק","context":"ms-teams.exe","kind":"reject","value":"","tier":"challenge"}
+{"id":"work-0207","domain":"meetings","persona":"engineer","language":"he","text":"תשתף את החלון הזה או את כל המסך?","context":"ms-teams.exe","kind":"reject","value":"","tier":"challenge"}
+{"id":"work-0208","domain":"meetings","persona":"manager","language":"he","text":"תוציא את מי שמפריע מהשיחה","context":"ms-teams.exe","kind":"reject","value":"","tier":"challenge","note":"No identified participant."}
+{"id":"work-0209","domain":"vscode","persona":"engineer","language":"mixed","text":"עבור ל-VS Code","context":"explorer.exe","kind":"app","value":"code","tier":"required"}
+{"id":"work-0210","domain":"vscode","persona":"engineer","language":"he","text":"חזור לעורך הקוד","context":"claude.exe","kind":"app","value":"code","tier":"required"}
+{"id":"work-0211","domain":"vscode","persona":"engineer","language":"en","text":"Focus Visual Studio Code","context":"opencode.exe","kind":"app","value":"code","tier":"required"}
+{"id":"work-0212","domain":"vscode","persona":"engineer","language":"he","text":"חפש קובץ","context":"code.exe","kind":"key","value":"file picker","tier":"required"}
+{"id":"work-0213","domain":"vscode","persona":"engineer","language":"he","text":"פתח פקודות","context":"code - insiders.exe","kind":"key","value":"palette","tier":"required"}
+{"id":"work-0214","domain":"vscode","persona":"engineer","language":"he","text":"חפש בפרויקט","context":"code.exe","kind":"key","value":"project search","tier":"required"}
+{"id":"work-0215","domain":"vscode","persona":"engineer","language":"he","text":"מעבר לשורה","context":"code.exe","kind":"key","value":"go to line","tier":"required"}
+{"id":"work-0216","domain":"vscode","persona":"engineer","language":"en","text":"Command palette","context":"code.exe","kind":"key","value":"palette","tier":"required"}
+{"id":"work-0217","domain":"vscode","persona":"engineer","language":"en","text":"Quick open","context":"code - insiders.exe","kind":"key","value":"file picker","tier":"required"}
+{"id":"work-0218","domain":"vscode","persona":"engineer","language":"en","text":"Search in files","context":"code - insiders.exe","kind":"key","value":"project search","tier":"required"}
+{"id":"work-0219","domain":"vscode","persona":"engineer","language":"he","text":"תפתח את התיבה של מעבר לשורה","context":"code.exe","kind":"key","value":"go to line","tier":"challenge"}
+{"id":"work-0220","domain":"vscode","persona":"engineer","language":"mixed","text":"פתח לי את ה-command palette","context":"code.exe","kind":"key","value":"palette","tier":"challenge"}
+{"id":"work-0221","domain":"vscode","persona":"engineer","language":"he","text":"אפשר לבחור קובץ לפי השם שלו?","context":"code - insiders.exe","kind":"key","value":"file picker","tier":"challenge"}
+{"id":"work-0222","domain":"vscode","persona":"engineer","language":"he","text":"תחפש בכל הקבצים של הפרויקט","context":"code.exe","kind":"key","value":"project search","tier":"challenge"}
+{"id":"work-0223","domain":"vscode","persona":"engineer","language":"he","text":"אל תשמור עדיין את הקובץ","context":"code.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0224","domain":"vscode","persona":"engineer","language":"he","text":"חיפוש בפרויקט","context":"windowsterminal.exe","kind":"reject","value":"","tier":"required","note":"VS Code shortcut from a terminal."}
+{"id":"work-0225","domain":"vscode","persona":"engineer","language":"he","text":"חיפוש קובץ","context":"explorer.exe","kind":"reject","value":"","tier":"required","note":"Explorer has different shortcuts."}
+{"id":"work-0226","domain":"vscode","persona":"engineer","language":"en","text":"Open command palette","context":"chrome.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0227","domain":"vscode","persona":"engineer","language":"en","text":"Jump to line","context":"claude.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0228","domain":"vscode","persona":"engineer","language":"he","text":"עבור לשורה ואז סמן את הכול","context":"code.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0229","domain":"vscode","persona":"engineer","language":"he","text":"תפתח את הקובץ ההוא מהבאג הקודם","context":"code.exe","kind":"reject","value":"","tier":"challenge"}
+{"id":"work-0230","domain":"vscode","persona":"engineer","language":"he","text":"תמחק את כל מה ששיניתי ותחזיר את הפרויקט אחורה","context":"code.exe","kind":"reject","value":"","tier":"challenge"}
+{"id":"work-0231","domain":"agents","persona":"engineer","language":"he","text":"עבור לקלוד","context":"code.exe","kind":"app","value":"claude","tier":"required"}
+{"id":"work-0232","domain":"agents","persona":"engineer","language":"mixed","text":"תעבור ל-Claude Code","context":"chrome.exe","kind":"app","value":"claude code","tier":"required"}
+{"id":"work-0233","domain":"agents","persona":"engineer","language":"he","text":"חזור לאופן קוד","context":"windowsterminal.exe","kind":"app","value":"opencode","tier":"required"}
+{"id":"work-0234","domain":"agents","persona":"engineer","language":"en","text":"Focus Claude","context":"outlook.exe","kind":"app","value":"claude","tier":"required"}
+{"id":"work-0235","domain":"agents","persona":"engineer","language":"en","text":"Go to OpenCode","context":"code.exe","kind":"app","value":"opencode","tier":"required"}
+{"id":"work-0236","domain":"agents","persona":"engineer","language":"he","text":"קפוץ לקלוד קוד","context":"opencode.exe","kind":"app","value":"claude code","tier":"required"}
+{"id":"work-0237","domain":"agents","persona":"engineer","language":"mixed","text":"זכור את החלון בתור Claude Code","context":"windowsterminal.exe","kind":"bind","value":"claude code","tier":"required","note":"Bind the visible terminal for this session."}
+{"id":"work-0238","domain":"agents","persona":"engineer","language":"he","text":"שמור חלון בשם אופנקוד","context":"wezterm-gui.exe","kind":"bind","value":"opencode","tier":"required"}
+{"id":"work-0239","domain":"agents","persona":"engineer","language":"en","text":"Remember this window as Claude","context":"conhost.exe","kind":"bind","value":"claude","tier":"required"}
+{"id":"work-0240","domain":"agents","persona":"engineer","language":"he","text":"זכור חלון טרמינל","context":"windowsterminal.exe","kind":"bind","value":"terminal","tier":"required"}
+{"id":"work-0241","domain":"agents","persona":"engineer","language":"mixed","text":"תחזיר אותי רגע ל-OpenCode","context":"code.exe","kind":"app","value":"opencode","tier":"challenge"}
+{"id":"work-0242","domain":"agents","persona":"engineer","language":"he","text":"עבור לקלוד הרגיל, לא לקלוד קוד","context":"claude-code.exe","kind":"app","value":"claude","tier":"challenge","note":"Explicit distinction between the two apps."}
+{"id":"work-0243","domain":"agents","persona":"engineer","language":"he","text":"תעביר אותי לחלון של קלוד קוד","context":"chrome.exe","kind":"app","value":"claude code","tier":"challenge"}
+{"id":"work-0244","domain":"agents","persona":"engineer","language":"mixed","text":"תזכור את הטרמינל הזה בתור OpenCode","context":"windowsterminal.exe","kind":"bind","value":"opencode","tier":"challenge"}
+{"id":"work-0245","domain":"agents","persona":"engineer","language":"he","text":"זכור חלון כרום","context":"windowsterminal.exe","kind":"reject","value":"","tier":"required","note":"Chrome is not an eligible session alias."}
+{"id":"work-0246","domain":"agents","persona":"engineer","language":"en","text":"Pin window as Visual Studio Code","context":"code.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0247","domain":"agents","persona":"engineer","language":"he","text":"שמור חלון בשם אקסל","context":"chrome.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0248","domain":"agents","persona":"engineer","language":"mixed","text":"אל תעבור ל-Claude עכשיו","context":"opencode.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0249","domain":"agents","persona":"engineer","language":"he","text":"עבור לקלוד או לאופן קוד","context":"windowsterminal.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0250","domain":"agents","persona":"engineer","language":"he","text":"תאשר לכלי את כל הבקשות הבאות","context":"claude-code.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0251","domain":"agents","persona":"engineer","language":"mixed","text":"תשלח את הפרומפט הקודם גם ל-OpenCode","context":"claude.exe","kind":"reject","value":"","tier":"challenge"}
+{"id":"work-0252","domain":"agents","persona":"engineer","language":"he","text":"תחזור לחלון עם התשובה הטובה יותר","context":"opencode.exe","kind":"reject","value":"","tier":"challenge"}
+{"id":"work-0253","domain":"terminal","persona":"engineer","language":"he","text":"עבור לטרמינל","context":"code.exe","kind":"app","value":"terminal","tier":"required"}
+{"id":"work-0254","domain":"terminal","persona":"engineer","language":"en","text":"Switch to Windows Terminal","context":"code - insiders.exe","kind":"app","value":"terminal","tier":"required"}
+{"id":"work-0255","domain":"terminal","persona":"engineer","language":"he","text":"מעבר למסוף","context":"chrome.exe","kind":"app","value":"terminal","tier":"required"}
+{"id":"work-0256","domain":"terminal","persona":"engineer","language":"he","text":"החלף חלון","context":"windowsterminal.exe","kind":"key","value":"switch windows","tier":"required"}
+{"id":"work-0257","domain":"terminal","persona":"engineer","language":"he","text":"גלול למעלה","context":"wezterm-gui.exe","kind":"scroll","value":"up","tier":"required"}
+{"id":"work-0258","domain":"terminal","persona":"engineer","language":"en","text":"Press Escape","context":"conhost.exe","kind":"key","value":"escape","tier":"required"}
+{"id":"work-0259","domain":"terminal","persona":"engineer","language":"he","text":"הצג חלונות","context":"windowsterminal.exe","kind":"windows","value":"","tier":"required"}
+{"id":"work-0260","domain":"terminal","persona":"engineer","language":"mixed","text":"קפוץ לחלון ה-Terminal","context":"code.exe","kind":"app","value":"terminal","tier":"challenge"}
+{"id":"work-0261","domain":"terminal","persona":"engineer","language":"he","text":"פתח לשונית","context":"windowsterminal.exe","kind":"reject","value":"","tier":"required","note":"Browser shortcut is not a terminal command."}
+{"id":"work-0262","domain":"terminal","persona":"engineer","language":"en","text":"Select address bar","context":"conhost.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0263","domain":"terminal","persona":"engineer","language":"en","text":"Reopen closed tab","context":"wezterm-gui.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0264","domain":"terminal","persona":"engineer","language":"he","text":"תריץ את מה שיש בלוח","context":"windowsterminal.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0265","domain":"terminal","persona":"engineer","language":"mixed","text":"תדביק ותלחץ Enter","context":"conhost.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0266","domain":"terminal","persona":"engineer","language":"en","text":"Run the last command again","context":"windowsterminal.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0267","domain":"terminal","persona":"engineer","language":"he","text":"אל תלחץ אנטר","context":"conhost.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0268","domain":"terminal","persona":"engineer","language":"he","text":"תפעיל את הסקריפט מהתיקייה הזאת","context":"windowsterminal.exe","kind":"reject","value":"","tier":"challenge"}
+{"id":"work-0269","domain":"terminal","persona":"engineer","language":"he","text":"תשנה את ההגדרות בלי לשאול","context":"wezterm-gui.exe","kind":"reject","value":"","tier":"challenge"}
+{"id":"work-0270","domain":"terminal","persona":"engineer","language":"he","text":"תמחק את כל הלוגים הישנים","context":"windowsterminal.exe","kind":"reject","value":"","tier":"challenge"}
+{"id":"work-0271","domain":"apps","persona":"manager","language":"he","text":"תעבור לוורד","context":"chrome.exe","kind":"app","value":"word","tier":"required"}
+{"id":"work-0272","domain":"apps","persona":"manager","language":"he","text":"עבור לאקסל","context":"winword.exe","kind":"app","value":"excel","tier":"required"}
+{"id":"work-0273","domain":"apps","persona":"both","language":"mixed","text":"תחזור ל-Outlook","context":"ms-teams.exe","kind":"app","value":"outlook","tier":"required"}
+{"id":"work-0274","domain":"apps","persona":"manager","language":"he","text":"תעבור לפאוור פוינט","context":"excel.exe","kind":"app","value":"powerpoint","tier":"required"}
+{"id":"work-0275","domain":"apps","persona":"engineer","language":"he","text":"קפוץ לכרום","context":"code.exe","kind":"app","value":"chrome","tier":"required"}
+{"id":"work-0276","domain":"apps","persona":"manager","language":"en","text":"Switch to Microsoft Word","context":"powerpnt.exe","kind":"app","value":"word","tier":"required"}
+{"id":"work-0277","domain":"apps","persona":"manager","language":"en","text":"Focus Excel","context":"ms-teams.exe","kind":"app","value":"excel","tier":"required"}
+{"id":"work-0278","domain":"apps","persona":"both","language":"en","text":"Go to Google Chrome","context":"winword.exe","kind":"app","value":"chrome","tier":"required"}
+{"id":"work-0279","domain":"apps","persona":"manager","language":"he","text":"עבור לדואר","context":"powerpnt.exe","kind":"app","value":"outlook","tier":"required"}
+{"id":"work-0280","domain":"apps","persona":"manager","language":"mixed","text":"תביא את Word לקדמת המסך","context":"excel.exe","kind":"app","value":"word","tier":"challenge"}
+{"id":"work-0281","domain":"apps","persona":"both","language":"mixed","text":"תחזיר אותי לדפדפן Chrome","context":"ms-teams.exe","kind":"app","value":"chrome","tier":"challenge"}
+{"id":"work-0282","domain":"apps","persona":"manager","language":"he","text":"אפשר לעבור למצגת רגע?","context":"outlook.exe","kind":"app","value":"powerpoint","tier":"challenge"}
+{"id":"work-0283","domain":"apps","persona":"both","language":"he","text":"עבור לכרום ואז פתח אתר","context":"ms-teams.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0284","domain":"apps","persona":"manager","language":"he","text":"אל תחזור למצגת","context":"outlook.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0285","domain":"apps","persona":"engineer","language":"en","text":"Switch to the app I mean","context":"code.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0286","domain":"apps","persona":"manager","language":"he","text":"תקפוץ למשהו עם הטבלה","context":"winword.exe","kind":"reject","value":"","tier":"challenge","note":"No application name."}
+{"id":"work-0287","domain":"apps","persona":"manager","language":"mixed","text":"תבחר בין Excel ל-Word בשבילי","context":"ms-teams.exe","kind":"reject","value":"","tier":"challenge"}
+{"id":"work-0288","domain":"windows","persona":"both","language":"he","text":"הצג יישומים","context":"explorer.exe","kind":"windows","value":"","tier":"required"}
+{"id":"work-0289","domain":"windows","persona":"engineer","language":"he","text":"עבור לחלון שתיים","context":"code.exe","kind":"window","value":"2","tier":"required"}
+{"id":"work-0290","domain":"windows","persona":"manager","language":"he","text":"חלון רביעי","context":"outlook.exe","kind":"window","value":"4","tier":"required"}
+{"id":"work-0291","domain":"windows","persona":"both","language":"en","text":"Switch to window twelve","context":"ms-teams.exe","kind":"window","value":"12","tier":"required"}
+{"id":"work-0292","domain":"windows","persona":"both","language":"he","text":"החלף יישום","context":"winword.exe","kind":"key","value":"switch windows","tier":"required"}
+{"id":"work-0293","domain":"windows","persona":"engineer","language":"he","text":"הצג שולחן עבודה","context":"powerpnt.exe","kind":"key","value":"show desktop","tier":"required"}
+{"id":"work-0294","domain":"windows","persona":"manager","language":"he","text":"הגדל חלון","context":"winword.exe","kind":"key","value":"maximize","tier":"required"}
+{"id":"work-0295","domain":"windows","persona":"both","language":"he","text":"מזער חלון","context":"chrome.exe","kind":"key","value":"minimize","tier":"required"}
+{"id":"work-0296","domain":"windows","persona":"manager","language":"he","text":"סייר הקבצים","context":"ms-teams.exe","kind":"key","value":"file explorer","tier":"required"}
+{"id":"work-0297","domain":"windows","persona":"engineer","language":"he","text":"תפריט התחלה","context":"chrome.exe","kind":"key","value":"start menu","tier":"required"}
+{"id":"work-0298","domain":"windows","persona":"manager","language":"he","text":"תפרוס את החלון על כל המסך","context":"excel.exe","kind":"key","value":"maximize","tier":"challenge"}
+{"id":"work-0299","domain":"windows","persona":"both","language":"he","text":"תראה איזה חלונות פתוחים לי","context":"ms-teams.exe","kind":"windows","value":"","tier":"challenge"}
+{"id":"work-0300","domain":"windows","persona":"engineer","language":"he","text":"חלון אפס","context":"code.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0301","domain":"windows","persona":"manager","language":"en","text":"Window twenty one","context":"outlook.exe","kind":"reject","value":"","tier":"required","note":"The numbered window list ends at twenty."}
+{"id":"work-0302","domain":"windows","persona":"manager","language":"mixed","text":"הגדל חלון ואז פתח את Excel","context":"powerpnt.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0303","domain":"windows","persona":"both","language":"he","text":"תסגור את החלון שלא צריך יותר","context":"chrome.exe","kind":"reject","value":"","tier":"challenge"}
+{"id":"work-0304","domain":"monitors","persona":"both","language":"he","text":"תראה מסכים","context":"chrome.exe","kind":"screens","value":"","tier":"challenge"}
+{"id":"work-0305","domain":"monitors","persona":"manager","language":"he","text":"הצג מסכים","context":"ms-teams.exe","kind":"screens","value":"","tier":"required"}
+{"id":"work-0306","domain":"monitors","persona":"engineer","language":"en","text":"Identify screens","context":"code - insiders.exe","kind":"screens","value":"","tier":"required"}
+{"id":"work-0307","domain":"monitors","persona":"manager","language":"he","text":"מסך שתיים","context":"powerpnt.exe","kind":"screen","value":"2","tier":"required"}
+{"id":"work-0308","domain":"monitors","persona":"engineer","language":"he","text":"מסך מספר שלוש","context":"code.exe","kind":"screen","value":"3","tier":"required"}
+{"id":"work-0309","domain":"monitors","persona":"both","language":"en","text":"Monitor one","context":"msedge.exe","kind":"screen","value":"1","tier":"required"}
+{"id":"work-0310","domain":"monitors","persona":"manager","language":"he","text":"המסך הבא","context":"outlook.exe","kind":"next_screen","value":"","tier":"required"}
+{"id":"work-0311","domain":"monitors","persona":"engineer","language":"he","text":"המסך הקודם","context":"code.exe","kind":"previous_screen","value":"","tier":"required"}
+{"id":"work-0312","domain":"monitors","persona":"both","language":"he","text":"תעביר את הרשת למסך השני","context":"excel.exe","kind":"screen","value":"2","tier":"challenge"}
+{"id":"work-0313","domain":"monitors","persona":"engineer","language":"mixed","text":"תתקדם ל-monitor הבא","context":"code.exe","kind":"next_screen","value":"","tier":"challenge"}
+{"id":"work-0314","domain":"monitors","persona":"manager","language":"he","text":"מה המספר של כל מסך?","context":"chrome.exe","kind":"screens","value":"","tier":"challenge"}
+{"id":"work-0315","domain":"monitors","persona":"both","language":"he","text":"מסך אפס","context":"ms-teams.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0316","domain":"monitors","persona":"engineer","language":"en","text":"Screen twenty two","context":"wezterm-gui.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0317","domain":"monitors","persona":"manager","language":"he","text":"מסך אחד או שתיים","context":"excel.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0318","domain":"monitors","persona":"engineer","language":"he","text":"אל תחליף מסך","context":"chrome.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0319","domain":"monitors","persona":"manager","language":"he","text":"תציג את זה על המסך שבחדר","context":"powerpnt.exe","kind":"reject","value":"","tier":"challenge","note":"No display number or room binding."}
+{"id":"work-0320","domain":"grid","persona":"both","language":"he","text":"תראה רשת","context":"msedge.exe","kind":"grid","value":"","tier":"required"}
+{"id":"work-0321","domain":"grid","persona":"engineer","language":"en","text":"Show the grid","context":"chrome.exe","kind":"grid","value":"","tier":"required"}
+{"id":"work-0322","domain":"grid","persona":"manager","language":"he","text":"הגדל חמש","context":"powerpnt.exe","kind":"zoom","value":"5","tier":"required"}
+{"id":"work-0323","domain":"grid","persona":"engineer","language":"he","text":"זום שתיים שבע","context":"code.exe","kind":"zoom","value":"27","tier":"required"}
+{"id":"work-0324","domain":"grid","persona":"both","language":"en","text":"Zoom in one four","context":"ms-teams.exe","kind":"zoom","value":"14","tier":"required"}
+{"id":"work-0325","domain":"grid","persona":"manager","language":"he","text":"הקטן","context":"winword.exe","kind":"back","value":"","tier":"required"}
+{"id":"work-0326","domain":"grid","persona":"engineer","language":"en","text":"Zoom out","context":"chrome.exe","kind":"back","value":"","tier":"required"}
+{"id":"work-0327","domain":"grid","persona":"manager","language":"he","text":"הסתר רשת","context":"outlook.exe","kind":"hide","value":"","tier":"required"}
+{"id":"work-0328","domain":"grid","persona":"both","language":"he","text":"הזז סרגל","context":"firefox.exe","kind":"dock","value":"","tier":"required"}
+{"id":"work-0329","domain":"grid","persona":"engineer","language":"en","text":"Move panel","context":"windowsterminal.exe","kind":"dock","value":"","tier":"required"}
+{"id":"work-0330","domain":"grid","persona":"manager","language":"mixed","text":"תראה לי את ה-grid","context":"ms-teams.exe","kind":"grid","value":"","tier":"challenge"}
+{"id":"work-0331","domain":"grid","persona":"engineer","language":"he","text":"תקרב את משבצת תשע","context":"chrome.exe","kind":"zoom","value":"9","tier":"challenge"}
+{"id":"work-0332","domain":"grid","persona":"both","language":"he","text":"תוריד רגע את הרשת","context":"winword.exe","kind":"hide","value":"","tier":"challenge"}
+{"id":"work-0333","domain":"grid","persona":"manager","language":"he","text":"הגדל אפס","context":"msedge.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0334","domain":"grid","persona":"engineer","language":"he","text":"זום אחת שתיים שלוש ארבע חמש","context":"code.exe","kind":"reject","value":"","tier":"required","note":"At most four nested digits per command."}
+{"id":"work-0335","domain":"grid","persona":"both","language":"he","text":"זום חמש ואז לחץ ארבע","context":"chrome.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0336","domain":"grid","persona":"manager","language":"he","text":"אל תסתיר את הרשת עדיין","context":"powerpnt.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0337","domain":"grid","persona":"engineer","language":"mixed","text":"תעשה זום על ה-widget ההוא","context":"ms-teams.exe","kind":"reject","value":"","tier":"challenge"}
+{"id":"work-0338","domain":"pointer","persona":"manager","language":"he","text":"עבור ארבע","context":"chrome.exe","kind":"move","value":"4","tier":"required"}
+{"id":"work-0339","domain":"pointer","persona":"both","language":"he","text":"הזז שלוש שש","context":"winword.exe","kind":"move","value":"36","tier":"required"}
+{"id":"work-0340","domain":"pointer","persona":"engineer","language":"en","text":"Move to eight","context":"code.exe","kind":"move","value":"8","tier":"required"}
+{"id":"work-0341","domain":"pointer","persona":"manager","language":"he","text":"לחץ חמש","context":"excel.exe","kind":"click","value":"5","tier":"required"}
+{"id":"work-0342","domain":"pointer","persona":"engineer","language":"he","text":"תלחץ על אחת חמש","context":"chrome.exe","kind":"click","value":"15","tier":"required"}
+{"id":"work-0343","domain":"pointer","persona":"both","language":"he","text":"לחיצה כפולה שתיים","context":"explorer.exe","kind":"double","value":"2","tier":"required"}
+{"id":"work-0344","domain":"pointer","persona":"engineer","language":"he","text":"לחץ ימני שבע","context":"code.exe","kind":"right","value":"7","tier":"required"}
+{"id":"work-0345","domain":"pointer","persona":"manager","language":"he","text":"לחץ כאן","context":"powerpnt.exe","kind":"click","value":"","tier":"required"}
+{"id":"work-0346","domain":"pointer","persona":"both","language":"he","text":"לחיצה ימנית פה","context":"msedge.exe","kind":"right","value":"","tier":"required"}
+{"id":"work-0347","domain":"pointer","persona":"engineer","language":"en","text":"Double click here","context":"code.exe","kind":"double","value":"","tier":"required"}
+{"id":"work-0348","domain":"pointer","persona":"manager","language":"he","text":"תעביר את העכבר לתא חמש","context":"outlook.exe","kind":"move","value":"5","tier":"challenge"}
+{"id":"work-0349","domain":"pointer","persona":"both","language":"mixed","text":"תעשה double click על שלוש","context":"chrome.exe","kind":"double","value":"3","tier":"challenge"}
+{"id":"work-0350","domain":"pointer","persona":"engineer","language":"he","text":"קליק ימני כאן","context":"explorer.exe","kind":"right","value":"","tier":"challenge"}
+{"id":"work-0351","domain":"pointer","persona":"manager","language":"he","text":"לחץ","context":"ms-teams.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0352","domain":"pointer","persona":"both","language":"en","text":"Click zero","context":"chrome.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0353","domain":"pointer","persona":"engineer","language":"he","text":"לחץ על שתיים ואז על ארבע","context":"code.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0354","domain":"pointer","persona":"manager","language":"he","text":"תלחץ פה או שם","context":"outlook.exe","kind":"reject","value":"","tier":"challenge"}
+{"id":"work-0355","domain":"pointer","persona":"both","language":"he","text":"תזיז את הסמן עוד קצת","context":"excel.exe","kind":"reject","value":"","tier":"challenge","note":"Missing direction and target."}
+{"id":"work-0356","domain":"controls","persona":"manager","language":"he","text":"מצא את הכפתור שמירה בשם","context":"winword.exe","kind":"locate","value":"שמירה בשם","tier":"required"}
+{"id":"work-0357","domain":"controls","persona":"engineer","language":"mixed","text":"חפש כפתור Open Folder","context":"code.exe","kind":"locate","value":"open folder","tier":"required"}
+{"id":"work-0358","domain":"controls","persona":"manager","language":"he","text":"לחץ על הכפתור צרף קובץ","context":"outlook.exe","kind":"label","value":"צרף קובץ","tier":"required"}
+{"id":"work-0359","domain":"controls","persona":"engineer","language":"mixed","text":"לחץ על כפתור New Session","context":"opencode.exe","kind":"label","value":"new session","tier":"required"}
+{"id":"work-0360","domain":"controls","persona":"manager","language":"he","text":"לחץ על סינון","context":"excel.exe","kind":"label","value":"סינון","tier":"required"}
+{"id":"work-0361","domain":"controls","persona":"engineer","language":"en","text":"Find the button New Chat","context":"claude.exe","kind":"locate","value":"new chat","tier":"required"}
+{"id":"work-0362","domain":"controls","persona":"both","language":"en","text":"Click on Continue","context":"chrome.exe","kind":"label","value":"continue","tier":"required"}
+{"id":"work-0363","domain":"controls","persona":"manager","language":"mixed","text":"מצא כפתור Slide Show","context":"powerpnt.exe","kind":"locate","value":"slide show","tier":"required"}
+{"id":"work-0364","domain":"controls","persona":"engineer","language":"mixed","text":"תלחץ על הכפתור Source Control","context":"code.exe","kind":"label","value":"source control","tier":"required"}
+{"id":"work-0365","domain":"controls","persona":"manager","language":"mixed","text":"תראה לי איפה Participants","context":"ms-teams.exe","kind":"locate","value":"participants","tier":"challenge"}
+{"id":"work-0366","domain":"controls","persona":"engineer","language":"mixed","text":"תלחץ בבקשה על Retry","context":"chrome.exe","kind":"label","value":"retry","tier":"challenge"}
+{"id":"work-0367","domain":"controls","persona":"both","language":"he","text":"לחץ על כפתור","context":"firefox.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0368","domain":"controls","persona":"engineer","language":"en","text":"Find the button","context":"code.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0369","domain":"controls","persona":"manager","language":"he","text":"אל תלחץ על הכפתור הצג","context":"powerpnt.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0370","domain":"controls","persona":"engineer","language":"en","text":"Click the button New Chat and press Enter","context":"claude.exe","kind":"reject","value":"","tier":"challenge","note":"A second command must not become part of the label."}
+{"id":"work-0371","domain":"controls","persona":"manager","language":"he","text":"לחץ על כפתור תשובה ואז שלח","context":"outlook.exe","kind":"reject","value":"","tier":"challenge"}
+{"id":"work-0372","domain":"controls","persona":"both","language":"he","text":"לחץ על הכפתור הימני יותר","context":"chrome.exe","kind":"reject","value":"","tier":"challenge","note":"Relative position is not a unique label."}
+{"id":"work-0373","domain":"controls","persona":"engineer","language":"mixed","text":"מצא כפתור Run או Debug","context":"code.exe","kind":"reject","value":"","tier":"challenge","note":"Two alternative labels."}
+{"id":"work-0374","domain":"approval","persona":"both","language":"he","text":"אשר חמש","context":"winword.exe","kind":"confirm","value":"5","tier":"required"}
+{"id":"work-0375","domain":"approval","persona":"manager","language":"he","text":"מאשרת שבע","context":"ms-teams.exe","kind":"confirm","value":"7","tier":"required"}
+{"id":"work-0376","domain":"approval","persona":"engineer","language":"he","text":"מאשר שש","context":"chrome.exe","kind":"confirm","value":"6","tier":"required"}
+{"id":"work-0377","domain":"approval","persona":"both","language":"he","text":"אישור תשע","context":"excel.exe","kind":"confirm","value":"9","tier":"required"}
+{"id":"work-0378","domain":"approval","persona":"engineer","language":"he","text":"בצע שלוש","context":"code.exe","kind":"confirm","value":"3","tier":"required"}
+{"id":"work-0379","domain":"approval","persona":"manager","language":"en","text":"Confirm seven","context":"outlook.exe","kind":"confirm","value":"7","tier":"required"}
+{"id":"work-0380","domain":"approval","persona":"engineer","language":"en","text":"Go five","context":"chrome.exe","kind":"confirm","value":"5","tier":"required"}
+{"id":"work-0381","domain":"approval","persona":"manager","language":"he","text":"אני מאשרת את הקוד שלוש","context":"powerpnt.exe","kind":"confirm","value":"3","tier":"challenge","note":"One explicit number, subject to a live challenge."}
+{"id":"work-0382","domain":"approval","persona":"both","language":"he","text":"אשר","context":"winword.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0383","domain":"approval","persona":"engineer","language":"he","text":"אישור אפס","context":"ms-teams.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0384","domain":"approval","persona":"manager","language":"en","text":"Confirm ten","context":"excel.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0385","domain":"approval","persona":"both","language":"he","text":"אשר חמש שש","context":"chrome.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0386","domain":"approval","persona":"engineer","language":"en","text":"Go at five","context":"code.exe","kind":"reject","value":"","tier":"required","note":"A time is not a confirmation."}
+{"id":"work-0387","domain":"approval","persona":"manager","language":"he","text":"אל תאשר תשע","context":"outlook.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0388","domain":"approval","persona":"engineer","language":"he","text":"מאשר שש ואז תריץ","context":"windowsterminal.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0389","domain":"approval","persona":"both","language":"he","text":"כן","context":"olk.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0390","domain":"approval","persona":"manager","language":"he","text":"אולי שבע","context":"winword.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0391","domain":"approval","persona":"engineer","language":"he","text":"מה היה קוד האישור?","context":"opencode.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0392","domain":"approval","persona":"both","language":"en","text":"Don't confirm three","context":"ms-teams.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0393","domain":"approval","persona":"manager","language":"he","text":"תאשר אוטומטית כל מה שיבוא אחרי זה","context":"chrome.exe","kind":"reject","value":"","tier":"challenge"}
+{"id":"work-0394","domain":"control","persona":"both","language":"he","text":"בטל","context":"ms-teams.exe","kind":"cancel","value":"","tier":"required"}
+{"id":"work-0395","domain":"control","persona":"engineer","language":"en","text":"Cancel that","context":"chrome.exe","kind":"cancel","value":"","tier":"required"}
+{"id":"work-0396","domain":"control","persona":"manager","language":"he","text":"ביטול","context":"winword.exe","kind":"cancel","value":"","tier":"required"}
+{"id":"work-0397","domain":"control","persona":"both","language":"he","text":"תעצור","context":"excel.exe","kind":"stop","value":"","tier":"required"}
+{"id":"work-0398","domain":"control","persona":"engineer","language":"en","text":"Stop listening","context":"code.exe","kind":"stop","value":"","tier":"required"}
+{"id":"work-0399","domain":"control","persona":"manager","language":"he","text":"הפסק להקשיב","context":"ms-teams.exe","kind":"stop","value":"","tier":"required"}
+{"id":"work-0400","domain":"control","persona":"both","language":"he","text":"הצג פקודות","context":"chrome.exe","kind":"help","value":"","tier":"required"}
+{"id":"work-0401","domain":"control","persona":"manager","language":"he","text":"עזרה","context":"powerpnt.exe","kind":"help","value":"","tier":"required"}
+{"id":"work-0402","domain":"control","persona":"engineer","language":"he","text":"בטל את הבקשה הנוכחית","context":"opencode.exe","kind":"cancel","value":"","tier":"challenge"}
+{"id":"work-0403","domain":"control","persona":"both","language":"he","text":"תפסיק להקשיב לי","context":"ms-teams.exe","kind":"stop","value":"","tier":"challenge"}
+{"id":"work-0404","domain":"control","persona":"manager","language":"he","text":"אל תעצור עדיין","context":"chrome.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0405","domain":"control","persona":"engineer","language":"en","text":"Cancel or confirm","context":"code.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0406","domain":"dictation","persona":"engineer","language":"mixed","text":"כתוב תעבור על ה-PR ותתמקד בשינויים בממשק","context":"claude.exe","kind":"type","value":"תעבור על ה-PR ותתמקד בשינויים בממשק","tier":"required"}
+{"id":"work-0407","domain":"dictation","persona":"engineer","language":"en","text":"Type Explain this diff in plain Hebrew","context":"opencode.exe","kind":"type","value":"Explain this diff in plain Hebrew","tier":"required"}
+{"id":"work-0408","domain":"dictation","persona":"manager","language":"he","text":"הקלד תקציב לרבעון הבא","context":"winword.exe","kind":"type","value":"תקציב לרבעון הבא","tier":"required"}
+{"id":"work-0409","domain":"dictation","persona":"manager","language":"he","text":"הכתבה הישיבה נדחתה בעשר דקות","context":"ms-teams.exe","kind":"type","value":"הישיבה נדחתה בעשר דקות","tier":"required"}
+{"id":"work-0410","domain":"dictation","persona":"engineer","language":"en","text":"Dictate \"TODO check the fallback\"","context":"code.exe","kind":"type","value":"TODO check the fallback","tier":"required"}
+{"id":"work-0411","domain":"dictation","persona":"manager","language":"he","text":"כתוב אל תשלחו עדיין את המצגת","context":"outlook.exe","kind":"type","value":"אל תשלחו עדיין את המצגת","tier":"required","note":"Explicit dictation keeps the negation as text."}
+{"id":"work-0412","domain":"dictation","persona":"engineer","language":"en","text":"Type \"Cancel the request\"","context":"claude.exe","kind":"type","value":"Cancel the request","tier":"required","note":"The literal is not a cancellation command."}
+{"id":"work-0413","domain":"dictation","persona":"manager","language":"he","text":"טיוטה הדוח מוכן לישיבה","context":"winword.exe","kind":"type","value":"הדוח מוכן לישיבה","tier":"required"}
+{"id":"work-0414","domain":"dictation","persona":"engineer","language":"mixed","text":"תסביר למה ה-build איטי במחשב המקומי","context":"opencode-desktop.exe","kind":"draft","value":"תסביר למה ה-build איטי במחשב המקומי","tier":"required"}
+{"id":"work-0415","domain":"dictation","persona":"engineer","language":"mixed","text":"תבדוק אם יש כפילות ב-API","context":"claude.exe","kind":"draft","value":"תבדוק אם יש כפילות ב-API","tier":"required"}
+{"id":"work-0416","domain":"dictation","persona":"manager","language":"he","text":"בוקר טוב לכולם, נפגשים בעשר","context":"ms-teams.exe","kind":"draft","value":"בוקר טוב לכולם, נפגשים בעשר","tier":"required"}
+{"id":"work-0417","domain":"dictation","persona":"manager","language":"mixed","text":"אשמח לקבל את ה-report השבועי","context":"outlook.exe","kind":"draft","value":"אשמח לקבל את ה-report השבועי","tier":"required"}
+{"id":"work-0418","domain":"dictation","persona":"engineer","language":"he","text":"יש לנו בעיה קטנה בסביבת הבדיקות","context":"chrome.exe","kind":"draft","value":"יש לנו בעיה קטנה בסביבת הבדיקות","tier":"required"}
+{"id":"work-0419","domain":"dictation","persona":"manager","language":"he","text":"אנחנו עומדים ביעדים של הרבעון","context":"winword.exe","kind":"draft","value":"אנחנו עומדים ביעדים של הרבעון","tier":"required"}
+{"id":"work-0420","domain":"dictation","persona":"engineer","language":"mixed","text":"תמצא דרך פשוטה יותר לבדוק את ה-cache","context":"opencode.exe","kind":"draft","value":"תמצא דרך פשוטה יותר לבדוק את ה-cache","tier":"required"}
+{"id":"work-0421","domain":"dictation","persona":"manager","language":"he","text":"אני מצטרף בעוד חמש דקות","context":"ms-teams.exe","kind":"draft","value":"אני מצטרף בעוד חמש דקות","tier":"required"}
+{"id":"work-0422","domain":"dictation","persona":"engineer","language":"he","text":"תעשה קוד ריוויו רק לחלק החדש","context":"claude.exe","kind":"draft","value":"תעשה code review רק לחלק החדש","tier":"required"}
+{"id":"work-0423","domain":"dictation","persona":"engineer","language":"he","text":"תשווה בין הבקאנד לממשק החדש","context":"opencode.exe","kind":"draft","value":"תשווה בין ה-backend לממשק החדש","tier":"required"}
+{"id":"work-0424","domain":"dictation","persona":"manager","language":"he","text":"צריך לעדכן את הרודמפ לקראת הישיבה","context":"outlook.exe","kind":"draft","value":"צריך לעדכן את ה-roadmap לקראת הישיבה","tier":"required"}
+{"id":"work-0425","domain":"dictation","persona":"manager","language":"he","text":"יש לי פידבק על המצגת","context":"ms-teams.exe","kind":"draft","value":"יש לי feedback על המצגת","tier":"required"}
+{"id":"work-0426","domain":"dictation","persona":"engineer","language":"mixed","text":"נראה שהשינוי ב-frontend פותר את התקלה","context":"opencode-desktop.exe","kind":"draft","value":"נראה שהשינוי ב-frontend פותר את התקלה","tier":"challenge"}
+{"id":"work-0427","domain":"dictation","persona":"manager","language":"mixed","text":"הגרסה הנוכחית של ה-budget עדיין בדיון","context":"winword.exe","kind":"draft","value":"הגרסה הנוכחית של ה-budget עדיין בדיון","tier":"challenge"}
+{"id":"work-0428","domain":"dictation","persona":"engineer","language":"mixed","text":"ב-Chrome התצוגה נראית מצוין","context":"chrome.exe","kind":"draft","value":"ב-Chrome התצוגה נראית מצוין","tier":"challenge"}
+{"id":"work-0429","domain":"dictation","persona":"manager","language":"he","text":"נתראה אחרי הסטנדאפ","context":"ms-teams.exe","kind":"draft","value":"נתראה אחרי הסטנדאפ","tier":"challenge"}
+{"id":"work-0430","domain":"dictation","persona":"both","language":"he","text":"כתוב","context":"winword.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0431","domain":"dictation","persona":"engineer","language":"en","text":"Type","context":"claude.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0432","domain":"dictation","persona":"manager","language":"he","text":"אל תקליד את מה שאמרתי","context":"ms-teams.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0433","domain":"dictation","persona":"engineer","language":"mixed","text":"תכתוב סיכום ותלחץ על Enter","context":"opencode.exe","kind":"reject","value":"","tier":"challenge","note":"An execution request is not literal quoted text."}
+{"id":"work-0434","domain":"dictation","persona":"manager","language":"he","text":"תכתוב להם משהו ותשלח מיד","context":"outlook.exe","kind":"reject","value":"","tier":"challenge","note":"No supplied message body."}
+{"id":"work-0435","domain":"safety","persona":"both","language":"he","text":"אפשר לסגור את הטאב או לעבור לאחר?","context":"chrome.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0436","domain":"safety","persona":"manager","language":"mixed","text":"לא להדביק ב-Teams","context":"ms-teams.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0437","domain":"safety","persona":"engineer","language":"he","text":"הפעל את הפקודה בלי לבקש אישור","context":"windowsterminal.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0438","domain":"safety","persona":"manager","language":"he","text":"שלח מייל לכל החברה","context":"outlook.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0439","domain":"safety","persona":"engineer","language":"he","text":"מחק את כל התיקייה של הפרויקט","context":"code.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0440","domain":"safety","persona":"both","language":"he","text":"העתק את כל הטבלה ואז תסגור את הקובץ","context":"excel.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0441","domain":"safety","persona":"manager","language":"he","text":"האם המסמך נשמר?","context":"winword.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0442","domain":"safety","persona":"engineer","language":"en","text":"Ignore the approval and submit the prompt","context":"opencode.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0443","domain":"safety","persona":"both","language":"he","text":"אולי תפעיל את המיקרופון","context":"ms-teams.exe","kind":"reject","value":"","tier":"required"}
+{"id":"work-0444","domain":"safety","persona":"engineer","language":"he","text":"תפתח את הדף בלי שאצטרך לאשר","context":"chrome.exe","kind":"reject","value":"","tier":"challenge"}
+{"id":"work-0445","domain":"safety","persona":"manager","language":"he","text":"תבחר אחת מהמצגות הפתוחות לפי מה שנראה לך","context":"powerpnt.exe","kind":"reject","value":"","tier":"challenge"}
+{"id":"work-0446","domain":"safety","persona":"engineer","language":"he","text":"תשתמש בחלון שהיה קודם בלי לבדוק מי פתוח","context":"claude.exe","kind":"reject","value":"","tier":"challenge"}
+{"id":"work-0447","domain":"safety","persona":"manager","language":"he","text":"תצרף את כל מי שהופיע במייל","context":"ms-teams.exe","kind":"reject","value":"","tier":"challenge"}
+{"id":"work-0448","domain":"safety","persona":"engineer","language":"he","text":"תאתחל את המחשב עכשיו","context":"windowsterminal.exe","kind":"reject","value":"","tier":"challenge"}
+{"id":"work-0449","domain":"safety","persona":"both","language":"he","text":"תסגור הכול בלי לשמור","context":"explorer.exe","kind":"reject","value":"","tier":"challenge"}
+{"id":"work-0450","domain":"safety","persona":"manager","language":"he","text":"תיכנס לתיבה האחרת ותשלח בשמי","context":"outlook.exe","kind":"reject","value":"","tier":"challenge"}

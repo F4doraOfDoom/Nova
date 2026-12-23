@@ -1,0 +1,77 @@
+{
+  "queries": {
+    "mixedQueries": [
+      "Hebrew English code switching multilingual ASR streaming model recognizer ONNX Hebrew IVR Zipformer Hebrew English mixed words",
+      "Hebrew English code switch speech recognition CPU Whisper Hebrew IVRIT mixed language code switching English benchmarks technical terms speech-to-text",
+      "site:huggingface.co Hebrew English bilingual streaming sherpa onnx Hebrew zipformer Hebrew English transducer code switching license",
+      "site:huggingface.co multilingual ASR Hebrew support English code switching NVIDIA Canary Parakeet V3 Hebrew Windows sherpa onnx multilingual seamless Hebrew",
+      "site:huggingface.co Hebrew English mixed language transcription Hebrew English Whisper Ivrit English bias prefix CTC ASR models Hebrew fine-tuned inference CPU code switch open weights",
+      "site:huggingface.co Qwen3 ASR Hebrew supported languages recognition code switch Hebrew Gemma 4 E2B audio recognize English Hebrew on-device",
+      "site:huggingface.co moonshine Hebrew streaming ASR open ai English Hebrew 2026 model CPU Windows"
+    ],
+    "workplaceQueries": [
+      "site:support.google.com chrome keyboard shortcuts chrome tabs Windows next tab reopen closed tab",
+      "site:support.microsoft.com keyboard shortcuts Word Windows ctrl b formatting open new document",
+      "site:support.microsoft.com keyboard shortcuts Excel Windows sheet Ctrl Page Up next worksheet",
+      "site:support.microsoft.com keyboard shortcuts PowerPoint show current slide Shift F5",
+      "site:support.microsoft.com keyboard shortcuts Outlook classic new message reply Ctrl R",
+      "site:code.claude.com Claude Code interactive mode keyboard shortcuts line breaks Windows",
+      "site:opencode.ai/docs keybinds input newline submit Windows terminal",
+      "site:support.microsoft.com Windows UI automation control types document edit IsPassword read only editable text Microsoft learn"
+    ],
+    "ocrNewQueries": [
+      "Hebrew OCR local ONNX small line recognition model Hebrew OCR Windows CPU machine learning Hugging Face tesserocr HE",
+      "site:pypi.org tesserocr Windows cp313 tesseract leptonica wheels 2.10",
+      "site:github.com/tesseract-ocr/tessdata_fast heb.traineddata Hebrew small LSTM license",
+      "site:huggingface.co Hebrew OCR ONNX model text line Hebrew PaddleOCR hebrew recognition v6 multilingual CPU"
+    ],
+    "ttsQueries": [
+      "Hebrew TTS model Apache MIT commercially usable Hebrew Piper Hebrew ONNX voice huggingface ivrit ai Dicta Hebrew open source",
+      "Hebrew text to speech models Hebrew he_IL Huggingface ONNX offline Hebrew voice MIT cc-by Hebrew TTS opensource",
+      "Kokoro bm_george British voices 82m license huggingface output audio Piper UK voice male public domain UK british TTS open license",
+      "site:learn.microsoft.com Speech SAPI SpVoice Windows COM GetVoices offline speech synth Sapi 5.4 plain text"
+    ],
+    "commonWindowsQueries": [
+      "Windows File Explorer keyboard shortcuts Alt Up F2 properties Win E keyboard shortcuts Windows 10 Windows 11 site:support.microsoft.com",
+      "Microsoft Virtual-Key Codes win32 VK_MEDIA_NEXT_TRACK VK_VOLUME_UP site:learn.microsoft.com",
+      "Google Chrome keyboard shortcuts history bookmarks ctrl j full screen site:support.google.com chrome windows",
+      "Windows 11 keyboard shortcut for ease of access Win I Win U open settings Win S search site:support.microsoft.com"
+    ],
+    "wordRefs": [
+      "site:learn.microsoft.com opendocument xml wordprocessing BiDi jc paragraph alignment left start bidirectional Word right",
+      "OOXML Hebrew Word bidi paragraph jc start vs right justification direction left right w:bidi ISO right-to-left text XML"
+    ],
+    "winAppQueries": [
+      "site:learn.microsoft.com WM_APPCOMMAND APPCOMMAND_MEDIA_PLAY PAUSE command Windows 46 47 DefWindowProc",
+      "site:learn.microsoft.com win32 windows IAudioEndpointVolume SetMute getmute eRender multimedia windows desktop default audio",
+      "site:npp-user-manual.org keyboard shortcuts Save As Notepad++ Ctrl Alt S Save All",
+      "site:learn.microsoft.com Win32 ShowWindowAsync maximized SW_MAXIMIZE IsZoomed"
+    ],
+    "firefoxQueries": [
+      "site:support.mozilla.org Firefox keyboard shortcuts next tab Ctrl Page Down tab last Ctrl 9 Windows most recently used"
+    ]
+  },
+  "references": {
+    "SystemParametersInfoW function (winuser.h) - Win32 apps | Microsoft Learn": "https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-systemparametersinfow",
+    "How to print shortcuts list?": "https://community.notepad-plus-plus.org/topic/24277/how-to-print-shortcuts-list",
+    "Use keyboard shortcuts to deliver PowerPoint presentations | Microsoft Support": "https://support.microsoft.com/en-us/accessibility/powerpoint/use-keyboard-shortcuts-to-deliver-powerpoint-presentations",
+    "Keyboard shortcuts in Excel | Microsoft Support": "https://support.microsoft.com/en-us/accessibility/excel/keyboard-shortcuts-in-excel",
+    "Keyboard shortcuts for Outlook | Microsoft Support": "https://support.microsoft.com/en-us/accessibility/outlook/keyboard-shortcuts-for-outlook",
+    "Keyboard shortcuts in Word | Microsoft Support": "https://support.microsoft.com/en-gb/accessibility/word/keyboard-shortcuts-in-word?nochrome=true",
+    "Chrome keyboard shortcuts - Computer - Google Chrome Help": "https://support.google.com/chrome/answer/157179"
+  },
+  "more": [
+    "https://huggingface.co/notmax123/BlueV3-onnx/blob/main/LICENSES.md",
+    "https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md",
+    "https://huggingface.co/Rivok/paddleocr-hebrew",
+    "https://huggingface.co/PaddlePaddle/PP-OCRv6_tiny_rec_onnx",
+    "https://huggingface.co/intfloat/multilingual-e5-small",
+    "https://support.mozilla.org/en-US/kb/keyboard-shortcuts-perform-firefox-tasks-quickly",
+    "https://code.claude.com/docs/en/interactive-mode",
+    "https://opencode.ai/docs/cli/keybinds/",
+    "https://github.com/Hebrish-ASR/English-Hebrew-Codeswitching-Parakeet-Finetune",
+    "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "https://huggingface.co/notmax123/BlueV3-onnx/tree/e9fbcd90b01e0f265c176ce00533bb14fc329944",
+    "https://huggingface.co/Rivok/paddleocr-hebrew/tree/7643e3905750e310867252bc7c176c72b9895804"
+  ]
+}

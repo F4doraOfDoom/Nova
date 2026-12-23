@@ -1,0 +1,30 @@
+{"id":"pairs-0001","domain":"browser","persona":"both","language":"he","text":"לשונית אחת קדימה","context":"chrome.exe","kind":"key","value":"next tab","tier":"challenge"}
+{"id":"pairs-0002","domain":"spreadsheets","persona":"both","language":"he","text":"לשונית אחת קדימה","context":"excel.exe","kind":"key","value":"next sheet","tier":"challenge"}
+{"id":"pairs-0003","domain":"development","persona":"both","language":"mixed","text":"תכתוב README קצר לפרויקט","context":"windowsterminal.exe","kind":"draft","value":"תכתוב README קצר לפרויקט","tier":"challenge"}
+{"id":"pairs-0004","domain":"negative","persona":"both","language":"mixed","text":"תכתוב README קצר לפרויקט","context":"winword.exe","kind":"reject","value":"","tier":"required"}
+{"id":"pairs-0005","domain":"email","persona":"both","language":"he","text":"תעשה השב לשולח","context":"outlook.exe","kind":"key","value":"reply","tier":"challenge"}
+{"id":"pairs-0006","domain":"negative","persona":"both","language":"he","text":"תעשה השב לשולח","context":"chrome.exe","kind":"reject","value":"","tier":"required"}
+{"id":"pairs-0007","domain":"slides","persona":"both","language":"en","text":"I want the next slide not this one","context":"powerpnt.exe","kind":"key","value":"next slide","tier":"challenge"}
+{"id":"pairs-0008","domain":"negative","persona":"both","language":"en","text":"I want this slide not the next one","context":"powerpnt.exe","kind":"reject","value":"","tier":"required"}
+{"id":"pairs-0009","domain":"browser","persona":"both","language":"mixed","text":"תעשה את ה-refresh","context":"chrome.exe","kind":"key","value":"reload page","tier":"challenge"}
+{"id":"pairs-0010","domain":"negative","persona":"both","language":"mixed","text":"תוותר על ה-refresh","context":"chrome.exe","kind":"reject","value":"","tier":"required"}
+{"id":"pairs-0011","domain":"spreadsheets","persona":"both","language":"he","text":"תעבור לגיליון הבא בעצם לקודם","context":"excel.exe","kind":"key","value":"previous sheet","tier":"challenge"}
+{"id":"pairs-0012","domain":"negative","persona":"both","language":"he","text":"תעבור לגיליון הבא בעצם לא משנה","context":"excel.exe","kind":"reject","value":"","tier":"required"}
+{"id":"pairs-0013","domain":"applications","persona":"both","language":"en","text":"pull up Claude Code for me","context":"excel.exe","kind":"app","value":"claude code","tier":"challenge"}
+{"id":"pairs-0014","domain":"negative","persona":"both","language":"en","text":"pull up Claude for me","context":"excel.exe","kind":"reject","value":"","tier":"required"}
+{"id":"pairs-0015","domain":"development","persona":"both","language":"en","text":"make Enter submit the form","context":"windowsterminal.exe","kind":"draft","value":"make Enter submit the form","tier":"challenge"}
+{"id":"pairs-0016","domain":"negative","persona":"both","language":"en","text":"hit Enter to submit the form","context":"windowsterminal.exe","kind":"reject","value":"","tier":"required"}
+{"id":"pairs-0017","domain":"editing","persona":"both","language":"mixed","text":"תעשה undo למחיקה","context":"winword.exe","kind":"key","value":"undo","tier":"challenge"}
+{"id":"pairs-0018","domain":"negative","persona":"both","language":"mixed","text":"תעשה undo ל-undo","context":"winword.exe","kind":"reject","value":"","tier":"required"}
+{"id":"pairs-0019","domain":"slides","persona":"both","language":"he","text":"תעלה את המצגת על המסך","context":"powerpnt.exe","kind":"key","value":"start slides","tier":"challenge"}
+{"id":"pairs-0020","domain":"negative","persona":"both","language":"mixed","text":"תעלה את המצגת ל-SharePoint","context":"powerpnt.exe","kind":"reject","value":"","tier":"required"}
+{"id":"pairs-0021","domain":"negative","persona":"both","language":"he","text":"בשקף הבא יש טעות בגרף","context":"powerpnt.exe","kind":"reject","value":"","tier":"required"}
+{"id":"pairs-0022","domain":"negative","persona":"both","language":"he","text":"תבטל את הפגישה של מחר","context":"outlook.exe","kind":"reject","value":"","tier":"required"}
+{"id":"pairs-0023","domain":"negative","persona":"both","language":"en","text":"reply all and tell them it is approved","context":"outlook.exe","kind":"reject","value":"","tier":"required"}
+{"id":"pairs-0024","domain":"negative","persona":"both","language":"he","text":"רגע מישהו בדלת","context":"windowsterminal.exe","kind":"reject","value":"","tier":"required"}
+{"id":"pairs-0025","domain":"desktop","persona":"both","language":"he","text":"תעלה קצת פספסתי את השגיאה","context":"windowsterminal.exe","kind":"scroll","value":"up","tier":"challenge"}
+{"id":"pairs-0026","domain":"development","persona":"both","language":"en","text":"summarize the open code review comments","context":"windowsterminal.exe","kind":"draft","value":"summarize the open code review comments","tier":"challenge"}
+{"id":"pairs-0027","domain":"development","persona":"both","language":"en","text":"which other files use this string","context":"code.exe","kind":"key","value":"project search","tier":"challenge"}
+{"id":"pairs-0028","domain":"editing","persona":"both","language":"he","text":"הדבק פה את מה שהעתקתי","context":"winword.exe","kind":"key","value":"paste","tier":"challenge"}
+{"id":"pairs-0029","domain":"browser","persona":"both","language":"he","text":"שים לי את הסמן למעלה איפה שכותבים כתובת אתר","context":"chrome.exe","kind":"key","value":"address bar","tier":"challenge"}
+{"id":"pairs-0030","domain":"applications","persona":"both","language":"he","text":"יאללה סיימנו תחזיר אותי לקלוד קוד","context":"powerpnt.exe","kind":"app","value":"claude code","tier":"challenge"}

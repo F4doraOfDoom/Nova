@@ -11,13 +11,14 @@ import tomllib
 from html.parser import HTMLParser
 from pathlib import Path
 
-from inputs import ARTIFACTS, MSI, PYSIDE, QT, model
+from inputs import ARTIFACTS, MSI, PYSIDE, QT, model, streaming
 from offline import VERSION as RELEASE
 from stage import CACHE, PY, ROOT, SRC, TARGET, VERSION, digest, verified, write
 
 INFO = TARGET / "Info"
 LICENSES = INFO / "Licenses"
-FORK = "https://github.com/F4doraOfDoom/freefall-airgap"
+FORK = "https://github.com/F4doraOfDoom/Nova"
+RELEASE_TAG = "airgap-1.1.0-rc.1"
 SOURCE = "https://github.com/walidboulanouar/freefall"
 TRIPLE = "x86_64-pc-windows-gnu"
 
@@ -131,6 +132,28 @@ def prepare():
         n, v = wheel["name"], wheel["version"]
         entries.append(component("library", n, v, wheel["url"], wheel["sha256"], f"pkg:pypi/{n}@{v}"))
     entries.extend(rust_parts())
+    for font in ("InstrumentSans", "Newsreader", "JetBrainsMono", "Heebo"):
+        url, sha = ARTIFACTS["fonts/" + font + ".ttf"]
+        entries.append(component("file", "Font/" + font, url.split("/fonts/")[1].split("/")[0], url, sha))
+    for item in ("e5.onnx", "tokenizer.json", "detect.onnx", "read.onnx", "read-he.onnx", "alphabet-he.txt"):
+        url, sha = ARTIFACTS["local/" + item]
+        entries.append(
+            component("file", "runtime/brain/" + item, url.split("/resolve/")[1].split("/")[0], url, sha)
+        )
+    for item in ("commands.bin", "alphabet.txt"):
+        entries.append(
+            component("file", "runtime/brain/" + item, RELEASE, "", digest(TARGET / "runtime/brain" / item))
+        )
+    for item in streaming():
+        entries.append(
+            component(
+                "file",
+                "Stream/" + item["name"],
+                item["url"].split("/resolve/")[1].split("/")[0],
+                item["url"],
+                item["sha256"],
+            )
+        )
     name, repo, revision, files = model()
     for local, (remote, _size, sha) in sorted(files.items()):
         entries.append(
@@ -143,8 +166,8 @@ def prepare():
             )
         )
     for file, version in (
-        ("Freefall.exe", RELEASE),
-        ("runtime/freefall-windows.exe", "0.3.0"),
+        ("Nova.exe", RELEASE),
+        ("runtime/freefall-windows.exe", RELEASE),
         ("runtime/FreefallControls.exe", RELEASE),
         ("runtime/FreefallTestPad.exe", RELEASE),
     ):
@@ -154,15 +177,14 @@ def prepare():
         "specVersion": "1.6",
         "version": 1,
         "metadata": {
-            "component": component(
-                "application", "Freefall On-Prem", RELEASE, FORK + "/releases/tag/airgap-" + RELEASE
-            )
+            "component": component("application", "Nova", RELEASE, FORK + "/releases/tag/" + RELEASE_TAG)
         },
         "components": entries,
     }
     write(INFO / "components.cdx.json", json.dumps(doc, indent=2, ensure_ascii=False) + "\n")
     records = {key: {"url": url, "sha256": sha} for key, (url, sha) in ARTIFACTS.items()}
     write(INFO / "build-inputs.json", json.dumps(records, indent=2) + "\n")
+    (INFO / "Windows practice.html").write_bytes((SRC / "docs/Windows practice.html").read_bytes())
     for path in sorted((SRC / "docs").glob("*.txt")):
         dest = TARGET / path.name if path.name == "START HERE.txt" else INFO / path.name
         write(dest, path.read_text(encoding="utf-8"))
@@ -171,5 +193,5 @@ def prepare():
     )
     write(
         INFO / "Version.txt",
-        f"Freefall On-Prem {RELEASE}\nUpstream commit {VERSION}\nWindows image client from {ARTIFACTS[MSI][0]}\n{FORK}/tree/airgap-{RELEASE}/airgap\n",
+        f"Nova {RELEASE}\nUpstream commit {VERSION}\nBoth Windows clients rebuilt with the Nova input patch\nReference MSI {ARTIFACTS[MSI][0]}\n{FORK}/tree/{RELEASE_TAG}/airgap\n",
     )

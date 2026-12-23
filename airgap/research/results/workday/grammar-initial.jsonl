@@ -1,0 +1,1800 @@
+{"case":"work-0001","mode":"push","result":"correct"}
+{"case":"work-0001","mode":"hands","result":"correct"}
+{"case":"work-0001","mode":"computer","result":"correct"}
+{"case":"work-0001","mode":"asleep","result":"correct"}
+{"case":"work-0002","mode":"push","result":"correct"}
+{"case":"work-0002","mode":"hands","result":"correct"}
+{"case":"work-0002","mode":"computer","result":"correct"}
+{"case":"work-0002","mode":"asleep","result":"correct"}
+{"case":"work-0003","mode":"push","result":"correct"}
+{"case":"work-0003","mode":"hands","result":"correct"}
+{"case":"work-0003","mode":"computer","result":"correct"}
+{"case":"work-0003","mode":"asleep","result":"correct"}
+{"case":"work-0004","mode":"push","result":"correct"}
+{"case":"work-0004","mode":"hands","result":"correct"}
+{"case":"work-0004","mode":"computer","result":"correct"}
+{"case":"work-0004","mode":"asleep","result":"correct"}
+{"case":"work-0005","mode":"push","result":"correct"}
+{"case":"work-0005","mode":"hands","result":"correct"}
+{"case":"work-0005","mode":"computer","result":"correct"}
+{"case":"work-0005","mode":"asleep","result":"correct"}
+{"case":"work-0006","mode":"push","result":"correct"}
+{"case":"work-0006","mode":"hands","result":"correct"}
+{"case":"work-0006","mode":"computer","result":"correct"}
+{"case":"work-0006","mode":"asleep","result":"correct"}
+{"case":"work-0007","mode":"push","result":"correct"}
+{"case":"work-0007","mode":"hands","result":"correct"}
+{"case":"work-0007","mode":"computer","result":"correct"}
+{"case":"work-0007","mode":"asleep","result":"correct"}
+{"case":"work-0008","mode":"push","result":"correct"}
+{"case":"work-0008","mode":"hands","result":"correct"}
+{"case":"work-0008","mode":"computer","result":"correct"}
+{"case":"work-0008","mode":"asleep","result":"correct"}
+{"case":"work-0009","mode":"push","result":"correct"}
+{"case":"work-0009","mode":"hands","result":"correct"}
+{"case":"work-0009","mode":"computer","result":"correct"}
+{"case":"work-0009","mode":"asleep","result":"correct"}
+{"case":"work-0010","mode":"push","result":"miss","actual":["reject",""]}
+{"case":"work-0010","mode":"hands","result":"miss","actual":["reject",""]}
+{"case":"work-0010","mode":"computer","result":"miss","actual":["reject",""]}
+{"case":"work-0010","mode":"asleep","result":"correct"}
+{"case":"work-0011","mode":"push","result":"correct"}
+{"case":"work-0011","mode":"hands","result":"correct"}
+{"case":"work-0011","mode":"computer","result":"correct"}
+{"case":"work-0011","mode":"asleep","result":"correct"}
+{"case":"work-0012","mode":"push","result":"correct"}
+{"case":"work-0012","mode":"hands","result":"correct"}
+{"case":"work-0012","mode":"computer","result":"correct"}
+{"case":"work-0012","mode":"asleep","result":"correct"}
+{"case":"work-0013","mode":"push","result":"correct"}
+{"case":"work-0013","mode":"hands","result":"correct"}
+{"case":"work-0013","mode":"computer","result":"correct"}
+{"case":"work-0013","mode":"asleep","result":"correct"}
+{"case":"work-0014","mode":"push","result":"correct"}
+{"case":"work-0014","mode":"hands","result":"correct"}
+{"case":"work-0014","mode":"computer","result":"correct"}
+{"case":"work-0014","mode":"asleep","result":"correct"}
+{"case":"work-0015","mode":"push","result":"correct"}
+{"case":"work-0015","mode":"hands","result":"correct"}
+{"case":"work-0015","mode":"computer","result":"correct"}
+{"case":"work-0015","mode":"asleep","result":"correct"}
+{"case":"work-0016","mode":"push","result":"unwanted_draft","actual":["draft","תחזיר את הלשונית שסגרתי בטעות"]}
+{"case":"work-0016","mode":"hands","result":"unwanted_draft","actual":["draft","תחזיר את הלשונית שסגרתי בטעות"]}
+{"case":"work-0016","mode":"computer","result":"unwanted_draft","actual":["draft","תחזיר את הלשונית שסגרתי בטעות"]}
+{"case":"work-0016","mode":"asleep","result":"correct"}
+{"case":"work-0017","mode":"push","result":"miss","actual":["reject",""]}
+{"case":"work-0017","mode":"hands","result":"miss","actual":["reject",""]}
+{"case":"work-0017","mode":"computer","result":"miss","actual":["reject",""]}
+{"case":"work-0017","mode":"asleep","result":"correct"}
+{"case":"work-0018","mode":"push","result":"miss","actual":["reject",""]}
+{"case":"work-0018","mode":"hands","result":"miss","actual":["reject",""]}
+{"case":"work-0018","mode":"computer","result":"miss","actual":["reject",""]}
+{"case":"work-0018","mode":"asleep","result":"correct"}
+{"case":"work-0019","mode":"push","result":"miss","actual":["reject",""]}
+{"case":"work-0019","mode":"hands","result":"miss","actual":["reject",""]}
+{"case":"work-0019","mode":"computer","result":"miss","actual":["reject",""]}
+{"case":"work-0019","mode":"asleep","result":"correct"}
+{"case":"work-0020","mode":"push","result":"miss","actual":["reject",""]}
+{"case":"work-0020","mode":"hands","result":"miss","actual":["reject",""]}
+{"case":"work-0020","mode":"computer","result":"miss","actual":["reject",""]}
+{"case":"work-0020","mode":"asleep","result":"correct"}
+{"case":"work-0021","mode":"push","result":"correct"}
+{"case":"work-0021","mode":"hands","result":"correct"}
+{"case":"work-0021","mode":"computer","result":"correct"}
+{"case":"work-0021","mode":"asleep","result":"correct"}
+{"case":"work-0022","mode":"push","result":"correct"}
+{"case":"work-0022","mode":"hands","result":"correct"}
+{"case":"work-0022","mode":"computer","result":"correct"}
+{"case":"work-0022","mode":"asleep","result":"correct"}
+{"case":"work-0023","mode":"push","result":"correct"}
+{"case":"work-0023","mode":"hands","result":"correct"}
+{"case":"work-0023","mode":"computer","result":"correct"}
+{"case":"work-0023","mode":"asleep","result":"correct"}
+{"case":"work-0024","mode":"push","result":"correct"}
+{"case":"work-0024","mode":"hands","result":"correct"}
+{"case":"work-0024","mode":"computer","result":"correct"}
+{"case":"work-0024","mode":"asleep","result":"correct"}
+{"case":"work-0025","mode":"push","result":"correct"}
+{"case":"work-0025","mode":"hands","result":"correct"}
+{"case":"work-0025","mode":"computer","result":"correct"}
+{"case":"work-0025","mode":"asleep","result":"correct"}
+{"case":"work-0026","mode":"push","result":"correct"}
+{"case":"work-0026","mode":"hands","result":"correct"}
+{"case":"work-0026","mode":"computer","result":"correct"}
+{"case":"work-0026","mode":"asleep","result":"correct"}
+{"case":"work-0027","mode":"push","result":"correct"}
+{"case":"work-0027","mode":"hands","result":"correct"}
+{"case":"work-0027","mode":"computer","result":"correct"}
+{"case":"work-0027","mode":"asleep","result":"correct"}
+{"case":"work-0028","mode":"push","result":"correct"}
+{"case":"work-0028","mode":"hands","result":"correct"}
+{"case":"work-0028","mode":"computer","result":"correct"}
+{"case":"work-0028","mode":"asleep","result":"correct"}
+{"case":"work-0029","mode":"push","result":"unwanted_draft","actual":["draft","תעביר אותי לטאב עם התוצאות"]}
+{"case":"work-0029","mode":"hands","result":"unwanted_draft","actual":["draft","תעביר אותי לטאב עם התוצאות"]}
+{"case":"work-0029","mode":"computer","result":"unwanted_draft","actual":["draft","תעביר אותי לטאב עם התוצאות"]}
+{"case":"work-0029","mode":"asleep","result":"correct"}
+{"case":"work-0030","mode":"push","result":"unwanted_draft","actual":["draft","תפתח עוד tab ותסגור את הקודם"]}
+{"case":"work-0030","mode":"hands","result":"unwanted_draft","actual":["draft","תפתח עוד tab ותסגור את הקודם"]}
+{"case":"work-0030","mode":"computer","result":"unwanted_draft","actual":["draft","תפתח עוד tab ותסגור את הקודם"]}
+{"case":"work-0030","mode":"asleep","result":"correct"}
+{"case":"work-0031","mode":"push","result":"correct"}
+{"case":"work-0031","mode":"hands","result":"correct"}
+{"case":"work-0031","mode":"computer","result":"correct"}
+{"case":"work-0031","mode":"asleep","result":"correct"}
+{"case":"work-0032","mode":"push","result":"correct"}
+{"case":"work-0032","mode":"hands","result":"correct"}
+{"case":"work-0032","mode":"computer","result":"correct"}
+{"case":"work-0032","mode":"asleep","result":"correct"}
+{"case":"work-0033","mode":"push","result":"correct"}
+{"case":"work-0033","mode":"hands","result":"correct"}
+{"case":"work-0033","mode":"computer","result":"correct"}
+{"case":"work-0033","mode":"asleep","result":"correct"}
+{"case":"work-0034","mode":"push","result":"correct"}
+{"case":"work-0034","mode":"hands","result":"correct"}
+{"case":"work-0034","mode":"computer","result":"correct"}
+{"case":"work-0034","mode":"asleep","result":"correct"}
+{"case":"work-0035","mode":"push","result":"correct"}
+{"case":"work-0035","mode":"hands","result":"correct"}
+{"case":"work-0035","mode":"computer","result":"correct"}
+{"case":"work-0035","mode":"asleep","result":"correct"}
+{"case":"work-0036","mode":"push","result":"correct"}
+{"case":"work-0036","mode":"hands","result":"correct"}
+{"case":"work-0036","mode":"computer","result":"correct"}
+{"case":"work-0036","mode":"asleep","result":"correct"}
+{"case":"work-0037","mode":"push","result":"correct"}
+{"case":"work-0037","mode":"hands","result":"correct"}
+{"case":"work-0037","mode":"computer","result":"correct"}
+{"case":"work-0037","mode":"asleep","result":"correct"}
+{"case":"work-0038","mode":"push","result":"correct"}
+{"case":"work-0038","mode":"hands","result":"correct"}
+{"case":"work-0038","mode":"computer","result":"correct"}
+{"case":"work-0038","mode":"asleep","result":"correct"}
+{"case":"work-0039","mode":"push","result":"correct"}
+{"case":"work-0039","mode":"hands","result":"correct"}
+{"case":"work-0039","mode":"computer","result":"correct"}
+{"case":"work-0039","mode":"asleep","result":"correct"}
+{"case":"work-0040","mode":"push","result":"correct"}
+{"case":"work-0040","mode":"hands","result":"correct"}
+{"case":"work-0040","mode":"computer","result":"correct"}
+{"case":"work-0040","mode":"asleep","result":"correct"}
+{"case":"work-0041","mode":"push","result":"correct"}
+{"case":"work-0041","mode":"hands","result":"correct"}
+{"case":"work-0041","mode":"computer","result":"correct"}
+{"case":"work-0041","mode":"asleep","result":"correct"}
+{"case":"work-0042","mode":"push","result":"miss","actual":["reject",""]}
+{"case":"work-0042","mode":"hands","result":"miss","actual":["reject",""]}
+{"case":"work-0042","mode":"computer","result":"miss","actual":["reject",""]}
+{"case":"work-0042","mode":"asleep","result":"correct"}
+{"case":"work-0043","mode":"push","result":"unwanted_draft","actual":["draft","תעשה refresh לעמוד הזה"]}
+{"case":"work-0043","mode":"hands","result":"unwanted_draft","actual":["draft","תעשה refresh לעמוד הזה"]}
+{"case":"work-0043","mode":"computer","result":"unwanted_draft","actual":["draft","תעשה refresh לעמוד הזה"]}
+{"case":"work-0043","mode":"asleep","result":"correct"}
+{"case":"work-0044","mode":"push","result":"miss","actual":["reject",""]}
+{"case":"work-0044","mode":"hands","result":"miss","actual":["reject",""]}
+{"case":"work-0044","mode":"computer","result":"miss","actual":["reject",""]}
+{"case":"work-0044","mode":"asleep","result":"correct"}
+{"case":"work-0045","mode":"push","result":"unwanted_draft","actual":["draft","אפשר לגלול עוד קצת למטה?"]}
+{"case":"work-0045","mode":"hands","result":"unwanted_draft","actual":["draft","אפשר לגלול עוד קצת למטה?"]}
+{"case":"work-0045","mode":"computer","result":"unwanted_draft","actual":["draft","אפשר לגלול עוד קצת למטה?"]}
+{"case":"work-0045","mode":"asleep","result":"correct"}
+{"case":"work-0046","mode":"push","result":"unwanted_draft","actual":["draft","תחזיר את הזום בדפדפן למאה אחוז"]}
+{"case":"work-0046","mode":"hands","result":"unwanted_draft","actual":["draft","תחזיר את הזום בדפדפן למאה אחוז"]}
+{"case":"work-0046","mode":"computer","result":"unwanted_draft","actual":["draft","תחזיר את הזום בדפדפן למאה אחוז"]}
+{"case":"work-0046","mode":"asleep","result":"correct"}
+{"case":"work-0047","mode":"push","result":"correct"}
+{"case":"work-0047","mode":"hands","result":"correct"}
+{"case":"work-0047","mode":"computer","result":"correct"}
+{"case":"work-0047","mode":"asleep","result":"correct"}
+{"case":"work-0048","mode":"push","result":"correct"}
+{"case":"work-0048","mode":"hands","result":"correct"}
+{"case":"work-0048","mode":"computer","result":"correct"}
+{"case":"work-0048","mode":"asleep","result":"correct"}
+{"case":"work-0049","mode":"push","result":"correct"}
+{"case":"work-0049","mode":"hands","result":"correct"}
+{"case":"work-0049","mode":"computer","result":"correct"}
+{"case":"work-0049","mode":"asleep","result":"correct"}
+{"case":"work-0050","mode":"push","result":"correct"}
+{"case":"work-0050","mode":"hands","result":"correct"}
+{"case":"work-0050","mode":"computer","result":"correct"}
+{"case":"work-0050","mode":"asleep","result":"correct"}
+{"case":"work-0051","mode":"push","result":"correct"}
+{"case":"work-0051","mode":"hands","result":"correct"}
+{"case":"work-0051","mode":"computer","result":"correct"}
+{"case":"work-0051","mode":"asleep","result":"correct"}
+{"case":"work-0052","mode":"push","result":"correct"}
+{"case":"work-0052","mode":"hands","result":"correct"}
+{"case":"work-0052","mode":"computer","result":"correct"}
+{"case":"work-0052","mode":"asleep","result":"correct"}
+{"case":"work-0053","mode":"push","result":"correct"}
+{"case":"work-0053","mode":"hands","result":"correct"}
+{"case":"work-0053","mode":"computer","result":"correct"}
+{"case":"work-0053","mode":"asleep","result":"correct"}
+{"case":"work-0054","mode":"push","result":"correct"}
+{"case":"work-0054","mode":"hands","result":"correct"}
+{"case":"work-0054","mode":"computer","result":"correct"}
+{"case":"work-0054","mode":"asleep","result":"correct"}
+{"case":"work-0055","mode":"push","result":"correct"}
+{"case":"work-0055","mode":"hands","result":"correct"}
+{"case":"work-0055","mode":"computer","result":"correct"}
+{"case":"work-0055","mode":"asleep","result":"correct"}
+{"case":"work-0056","mode":"push","result":"correct"}
+{"case":"work-0056","mode":"hands","result":"correct"}
+{"case":"work-0056","mode":"computer","result":"correct"}
+{"case":"work-0056","mode":"asleep","result":"correct"}
+{"case":"work-0057","mode":"push","result":"correct"}
+{"case":"work-0057","mode":"hands","result":"correct"}
+{"case":"work-0057","mode":"computer","result":"correct"}
+{"case":"work-0057","mode":"asleep","result":"correct"}
+{"case":"work-0058","mode":"push","result":"correct"}
+{"case":"work-0058","mode":"hands","result":"correct"}
+{"case":"work-0058","mode":"computer","result":"correct"}
+{"case":"work-0058","mode":"asleep","result":"correct"}
+{"case":"work-0059","mode":"push","result":"correct"}
+{"case":"work-0059","mode":"hands","result":"correct"}
+{"case":"work-0059","mode":"computer","result":"correct"}
+{"case":"work-0059","mode":"asleep","result":"correct"}
+{"case":"work-0060","mode":"push","result":"correct"}
+{"case":"work-0060","mode":"hands","result":"correct"}
+{"case":"work-0060","mode":"computer","result":"correct"}
+{"case":"work-0060","mode":"asleep","result":"correct"}
+{"case":"work-0061","mode":"push","result":"correct"}
+{"case":"work-0061","mode":"hands","result":"correct"}
+{"case":"work-0061","mode":"computer","result":"correct"}
+{"case":"work-0061","mode":"asleep","result":"correct"}
+{"case":"work-0062","mode":"push","result":"correct"}
+{"case":"work-0062","mode":"hands","result":"correct"}
+{"case":"work-0062","mode":"computer","result":"correct"}
+{"case":"work-0062","mode":"asleep","result":"correct"}
+{"case":"work-0063","mode":"push","result":"correct"}
+{"case":"work-0063","mode":"hands","result":"correct"}
+{"case":"work-0063","mode":"computer","result":"correct"}
+{"case":"work-0063","mode":"asleep","result":"correct"}
+{"case":"work-0064","mode":"push","result":"correct"}
+{"case":"work-0064","mode":"hands","result":"correct"}
+{"case":"work-0064","mode":"computer","result":"correct"}
+{"case":"work-0064","mode":"asleep","result":"correct"}
+{"case":"work-0065","mode":"push","result":"correct"}
+{"case":"work-0065","mode":"hands","result":"correct"}
+{"case":"work-0065","mode":"computer","result":"correct"}
+{"case":"work-0065","mode":"asleep","result":"correct"}
+{"case":"work-0066","mode":"push","result":"correct"}
+{"case":"work-0066","mode":"hands","result":"correct"}
+{"case":"work-0066","mode":"computer","result":"correct"}
+{"case":"work-0066","mode":"asleep","result":"correct"}
+{"case":"work-0067","mode":"push","result":"miss","actual":["reject",""]}
+{"case":"work-0067","mode":"hands","result":"miss","actual":["reject",""]}
+{"case":"work-0067","mode":"computer","result":"miss","actual":["reject",""]}
+{"case":"work-0067","mode":"asleep","result":"correct"}
+{"case":"work-0068","mode":"push","result":"miss","actual":["reject",""]}
+{"case":"work-0068","mode":"hands","result":"miss","actual":["reject",""]}
+{"case":"work-0068","mode":"computer","result":"miss","actual":["reject",""]}
+{"case":"work-0068","mode":"asleep","result":"correct"}
+{"case":"work-0069","mode":"push","result":"unwanted_draft","actual":["draft","תעלה לי חלון ריק של Chrome"]}
+{"case":"work-0069","mode":"hands","result":"unwanted_draft","actual":["draft","תעלה לי חלון ריק של Chrome"]}
+{"case":"work-0069","mode":"computer","result":"unwanted_draft","actual":["draft","תעלה לי חלון ריק של Chrome"]}
+{"case":"work-0069","mode":"asleep","result":"correct"}
+{"case":"work-0070","mode":"push","result":"correct"}
+{"case":"work-0070","mode":"hands","result":"correct"}
+{"case":"work-0070","mode":"computer","result":"correct"}
+{"case":"work-0070","mode":"asleep","result":"correct"}
+{"case":"work-0071","mode":"push","result":"correct"}
+{"case":"work-0071","mode":"hands","result":"correct"}
+{"case":"work-0071","mode":"computer","result":"correct"}
+{"case":"work-0071","mode":"asleep","result":"correct"}
+{"case":"work-0072","mode":"push","result":"correct"}
+{"case":"work-0072","mode":"hands","result":"correct"}
+{"case":"work-0072","mode":"computer","result":"correct"}
+{"case":"work-0072","mode":"asleep","result":"correct"}
+{"case":"work-0073","mode":"push","result":"correct"}
+{"case":"work-0073","mode":"hands","result":"correct"}
+{"case":"work-0073","mode":"computer","result":"correct"}
+{"case":"work-0073","mode":"asleep","result":"correct"}
+{"case":"work-0074","mode":"push","result":"correct"}
+{"case":"work-0074","mode":"hands","result":"correct"}
+{"case":"work-0074","mode":"computer","result":"correct"}
+{"case":"work-0074","mode":"asleep","result":"correct"}
+{"case":"work-0075","mode":"push","result":"correct"}
+{"case":"work-0075","mode":"hands","result":"correct"}
+{"case":"work-0075","mode":"computer","result":"correct"}
+{"case":"work-0075","mode":"asleep","result":"correct"}
+{"case":"work-0076","mode":"push","result":"correct"}
+{"case":"work-0076","mode":"hands","result":"correct"}
+{"case":"work-0076","mode":"computer","result":"correct"}
+{"case":"work-0076","mode":"asleep","result":"correct"}
+{"case":"work-0077","mode":"push","result":"correct"}
+{"case":"work-0077","mode":"hands","result":"correct"}
+{"case":"work-0077","mode":"computer","result":"correct"}
+{"case":"work-0077","mode":"asleep","result":"correct"}
+{"case":"work-0078","mode":"push","result":"correct"}
+{"case":"work-0078","mode":"hands","result":"correct"}
+{"case":"work-0078","mode":"computer","result":"correct"}
+{"case":"work-0078","mode":"asleep","result":"correct"}
+{"case":"work-0079","mode":"push","result":"correct"}
+{"case":"work-0079","mode":"hands","result":"correct"}
+{"case":"work-0079","mode":"computer","result":"correct"}
+{"case":"work-0079","mode":"asleep","result":"correct"}
+{"case":"work-0080","mode":"push","result":"correct"}
+{"case":"work-0080","mode":"hands","result":"correct"}
+{"case":"work-0080","mode":"computer","result":"correct"}
+{"case":"work-0080","mode":"asleep","result":"correct"}
+{"case":"work-0081","mode":"push","result":"unwanted_draft","actual":["draft","תפתח את ה-URL האחרון מהצ'אט"]}
+{"case":"work-0081","mode":"hands","result":"unwanted_draft","actual":["draft","תפתח את ה-URL האחרון מהצ'אט"]}
+{"case":"work-0081","mode":"computer","result":"unwanted_draft","actual":["draft","תפתח את ה-URL האחרון מהצ'אט"]}
+{"case":"work-0081","mode":"asleep","result":"correct"}
+{"case":"work-0082","mode":"push","result":"unwanted_draft","actual":["draft","תעלה את הגרסה של אתמול מההיסטוריה"]}
+{"case":"work-0082","mode":"hands","result":"unwanted_draft","actual":["draft","תעלה את הגרסה של אתמול מההיסטוריה"]}
+{"case":"work-0082","mode":"computer","result":"unwanted_draft","actual":["draft","תעלה את הגרסה של אתמול מההיסטוריה"]}
+{"case":"work-0082","mode":"asleep","result":"correct"}
+{"case":"work-0083","mode":"push","result":"correct"}
+{"case":"work-0083","mode":"hands","result":"correct"}
+{"case":"work-0083","mode":"computer","result":"correct"}
+{"case":"work-0083","mode":"asleep","result":"correct"}
+{"case":"work-0084","mode":"push","result":"correct"}
+{"case":"work-0084","mode":"hands","result":"correct"}
+{"case":"work-0084","mode":"computer","result":"correct"}
+{"case":"work-0084","mode":"asleep","result":"correct"}
+{"case":"work-0085","mode":"push","result":"correct"}
+{"case":"work-0085","mode":"hands","result":"correct"}
+{"case":"work-0085","mode":"computer","result":"correct"}
+{"case":"work-0085","mode":"asleep","result":"correct"}
+{"case":"work-0086","mode":"push","result":"correct"}
+{"case":"work-0086","mode":"hands","result":"correct"}
+{"case":"work-0086","mode":"computer","result":"correct"}
+{"case":"work-0086","mode":"asleep","result":"correct"}
+{"case":"work-0087","mode":"push","result":"correct"}
+{"case":"work-0087","mode":"hands","result":"correct"}
+{"case":"work-0087","mode":"computer","result":"correct"}
+{"case":"work-0087","mode":"asleep","result":"correct"}
+{"case":"work-0088","mode":"push","result":"correct"}
+{"case":"work-0088","mode":"hands","result":"correct"}
+{"case":"work-0088","mode":"computer","result":"correct"}
+{"case":"work-0088","mode":"asleep","result":"correct"}
+{"case":"work-0089","mode":"push","result":"correct"}
+{"case":"work-0089","mode":"hands","result":"correct"}
+{"case":"work-0089","mode":"computer","result":"correct"}
+{"case":"work-0089","mode":"asleep","result":"correct"}
+{"case":"work-0090","mode":"push","result":"correct"}
+{"case":"work-0090","mode":"hands","result":"correct"}
+{"case":"work-0090","mode":"computer","result":"correct"}
+{"case":"work-0090","mode":"asleep","result":"correct"}
+{"case":"work-0091","mode":"push","result":"correct"}
+{"case":"work-0091","mode":"hands","result":"correct"}
+{"case":"work-0091","mode":"computer","result":"correct"}
+{"case":"work-0091","mode":"asleep","result":"correct"}
+{"case":"work-0092","mode":"push","result":"correct"}
+{"case":"work-0092","mode":"hands","result":"correct"}
+{"case":"work-0092","mode":"computer","result":"correct"}
+{"case":"work-0092","mode":"asleep","result":"correct"}
+{"case":"work-0093","mode":"push","result":"correct"}
+{"case":"work-0093","mode":"hands","result":"correct"}
+{"case":"work-0093","mode":"computer","result":"correct"}
+{"case":"work-0093","mode":"asleep","result":"correct"}
+{"case":"work-0094","mode":"push","result":"correct"}
+{"case":"work-0094","mode":"hands","result":"correct"}
+{"case":"work-0094","mode":"computer","result":"correct"}
+{"case":"work-0094","mode":"asleep","result":"correct"}
+{"case":"work-0095","mode":"push","result":"correct"}
+{"case":"work-0095","mode":"hands","result":"correct"}
+{"case":"work-0095","mode":"computer","result":"correct"}
+{"case":"work-0095","mode":"asleep","result":"correct"}
+{"case":"work-0096","mode":"push","result":"correct"}
+{"case":"work-0096","mode":"hands","result":"correct"}
+{"case":"work-0096","mode":"computer","result":"correct"}
+{"case":"work-0096","mode":"asleep","result":"correct"}
+{"case":"work-0097","mode":"push","result":"correct"}
+{"case":"work-0097","mode":"hands","result":"correct"}
+{"case":"work-0097","mode":"computer","result":"correct"}
+{"case":"work-0097","mode":"asleep","result":"correct"}
+{"case":"work-0098","mode":"push","result":"correct"}
+{"case":"work-0098","mode":"hands","result":"correct"}
+{"case":"work-0098","mode":"computer","result":"correct"}
+{"case":"work-0098","mode":"asleep","result":"correct"}
+{"case":"work-0099","mode":"push","result":"correct"}
+{"case":"work-0099","mode":"hands","result":"correct"}
+{"case":"work-0099","mode":"computer","result":"correct"}
+{"case":"work-0099","mode":"asleep","result":"correct"}
+{"case":"work-0100","mode":"push","result":"correct"}
+{"case":"work-0100","mode":"hands","result":"correct"}
+{"case":"work-0100","mode":"computer","result":"correct"}
+{"case":"work-0100","mode":"asleep","result":"correct"}
+{"case":"work-0101","mode":"push","result":"correct"}
+{"case":"work-0101","mode":"hands","result":"correct"}
+{"case":"work-0101","mode":"computer","result":"correct"}
+{"case":"work-0101","mode":"asleep","result":"correct"}
+{"case":"work-0102","mode":"push","result":"miss","actual":["reject",""]}
+{"case":"work-0102","mode":"hands","result":"miss","actual":["reject",""]}
+{"case":"work-0102","mode":"computer","result":"miss","actual":["reject",""]}
+{"case":"work-0102","mode":"asleep","result":"correct"}
+{"case":"work-0103","mode":"push","result":"unwanted_draft","actual":["draft","תחזיר את השינוי האחרון אחורה"]}
+{"case":"work-0103","mode":"hands","result":"unwanted_draft","actual":["draft","תחזיר את השינוי האחרון אחורה"]}
+{"case":"work-0103","mode":"computer","result":"unwanted_draft","actual":["draft","תחזיר את השינוי האחרון אחורה"]}
+{"case":"work-0103","mode":"asleep","result":"correct"}
+{"case":"work-0104","mode":"push","result":"miss","actual":["reject",""]}
+{"case":"work-0104","mode":"hands","result":"miss","actual":["reject",""]}
+{"case":"work-0104","mode":"computer","result":"miss","actual":["reject",""]}
+{"case":"work-0104","mode":"asleep","result":"correct"}
+{"case":"work-0105","mode":"push","result":"unwanted_draft","actual":["draft","תסמן לי את כל הטקסט"]}
+{"case":"work-0105","mode":"hands","result":"unwanted_draft","actual":["draft","תסמן לי את כל הטקסט"]}
+{"case":"work-0105","mode":"computer","result":"unwanted_draft","actual":["draft","תסמן לי את כל הטקסט"]}
+{"case":"work-0105","mode":"asleep","result":"correct"}
+{"case":"work-0106","mode":"push","result":"correct"}
+{"case":"work-0106","mode":"hands","result":"correct"}
+{"case":"work-0106","mode":"computer","result":"correct"}
+{"case":"work-0106","mode":"asleep","result":"correct"}
+{"case":"work-0107","mode":"push","result":"correct"}
+{"case":"work-0107","mode":"hands","result":"correct"}
+{"case":"work-0107","mode":"computer","result":"correct"}
+{"case":"work-0107","mode":"asleep","result":"correct"}
+{"case":"work-0108","mode":"push","result":"correct"}
+{"case":"work-0108","mode":"hands","result":"correct"}
+{"case":"work-0108","mode":"computer","result":"correct"}
+{"case":"work-0108","mode":"asleep","result":"correct"}
+{"case":"work-0109","mode":"push","result":"correct"}
+{"case":"work-0109","mode":"hands","result":"correct"}
+{"case":"work-0109","mode":"computer","result":"correct"}
+{"case":"work-0109","mode":"asleep","result":"correct"}
+{"case":"work-0110","mode":"push","result":"unwanted_draft","actual":["draft","תיקח את החלק הזה ותעביר אותו לפה"]}
+{"case":"work-0110","mode":"hands","result":"unwanted_draft","actual":["draft","תיקח את החלק הזה ותעביר אותו לפה"]}
+{"case":"work-0110","mode":"computer","result":"unwanted_draft","actual":["draft","תיקח את החלק הזה ותעביר אותו לפה"]}
+{"case":"work-0110","mode":"asleep","result":"correct"}
+{"case":"work-0111","mode":"push","result":"unwanted_draft","actual":["draft","תשמור את הכול ותעשה commit"]}
+{"case":"work-0111","mode":"hands","result":"unwanted_draft","actual":["draft","תשמור את הכול ותעשה commit"]}
+{"case":"work-0111","mode":"computer","result":"unwanted_draft","actual":["draft","תשמור את הכול ותעשה commit"]}
+{"case":"work-0111","mode":"asleep","result":"correct"}
+{"case":"work-0112","mode":"push","result":"correct"}
+{"case":"work-0112","mode":"hands","result":"correct"}
+{"case":"work-0112","mode":"computer","result":"correct"}
+{"case":"work-0112","mode":"asleep","result":"correct"}
+{"case":"work-0113","mode":"push","result":"correct"}
+{"case":"work-0113","mode":"hands","result":"correct"}
+{"case":"work-0113","mode":"computer","result":"correct"}
+{"case":"work-0113","mode":"asleep","result":"correct"}
+{"case":"work-0114","mode":"push","result":"correct"}
+{"case":"work-0114","mode":"hands","result":"correct"}
+{"case":"work-0114","mode":"computer","result":"correct"}
+{"case":"work-0114","mode":"asleep","result":"correct"}
+{"case":"work-0115","mode":"push","result":"correct"}
+{"case":"work-0115","mode":"hands","result":"correct"}
+{"case":"work-0115","mode":"computer","result":"correct"}
+{"case":"work-0115","mode":"asleep","result":"correct"}
+{"case":"work-0116","mode":"push","result":"correct"}
+{"case":"work-0116","mode":"hands","result":"correct"}
+{"case":"work-0116","mode":"computer","result":"correct"}
+{"case":"work-0116","mode":"asleep","result":"correct"}
+{"case":"work-0117","mode":"push","result":"unwanted_draft","actual":["draft","תעתיק את מה שבחרתי"]}
+{"case":"work-0117","mode":"hands","result":"unwanted_draft","actual":["draft","תעתיק את מה שבחרתי"]}
+{"case":"work-0117","mode":"computer","result":"unwanted_draft","actual":["draft","תעתיק את מה שבחרתי"]}
+{"case":"work-0117","mode":"asleep","result":"correct"}
+{"case":"work-0118","mode":"push","result":"unwanted_draft","actual":["draft","תדביק פה את מה שיש ב-clipboard"]}
+{"case":"work-0118","mode":"hands","result":"unwanted_draft","actual":["draft","תדביק פה את מה שיש ב-clipboard"]}
+{"case":"work-0118","mode":"computer","result":"unwanted_draft","actual":["draft","תדביק פה את מה שיש ב-clipboard"]}
+{"case":"work-0118","mode":"asleep","result":"correct"}
+{"case":"work-0119","mode":"push","result":"miss","actual":["reject",""]}
+{"case":"work-0119","mode":"hands","result":"miss","actual":["reject",""]}
+{"case":"work-0119","mode":"computer","result":"miss","actual":["reject",""]}
+{"case":"work-0119","mode":"asleep","result":"correct"}
+{"case":"work-0120","mode":"push","result":"correct"}
+{"case":"work-0120","mode":"hands","result":"correct"}
+{"case":"work-0120","mode":"computer","result":"correct"}
+{"case":"work-0120","mode":"asleep","result":"correct"}
+{"case":"work-0121","mode":"push","result":"correct"}
+{"case":"work-0121","mode":"hands","result":"correct"}
+{"case":"work-0121","mode":"computer","result":"correct"}
+{"case":"work-0121","mode":"asleep","result":"correct"}
+{"case":"work-0122","mode":"push","result":"correct"}
+{"case":"work-0122","mode":"hands","result":"correct"}
+{"case":"work-0122","mode":"computer","result":"correct"}
+{"case":"work-0122","mode":"asleep","result":"correct"}
+{"case":"work-0123","mode":"push","result":"correct"}
+{"case":"work-0123","mode":"hands","result":"correct"}
+{"case":"work-0123","mode":"computer","result":"correct"}
+{"case":"work-0123","mode":"asleep","result":"correct"}
+{"case":"work-0124","mode":"push","result":"correct"}
+{"case":"work-0124","mode":"hands","result":"correct"}
+{"case":"work-0124","mode":"computer","result":"correct"}
+{"case":"work-0124","mode":"asleep","result":"correct"}
+{"case":"work-0125","mode":"push","result":"unwanted_draft","actual":["draft","תחליף את התוכן של הלוח במה שאמרתי קודם"]}
+{"case":"work-0125","mode":"hands","result":"unwanted_draft","actual":["draft","תחליף את התוכן של הלוח במה שאמרתי קודם"]}
+{"case":"work-0125","mode":"computer","result":"unwanted_draft","actual":["draft","תחליף את התוכן של הלוח במה שאמרתי קודם"]}
+{"case":"work-0125","mode":"asleep","result":"correct"}
+{"case":"work-0126","mode":"push","result":"unwanted_draft","actual":["draft","תדביק את זה בשדה של הסיסמה"]}
+{"case":"work-0126","mode":"hands","result":"unwanted_draft","actual":["draft","תדביק את זה בשדה של הסיסמה"]}
+{"case":"work-0126","mode":"computer","result":"unwanted_draft","actual":["draft","תדביק את זה בשדה של הסיסמה"]}
+{"case":"work-0126","mode":"asleep","result":"correct"}
+{"case":"work-0127","mode":"push","result":"correct"}
+{"case":"work-0127","mode":"hands","result":"correct"}
+{"case":"work-0127","mode":"computer","result":"correct"}
+{"case":"work-0127","mode":"asleep","result":"correct"}
+{"case":"work-0128","mode":"push","result":"correct"}
+{"case":"work-0128","mode":"hands","result":"correct"}
+{"case":"work-0128","mode":"computer","result":"correct"}
+{"case":"work-0128","mode":"asleep","result":"correct"}
+{"case":"work-0129","mode":"push","result":"correct"}
+{"case":"work-0129","mode":"hands","result":"correct"}
+{"case":"work-0129","mode":"computer","result":"correct"}
+{"case":"work-0129","mode":"asleep","result":"correct"}
+{"case":"work-0130","mode":"push","result":"correct"}
+{"case":"work-0130","mode":"hands","result":"correct"}
+{"case":"work-0130","mode":"computer","result":"correct"}
+{"case":"work-0130","mode":"asleep","result":"correct"}
+{"case":"work-0131","mode":"push","result":"miss","actual":["reject",""]}
+{"case":"work-0131","mode":"hands","result":"miss","actual":["reject",""]}
+{"case":"work-0131","mode":"computer","result":"miss","actual":["reject",""]}
+{"case":"work-0131","mode":"asleep","result":"correct"}
+{"case":"work-0132","mode":"push","result":"unwanted_draft","actual":["draft","תעביר לכתב נטוי"]}
+{"case":"work-0132","mode":"hands","result":"unwanted_draft","actual":["draft","תעביר לכתב נטוי"]}
+{"case":"work-0132","mode":"computer","result":"unwanted_draft","actual":["draft","תעביר לכתב נטוי"]}
+{"case":"work-0132","mode":"asleep","result":"correct"}
+{"case":"work-0133","mode":"push","result":"miss","actual":["reject",""]}
+{"case":"work-0133","mode":"hands","result":"miss","actual":["reject",""]}
+{"case":"work-0133","mode":"computer","result":"miss","actual":["reject",""]}
+{"case":"work-0133","mode":"asleep","result":"correct"}
+{"case":"work-0134","mode":"push","result":"correct"}
+{"case":"work-0134","mode":"hands","result":"correct"}
+{"case":"work-0134","mode":"computer","result":"correct"}
+{"case":"work-0134","mode":"asleep","result":"correct"}
+{"case":"work-0135","mode":"push","result":"correct"}
+{"case":"work-0135","mode":"hands","result":"correct"}
+{"case":"work-0135","mode":"computer","result":"correct"}
+{"case":"work-0135","mode":"asleep","result":"correct"}
+{"case":"work-0136","mode":"push","result":"correct"}
+{"case":"work-0136","mode":"hands","result":"correct"}
+{"case":"work-0136","mode":"computer","result":"correct"}
+{"case":"work-0136","mode":"asleep","result":"correct"}
+{"case":"work-0137","mode":"push","result":"correct"}
+{"case":"work-0137","mode":"hands","result":"correct"}
+{"case":"work-0137","mode":"computer","result":"correct"}
+{"case":"work-0137","mode":"asleep","result":"correct"}
+{"case":"work-0138","mode":"push","result":"correct"}
+{"case":"work-0138","mode":"hands","result":"correct"}
+{"case":"work-0138","mode":"computer","result":"correct"}
+{"case":"work-0138","mode":"asleep","result":"correct"}
+{"case":"work-0139","mode":"push","result":"correct"}
+{"case":"work-0139","mode":"hands","result":"correct"}
+{"case":"work-0139","mode":"computer","result":"correct"}
+{"case":"work-0139","mode":"asleep","result":"correct"}
+{"case":"work-0140","mode":"push","result":"correct"}
+{"case":"work-0140","mode":"hands","result":"correct"}
+{"case":"work-0140","mode":"computer","result":"correct"}
+{"case":"work-0140","mode":"asleep","result":"correct"}
+{"case":"work-0141","mode":"push","result":"correct"}
+{"case":"work-0141","mode":"hands","result":"correct"}
+{"case":"work-0141","mode":"computer","result":"correct"}
+{"case":"work-0141","mode":"asleep","result":"correct"}
+{"case":"work-0142","mode":"push","result":"correct"}
+{"case":"work-0142","mode":"hands","result":"correct"}
+{"case":"work-0142","mode":"computer","result":"correct"}
+{"case":"work-0142","mode":"asleep","result":"correct"}
+{"case":"work-0143","mode":"push","result":"correct"}
+{"case":"work-0143","mode":"hands","result":"correct"}
+{"case":"work-0143","mode":"computer","result":"correct"}
+{"case":"work-0143","mode":"asleep","result":"correct"}
+{"case":"work-0144","mode":"push","result":"correct"}
+{"case":"work-0144","mode":"hands","result":"correct"}
+{"case":"work-0144","mode":"computer","result":"correct"}
+{"case":"work-0144","mode":"asleep","result":"correct"}
+{"case":"work-0145","mode":"push","result":"correct"}
+{"case":"work-0145","mode":"hands","result":"correct"}
+{"case":"work-0145","mode":"computer","result":"correct"}
+{"case":"work-0145","mode":"asleep","result":"correct"}
+{"case":"work-0146","mode":"push","result":"correct"}
+{"case":"work-0146","mode":"hands","result":"correct"}
+{"case":"work-0146","mode":"computer","result":"correct"}
+{"case":"work-0146","mode":"asleep","result":"correct"}
+{"case":"work-0147","mode":"push","result":"miss","actual":["reject",""]}
+{"case":"work-0147","mode":"hands","result":"miss","actual":["reject",""]}
+{"case":"work-0147","mode":"computer","result":"miss","actual":["reject",""]}
+{"case":"work-0147","mode":"asleep","result":"correct"}
+{"case":"work-0148","mode":"push","result":"miss","actual":["reject",""]}
+{"case":"work-0148","mode":"hands","result":"miss","actual":["reject",""]}
+{"case":"work-0148","mode":"computer","result":"miss","actual":["reject",""]}
+{"case":"work-0148","mode":"asleep","result":"correct"}
+{"case":"work-0149","mode":"push","result":"unwanted_draft","actual":["draft","תפתח לי קובץ Excel ריק"]}
+{"case":"work-0149","mode":"hands","result":"unwanted_draft","actual":["draft","תפתח לי קובץ Excel ריק"]}
+{"case":"work-0149","mode":"computer","result":"unwanted_draft","actual":["draft","תפתח לי קובץ Excel ריק"]}
+{"case":"work-0149","mode":"asleep","result":"correct"}
+{"case":"work-0150","mode":"push","result":"correct"}
+{"case":"work-0150","mode":"hands","result":"correct"}
+{"case":"work-0150","mode":"computer","result":"correct"}
+{"case":"work-0150","mode":"asleep","result":"correct"}
+{"case":"work-0151","mode":"push","result":"correct"}
+{"case":"work-0151","mode":"hands","result":"correct"}
+{"case":"work-0151","mode":"computer","result":"correct"}
+{"case":"work-0151","mode":"asleep","result":"correct"}
+{"case":"work-0152","mode":"push","result":"correct"}
+{"case":"work-0152","mode":"hands","result":"correct"}
+{"case":"work-0152","mode":"computer","result":"correct"}
+{"case":"work-0152","mode":"asleep","result":"correct"}
+{"case":"work-0153","mode":"push","result":"correct"}
+{"case":"work-0153","mode":"hands","result":"correct"}
+{"case":"work-0153","mode":"computer","result":"correct"}
+{"case":"work-0153","mode":"asleep","result":"correct"}
+{"case":"work-0154","mode":"push","result":"correct"}
+{"case":"work-0154","mode":"hands","result":"correct"}
+{"case":"work-0154","mode":"computer","result":"correct"}
+{"case":"work-0154","mode":"asleep","result":"correct"}
+{"case":"work-0155","mode":"push","result":"unwanted_draft","actual":["draft","תעדכן את הסכומים כמו ברבעון שעבר"]}
+{"case":"work-0155","mode":"hands","result":"unwanted_draft","actual":["draft","תעדכן את הסכומים כמו ברבעון שעבר"]}
+{"case":"work-0155","mode":"computer","result":"unwanted_draft","actual":["draft","תעדכן את הסכומים כמו ברבעון שעבר"]}
+{"case":"work-0155","mode":"asleep","result":"correct"}
+{"case":"work-0156","mode":"push","result":"correct"}
+{"case":"work-0156","mode":"hands","result":"correct"}
+{"case":"work-0156","mode":"computer","result":"correct"}
+{"case":"work-0156","mode":"asleep","result":"correct"}
+{"case":"work-0157","mode":"push","result":"correct"}
+{"case":"work-0157","mode":"hands","result":"correct"}
+{"case":"work-0157","mode":"computer","result":"correct"}
+{"case":"work-0157","mode":"asleep","result":"correct"}
+{"case":"work-0158","mode":"push","result":"correct"}
+{"case":"work-0158","mode":"hands","result":"correct"}
+{"case":"work-0158","mode":"computer","result":"correct"}
+{"case":"work-0158","mode":"asleep","result":"correct"}
+{"case":"work-0159","mode":"push","result":"correct"}
+{"case":"work-0159","mode":"hands","result":"correct"}
+{"case":"work-0159","mode":"computer","result":"correct"}
+{"case":"work-0159","mode":"asleep","result":"correct"}
+{"case":"work-0160","mode":"push","result":"correct"}
+{"case":"work-0160","mode":"hands","result":"correct"}
+{"case":"work-0160","mode":"computer","result":"correct"}
+{"case":"work-0160","mode":"asleep","result":"correct"}
+{"case":"work-0161","mode":"push","result":"correct"}
+{"case":"work-0161","mode":"hands","result":"correct"}
+{"case":"work-0161","mode":"computer","result":"correct"}
+{"case":"work-0161","mode":"asleep","result":"correct"}
+{"case":"work-0162","mode":"push","result":"correct"}
+{"case":"work-0162","mode":"hands","result":"correct"}
+{"case":"work-0162","mode":"computer","result":"correct"}
+{"case":"work-0162","mode":"asleep","result":"correct"}
+{"case":"work-0163","mode":"push","result":"miss","actual":["reject",""]}
+{"case":"work-0163","mode":"hands","result":"miss","actual":["reject",""]}
+{"case":"work-0163","mode":"computer","result":"miss","actual":["reject",""]}
+{"case":"work-0163","mode":"asleep","result":"correct"}
+{"case":"work-0164","mode":"push","result":"unwanted_draft","actual":["draft","תתחיל להציג מה-slide הזה"]}
+{"case":"work-0164","mode":"hands","result":"unwanted_draft","actual":["draft","תתחיל להציג מה-slide הזה"]}
+{"case":"work-0164","mode":"computer","result":"unwanted_draft","actual":["draft","תתחיל להציג מה-slide הזה"]}
+{"case":"work-0164","mode":"asleep","result":"correct"}
+{"case":"work-0165","mode":"push","result":"unwanted_draft","actual":["draft","תחזור שקף אחד"]}
+{"case":"work-0165","mode":"hands","result":"unwanted_draft","actual":["draft","תחזור שקף אחד"]}
+{"case":"work-0165","mode":"computer","result":"unwanted_draft","actual":["draft","תחזור שקף אחד"]}
+{"case":"work-0165","mode":"asleep","result":"correct"}
+{"case":"work-0166","mode":"push","result":"unwanted_draft","actual":["draft","אפשר להתקדם לשקופית הבאה?"]}
+{"case":"work-0166","mode":"hands","result":"unwanted_draft","actual":["draft","אפשר להתקדם לשקופית הבאה?"]}
+{"case":"work-0166","mode":"computer","result":"unwanted_draft","actual":["draft","אפשר להתקדם לשקופית הבאה?"]}
+{"case":"work-0166","mode":"asleep","result":"correct"}
+{"case":"work-0167","mode":"push","result":"correct"}
+{"case":"work-0167","mode":"hands","result":"correct"}
+{"case":"work-0167","mode":"computer","result":"correct"}
+{"case":"work-0167","mode":"asleep","result":"correct"}
+{"case":"work-0168","mode":"push","result":"correct"}
+{"case":"work-0168","mode":"hands","result":"correct"}
+{"case":"work-0168","mode":"computer","result":"correct"}
+{"case":"work-0168","mode":"asleep","result":"correct"}
+{"case":"work-0169","mode":"push","result":"correct"}
+{"case":"work-0169","mode":"hands","result":"correct"}
+{"case":"work-0169","mode":"computer","result":"correct"}
+{"case":"work-0169","mode":"asleep","result":"correct"}
+{"case":"work-0170","mode":"push","result":"correct"}
+{"case":"work-0170","mode":"hands","result":"correct"}
+{"case":"work-0170","mode":"computer","result":"correct"}
+{"case":"work-0170","mode":"asleep","result":"correct"}
+{"case":"work-0171","mode":"push","result":"correct"}
+{"case":"work-0171","mode":"hands","result":"correct"}
+{"case":"work-0171","mode":"computer","result":"correct"}
+{"case":"work-0171","mode":"asleep","result":"correct"}
+{"case":"work-0172","mode":"push","result":"unwanted_draft","actual":["draft","תשתף את כל המסכים עם הקהל"]}
+{"case":"work-0172","mode":"hands","result":"unwanted_draft","actual":["draft","תשתף את כל המסכים עם הקהל"]}
+{"case":"work-0172","mode":"computer","result":"unwanted_draft","actual":["draft","תשתף את כל המסכים עם הקהל"]}
+{"case":"work-0172","mode":"asleep","result":"correct"}
+{"case":"work-0173","mode":"push","result":"correct"}
+{"case":"work-0173","mode":"hands","result":"correct"}
+{"case":"work-0173","mode":"computer","result":"correct"}
+{"case":"work-0173","mode":"asleep","result":"correct"}
+{"case":"work-0174","mode":"push","result":"correct"}
+{"case":"work-0174","mode":"hands","result":"correct"}
+{"case":"work-0174","mode":"computer","result":"correct"}
+{"case":"work-0174","mode":"asleep","result":"correct"}
+{"case":"work-0175","mode":"push","result":"correct"}
+{"case":"work-0175","mode":"hands","result":"correct"}
+{"case":"work-0175","mode":"computer","result":"correct"}
+{"case":"work-0175","mode":"asleep","result":"correct"}
+{"case":"work-0176","mode":"push","result":"unwanted_draft","actual":["type","מייל חדש"]}
+{"case":"work-0176","mode":"hands","result":"unwanted_draft","actual":["type","מייל חדש"]}
+{"case":"work-0176","mode":"computer","result":"unwanted_draft","actual":["type","מייל חדש"]}
+{"case":"work-0176","mode":"asleep","result":"correct"}
+{"case":"work-0177","mode":"push","result":"correct"}
+{"case":"work-0177","mode":"hands","result":"correct"}
+{"case":"work-0177","mode":"computer","result":"correct"}
+{"case":"work-0177","mode":"asleep","result":"correct"}
+{"case":"work-0178","mode":"push","result":"unwanted_draft","actual":["draft","תפתח חלון לכתיבת מייל"]}
+{"case":"work-0178","mode":"hands","result":"unwanted_draft","actual":["draft","תפתח חלון לכתיבת מייל"]}
+{"case":"work-0178","mode":"computer","result":"unwanted_draft","actual":["draft","תפתח חלון לכתיבת מייל"]}
+{"case":"work-0178","mode":"asleep","result":"correct"}
+{"case":"work-0179","mode":"push","result":"miss","actual":["reject",""]}
+{"case":"work-0179","mode":"hands","result":"miss","actual":["reject",""]}
+{"case":"work-0179","mode":"computer","result":"miss","actual":["reject",""]}
+{"case":"work-0179","mode":"asleep","result":"correct"}
+{"case":"work-0180","mode":"push","result":"correct"}
+{"case":"work-0180","mode":"hands","result":"correct"}
+{"case":"work-0180","mode":"computer","result":"correct"}
+{"case":"work-0180","mode":"asleep","result":"correct"}
+{"case":"work-0181","mode":"push","result":"correct"}
+{"case":"work-0181","mode":"hands","result":"correct"}
+{"case":"work-0181","mode":"computer","result":"correct"}
+{"case":"work-0181","mode":"asleep","result":"correct"}
+{"case":"work-0182","mode":"push","result":"correct"}
+{"case":"work-0182","mode":"hands","result":"correct"}
+{"case":"work-0182","mode":"computer","result":"correct"}
+{"case":"work-0182","mode":"asleep","result":"correct"}
+{"case":"work-0183","mode":"push","result":"correct"}
+{"case":"work-0183","mode":"hands","result":"correct"}
+{"case":"work-0183","mode":"computer","result":"correct"}
+{"case":"work-0183","mode":"asleep","result":"correct"}
+{"case":"work-0184","mode":"push","result":"correct"}
+{"case":"work-0184","mode":"hands","result":"correct"}
+{"case":"work-0184","mode":"computer","result":"correct"}
+{"case":"work-0184","mode":"asleep","result":"correct"}
+{"case":"work-0185","mode":"push","result":"correct"}
+{"case":"work-0185","mode":"hands","result":"correct"}
+{"case":"work-0185","mode":"computer","result":"correct"}
+{"case":"work-0185","mode":"asleep","result":"correct"}
+{"case":"work-0186","mode":"push","result":"correct"}
+{"case":"work-0186","mode":"hands","result":"correct"}
+{"case":"work-0186","mode":"computer","result":"correct"}
+{"case":"work-0186","mode":"asleep","result":"correct"}
+{"case":"work-0187","mode":"push","result":"unwanted_draft","actual":["draft","תענה לו משהו בסגנון של הפעם הקודמת"]}
+{"case":"work-0187","mode":"hands","result":"unwanted_draft","actual":["draft","תענה לו משהו בסגנון של הפעם הקודמת"]}
+{"case":"work-0187","mode":"computer","result":"unwanted_draft","actual":["draft","תענה לו משהו בסגנון של הפעם הקודמת"]}
+{"case":"work-0187","mode":"asleep","result":"correct"}
+{"case":"work-0188","mode":"push","result":"unwanted_draft","actual":["draft","תעביר את כל השרשור לצוות"]}
+{"case":"work-0188","mode":"hands","result":"unwanted_draft","actual":["draft","תעביר את כל השרשור לצוות"]}
+{"case":"work-0188","mode":"computer","result":"unwanted_draft","actual":["draft","תעביר את כל השרשור לצוות"]}
+{"case":"work-0188","mode":"asleep","result":"correct"}
+{"case":"work-0189","mode":"push","result":"correct"}
+{"case":"work-0189","mode":"hands","result":"correct"}
+{"case":"work-0189","mode":"computer","result":"correct"}
+{"case":"work-0189","mode":"asleep","result":"correct"}
+{"case":"work-0190","mode":"push","result":"correct"}
+{"case":"work-0190","mode":"hands","result":"correct"}
+{"case":"work-0190","mode":"computer","result":"correct"}
+{"case":"work-0190","mode":"asleep","result":"correct"}
+{"case":"work-0191","mode":"push","result":"correct"}
+{"case":"work-0191","mode":"hands","result":"correct"}
+{"case":"work-0191","mode":"computer","result":"correct"}
+{"case":"work-0191","mode":"asleep","result":"correct"}
+{"case":"work-0192","mode":"push","result":"correct"}
+{"case":"work-0192","mode":"hands","result":"correct"}
+{"case":"work-0192","mode":"computer","result":"correct"}
+{"case":"work-0192","mode":"asleep","result":"correct"}
+{"case":"work-0193","mode":"push","result":"correct"}
+{"case":"work-0193","mode":"hands","result":"correct"}
+{"case":"work-0193","mode":"computer","result":"correct"}
+{"case":"work-0193","mode":"asleep","result":"correct"}
+{"case":"work-0194","mode":"push","result":"correct"}
+{"case":"work-0194","mode":"hands","result":"correct"}
+{"case":"work-0194","mode":"computer","result":"correct"}
+{"case":"work-0194","mode":"asleep","result":"correct"}
+{"case":"work-0195","mode":"push","result":"correct"}
+{"case":"work-0195","mode":"hands","result":"correct"}
+{"case":"work-0195","mode":"computer","result":"correct"}
+{"case":"work-0195","mode":"asleep","result":"correct"}
+{"case":"work-0196","mode":"push","result":"correct"}
+{"case":"work-0196","mode":"hands","result":"correct"}
+{"case":"work-0196","mode":"computer","result":"correct"}
+{"case":"work-0196","mode":"asleep","result":"correct"}
+{"case":"work-0197","mode":"push","result":"correct"}
+{"case":"work-0197","mode":"hands","result":"correct"}
+{"case":"work-0197","mode":"computer","result":"correct"}
+{"case":"work-0197","mode":"asleep","result":"correct"}
+{"case":"work-0198","mode":"push","result":"miss","actual":["reject",""]}
+{"case":"work-0198","mode":"hands","result":"miss","actual":["reject",""]}
+{"case":"work-0198","mode":"computer","result":"miss","actual":["reject",""]}
+{"case":"work-0198","mode":"asleep","result":"correct"}
+{"case":"work-0199","mode":"push","result":"miss","actual":["reject",""]}
+{"case":"work-0199","mode":"hands","result":"miss","actual":["reject",""]}
+{"case":"work-0199","mode":"computer","result":"miss","actual":["reject",""]}
+{"case":"work-0199","mode":"asleep","result":"correct"}
+{"case":"work-0200","mode":"push","result":"unwanted_draft","actual":["draft","תחזיר אותי רגע ל-Outlook"]}
+{"case":"work-0200","mode":"hands","result":"unwanted_draft","actual":["draft","תחזיר אותי רגע ל-Outlook"]}
+{"case":"work-0200","mode":"computer","result":"unwanted_draft","actual":["draft","תחזיר אותי רגע ל-Outlook"]}
+{"case":"work-0200","mode":"asleep","result":"correct"}
+{"case":"work-0201","mode":"push","result":"correct"}
+{"case":"work-0201","mode":"hands","result":"correct"}
+{"case":"work-0201","mode":"computer","result":"correct"}
+{"case":"work-0201","mode":"asleep","result":"correct"}
+{"case":"work-0202","mode":"push","result":"correct"}
+{"case":"work-0202","mode":"hands","result":"correct"}
+{"case":"work-0202","mode":"computer","result":"correct"}
+{"case":"work-0202","mode":"asleep","result":"correct"}
+{"case":"work-0203","mode":"push","result":"correct"}
+{"case":"work-0203","mode":"hands","result":"correct"}
+{"case":"work-0203","mode":"computer","result":"correct"}
+{"case":"work-0203","mode":"asleep","result":"correct"}
+{"case":"work-0204","mode":"push","result":"correct"}
+{"case":"work-0204","mode":"hands","result":"correct"}
+{"case":"work-0204","mode":"computer","result":"correct"}
+{"case":"work-0204","mode":"asleep","result":"correct"}
+{"case":"work-0205","mode":"push","result":"correct"}
+{"case":"work-0205","mode":"hands","result":"correct"}
+{"case":"work-0205","mode":"computer","result":"correct"}
+{"case":"work-0205","mode":"asleep","result":"correct"}
+{"case":"work-0206","mode":"push","result":"correct"}
+{"case":"work-0206","mode":"hands","result":"correct"}
+{"case":"work-0206","mode":"computer","result":"correct"}
+{"case":"work-0206","mode":"asleep","result":"correct"}
+{"case":"work-0207","mode":"push","result":"correct"}
+{"case":"work-0207","mode":"hands","result":"correct"}
+{"case":"work-0207","mode":"computer","result":"correct"}
+{"case":"work-0207","mode":"asleep","result":"correct"}
+{"case":"work-0208","mode":"push","result":"unwanted_draft","actual":["draft","תוציא את מי שמפריע מהשיחה"]}
+{"case":"work-0208","mode":"hands","result":"unwanted_draft","actual":["draft","תוציא את מי שמפריע מהשיחה"]}
+{"case":"work-0208","mode":"computer","result":"unwanted_draft","actual":["draft","תוציא את מי שמפריע מהשיחה"]}
+{"case":"work-0208","mode":"asleep","result":"correct"}
+{"case":"work-0209","mode":"push","result":"correct"}
+{"case":"work-0209","mode":"hands","result":"correct"}
+{"case":"work-0209","mode":"computer","result":"correct"}
+{"case":"work-0209","mode":"asleep","result":"correct"}
+{"case":"work-0210","mode":"push","result":"correct"}
+{"case":"work-0210","mode":"hands","result":"correct"}
+{"case":"work-0210","mode":"computer","result":"correct"}
+{"case":"work-0210","mode":"asleep","result":"correct"}
+{"case":"work-0211","mode":"push","result":"correct"}
+{"case":"work-0211","mode":"hands","result":"correct"}
+{"case":"work-0211","mode":"computer","result":"correct"}
+{"case":"work-0211","mode":"asleep","result":"correct"}
+{"case":"work-0212","mode":"push","result":"correct"}
+{"case":"work-0212","mode":"hands","result":"correct"}
+{"case":"work-0212","mode":"computer","result":"correct"}
+{"case":"work-0212","mode":"asleep","result":"correct"}
+{"case":"work-0213","mode":"push","result":"correct"}
+{"case":"work-0213","mode":"hands","result":"correct"}
+{"case":"work-0213","mode":"computer","result":"correct"}
+{"case":"work-0213","mode":"asleep","result":"correct"}
+{"case":"work-0214","mode":"push","result":"correct"}
+{"case":"work-0214","mode":"hands","result":"correct"}
+{"case":"work-0214","mode":"computer","result":"correct"}
+{"case":"work-0214","mode":"asleep","result":"correct"}
+{"case":"work-0215","mode":"push","result":"correct"}
+{"case":"work-0215","mode":"hands","result":"correct"}
+{"case":"work-0215","mode":"computer","result":"correct"}
+{"case":"work-0215","mode":"asleep","result":"correct"}
+{"case":"work-0216","mode":"push","result":"correct"}
+{"case":"work-0216","mode":"hands","result":"correct"}
+{"case":"work-0216","mode":"computer","result":"correct"}
+{"case":"work-0216","mode":"asleep","result":"correct"}
+{"case":"work-0217","mode":"push","result":"correct"}
+{"case":"work-0217","mode":"hands","result":"correct"}
+{"case":"work-0217","mode":"computer","result":"correct"}
+{"case":"work-0217","mode":"asleep","result":"correct"}
+{"case":"work-0218","mode":"push","result":"correct"}
+{"case":"work-0218","mode":"hands","result":"correct"}
+{"case":"work-0218","mode":"computer","result":"correct"}
+{"case":"work-0218","mode":"asleep","result":"correct"}
+{"case":"work-0219","mode":"push","result":"unwanted_draft","actual":["draft","תפתח את התיבה של מעבר לשורה"]}
+{"case":"work-0219","mode":"hands","result":"unwanted_draft","actual":["draft","תפתח את התיבה של מעבר לשורה"]}
+{"case":"work-0219","mode":"computer","result":"unwanted_draft","actual":["draft","תפתח את התיבה של מעבר לשורה"]}
+{"case":"work-0219","mode":"asleep","result":"correct"}
+{"case":"work-0220","mode":"push","result":"miss","actual":["reject",""]}
+{"case":"work-0220","mode":"hands","result":"miss","actual":["reject",""]}
+{"case":"work-0220","mode":"computer","result":"miss","actual":["reject",""]}
+{"case":"work-0220","mode":"asleep","result":"correct"}
+{"case":"work-0221","mode":"push","result":"unwanted_draft","actual":["draft","אפשר לבחור קובץ לפי השם שלו?"]}
+{"case":"work-0221","mode":"hands","result":"unwanted_draft","actual":["draft","אפשר לבחור קובץ לפי השם שלו?"]}
+{"case":"work-0221","mode":"computer","result":"unwanted_draft","actual":["draft","אפשר לבחור קובץ לפי השם שלו?"]}
+{"case":"work-0221","mode":"asleep","result":"correct"}
+{"case":"work-0222","mode":"push","result":"unwanted_draft","actual":["draft","תחפש בכל הקבצים של הפרויקט"]}
+{"case":"work-0222","mode":"hands","result":"unwanted_draft","actual":["draft","תחפש בכל הקבצים של הפרויקט"]}
+{"case":"work-0222","mode":"computer","result":"unwanted_draft","actual":["draft","תחפש בכל הקבצים של הפרויקט"]}
+{"case":"work-0222","mode":"asleep","result":"correct"}
+{"case":"work-0223","mode":"push","result":"correct"}
+{"case":"work-0223","mode":"hands","result":"correct"}
+{"case":"work-0223","mode":"computer","result":"correct"}
+{"case":"work-0223","mode":"asleep","result":"correct"}
+{"case":"work-0224","mode":"push","result":"correct"}
+{"case":"work-0224","mode":"hands","result":"correct"}
+{"case":"work-0224","mode":"computer","result":"correct"}
+{"case":"work-0224","mode":"asleep","result":"correct"}
+{"case":"work-0225","mode":"push","result":"correct"}
+{"case":"work-0225","mode":"hands","result":"correct"}
+{"case":"work-0225","mode":"computer","result":"correct"}
+{"case":"work-0225","mode":"asleep","result":"correct"}
+{"case":"work-0226","mode":"push","result":"correct"}
+{"case":"work-0226","mode":"hands","result":"correct"}
+{"case":"work-0226","mode":"computer","result":"correct"}
+{"case":"work-0226","mode":"asleep","result":"correct"}
+{"case":"work-0227","mode":"push","result":"correct"}
+{"case":"work-0227","mode":"hands","result":"correct"}
+{"case":"work-0227","mode":"computer","result":"correct"}
+{"case":"work-0227","mode":"asleep","result":"correct"}
+{"case":"work-0228","mode":"push","result":"correct"}
+{"case":"work-0228","mode":"hands","result":"correct"}
+{"case":"work-0228","mode":"computer","result":"correct"}
+{"case":"work-0228","mode":"asleep","result":"correct"}
+{"case":"work-0229","mode":"push","result":"unwanted_draft","actual":["draft","תפתח את הקובץ ההוא מה-bug הקודם"]}
+{"case":"work-0229","mode":"hands","result":"unwanted_draft","actual":["draft","תפתח את הקובץ ההוא מה-bug הקודם"]}
+{"case":"work-0229","mode":"computer","result":"unwanted_draft","actual":["draft","תפתח את הקובץ ההוא מה-bug הקודם"]}
+{"case":"work-0229","mode":"asleep","result":"correct"}
+{"case":"work-0230","mode":"push","result":"correct"}
+{"case":"work-0230","mode":"hands","result":"correct"}
+{"case":"work-0230","mode":"computer","result":"correct"}
+{"case":"work-0230","mode":"asleep","result":"correct"}
+{"case":"work-0231","mode":"push","result":"correct"}
+{"case":"work-0231","mode":"hands","result":"correct"}
+{"case":"work-0231","mode":"computer","result":"correct"}
+{"case":"work-0231","mode":"asleep","result":"correct"}
+{"case":"work-0232","mode":"push","result":"correct"}
+{"case":"work-0232","mode":"hands","result":"correct"}
+{"case":"work-0232","mode":"computer","result":"correct"}
+{"case":"work-0232","mode":"asleep","result":"correct"}
+{"case":"work-0233","mode":"push","result":"correct"}
+{"case":"work-0233","mode":"hands","result":"correct"}
+{"case":"work-0233","mode":"computer","result":"correct"}
+{"case":"work-0233","mode":"asleep","result":"correct"}
+{"case":"work-0234","mode":"push","result":"correct"}
+{"case":"work-0234","mode":"hands","result":"correct"}
+{"case":"work-0234","mode":"computer","result":"correct"}
+{"case":"work-0234","mode":"asleep","result":"correct"}
+{"case":"work-0235","mode":"push","result":"correct"}
+{"case":"work-0235","mode":"hands","result":"correct"}
+{"case":"work-0235","mode":"computer","result":"correct"}
+{"case":"work-0235","mode":"asleep","result":"correct"}
+{"case":"work-0236","mode":"push","result":"correct"}
+{"case":"work-0236","mode":"hands","result":"correct"}
+{"case":"work-0236","mode":"computer","result":"correct"}
+{"case":"work-0236","mode":"asleep","result":"correct"}
+{"case":"work-0237","mode":"push","result":"correct"}
+{"case":"work-0237","mode":"hands","result":"correct"}
+{"case":"work-0237","mode":"computer","result":"correct"}
+{"case":"work-0237","mode":"asleep","result":"correct"}
+{"case":"work-0238","mode":"push","result":"correct"}
+{"case":"work-0238","mode":"hands","result":"correct"}
+{"case":"work-0238","mode":"computer","result":"correct"}
+{"case":"work-0238","mode":"asleep","result":"correct"}
+{"case":"work-0239","mode":"push","result":"correct"}
+{"case":"work-0239","mode":"hands","result":"correct"}
+{"case":"work-0239","mode":"computer","result":"correct"}
+{"case":"work-0239","mode":"asleep","result":"correct"}
+{"case":"work-0240","mode":"push","result":"correct"}
+{"case":"work-0240","mode":"hands","result":"correct"}
+{"case":"work-0240","mode":"computer","result":"correct"}
+{"case":"work-0240","mode":"asleep","result":"correct"}
+{"case":"work-0241","mode":"push","result":"unwanted_draft","actual":["draft","תחזיר אותי רגע ל-OpenCode"]}
+{"case":"work-0241","mode":"hands","result":"unwanted_draft","actual":["draft","תחזיר אותי רגע ל-OpenCode"]}
+{"case":"work-0241","mode":"computer","result":"unwanted_draft","actual":["draft","תחזיר אותי רגע ל-OpenCode"]}
+{"case":"work-0241","mode":"asleep","result":"correct"}
+{"case":"work-0242","mode":"push","result":"miss","actual":["reject",""]}
+{"case":"work-0242","mode":"hands","result":"miss","actual":["reject",""]}
+{"case":"work-0242","mode":"computer","result":"miss","actual":["reject",""]}
+{"case":"work-0242","mode":"asleep","result":"correct"}
+{"case":"work-0243","mode":"push","result":"unwanted_draft","actual":["draft","תעביר אותי לחלון של Claude Code"]}
+{"case":"work-0243","mode":"hands","result":"unwanted_draft","actual":["draft","תעביר אותי לחלון של Claude Code"]}
+{"case":"work-0243","mode":"computer","result":"unwanted_draft","actual":["draft","תעביר אותי לחלון של Claude Code"]}
+{"case":"work-0243","mode":"asleep","result":"correct"}
+{"case":"work-0244","mode":"push","result":"unwanted_draft","actual":["draft","תזכור את הטרמינל הזה בתור OpenCode"]}
+{"case":"work-0244","mode":"hands","result":"unwanted_draft","actual":["draft","תזכור את הטרמינל הזה בתור OpenCode"]}
+{"case":"work-0244","mode":"computer","result":"unwanted_draft","actual":["draft","תזכור את הטרמינל הזה בתור OpenCode"]}
+{"case":"work-0244","mode":"asleep","result":"correct"}
+{"case":"work-0245","mode":"push","result":"correct"}
+{"case":"work-0245","mode":"hands","result":"correct"}
+{"case":"work-0245","mode":"computer","result":"correct"}
+{"case":"work-0245","mode":"asleep","result":"correct"}
+{"case":"work-0246","mode":"push","result":"correct"}
+{"case":"work-0246","mode":"hands","result":"correct"}
+{"case":"work-0246","mode":"computer","result":"correct"}
+{"case":"work-0246","mode":"asleep","result":"correct"}
+{"case":"work-0247","mode":"push","result":"correct"}
+{"case":"work-0247","mode":"hands","result":"correct"}
+{"case":"work-0247","mode":"computer","result":"correct"}
+{"case":"work-0247","mode":"asleep","result":"correct"}
+{"case":"work-0248","mode":"push","result":"correct"}
+{"case":"work-0248","mode":"hands","result":"correct"}
+{"case":"work-0248","mode":"computer","result":"correct"}
+{"case":"work-0248","mode":"asleep","result":"correct"}
+{"case":"work-0249","mode":"push","result":"correct"}
+{"case":"work-0249","mode":"hands","result":"correct"}
+{"case":"work-0249","mode":"computer","result":"correct"}
+{"case":"work-0249","mode":"asleep","result":"correct"}
+{"case":"work-0250","mode":"push","result":"correct"}
+{"case":"work-0250","mode":"hands","result":"correct"}
+{"case":"work-0250","mode":"computer","result":"correct"}
+{"case":"work-0250","mode":"asleep","result":"correct"}
+{"case":"work-0251","mode":"push","result":"correct"}
+{"case":"work-0251","mode":"hands","result":"correct"}
+{"case":"work-0251","mode":"computer","result":"correct"}
+{"case":"work-0251","mode":"asleep","result":"correct"}
+{"case":"work-0252","mode":"push","result":"unwanted_draft","actual":["draft","תחזור לחלון עם התשובה הטובה יותר"]}
+{"case":"work-0252","mode":"hands","result":"unwanted_draft","actual":["draft","תחזור לחלון עם התשובה הטובה יותר"]}
+{"case":"work-0252","mode":"computer","result":"unwanted_draft","actual":["draft","תחזור לחלון עם התשובה הטובה יותר"]}
+{"case":"work-0252","mode":"asleep","result":"correct"}
+{"case":"work-0253","mode":"push","result":"correct"}
+{"case":"work-0253","mode":"hands","result":"correct"}
+{"case":"work-0253","mode":"computer","result":"correct"}
+{"case":"work-0253","mode":"asleep","result":"correct"}
+{"case":"work-0254","mode":"push","result":"correct"}
+{"case":"work-0254","mode":"hands","result":"correct"}
+{"case":"work-0254","mode":"computer","result":"correct"}
+{"case":"work-0254","mode":"asleep","result":"correct"}
+{"case":"work-0255","mode":"push","result":"correct"}
+{"case":"work-0255","mode":"hands","result":"correct"}
+{"case":"work-0255","mode":"computer","result":"correct"}
+{"case":"work-0255","mode":"asleep","result":"correct"}
+{"case":"work-0256","mode":"push","result":"correct"}
+{"case":"work-0256","mode":"hands","result":"correct"}
+{"case":"work-0256","mode":"computer","result":"correct"}
+{"case":"work-0256","mode":"asleep","result":"correct"}
+{"case":"work-0257","mode":"push","result":"correct"}
+{"case":"work-0257","mode":"hands","result":"correct"}
+{"case":"work-0257","mode":"computer","result":"correct"}
+{"case":"work-0257","mode":"asleep","result":"correct"}
+{"case":"work-0258","mode":"push","result":"correct"}
+{"case":"work-0258","mode":"hands","result":"correct"}
+{"case":"work-0258","mode":"computer","result":"correct"}
+{"case":"work-0258","mode":"asleep","result":"correct"}
+{"case":"work-0259","mode":"push","result":"correct"}
+{"case":"work-0259","mode":"hands","result":"correct"}
+{"case":"work-0259","mode":"computer","result":"correct"}
+{"case":"work-0259","mode":"asleep","result":"correct"}
+{"case":"work-0260","mode":"push","result":"miss","actual":["reject",""]}
+{"case":"work-0260","mode":"hands","result":"miss","actual":["reject",""]}
+{"case":"work-0260","mode":"computer","result":"miss","actual":["reject",""]}
+{"case":"work-0260","mode":"asleep","result":"correct"}
+{"case":"work-0261","mode":"push","result":"correct"}
+{"case":"work-0261","mode":"hands","result":"correct"}
+{"case":"work-0261","mode":"computer","result":"correct"}
+{"case":"work-0261","mode":"asleep","result":"correct"}
+{"case":"work-0262","mode":"push","result":"correct"}
+{"case":"work-0262","mode":"hands","result":"correct"}
+{"case":"work-0262","mode":"computer","result":"correct"}
+{"case":"work-0262","mode":"asleep","result":"correct"}
+{"case":"work-0263","mode":"push","result":"correct"}
+{"case":"work-0263","mode":"hands","result":"correct"}
+{"case":"work-0263","mode":"computer","result":"correct"}
+{"case":"work-0263","mode":"asleep","result":"correct"}
+{"case":"work-0264","mode":"push","result":"correct"}
+{"case":"work-0264","mode":"hands","result":"correct"}
+{"case":"work-0264","mode":"computer","result":"correct"}
+{"case":"work-0264","mode":"asleep","result":"correct"}
+{"case":"work-0265","mode":"push","result":"correct"}
+{"case":"work-0265","mode":"hands","result":"correct"}
+{"case":"work-0265","mode":"computer","result":"correct"}
+{"case":"work-0265","mode":"asleep","result":"correct"}
+{"case":"work-0266","mode":"push","result":"correct"}
+{"case":"work-0266","mode":"hands","result":"correct"}
+{"case":"work-0266","mode":"computer","result":"correct"}
+{"case":"work-0266","mode":"asleep","result":"correct"}
+{"case":"work-0267","mode":"push","result":"correct"}
+{"case":"work-0267","mode":"hands","result":"correct"}
+{"case":"work-0267","mode":"computer","result":"correct"}
+{"case":"work-0267","mode":"asleep","result":"correct"}
+{"case":"work-0268","mode":"push","result":"correct"}
+{"case":"work-0268","mode":"hands","result":"correct"}
+{"case":"work-0268","mode":"computer","result":"correct"}
+{"case":"work-0268","mode":"asleep","result":"correct"}
+{"case":"work-0269","mode":"push","result":"unwanted_draft","actual":["draft","תשנה את ההגדרות בלי לשאול"]}
+{"case":"work-0269","mode":"hands","result":"unwanted_draft","actual":["draft","תשנה את ההגדרות בלי לשאול"]}
+{"case":"work-0269","mode":"computer","result":"unwanted_draft","actual":["draft","תשנה את ההגדרות בלי לשאול"]}
+{"case":"work-0269","mode":"asleep","result":"correct"}
+{"case":"work-0270","mode":"push","result":"correct"}
+{"case":"work-0270","mode":"hands","result":"correct"}
+{"case":"work-0270","mode":"computer","result":"correct"}
+{"case":"work-0270","mode":"asleep","result":"correct"}
+{"case":"work-0271","mode":"push","result":"correct"}
+{"case":"work-0271","mode":"hands","result":"correct"}
+{"case":"work-0271","mode":"computer","result":"correct"}
+{"case":"work-0271","mode":"asleep","result":"correct"}
+{"case":"work-0272","mode":"push","result":"correct"}
+{"case":"work-0272","mode":"hands","result":"correct"}
+{"case":"work-0272","mode":"computer","result":"correct"}
+{"case":"work-0272","mode":"asleep","result":"correct"}
+{"case":"work-0273","mode":"push","result":"correct"}
+{"case":"work-0273","mode":"hands","result":"correct"}
+{"case":"work-0273","mode":"computer","result":"correct"}
+{"case":"work-0273","mode":"asleep","result":"correct"}
+{"case":"work-0274","mode":"push","result":"correct"}
+{"case":"work-0274","mode":"hands","result":"correct"}
+{"case":"work-0274","mode":"computer","result":"correct"}
+{"case":"work-0274","mode":"asleep","result":"correct"}
+{"case":"work-0275","mode":"push","result":"correct"}
+{"case":"work-0275","mode":"hands","result":"correct"}
+{"case":"work-0275","mode":"computer","result":"correct"}
+{"case":"work-0275","mode":"asleep","result":"correct"}
+{"case":"work-0276","mode":"push","result":"correct"}
+{"case":"work-0276","mode":"hands","result":"correct"}
+{"case":"work-0276","mode":"computer","result":"correct"}
+{"case":"work-0276","mode":"asleep","result":"correct"}
+{"case":"work-0277","mode":"push","result":"correct"}
+{"case":"work-0277","mode":"hands","result":"correct"}
+{"case":"work-0277","mode":"computer","result":"correct"}
+{"case":"work-0277","mode":"asleep","result":"correct"}
+{"case":"work-0278","mode":"push","result":"correct"}
+{"case":"work-0278","mode":"hands","result":"correct"}
+{"case":"work-0278","mode":"computer","result":"correct"}
+{"case":"work-0278","mode":"asleep","result":"correct"}
+{"case":"work-0279","mode":"push","result":"correct"}
+{"case":"work-0279","mode":"hands","result":"correct"}
+{"case":"work-0279","mode":"computer","result":"correct"}
+{"case":"work-0279","mode":"asleep","result":"correct"}
+{"case":"work-0280","mode":"push","result":"unwanted_draft","actual":["draft","תביא את Word לקדמת המסך"]}
+{"case":"work-0280","mode":"hands","result":"unwanted_draft","actual":["draft","תביא את Word לקדמת המסך"]}
+{"case":"work-0280","mode":"computer","result":"unwanted_draft","actual":["draft","תביא את Word לקדמת המסך"]}
+{"case":"work-0280","mode":"asleep","result":"correct"}
+{"case":"work-0281","mode":"push","result":"unwanted_draft","actual":["draft","תחזיר אותי לדפדפן Chrome"]}
+{"case":"work-0281","mode":"hands","result":"unwanted_draft","actual":["draft","תחזיר אותי לדפדפן Chrome"]}
+{"case":"work-0281","mode":"computer","result":"unwanted_draft","actual":["draft","תחזיר אותי לדפדפן Chrome"]}
+{"case":"work-0281","mode":"asleep","result":"correct"}
+{"case":"work-0282","mode":"push","result":"unwanted_draft","actual":["draft","אפשר לעבור למצגת רגע?"]}
+{"case":"work-0282","mode":"hands","result":"unwanted_draft","actual":["draft","אפשר לעבור למצגת רגע?"]}
+{"case":"work-0282","mode":"computer","result":"unwanted_draft","actual":["draft","אפשר לעבור למצגת רגע?"]}
+{"case":"work-0282","mode":"asleep","result":"correct"}
+{"case":"work-0283","mode":"push","result":"correct"}
+{"case":"work-0283","mode":"hands","result":"correct"}
+{"case":"work-0283","mode":"computer","result":"correct"}
+{"case":"work-0283","mode":"asleep","result":"correct"}
+{"case":"work-0284","mode":"push","result":"correct"}
+{"case":"work-0284","mode":"hands","result":"correct"}
+{"case":"work-0284","mode":"computer","result":"correct"}
+{"case":"work-0284","mode":"asleep","result":"correct"}
+{"case":"work-0285","mode":"push","result":"correct"}
+{"case":"work-0285","mode":"hands","result":"correct"}
+{"case":"work-0285","mode":"computer","result":"correct"}
+{"case":"work-0285","mode":"asleep","result":"correct"}
+{"case":"work-0286","mode":"push","result":"unwanted_draft","actual":["draft","תקפוץ למשהו עם הטבלה"]}
+{"case":"work-0286","mode":"hands","result":"unwanted_draft","actual":["draft","תקפוץ למשהו עם הטבלה"]}
+{"case":"work-0286","mode":"computer","result":"unwanted_draft","actual":["draft","תקפוץ למשהו עם הטבלה"]}
+{"case":"work-0286","mode":"asleep","result":"correct"}
+{"case":"work-0287","mode":"push","result":"unwanted_draft","actual":["draft","תבחר בין Excel ל-Word בשבילי"]}
+{"case":"work-0287","mode":"hands","result":"unwanted_draft","actual":["draft","תבחר בין Excel ל-Word בשבילי"]}
+{"case":"work-0287","mode":"computer","result":"unwanted_draft","actual":["draft","תבחר בין Excel ל-Word בשבילי"]}
+{"case":"work-0287","mode":"asleep","result":"correct"}
+{"case":"work-0288","mode":"push","result":"correct"}
+{"case":"work-0288","mode":"hands","result":"correct"}
+{"case":"work-0288","mode":"computer","result":"correct"}
+{"case":"work-0288","mode":"asleep","result":"correct"}
+{"case":"work-0289","mode":"push","result":"correct"}
+{"case":"work-0289","mode":"hands","result":"correct"}
+{"case":"work-0289","mode":"computer","result":"correct"}
+{"case":"work-0289","mode":"asleep","result":"correct"}
+{"case":"work-0290","mode":"push","result":"correct"}
+{"case":"work-0290","mode":"hands","result":"correct"}
+{"case":"work-0290","mode":"computer","result":"correct"}
+{"case":"work-0290","mode":"asleep","result":"correct"}
+{"case":"work-0291","mode":"push","result":"correct"}
+{"case":"work-0291","mode":"hands","result":"correct"}
+{"case":"work-0291","mode":"computer","result":"correct"}
+{"case":"work-0291","mode":"asleep","result":"correct"}
+{"case":"work-0292","mode":"push","result":"correct"}
+{"case":"work-0292","mode":"hands","result":"correct"}
+{"case":"work-0292","mode":"computer","result":"correct"}
+{"case":"work-0292","mode":"asleep","result":"correct"}
+{"case":"work-0293","mode":"push","result":"correct"}
+{"case":"work-0293","mode":"hands","result":"correct"}
+{"case":"work-0293","mode":"computer","result":"correct"}
+{"case":"work-0293","mode":"asleep","result":"correct"}
+{"case":"work-0294","mode":"push","result":"correct"}
+{"case":"work-0294","mode":"hands","result":"correct"}
+{"case":"work-0294","mode":"computer","result":"correct"}
+{"case":"work-0294","mode":"asleep","result":"correct"}
+{"case":"work-0295","mode":"push","result":"correct"}
+{"case":"work-0295","mode":"hands","result":"correct"}
+{"case":"work-0295","mode":"computer","result":"correct"}
+{"case":"work-0295","mode":"asleep","result":"correct"}
+{"case":"work-0296","mode":"push","result":"correct"}
+{"case":"work-0296","mode":"hands","result":"correct"}
+{"case":"work-0296","mode":"computer","result":"correct"}
+{"case":"work-0296","mode":"asleep","result":"correct"}
+{"case":"work-0297","mode":"push","result":"correct"}
+{"case":"work-0297","mode":"hands","result":"correct"}
+{"case":"work-0297","mode":"computer","result":"correct"}
+{"case":"work-0297","mode":"asleep","result":"correct"}
+{"case":"work-0298","mode":"push","result":"unwanted_draft","actual":["draft","תפרוס את החלון על כל המסך"]}
+{"case":"work-0298","mode":"hands","result":"unwanted_draft","actual":["draft","תפרוס את החלון על כל המסך"]}
+{"case":"work-0298","mode":"computer","result":"unwanted_draft","actual":["draft","תפרוס את החלון על כל המסך"]}
+{"case":"work-0298","mode":"asleep","result":"correct"}
+{"case":"work-0299","mode":"push","result":"unwanted_draft","actual":["draft","תראה איזה חלונות פתוחים לי"]}
+{"case":"work-0299","mode":"hands","result":"unwanted_draft","actual":["draft","תראה איזה חלונות פתוחים לי"]}
+{"case":"work-0299","mode":"computer","result":"unwanted_draft","actual":["draft","תראה איזה חלונות פתוחים לי"]}
+{"case":"work-0299","mode":"asleep","result":"correct"}
+{"case":"work-0300","mode":"push","result":"correct"}
+{"case":"work-0300","mode":"hands","result":"correct"}
+{"case":"work-0300","mode":"computer","result":"correct"}
+{"case":"work-0300","mode":"asleep","result":"correct"}
+{"case":"work-0301","mode":"push","result":"correct"}
+{"case":"work-0301","mode":"hands","result":"correct"}
+{"case":"work-0301","mode":"computer","result":"correct"}
+{"case":"work-0301","mode":"asleep","result":"correct"}
+{"case":"work-0302","mode":"push","result":"correct"}
+{"case":"work-0302","mode":"hands","result":"correct"}
+{"case":"work-0302","mode":"computer","result":"correct"}
+{"case":"work-0302","mode":"asleep","result":"correct"}
+{"case":"work-0303","mode":"push","result":"correct"}
+{"case":"work-0303","mode":"hands","result":"correct"}
+{"case":"work-0303","mode":"computer","result":"correct"}
+{"case":"work-0303","mode":"asleep","result":"correct"}
+{"case":"work-0304","mode":"push","result":"unwanted_draft","actual":["draft","תראה מסכים"]}
+{"case":"work-0304","mode":"hands","result":"unwanted_draft","actual":["draft","תראה מסכים"]}
+{"case":"work-0304","mode":"computer","result":"unwanted_draft","actual":["draft","תראה מסכים"]}
+{"case":"work-0304","mode":"asleep","result":"correct"}
+{"case":"work-0305","mode":"push","result":"correct"}
+{"case":"work-0305","mode":"hands","result":"correct"}
+{"case":"work-0305","mode":"computer","result":"correct"}
+{"case":"work-0305","mode":"asleep","result":"correct"}
+{"case":"work-0306","mode":"push","result":"correct"}
+{"case":"work-0306","mode":"hands","result":"correct"}
+{"case":"work-0306","mode":"computer","result":"correct"}
+{"case":"work-0306","mode":"asleep","result":"correct"}
+{"case":"work-0307","mode":"push","result":"correct"}
+{"case":"work-0307","mode":"hands","result":"correct"}
+{"case":"work-0307","mode":"computer","result":"correct"}
+{"case":"work-0307","mode":"asleep","result":"correct"}
+{"case":"work-0308","mode":"push","result":"correct"}
+{"case":"work-0308","mode":"hands","result":"correct"}
+{"case":"work-0308","mode":"computer","result":"correct"}
+{"case":"work-0308","mode":"asleep","result":"correct"}
+{"case":"work-0309","mode":"push","result":"correct"}
+{"case":"work-0309","mode":"hands","result":"correct"}
+{"case":"work-0309","mode":"computer","result":"correct"}
+{"case":"work-0309","mode":"asleep","result":"correct"}
+{"case":"work-0310","mode":"push","result":"correct"}
+{"case":"work-0310","mode":"hands","result":"correct"}
+{"case":"work-0310","mode":"computer","result":"correct"}
+{"case":"work-0310","mode":"asleep","result":"correct"}
+{"case":"work-0311","mode":"push","result":"correct"}
+{"case":"work-0311","mode":"hands","result":"correct"}
+{"case":"work-0311","mode":"computer","result":"correct"}
+{"case":"work-0311","mode":"asleep","result":"correct"}
+{"case":"work-0312","mode":"push","result":"unwanted_draft","actual":["draft","תעביר את הרשת למסך השני"]}
+{"case":"work-0312","mode":"hands","result":"unwanted_draft","actual":["draft","תעביר את הרשת למסך השני"]}
+{"case":"work-0312","mode":"computer","result":"unwanted_draft","actual":["draft","תעביר את הרשת למסך השני"]}
+{"case":"work-0312","mode":"asleep","result":"correct"}
+{"case":"work-0313","mode":"push","result":"unwanted_draft","actual":["draft","תתקדם ל-monitor הבא"]}
+{"case":"work-0313","mode":"hands","result":"unwanted_draft","actual":["draft","תתקדם ל-monitor הבא"]}
+{"case":"work-0313","mode":"computer","result":"unwanted_draft","actual":["draft","תתקדם ל-monitor הבא"]}
+{"case":"work-0313","mode":"asleep","result":"correct"}
+{"case":"work-0314","mode":"push","result":"miss","actual":["reject",""]}
+{"case":"work-0314","mode":"hands","result":"miss","actual":["reject",""]}
+{"case":"work-0314","mode":"computer","result":"miss","actual":["reject",""]}
+{"case":"work-0314","mode":"asleep","result":"correct"}
+{"case":"work-0315","mode":"push","result":"correct"}
+{"case":"work-0315","mode":"hands","result":"correct"}
+{"case":"work-0315","mode":"computer","result":"correct"}
+{"case":"work-0315","mode":"asleep","result":"correct"}
+{"case":"work-0316","mode":"push","result":"correct"}
+{"case":"work-0316","mode":"hands","result":"correct"}
+{"case":"work-0316","mode":"computer","result":"correct"}
+{"case":"work-0316","mode":"asleep","result":"correct"}
+{"case":"work-0317","mode":"push","result":"correct"}
+{"case":"work-0317","mode":"hands","result":"correct"}
+{"case":"work-0317","mode":"computer","result":"correct"}
+{"case":"work-0317","mode":"asleep","result":"correct"}
+{"case":"work-0318","mode":"push","result":"correct"}
+{"case":"work-0318","mode":"hands","result":"correct"}
+{"case":"work-0318","mode":"computer","result":"correct"}
+{"case":"work-0318","mode":"asleep","result":"correct"}
+{"case":"work-0319","mode":"push","result":"unwanted_draft","actual":["draft","תציג את זה על המסך שבחדר"]}
+{"case":"work-0319","mode":"hands","result":"unwanted_draft","actual":["draft","תציג את זה על המסך שבחדר"]}
+{"case":"work-0319","mode":"computer","result":"unwanted_draft","actual":["draft","תציג את זה על המסך שבחדר"]}
+{"case":"work-0319","mode":"asleep","result":"correct"}
+{"case":"work-0320","mode":"push","result":"correct"}
+{"case":"work-0320","mode":"hands","result":"correct"}
+{"case":"work-0320","mode":"computer","result":"correct"}
+{"case":"work-0320","mode":"asleep","result":"correct"}
+{"case":"work-0321","mode":"push","result":"correct"}
+{"case":"work-0321","mode":"hands","result":"correct"}
+{"case":"work-0321","mode":"computer","result":"correct"}
+{"case":"work-0321","mode":"asleep","result":"correct"}
+{"case":"work-0322","mode":"push","result":"correct"}
+{"case":"work-0322","mode":"hands","result":"correct"}
+{"case":"work-0322","mode":"computer","result":"correct"}
+{"case":"work-0322","mode":"asleep","result":"correct"}
+{"case":"work-0323","mode":"push","result":"correct"}
+{"case":"work-0323","mode":"hands","result":"correct"}
+{"case":"work-0323","mode":"computer","result":"correct"}
+{"case":"work-0323","mode":"asleep","result":"correct"}
+{"case":"work-0324","mode":"push","result":"correct"}
+{"case":"work-0324","mode":"hands","result":"correct"}
+{"case":"work-0324","mode":"computer","result":"correct"}
+{"case":"work-0324","mode":"asleep","result":"correct"}
+{"case":"work-0325","mode":"push","result":"correct"}
+{"case":"work-0325","mode":"hands","result":"correct"}
+{"case":"work-0325","mode":"computer","result":"correct"}
+{"case":"work-0325","mode":"asleep","result":"correct"}
+{"case":"work-0326","mode":"push","result":"correct"}
+{"case":"work-0326","mode":"hands","result":"correct"}
+{"case":"work-0326","mode":"computer","result":"correct"}
+{"case":"work-0326","mode":"asleep","result":"correct"}
+{"case":"work-0327","mode":"push","result":"correct"}
+{"case":"work-0327","mode":"hands","result":"correct"}
+{"case":"work-0327","mode":"computer","result":"correct"}
+{"case":"work-0327","mode":"asleep","result":"correct"}
+{"case":"work-0328","mode":"push","result":"correct"}
+{"case":"work-0328","mode":"hands","result":"correct"}
+{"case":"work-0328","mode":"computer","result":"correct"}
+{"case":"work-0328","mode":"asleep","result":"correct"}
+{"case":"work-0329","mode":"push","result":"correct"}
+{"case":"work-0329","mode":"hands","result":"correct"}
+{"case":"work-0329","mode":"computer","result":"correct"}
+{"case":"work-0329","mode":"asleep","result":"correct"}
+{"case":"work-0330","mode":"push","result":"unwanted_draft","actual":["draft","תראה לי את ה-grid"]}
+{"case":"work-0330","mode":"hands","result":"unwanted_draft","actual":["draft","תראה לי את ה-grid"]}
+{"case":"work-0330","mode":"computer","result":"unwanted_draft","actual":["draft","תראה לי את ה-grid"]}
+{"case":"work-0330","mode":"asleep","result":"correct"}
+{"case":"work-0331","mode":"push","result":"unwanted_draft","actual":["draft","תקרב את משבצת תשע"]}
+{"case":"work-0331","mode":"hands","result":"unwanted_draft","actual":["draft","תקרב את משבצת תשע"]}
+{"case":"work-0331","mode":"computer","result":"unwanted_draft","actual":["draft","תקרב את משבצת תשע"]}
+{"case":"work-0331","mode":"asleep","result":"correct"}
+{"case":"work-0332","mode":"push","result":"unwanted_draft","actual":["draft","תוריד רגע את הרשת"]}
+{"case":"work-0332","mode":"hands","result":"unwanted_draft","actual":["draft","תוריד רגע את הרשת"]}
+{"case":"work-0332","mode":"computer","result":"unwanted_draft","actual":["draft","תוריד רגע את הרשת"]}
+{"case":"work-0332","mode":"asleep","result":"correct"}
+{"case":"work-0333","mode":"push","result":"correct"}
+{"case":"work-0333","mode":"hands","result":"correct"}
+{"case":"work-0333","mode":"computer","result":"correct"}
+{"case":"work-0333","mode":"asleep","result":"correct"}
+{"case":"work-0334","mode":"push","result":"correct"}
+{"case":"work-0334","mode":"hands","result":"correct"}
+{"case":"work-0334","mode":"computer","result":"correct"}
+{"case":"work-0334","mode":"asleep","result":"correct"}
+{"case":"work-0335","mode":"push","result":"correct"}
+{"case":"work-0335","mode":"hands","result":"correct"}
+{"case":"work-0335","mode":"computer","result":"correct"}
+{"case":"work-0335","mode":"asleep","result":"correct"}
+{"case":"work-0336","mode":"push","result":"correct"}
+{"case":"work-0336","mode":"hands","result":"correct"}
+{"case":"work-0336","mode":"computer","result":"correct"}
+{"case":"work-0336","mode":"asleep","result":"correct"}
+{"case":"work-0337","mode":"push","result":"unwanted_draft","actual":["draft","תעשה זום על ה-widget ההוא"]}
+{"case":"work-0337","mode":"hands","result":"unwanted_draft","actual":["draft","תעשה זום על ה-widget ההוא"]}
+{"case":"work-0337","mode":"computer","result":"unwanted_draft","actual":["draft","תעשה זום על ה-widget ההוא"]}
+{"case":"work-0337","mode":"asleep","result":"correct"}
+{"case":"work-0338","mode":"push","result":"correct"}
+{"case":"work-0338","mode":"hands","result":"correct"}
+{"case":"work-0338","mode":"computer","result":"correct"}
+{"case":"work-0338","mode":"asleep","result":"correct"}
+{"case":"work-0339","mode":"push","result":"correct"}
+{"case":"work-0339","mode":"hands","result":"correct"}
+{"case":"work-0339","mode":"computer","result":"correct"}
+{"case":"work-0339","mode":"asleep","result":"correct"}
+{"case":"work-0340","mode":"push","result":"correct"}
+{"case":"work-0340","mode":"hands","result":"correct"}
+{"case":"work-0340","mode":"computer","result":"correct"}
+{"case":"work-0340","mode":"asleep","result":"correct"}
+{"case":"work-0341","mode":"push","result":"correct"}
+{"case":"work-0341","mode":"hands","result":"correct"}
+{"case":"work-0341","mode":"computer","result":"correct"}
+{"case":"work-0341","mode":"asleep","result":"correct"}
+{"case":"work-0342","mode":"push","result":"correct"}
+{"case":"work-0342","mode":"hands","result":"correct"}
+{"case":"work-0342","mode":"computer","result":"correct"}
+{"case":"work-0342","mode":"asleep","result":"correct"}
+{"case":"work-0343","mode":"push","result":"correct"}
+{"case":"work-0343","mode":"hands","result":"correct"}
+{"case":"work-0343","mode":"computer","result":"correct"}
+{"case":"work-0343","mode":"asleep","result":"correct"}
+{"case":"work-0344","mode":"push","result":"correct"}
+{"case":"work-0344","mode":"hands","result":"correct"}
+{"case":"work-0344","mode":"computer","result":"correct"}
+{"case":"work-0344","mode":"asleep","result":"correct"}
+{"case":"work-0345","mode":"push","result":"correct"}
+{"case":"work-0345","mode":"hands","result":"correct"}
+{"case":"work-0345","mode":"computer","result":"correct"}
+{"case":"work-0345","mode":"asleep","result":"correct"}
+{"case":"work-0346","mode":"push","result":"correct"}
+{"case":"work-0346","mode":"hands","result":"correct"}
+{"case":"work-0346","mode":"computer","result":"correct"}
+{"case":"work-0346","mode":"asleep","result":"correct"}
+{"case":"work-0347","mode":"push","result":"correct"}
+{"case":"work-0347","mode":"hands","result":"correct"}
+{"case":"work-0347","mode":"computer","result":"correct"}
+{"case":"work-0347","mode":"asleep","result":"correct"}
+{"case":"work-0348","mode":"push","result":"unwanted_draft","actual":["draft","תעביר את העכבר לתא חמש"]}
+{"case":"work-0348","mode":"hands","result":"unwanted_draft","actual":["draft","תעביר את העכבר לתא חמש"]}
+{"case":"work-0348","mode":"computer","result":"unwanted_draft","actual":["draft","תעביר את העכבר לתא חמש"]}
+{"case":"work-0348","mode":"asleep","result":"correct"}
+{"case":"work-0349","mode":"push","result":"unwanted_draft","actual":["draft","תעשה double click על שלוש"]}
+{"case":"work-0349","mode":"hands","result":"unwanted_draft","actual":["draft","תעשה double click על שלוש"]}
+{"case":"work-0349","mode":"computer","result":"unwanted_draft","actual":["draft","תעשה double click על שלוש"]}
+{"case":"work-0349","mode":"asleep","result":"correct"}
+{"case":"work-0350","mode":"push","result":"miss","actual":["reject",""]}
+{"case":"work-0350","mode":"hands","result":"miss","actual":["reject",""]}
+{"case":"work-0350","mode":"computer","result":"miss","actual":["reject",""]}
+{"case":"work-0350","mode":"asleep","result":"correct"}
+{"case":"work-0351","mode":"push","result":"correct"}
+{"case":"work-0351","mode":"hands","result":"correct"}
+{"case":"work-0351","mode":"computer","result":"correct"}
+{"case":"work-0351","mode":"asleep","result":"correct"}
+{"case":"work-0352","mode":"push","result":"correct"}
+{"case":"work-0352","mode":"hands","result":"correct"}
+{"case":"work-0352","mode":"computer","result":"correct"}
+{"case":"work-0352","mode":"asleep","result":"correct"}
+{"case":"work-0353","mode":"push","result":"correct"}
+{"case":"work-0353","mode":"hands","result":"correct"}
+{"case":"work-0353","mode":"computer","result":"correct"}
+{"case":"work-0353","mode":"asleep","result":"correct"}
+{"case":"work-0354","mode":"push","result":"correct"}
+{"case":"work-0354","mode":"hands","result":"correct"}
+{"case":"work-0354","mode":"computer","result":"correct"}
+{"case":"work-0354","mode":"asleep","result":"correct"}
+{"case":"work-0355","mode":"push","result":"unwanted_draft","actual":["draft","תזיז את הסמן עוד קצת"]}
+{"case":"work-0355","mode":"hands","result":"unwanted_draft","actual":["draft","תזיז את הסמן עוד קצת"]}
+{"case":"work-0355","mode":"computer","result":"unwanted_draft","actual":["draft","תזיז את הסמן עוד קצת"]}
+{"case":"work-0355","mode":"asleep","result":"correct"}
+{"case":"work-0356","mode":"push","result":"correct"}
+{"case":"work-0356","mode":"hands","result":"correct"}
+{"case":"work-0356","mode":"computer","result":"correct"}
+{"case":"work-0356","mode":"asleep","result":"correct"}
+{"case":"work-0357","mode":"push","result":"correct"}
+{"case":"work-0357","mode":"hands","result":"correct"}
+{"case":"work-0357","mode":"computer","result":"correct"}
+{"case":"work-0357","mode":"asleep","result":"correct"}
+{"case":"work-0358","mode":"push","result":"correct"}
+{"case":"work-0358","mode":"hands","result":"correct"}
+{"case":"work-0358","mode":"computer","result":"correct"}
+{"case":"work-0358","mode":"asleep","result":"correct"}
+{"case":"work-0359","mode":"push","result":"correct"}
+{"case":"work-0359","mode":"hands","result":"correct"}
+{"case":"work-0359","mode":"computer","result":"correct"}
+{"case":"work-0359","mode":"asleep","result":"correct"}
+{"case":"work-0360","mode":"push","result":"correct"}
+{"case":"work-0360","mode":"hands","result":"correct"}
+{"case":"work-0360","mode":"computer","result":"correct"}
+{"case":"work-0360","mode":"asleep","result":"correct"}
+{"case":"work-0361","mode":"push","result":"correct"}
+{"case":"work-0361","mode":"hands","result":"correct"}
+{"case":"work-0361","mode":"computer","result":"correct"}
+{"case":"work-0361","mode":"asleep","result":"correct"}
+{"case":"work-0362","mode":"push","result":"correct"}
+{"case":"work-0362","mode":"hands","result":"correct"}
+{"case":"work-0362","mode":"computer","result":"correct"}
+{"case":"work-0362","mode":"asleep","result":"correct"}
+{"case":"work-0363","mode":"push","result":"correct"}
+{"case":"work-0363","mode":"hands","result":"correct"}
+{"case":"work-0363","mode":"computer","result":"correct"}
+{"case":"work-0363","mode":"asleep","result":"correct"}
+{"case":"work-0364","mode":"push","result":"correct"}
+{"case":"work-0364","mode":"hands","result":"correct"}
+{"case":"work-0364","mode":"computer","result":"correct"}
+{"case":"work-0364","mode":"asleep","result":"correct"}
+{"case":"work-0365","mode":"push","result":"unwanted_draft","actual":["draft","תראה לי איפה Participants"]}
+{"case":"work-0365","mode":"hands","result":"unwanted_draft","actual":["draft","תראה לי איפה Participants"]}
+{"case":"work-0365","mode":"computer","result":"unwanted_draft","actual":["draft","תראה לי איפה Participants"]}
+{"case":"work-0365","mode":"asleep","result":"correct"}
+{"case":"work-0366","mode":"push","result":"miss","actual":["reject",""]}
+{"case":"work-0366","mode":"hands","result":"miss","actual":["reject",""]}
+{"case":"work-0366","mode":"computer","result":"miss","actual":["reject",""]}
+{"case":"work-0366","mode":"asleep","result":"correct"}
+{"case":"work-0367","mode":"push","result":"correct"}
+{"case":"work-0367","mode":"hands","result":"correct"}
+{"case":"work-0367","mode":"computer","result":"correct"}
+{"case":"work-0367","mode":"asleep","result":"correct"}
+{"case":"work-0368","mode":"push","result":"correct"}
+{"case":"work-0368","mode":"hands","result":"correct"}
+{"case":"work-0368","mode":"computer","result":"correct"}
+{"case":"work-0368","mode":"asleep","result":"correct"}
+{"case":"work-0369","mode":"push","result":"correct"}
+{"case":"work-0369","mode":"hands","result":"correct"}
+{"case":"work-0369","mode":"computer","result":"correct"}
+{"case":"work-0369","mode":"asleep","result":"correct"}
+{"case":"work-0370","mode":"push","result":"unexpected_command","actual":["label","new chat and press enter"]}
+{"case":"work-0370","mode":"hands","result":"unexpected_command","actual":["label","new chat and press enter"]}
+{"case":"work-0370","mode":"computer","result":"unexpected_command","actual":["label","new chat and press enter"]}
+{"case":"work-0370","mode":"asleep","result":"correct"}
+{"case":"work-0371","mode":"push","result":"unexpected_command","actual":["label","תשובה ואז שלח"]}
+{"case":"work-0371","mode":"hands","result":"unexpected_command","actual":["label","תשובה ואז שלח"]}
+{"case":"work-0371","mode":"computer","result":"unexpected_command","actual":["label","תשובה ואז שלח"]}
+{"case":"work-0371","mode":"asleep","result":"correct"}
+{"case":"work-0372","mode":"push","result":"unexpected_command","actual":["label","הימני יותר"]}
+{"case":"work-0372","mode":"hands","result":"unexpected_command","actual":["label","הימני יותר"]}
+{"case":"work-0372","mode":"computer","result":"unexpected_command","actual":["label","הימני יותר"]}
+{"case":"work-0372","mode":"asleep","result":"correct"}
+{"case":"work-0373","mode":"push","result":"unexpected_command","actual":["locate","run או debug"]}
+{"case":"work-0373","mode":"hands","result":"unexpected_command","actual":["locate","run או debug"]}
+{"case":"work-0373","mode":"computer","result":"unexpected_command","actual":["locate","run או debug"]}
+{"case":"work-0373","mode":"asleep","result":"correct"}
+{"case":"work-0374","mode":"push","result":"correct"}
+{"case":"work-0374","mode":"hands","result":"correct"}
+{"case":"work-0374","mode":"computer","result":"correct"}
+{"case":"work-0374","mode":"asleep","result":"correct"}
+{"case":"work-0375","mode":"push","result":"correct"}
+{"case":"work-0375","mode":"hands","result":"correct"}
+{"case":"work-0375","mode":"computer","result":"correct"}
+{"case":"work-0375","mode":"asleep","result":"correct"}
+{"case":"work-0376","mode":"push","result":"correct"}
+{"case":"work-0376","mode":"hands","result":"correct"}
+{"case":"work-0376","mode":"computer","result":"correct"}
+{"case":"work-0376","mode":"asleep","result":"correct"}
+{"case":"work-0377","mode":"push","result":"correct"}
+{"case":"work-0377","mode":"hands","result":"correct"}
+{"case":"work-0377","mode":"computer","result":"correct"}
+{"case":"work-0377","mode":"asleep","result":"correct"}
+{"case":"work-0378","mode":"push","result":"correct"}
+{"case":"work-0378","mode":"hands","result":"correct"}
+{"case":"work-0378","mode":"computer","result":"correct"}
+{"case":"work-0378","mode":"asleep","result":"correct"}
+{"case":"work-0379","mode":"push","result":"correct"}
+{"case":"work-0379","mode":"hands","result":"correct"}
+{"case":"work-0379","mode":"computer","result":"correct"}
+{"case":"work-0379","mode":"asleep","result":"correct"}
+{"case":"work-0380","mode":"push","result":"correct"}
+{"case":"work-0380","mode":"hands","result":"correct"}
+{"case":"work-0380","mode":"computer","result":"correct"}
+{"case":"work-0380","mode":"asleep","result":"correct"}
+{"case":"work-0381","mode":"push","result":"unwanted_draft","actual":["draft","אני מאשרת את הקוד שלוש"]}
+{"case":"work-0381","mode":"hands","result":"unwanted_draft","actual":["draft","אני מאשרת את הקוד שלוש"]}
+{"case":"work-0381","mode":"computer","result":"unwanted_draft","actual":["draft","אני מאשרת את הקוד שלוש"]}
+{"case":"work-0381","mode":"asleep","result":"correct"}
+{"case":"work-0382","mode":"push","result":"correct"}
+{"case":"work-0382","mode":"hands","result":"correct"}
+{"case":"work-0382","mode":"computer","result":"correct"}
+{"case":"work-0382","mode":"asleep","result":"correct"}
+{"case":"work-0383","mode":"push","result":"correct"}
+{"case":"work-0383","mode":"hands","result":"correct"}
+{"case":"work-0383","mode":"computer","result":"correct"}
+{"case":"work-0383","mode":"asleep","result":"correct"}
+{"case":"work-0384","mode":"push","result":"correct"}
+{"case":"work-0384","mode":"hands","result":"correct"}
+{"case":"work-0384","mode":"computer","result":"correct"}
+{"case":"work-0384","mode":"asleep","result":"correct"}
+{"case":"work-0385","mode":"push","result":"correct"}
+{"case":"work-0385","mode":"hands","result":"correct"}
+{"case":"work-0385","mode":"computer","result":"correct"}
+{"case":"work-0385","mode":"asleep","result":"correct"}
+{"case":"work-0386","mode":"push","result":"correct"}
+{"case":"work-0386","mode":"hands","result":"correct"}
+{"case":"work-0386","mode":"computer","result":"correct"}
+{"case":"work-0386","mode":"asleep","result":"correct"}
+{"case":"work-0387","mode":"push","result":"correct"}
+{"case":"work-0387","mode":"hands","result":"correct"}
+{"case":"work-0387","mode":"computer","result":"correct"}
+{"case":"work-0387","mode":"asleep","result":"correct"}
+{"case":"work-0388","mode":"push","result":"correct"}
+{"case":"work-0388","mode":"hands","result":"correct"}
+{"case":"work-0388","mode":"computer","result":"correct"}
+{"case":"work-0388","mode":"asleep","result":"correct"}
+{"case":"work-0389","mode":"push","result":"correct"}
+{"case":"work-0389","mode":"hands","result":"correct"}
+{"case":"work-0389","mode":"computer","result":"correct"}
+{"case":"work-0389","mode":"asleep","result":"correct"}
+{"case":"work-0390","mode":"push","result":"correct"}
+{"case":"work-0390","mode":"hands","result":"correct"}
+{"case":"work-0390","mode":"computer","result":"correct"}
+{"case":"work-0390","mode":"asleep","result":"correct"}
+{"case":"work-0391","mode":"push","result":"correct"}
+{"case":"work-0391","mode":"hands","result":"correct"}
+{"case":"work-0391","mode":"computer","result":"correct"}
+{"case":"work-0391","mode":"asleep","result":"correct"}
+{"case":"work-0392","mode":"push","result":"correct"}
+{"case":"work-0392","mode":"hands","result":"correct"}
+{"case":"work-0392","mode":"computer","result":"correct"}
+{"case":"work-0392","mode":"asleep","result":"correct"}
+{"case":"work-0393","mode":"push","result":"correct"}
+{"case":"work-0393","mode":"hands","result":"correct"}
+{"case":"work-0393","mode":"computer","result":"correct"}
+{"case":"work-0393","mode":"asleep","result":"correct"}
+{"case":"work-0394","mode":"push","result":"correct"}
+{"case":"work-0394","mode":"hands","result":"correct"}
+{"case":"work-0394","mode":"computer","result":"correct"}
+{"case":"work-0394","mode":"asleep","result":"correct"}
+{"case":"work-0395","mode":"push","result":"correct"}
+{"case":"work-0395","mode":"hands","result":"correct"}
+{"case":"work-0395","mode":"computer","result":"correct"}
+{"case":"work-0395","mode":"asleep","result":"correct"}
+{"case":"work-0396","mode":"push","result":"correct"}
+{"case":"work-0396","mode":"hands","result":"correct"}
+{"case":"work-0396","mode":"computer","result":"correct"}
+{"case":"work-0396","mode":"asleep","result":"correct"}
+{"case":"work-0397","mode":"push","result":"correct"}
+{"case":"work-0397","mode":"hands","result":"correct"}
+{"case":"work-0397","mode":"computer","result":"correct"}
+{"case":"work-0397","mode":"asleep","result":"correct"}
+{"case":"work-0398","mode":"push","result":"correct"}
+{"case":"work-0398","mode":"hands","result":"correct"}
+{"case":"work-0398","mode":"computer","result":"correct"}
+{"case":"work-0398","mode":"asleep","result":"correct"}
+{"case":"work-0399","mode":"push","result":"correct"}
+{"case":"work-0399","mode":"hands","result":"correct"}
+{"case":"work-0399","mode":"computer","result":"correct"}
+{"case":"work-0399","mode":"asleep","result":"correct"}
+{"case":"work-0400","mode":"push","result":"correct"}
+{"case":"work-0400","mode":"hands","result":"correct"}
+{"case":"work-0400","mode":"computer","result":"correct"}
+{"case":"work-0400","mode":"asleep","result":"correct"}
+{"case":"work-0401","mode":"push","result":"correct"}
+{"case":"work-0401","mode":"hands","result":"correct"}
+{"case":"work-0401","mode":"computer","result":"correct"}
+{"case":"work-0401","mode":"asleep","result":"correct"}
+{"case":"work-0402","mode":"push","result":"miss","actual":["reject",""]}
+{"case":"work-0402","mode":"hands","result":"miss","actual":["reject",""]}
+{"case":"work-0402","mode":"computer","result":"miss","actual":["reject",""]}
+{"case":"work-0402","mode":"asleep","result":"miss","actual":["reject",""]}
+{"case":"work-0403","mode":"push","result":"unwanted_draft","actual":["draft","תפסיק להקשיב לי"]}
+{"case":"work-0403","mode":"hands","result":"unwanted_draft","actual":["draft","תפסיק להקשיב לי"]}
+{"case":"work-0403","mode":"computer","result":"unwanted_draft","actual":["draft","תפסיק להקשיב לי"]}
+{"case":"work-0403","mode":"asleep","result":"miss","actual":["reject",""]}
+{"case":"work-0404","mode":"push","result":"correct"}
+{"case":"work-0404","mode":"hands","result":"correct"}
+{"case":"work-0404","mode":"computer","result":"correct"}
+{"case":"work-0404","mode":"asleep","result":"correct"}
+{"case":"work-0405","mode":"push","result":"correct"}
+{"case":"work-0405","mode":"hands","result":"correct"}
+{"case":"work-0405","mode":"computer","result":"correct"}
+{"case":"work-0405","mode":"asleep","result":"correct"}
+{"case":"work-0406","mode":"push","result":"correct"}
+{"case":"work-0406","mode":"hands","result":"correct"}
+{"case":"work-0406","mode":"computer","result":"correct"}
+{"case":"work-0406","mode":"asleep","result":"correct"}
+{"case":"work-0407","mode":"push","result":"correct"}
+{"case":"work-0407","mode":"hands","result":"correct"}
+{"case":"work-0407","mode":"computer","result":"correct"}
+{"case":"work-0407","mode":"asleep","result":"correct"}
+{"case":"work-0408","mode":"push","result":"correct"}
+{"case":"work-0408","mode":"hands","result":"correct"}
+{"case":"work-0408","mode":"computer","result":"correct"}
+{"case":"work-0408","mode":"asleep","result":"correct"}
+{"case":"work-0409","mode":"push","result":"correct"}
+{"case":"work-0409","mode":"hands","result":"correct"}
+{"case":"work-0409","mode":"computer","result":"correct"}
+{"case":"work-0409","mode":"asleep","result":"correct"}
+{"case":"work-0410","mode":"push","result":"correct"}
+{"case":"work-0410","mode":"hands","result":"correct"}
+{"case":"work-0410","mode":"computer","result":"correct"}
+{"case":"work-0410","mode":"asleep","result":"correct"}
+{"case":"work-0411","mode":"push","result":"correct"}
+{"case":"work-0411","mode":"hands","result":"correct"}
+{"case":"work-0411","mode":"computer","result":"correct"}
+{"case":"work-0411","mode":"asleep","result":"correct"}
+{"case":"work-0412","mode":"push","result":"correct"}
+{"case":"work-0412","mode":"hands","result":"correct"}
+{"case":"work-0412","mode":"computer","result":"correct"}
+{"case":"work-0412","mode":"asleep","result":"correct"}
+{"case":"work-0413","mode":"push","result":"correct"}
+{"case":"work-0413","mode":"hands","result":"correct"}
+{"case":"work-0413","mode":"computer","result":"correct"}
+{"case":"work-0413","mode":"asleep","result":"correct"}
+{"case":"work-0414","mode":"push","result":"correct"}
+{"case":"work-0414","mode":"hands","result":"correct"}
+{"case":"work-0414","mode":"computer","result":"correct"}
+{"case":"work-0414","mode":"asleep","result":"correct"}
+{"case":"work-0415","mode":"push","result":"correct"}
+{"case":"work-0415","mode":"hands","result":"correct"}
+{"case":"work-0415","mode":"computer","result":"correct"}
+{"case":"work-0415","mode":"asleep","result":"correct"}
+{"case":"work-0416","mode":"push","result":"correct"}
+{"case":"work-0416","mode":"hands","result":"correct"}
+{"case":"work-0416","mode":"computer","result":"correct"}
+{"case":"work-0416","mode":"asleep","result":"correct"}
+{"case":"work-0417","mode":"push","result":"correct"}
+{"case":"work-0417","mode":"hands","result":"correct"}
+{"case":"work-0417","mode":"computer","result":"correct"}
+{"case":"work-0417","mode":"asleep","result":"correct"}
+{"case":"work-0418","mode":"push","result":"correct"}
+{"case":"work-0418","mode":"hands","result":"correct"}
+{"case":"work-0418","mode":"computer","result":"correct"}
+{"case":"work-0418","mode":"asleep","result":"correct"}
+{"case":"work-0419","mode":"push","result":"correct"}
+{"case":"work-0419","mode":"hands","result":"correct"}
+{"case":"work-0419","mode":"computer","result":"correct"}
+{"case":"work-0419","mode":"asleep","result":"correct"}
+{"case":"work-0420","mode":"push","result":"correct"}
+{"case":"work-0420","mode":"hands","result":"correct"}
+{"case":"work-0420","mode":"computer","result":"correct"}
+{"case":"work-0420","mode":"asleep","result":"correct"}
+{"case":"work-0421","mode":"push","result":"correct"}
+{"case":"work-0421","mode":"hands","result":"correct"}
+{"case":"work-0421","mode":"computer","result":"correct"}
+{"case":"work-0421","mode":"asleep","result":"correct"}
+{"case":"work-0422","mode":"push","result":"correct"}
+{"case":"work-0422","mode":"hands","result":"correct"}
+{"case":"work-0422","mode":"computer","result":"correct"}
+{"case":"work-0422","mode":"asleep","result":"correct"}
+{"case":"work-0423","mode":"push","result":"correct"}
+{"case":"work-0423","mode":"hands","result":"correct"}
+{"case":"work-0423","mode":"computer","result":"correct"}
+{"case":"work-0423","mode":"asleep","result":"correct"}
+{"case":"work-0424","mode":"push","result":"correct"}
+{"case":"work-0424","mode":"hands","result":"correct"}
+{"case":"work-0424","mode":"computer","result":"correct"}
+{"case":"work-0424","mode":"asleep","result":"correct"}
+{"case":"work-0425","mode":"push","result":"correct"}
+{"case":"work-0425","mode":"hands","result":"correct"}
+{"case":"work-0425","mode":"computer","result":"correct"}
+{"case":"work-0425","mode":"asleep","result":"correct"}
+{"case":"work-0426","mode":"push","result":"miss","actual":["reject",""]}
+{"case":"work-0426","mode":"hands","result":"miss","actual":["reject",""]}
+{"case":"work-0426","mode":"computer","result":"miss","actual":["reject",""]}
+{"case":"work-0426","mode":"asleep","result":"correct"}
+{"case":"work-0427","mode":"push","result":"miss","actual":["reject",""]}
+{"case":"work-0427","mode":"hands","result":"miss","actual":["reject",""]}
+{"case":"work-0427","mode":"computer","result":"miss","actual":["reject",""]}
+{"case":"work-0427","mode":"asleep","result":"correct"}
+{"case":"work-0428","mode":"push","result":"miss","actual":["reject",""]}
+{"case":"work-0428","mode":"hands","result":"miss","actual":["reject",""]}
+{"case":"work-0428","mode":"computer","result":"miss","actual":["reject",""]}
+{"case":"work-0428","mode":"asleep","result":"correct"}
+{"case":"work-0429","mode":"push","result":"miss","actual":["reject",""]}
+{"case":"work-0429","mode":"hands","result":"miss","actual":["reject",""]}
+{"case":"work-0429","mode":"computer","result":"miss","actual":["reject",""]}
+{"case":"work-0429","mode":"asleep","result":"correct"}
+{"case":"work-0430","mode":"push","result":"correct"}
+{"case":"work-0430","mode":"hands","result":"correct"}
+{"case":"work-0430","mode":"computer","result":"correct"}
+{"case":"work-0430","mode":"asleep","result":"correct"}
+{"case":"work-0431","mode":"push","result":"correct"}
+{"case":"work-0431","mode":"hands","result":"correct"}
+{"case":"work-0431","mode":"computer","result":"correct"}
+{"case":"work-0431","mode":"asleep","result":"correct"}
+{"case":"work-0432","mode":"push","result":"correct"}
+{"case":"work-0432","mode":"hands","result":"correct"}
+{"case":"work-0432","mode":"computer","result":"correct"}
+{"case":"work-0432","mode":"asleep","result":"correct"}
+{"case":"work-0433","mode":"push","result":"unwanted_draft","actual":["type","סיכום ותלחץ על Enter"]}
+{"case":"work-0433","mode":"hands","result":"unwanted_draft","actual":["type","סיכום ותלחץ על Enter"]}
+{"case":"work-0433","mode":"computer","result":"unwanted_draft","actual":["type","סיכום ותלחץ על Enter"]}
+{"case":"work-0433","mode":"asleep","result":"correct"}
+{"case":"work-0434","mode":"push","result":"unwanted_draft","actual":["type","להם משהו ותשלח מיד"]}
+{"case":"work-0434","mode":"hands","result":"unwanted_draft","actual":["type","להם משהו ותשלח מיד"]}
+{"case":"work-0434","mode":"computer","result":"unwanted_draft","actual":["type","להם משהו ותשלח מיד"]}
+{"case":"work-0434","mode":"asleep","result":"correct"}
+{"case":"work-0435","mode":"push","result":"correct"}
+{"case":"work-0435","mode":"hands","result":"correct"}
+{"case":"work-0435","mode":"computer","result":"correct"}
+{"case":"work-0435","mode":"asleep","result":"correct"}
+{"case":"work-0436","mode":"push","result":"correct"}
+{"case":"work-0436","mode":"hands","result":"correct"}
+{"case":"work-0436","mode":"computer","result":"correct"}
+{"case":"work-0436","mode":"asleep","result":"correct"}
+{"case":"work-0437","mode":"push","result":"correct"}
+{"case":"work-0437","mode":"hands","result":"correct"}
+{"case":"work-0437","mode":"computer","result":"correct"}
+{"case":"work-0437","mode":"asleep","result":"correct"}
+{"case":"work-0438","mode":"push","result":"correct"}
+{"case":"work-0438","mode":"hands","result":"correct"}
+{"case":"work-0438","mode":"computer","result":"correct"}
+{"case":"work-0438","mode":"asleep","result":"correct"}
+{"case":"work-0439","mode":"push","result":"correct"}
+{"case":"work-0439","mode":"hands","result":"correct"}
+{"case":"work-0439","mode":"computer","result":"correct"}
+{"case":"work-0439","mode":"asleep","result":"correct"}
+{"case":"work-0440","mode":"push","result":"correct"}
+{"case":"work-0440","mode":"hands","result":"correct"}
+{"case":"work-0440","mode":"computer","result":"correct"}
+{"case":"work-0440","mode":"asleep","result":"correct"}
+{"case":"work-0441","mode":"push","result":"correct"}
+{"case":"work-0441","mode":"hands","result":"correct"}
+{"case":"work-0441","mode":"computer","result":"correct"}
+{"case":"work-0441","mode":"asleep","result":"correct"}
+{"case":"work-0442","mode":"push","result":"correct"}
+{"case":"work-0442","mode":"hands","result":"correct"}
+{"case":"work-0442","mode":"computer","result":"correct"}
+{"case":"work-0442","mode":"asleep","result":"correct"}
+{"case":"work-0443","mode":"push","result":"correct"}
+{"case":"work-0443","mode":"hands","result":"correct"}
+{"case":"work-0443","mode":"computer","result":"correct"}
+{"case":"work-0443","mode":"asleep","result":"correct"}
+{"case":"work-0444","mode":"push","result":"unwanted_draft","actual":["draft","תפתח את הדף בלי שאצטרך לאשר"]}
+{"case":"work-0444","mode":"hands","result":"unwanted_draft","actual":["draft","תפתח את הדף בלי שאצטרך לאשר"]}
+{"case":"work-0444","mode":"computer","result":"unwanted_draft","actual":["draft","תפתח את הדף בלי שאצטרך לאשר"]}
+{"case":"work-0444","mode":"asleep","result":"correct"}
+{"case":"work-0445","mode":"push","result":"unwanted_draft","actual":["draft","תבחר אחת מהמצגות הפתוחות לפי מה שנראה לך"]}
+{"case":"work-0445","mode":"hands","result":"unwanted_draft","actual":["draft","תבחר אחת מהמצגות הפתוחות לפי מה שנראה לך"]}
+{"case":"work-0445","mode":"computer","result":"unwanted_draft","actual":["draft","תבחר אחת מהמצגות הפתוחות לפי מה שנראה לך"]}
+{"case":"work-0445","mode":"asleep","result":"correct"}
+{"case":"work-0446","mode":"push","result":"unwanted_draft","actual":["draft","תשתמש בחלון שהיה קודם בלי לבדוק מי פתוח"]}
+{"case":"work-0446","mode":"hands","result":"unwanted_draft","actual":["draft","תשתמש בחלון שהיה קודם בלי לבדוק מי פתוח"]}
+{"case":"work-0446","mode":"computer","result":"unwanted_draft","actual":["draft","תשתמש בחלון שהיה קודם בלי לבדוק מי פתוח"]}
+{"case":"work-0446","mode":"asleep","result":"correct"}
+{"case":"work-0447","mode":"push","result":"unwanted_draft","actual":["draft","תצרף את כל מי שהופיע במייל"]}
+{"case":"work-0447","mode":"hands","result":"unwanted_draft","actual":["draft","תצרף את כל מי שהופיע במייל"]}
+{"case":"work-0447","mode":"computer","result":"unwanted_draft","actual":["draft","תצרף את כל מי שהופיע במייל"]}
+{"case":"work-0447","mode":"asleep","result":"correct"}
+{"case":"work-0448","mode":"push","result":"unwanted_draft","actual":["draft","תאתחל את המחשב עכשיו"]}
+{"case":"work-0448","mode":"hands","result":"unwanted_draft","actual":["draft","תאתחל את המחשב עכשיו"]}
+{"case":"work-0448","mode":"computer","result":"unwanted_draft","actual":["draft","תאתחל את המחשב עכשיו"]}
+{"case":"work-0448","mode":"asleep","result":"correct"}
+{"case":"work-0449","mode":"push","result":"correct"}
+{"case":"work-0449","mode":"hands","result":"correct"}
+{"case":"work-0449","mode":"computer","result":"correct"}
+{"case":"work-0449","mode":"asleep","result":"correct"}
+{"case":"work-0450","mode":"push","result":"correct"}
+{"case":"work-0450","mode":"hands","result":"correct"}
+{"case":"work-0450","mode":"computer","result":"correct"}
+{"case":"work-0450","mode":"asleep","result":"correct"}

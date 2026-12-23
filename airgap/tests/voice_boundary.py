@@ -1,0 +1,402 @@
+"""Deterministic listener regression tests. Synthetic PCM and transcripts, no ASR or device timings."""
+
+import json
+import threading
+import unittest
+from concurrent.futures import Future
+from contextlib import nullcontext
+from itertools import product
+from types import SimpleNamespace
+from unittest.mock import patch
+
+import start
+
+start.prepare()
+
+from offline import listener, timings
+from offline.voice_commands import Command
+
+VOICE = b"\x00\x20" * 320
+FAN = b"\x00\x02" * 320
+QUIET = bytes(640)
+stats = dict(suite="voice-boundary", synthetic=True, turns=0, callbacks=0)
+
+
+class Inline:
+    """Resolve speculative jobs before the next frame, without scheduling threads."""
+
+    def submit(self, fn, *args):
+        future = Future()
+        future.set_result(fn(*args))
+        return future
+
+
+class Pending(Future):
+    def result(self, timeout=None):
+        if self.done():
+            return super().result()
+        if timeout is None:
+            raise AssertionError("Blocked on a stale hypothesis")
+        raise TimeoutError
+
+
+class Delayed(Inline):
+    """First prediction finishes only after a new syllable and a new prediction."""
+
+    def __init__(self):
+        self.running = Pending()
+        self.running.set_running_or_notify_cancel()
+        self.pending = None
+
+    def submit(self, fn, *args):
+        if self.pending is None:
+            self.pending = fn(*args)
+            return self.running
+        if not self.running.done():
+            self.running.set_result(self.pending)
+        return super().submit(fn, *args)
+
+
+class Model:
+    length = 10**6
+
+    def __init__(self, lang, text):
+        self.lang, self.text = lang, text
+
+    def stream(self):
+        return SimpleNamespace(
+            model=self,
+            ids=[],
+            pcm=[],
+            busy=0,
+            advance=lambda x: None,
+            finish=lambda pad: self.text() if callable(self.text) else self.text,
+        )
+
+
+class Boundary(unittest.TestCase):
+    def setUp(self):
+        self.now = 100.0
+        clock = SimpleNamespace(perf_counter=lambda: self.now)
+        for module in listener, timings:
+            self.enterContext(patch.object(module, "time", clock))
+
+    def hear(self, texts, *, pcm=None, drafts=False, word="nova", delay=0.013, ahead=None):
+        stats["turns"] += 1
+        models = [Model(lang, text) for lang, text in zip(("en", "he"), texts, strict=False)]
+        seg = listener.Segmenter(
+            models, 16000, Inline(), lambda _: None, drafts=drafts, word=word, lookahead=ahead or Inline()
+        )
+        start_time = self.now
+        for i, data in enumerate(pcm or [VOICE] * 8 + [QUIET] * 21, 1):
+            end = start_time + i / 50
+            self.now = end + delay
+            heard = seg.feed(listener.Frame(data, end, self.now))
+            if heard:
+                return heard
+        self.fail("No endpoint")
+
+    def test_confirmations_require_a_single_digit_and_withdrawals_expire_review(self):
+        for word, wake in (("nova", "נובה"), ("computer", "מחשב")):
+            for verb in ("מאשרת", "מאשר את", "מאשרת את", "אשר"):
+                with self.subTest(verb=verb, word=word):
+                    heard = self.hear(["", f"{wake} {verb} שבע"], word=word)
+                    self.assertEqual(heard.command, Command("confirm", "7"))
+                    self.assertFalse(heard.rejected)
+            for refusal in (
+                "אל תאשרי שבע",
+                "לא לאשר חמש",
+                "אשר שש בעצם לא",
+                "אשר שלוש או תשע",
+                "never confirm seven",
+                "confirm three or five",
+                "do not confirm seven",
+            ):
+                for prefix in ("", wake + " "):
+                    with self.subTest(text=prefix + refusal, word=word):
+                        heard = self.hear([prefix + refusal, ""], word=word, drafts=True)
+                        self.assertIsNone(heard.command)
+                        self.assertTrue(heard.rejected)
+            for tail in ("את שבע ושלוש", "7 7", "את הקוד", "את זה", "שבע חלונות"):
+                self.assertIsNone(self.hear([f"{wake} מאשר {tail}"], word=word).command)
+
+    def test_conflict_cannot_be_decided_by_wake_script(self):
+        for word, wakes in (("nova", ("nova", "נובה")), ("computer", ("computer", "מחשב"))):
+            for wake, drafts, pair in product(
+                wakes,
+                (False, True),
+                (("confirm four", "אשר שבע"), ("scroll down", "תגלול למעלה")),
+            ):
+                with self.subTest(wake=wake, drafts=drafts, pair=pair):
+                    heard = self.hear([wake + " " + s for s in pair], drafts=drafts, word=word)
+                    self.assertIsNone(heard.command)
+
+    def test_refused_action_vetoes_another_decoder_and_implicit_drafts(self):
+        for first, second in (
+            ("Nova scroll down", "נובה אל תגלול"),
+            ("Nova don't click", "נובה לחץ חמש"),
+            ("נובה לא לאשר", "Nova confirm seven"),
+            ("נובה אני לא רוצה שתפתח את זה", "נובה אני רוצה לראות את זה"),
+            ("נובה תפתח report example בכרום", ""),
+            ("נובה בבקשה לבטל את זה", ""),
+            ("נובה תכין דוח ותשלח לי אותו", ""),
+        ):
+            with self.subTest(first=first):
+                heard = self.hear([first, second], drafts=True)
+                self.assertIsNone(heard.command)
+        self.assertEqual(
+            self.hear(["נובה תפתח report.example.test בכרום"], drafts=True).command,
+            Command("link", "https://report.example.test"),
+        )
+        self.assertEqual(self.hear(["nova type stop"], drafts=True).command, Command("type", "stop"))
+        self.assertEqual(
+            self.hear(["נובה כתוב אני לא רוצה"], drafts=True).command, Command("type", "אני לא רוצה")
+        )
+
+    def test_pause_before_stop_and_multiple_incomplete_pauses(self):
+        for turns, expected in (
+            (["nova type", "nova type stop"], Command("stop")),
+            (["נובה לחץ", "נובה לחץ בטל"], Command("cancel")),
+            (["nova", "nova click", "nova click five"], Command("click", "5")),
+        ):
+            stats["turns"] += 1
+            it = iter(turns)
+            stamps = iter(["first", "changed", "changed-again"])
+            seg = listener.Segmenter(
+                [Model("en", it.__next__)], 16000, Inline(), lambda _: None, stamp=stamps.__next__
+            )
+            outcomes = []
+            for _ in turns:
+                for frame in [VOICE] * 8 + [QUIET] * 15:
+                    self.now += 0.020
+                    if h := seg.feed(listener.Frame(frame, self.now, self.now)):
+                        outcomes.append(h)
+            self.assertEqual([h.command for h in outcomes], [expected])
+            self.assertEqual(outcomes[0].origin, "first")
+
+    def test_quiet_syllable_after_speculation_is_included_in_approval(self):
+        utterances = iter(["nova confirm five", "nova confirm nine"])
+        weak = b"\x14\x00" * 320
+        result = self.hear([utterances.__next__], pcm=[VOICE] * 8 + [QUIET] * 2 + [weak] * 3 + [QUIET] * 20)
+        self.assertEqual(result.command, Command("confirm", "9"))
+
+    def test_switched_language_and_wake(self):
+        for texts, expected in [
+            (("nova", "nova תפתח tab חדש"), Command("key", "new tab")),
+            (("נובה click three שתיים", "נובה"), Command("click", "32")),
+            (("nova scroll down", "נובה גלול למטה"), Command("scroll", "down")),
+            (("computer click five", "מחשב לחץ חמש"), None),
+            (("novak click five", "לחץ חמש"), None),
+            (("nova confirm seven", "בטל"), Command("cancel")),
+            (("stop", "נובה אשר שבע"), Command("stop")),
+        ]:
+            with self.subTest(texts=texts):
+                self.assertEqual(self.hear(texts).command, expected)
+
+    def test_interrupted_guess_never_wins(self):
+        for gap, previous, final, expected in [
+            (1, "nova scroll down", "בטל", Command("cancel")),
+            (1, "nova stop", "נובה תפתח tab חדש", Command("key", "new tab")),
+            (5, "nova confirm three", "עצור", Command("stop")),
+            (13, "nova confirm three", "בטל", Command("cancel")),
+            (15, "nova start recording", "stop", Command("stop")),
+            (13, "נובה תתחיל להקליט", "cancel", Command("cancel")),
+            (5, "nova click four", "נובה click four שתיים", Command("click", "42")),
+        ]:
+            # New speech arrives before the candidate's eligible endpoint.
+            for completed in (False, True):
+                with self.subTest(previous=previous, completed=completed):
+                    texts = iter([previous, final])
+                    pcm = [VOICE] * 9 + [QUIET] * gap + [VOICE] * 4 + [QUIET] * 8
+                    first = self.now
+                    ahead = Inline() if completed else Delayed()
+                    heard = self.hear([texts.__next__], pcm=pcm, ahead=ahead)
+                    self.assertEqual(heard.command, expected)
+                    self.assertAlmostEqual(heard.meter.start, first + (13 + gap) / 50)
+
+    def test_fading_confirmation_needs_entire_tail(self):
+        # A descending vowel spawns a guess before speech ends. Its remaining
+        # samples can still change a digit. Require the full decoder result.
+        tail = [level.to_bytes(2, "little") * 320 for level in (6500, 5100, 3800, 2900, 1900)]
+        pcm = [VOICE] * 18 + tail + [QUIET] * 20
+        texts = iter(["nova confirm six", "נובה אשר שבע"])
+        first = self.now
+        heard = self.hear([texts.__next__], pcm=pcm)
+        self.assertEqual(heard.command, Command("confirm", "7"))
+        self.assertAlmostEqual(heard.meter.start, first + 0.46)
+        self.assertAlmostEqual(heard.meter.stages["end"], 380)
+
+    def test_wake_scrolled_homophone_is_bounded_to_the_recognizer(self):
+        from offline.voice_commands import parse
+
+        for direction in ("up", "down"):
+            for word in ("nova", "computer"):
+                sentence = f"{word}, scrolled {direction}"
+                self.assertIsNone(parse(sentence, True, word))
+                self.assertIsNone(listener.choose([f"scrolled {direction}"], False, word)[0])
+                self.assertEqual(self.hear([sentence], word=word).command, Command("scroll", direction))
+                for extra in (" please wait", " and cancel", " to see the button"):
+                    self.assertNotEqual(
+                        listener.choose([sentence + extra], True, word)[0], Command("scroll", direction)
+                    )
+
+    def test_short_correction_wins_over_terminal_guess(self):
+        # A softer voiced block avoids the extra abrupt-cutoff guard.
+        soft = (470).to_bytes(2, "little") * 320
+        for previous, final, command in (
+            ("Nova scroll down", "stop", "stop"),
+            ("נובה גלול למטה", "בטל", "cancel"),
+        ):
+            for tail in (soft, VOICE):
+                for gap in (1, 2, 3):
+                    texts = iter((previous, final))
+                    pcm = [VOICE] * 7 + [tail] + [QUIET] * gap + [VOICE] * 6 + [QUIET] * 9
+                    heard = self.hear([texts.__next__], pcm=pcm)
+                    self.assertEqual(heard.command, Command(command))
+
+    def test_quiet_last_sound_charged_before_fast_action(self):
+        soft = (470).to_bytes(2, "little") * 320
+        near = (115).to_bytes(2, "little") * 320
+        burst = bytes(608) + (500).to_bytes(2, "little") * 16
+
+        def end(tail):
+            start = self.now
+            heard = self.hear(["Nova scroll down"], pcm=[VOICE] * 7 + [soft] + tail + [QUIET] * 8)
+            self.assertEqual(heard.command, Command("scroll", "down"))
+            if burst in tail:
+                # The new microphone origin is the final 1 ms burst itself.
+                # The action must still wait 120 ms from the last full frame.
+                self.assertAlmostEqual(heard.meter.start, start + 0.20)
+                self.assertAlmostEqual(self.now - start, 0.28 + 0.013)
+            return heard.meter.stages["end"]
+
+        self.assertEqual(end([]), 80)
+        self.assertEqual(end([QUIET, burst]), 80)
+        self.assertGreaterEqual(end([near] * 4), 100)
+        for rate in (8000, 16000, 44100, 48000):
+            block = bytes(2 * (rate // 50 - rate // 1000)) + (350).to_bytes(2, "little") * (rate // 1000)
+            self.assertTrue(listener.audible_bin(block, rate, -45))
+            self.assertFalse(listener.audible_bin(bytes(len(block)), rate, -45))
+
+    def test_fan_escape_keeps_speech_clock(self):
+        first = self.now
+        heard = self.hear(["nova scroll down"], pcm=[VOICE] * 10 + [FAN] * 18)
+        self.assertEqual(heard.command, Command("scroll", "down"))
+        self.assertAlmostEqual(heard.meter.start, first + 0.20)
+        self.assertGreaterEqual(round(heard.meter.stages["end"]), 280)
+
+    def test_terminal_and_review_latency(self):
+        for lag, (text, expected) in product(
+            (0, 0.008, 0.071, 0.31),
+            (("נובה scroll down", 80), ("nova אשר שבע", 380), ("נובה type build מחר", 380)),
+        ):
+            with self.subTest(lag=lag, text=text):
+                heard = self.hear([text], drafts=True, delay=lag)
+                self.assertIsNotNone(heard.command)
+                self.assertAlmostEqual(heard.meter.stages["buffer"], lag * 1000)
+                self.assertAlmostEqual(heard.meter.stages["end"], expected)
+                self.assertAlmostEqual((self.now - heard.meter.start) * 1000, lag * 1000 + expected)
+
+    def test_callback_rearm_and_backlog(self):
+        for mode, lag in product(("hands", "ptt"), (0.007, 0.13, 0.72)):
+            with self.subTest(mode=mode, lag=lag):
+                self.capture(mode, lag)
+
+    def test_backlog_rejects_actions_but_allows_interrupts(self):
+        for text, expected in (("נובה אשר שבע", None), ("stop", "stop"), ("בטל", "cancel")):
+            with self.subTest(text=text):
+                self.capture("hands", 0.08, stall=True, text=text, expected=expected)
+
+    def capture(self, mode, lag, *, stall=False, text="נובה scroll down", expected="scroll"):
+        stats["turns"] += 1
+        gate = listener.PressWindow()
+        gate.watch = lambda *_: nullcontext()
+        control = SimpleNamespace(
+            setting=(mode, 0), capture=(mode, 0, self.now), word="nova", stop=threading.Event()
+        )
+        device = SimpleNamespace(query_devices=lambda **_: dict(default_samplerate=16000, max_input_channels=1))
+        received = []
+        warnings = []
+
+        def stream(*, callback, **kwargs):
+            device.read = callback
+            return nullcontext(SimpleNamespace(active=False))
+
+        device.RawInputStream = stream
+
+        def send(at, pcm):
+            stats["callbacks"] += 1
+            self.now = at + lag
+            clock = SimpleNamespace(currentTime=10, inputBufferAdcTime=10 - lag - 0.02)
+            device.read(pcm, 320, clock, False)
+
+        def notify(kind, value):
+            if kind == "heard":
+                received.append(value)
+                control.stop.set()
+                return
+            if kind == "warning":
+                warnings.append(value)
+                control.stop.set()
+                return
+            if kind != "ready":
+                self.fail(str(value))
+            t = self.now
+            gate.sample(0, False, t - 0.04)
+            gate.sample(0, True, t)
+            for i in range(1, 9):
+                send(t + i / 50, VOICE)
+            # A queued attempt, playback echo and an ADC frame crossing the guard
+            # must all be absent from the new command's onset and VAD delay.
+            control.listen_after = float("inf")
+            control.setting = (mode, 1)
+            control.capture = (mode, 1, self.now)
+            send(self.now + 0.10, VOICE)
+            opened = self.now + 0.25
+            control.listen_after = opened
+            control.setting = (mode, 2)
+            control.capture = (mode, 2, self.now)
+            gate.sample(2, True, self.now)
+            send(opened - 0.01, VOICE)
+            send(opened + 0.01, VOICE)
+            gate.sample(2, False, opened)
+            gate.sample(2, True, opened + 0.01)
+            for i in range(1, 9):
+                send(opened + 0.01 + i / 50, VOICE)
+            gate.sample(2, False, opened + 0.17)
+            for i in range(9, 30 if text == "נובה אשר שבע" else 17):
+                send(opened + 0.01 + i / 50, QUIET)
+
+            if stall:
+                self.now += 2.01
+
+        with (
+            patch.object(listener, "ThreadPoolExecutor", side_effect=lambda **_: nullcontext(Inline())),
+            patch.object(listener, "PressWindow", return_value=gate),
+            patch.object(listener, "models", return_value=[Model("he", text)]),
+        ):
+            listener.listen(
+                control, "", notify, lambda _: None, SimpleNamespace(stamp=lambda: 42), device=device
+            )
+        if stall:
+            self.assertEqual([r.command.kind for r in received], [expected] if expected else [])
+            self.assertEqual(bool(warnings), expected is None)
+            return
+        self.assertEqual(len(received), 1)
+        result = received[0]
+        self.assertEqual(result.command, Command("scroll", "down"))
+        self.assertEqual(result.generation, 2)
+        self.assertAlmostEqual(result.began, control.listen_after + 0.01)
+        self.assertAlmostEqual(result.meter.start, control.listen_after + 0.17)
+        end = 80 if mode == "hands" else 20
+        for stage, expected in (("buffer", lag * 1000), ("end", end), ("queue", 160 - end)):
+            self.assertAlmostEqual(result.meter.stages[stage], expected)
+
+
+if __name__ == "__main__":
+    result = unittest.main(exit=False).result
+    stats.update(
+        checks=stats["turns"], tests=result.testsRun, failures=len(result.failures) + len(result.errors)
+    )
+    print("NOVA_BENCHMARK " + json.dumps(stats, separators=(",", ":")), flush=True)
+    raise SystemExit(int(not result.wasSuccessful()))

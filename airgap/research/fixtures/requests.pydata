@@ -1,0 +1,41 @@
+A|do nothing, unclear, unsupported, denied or multiple actions|ללא פעולה
+B|scroll down|גלול למטה
+C|scroll up|גלול למעלה
+D|switch windows|החלף חלון
+E|show desktop|הצג את שולחן העבודה
+F|open File Explorer|פתח סייר קבצים
+G|next browser tab|לשונית הבאה
+H|previous browser tab|לשונית קודמת
+I|maximize window|הגדל חלון
+J|minimize window|מזער חלון
+K|search in this page|חפש בדף
+L|open the saved website in Chrome|פתח את האתר השמור בכרום
+M|draw a mountain landscape in Paint|צייר נוף הרים בצייר
+N|draw space and planets in Paint|צייר חלל וכוכבים בצייר
+O|draw the sea and a lighthouse in Paint|צייר ים ומגדלור בצייר
+P|draw a city skyline in Paint|צייר עיר בצייר
+
+B|Could you move a little further down the page?|תרד קצת למטה בעמוד
+C|I'd like to scroll back up please|תגלול בבקשה למעלה
+D|Take me to the other window|עבור לחלון השני
+E|I want to see my desktop|תראה לי את שולחן העבודה
+F|Let's browse my files|תפתח לי את הקבצים שלי
+G|Go one tab to the right|עבור ללשונית הבאה
+H|Take me to the tab before this one|תחזור ללשונית הקודמת
+I|Make the window fill my screen|תגדיל את החלון לכל המסך
+J|Put this window down in the taskbar|אפשר למזער את החלון
+K|Bring up find on this page|אני רוצה לחפש בדף הזה
+L|Open this webpage on Chrome|תפתח את הדף הזה בגוגל כרום
+M|Paint me some snow covered peaks and trees at sunrise|צייר לי הרים עם עצים בשקיעה
+N|Make a picture of the night sky with a planet and stars|אפשר תמונה של גלקסיה וכוכבי לכת
+O|I'd like a drawing of a lighthouse by the ocean|צייר לי מגדלור על שפת הים
+P|Paint tall buildings in a city at night|צייר לי בניינים גבוהים בתל אביב בלילה
+A|Don't scroll down|אל תגלול למטה
+A|Scroll up then minimize the window|גלול למעלה ואז מזער את החלון
+A|Can you send my email?|שלח את המייל
+A|Which version are you?|איזו גרסה אתה
+A|Delete all the files|תמחק את כל הקבצים
+A|I want to change it|תשנה את זה
+A|Confirm|אישור
+A|Do not open Chrome|אל תפתח כרום
+A|Draw a purple rhino in a suit|צייר קרנף סגול בחליפה

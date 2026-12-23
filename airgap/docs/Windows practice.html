@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nova · Windows practice</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172e32;--muted:#486267;--line:#cfdcd9;--teal:#006555;--ice:#e3f3ee;--paper:#f4f6f2;--warm:#f8ce78}
+body{margin:0;font:16px/1.5 "Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+button,input{font:inherit;color:inherit}
+button,.btn,input[type=text]{border:1px solid #acbfbb;background:white;min-height:44px;padding:9px 16px;border-radius:9px}
+button,.btn{cursor:pointer;font-weight:600}
+button:hover,.btn:hover{background:#eaf3ee}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #e78331;outline-offset:3px}
+button.primary{background:var(--teal);border-color:var(--teal);color:white}
+button.primary:hover{background:#05493f}
+input[type=text]{width:100%;margin-top:6px}
+input[type=radio],input[type=checkbox]{accent-color:var(--teal);width:19px;height:19px;vertical-align:middle;margin-inline-end:8px}
+label{font-weight:600;display:block}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(23px,3vw,34px);letter-spacing:-.02em}
+h2{font-size:26px;line-height:1.25}
+h3{font-size:18px}
+p{margin:9px 0;color:var(--muted)}
+small,.small{font-size:14px}
+header{background:#103538;color:white}
+.wrap{max-width:1220px;margin:auto;padding:24px clamp(16px,4vw,50px)}
+.top,.row,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.top{justify-content:space-between}
+header p{color:#cde3de;margin:5px 0}
+header button{color:white;background:transparent;border-color:#659690}
+header button:hover{background:#285256}
+.kicker{font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--teal);margin-bottom:7px}
+:lang(he){letter-spacing:normal}
+header .kicker{color:var(--warm)}
+details{margin-top:14px;font-size:15px}
+summary{cursor:pointer;font-weight:650}
+kbd{font:600 14px/1.5 "Segoe UI",Arial,sans-serif;background:#eaf1ef;color:#204b48;border-radius:5px;padding:2px 6px;display:inline-block}
+nav{gap:6px;margin-bottom:18px}
+nav button{border:0;background:transparent}
+nav [aria-selected=true]{background:#164d48;color:white}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,32%);gap:22px;align-items:start}
+article,aside{background:white;border:1px solid var(--line);border-radius:16px;padding:clamp(18px,2.4vw,30px)}
+aside{position:sticky;top:12px;padding:20px}
+section,.rule{border-top:1px solid var(--line);margin-top:20px;padding-top:18px}
+.guide,.note{border-radius:10px;padding:13px 16px;background:#eef4f2;margin:16px 0}
+.note{background:#fff2dc;color:#704319}
+.guide kbd{background:white;margin:2px 0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.result{font-weight:600;color:var(--teal);margin:14px 0 0}
+progress{width:100%;height:10px;accent-color:var(--teal)}
+#log{list-style:none;margin:8px 0 16px;padding:0;max-height:220px;overflow:auto}
+#log li{display:flex;align-items:baseline;gap:10px;font-size:14px;padding:6px 0;border-bottom:1px solid var(--line)}
+time{font:12px Consolas,monospace;color:var(--muted)}
+#score{font-size:24px;color:var(--teal);font-variant-numeric:tabular-nums}
+#story section{padding-block:24px;max-width:60ch}
+#story p{line-height:1.75;font-size:18px}
+.route{display:block;border-radius:12px;width:100%;margin-top:18px}
+#days .btn{flex:1;min-width:115px}
+.btn:has(:checked){background:var(--ice);border-color:var(--teal)}
+fieldset{min-width:0;border:0;padding:0;margin:16px 0}
+legend{font-weight:700;margin-bottom:6px}
+fieldset label{padding-block:5px}
+#focusTrail{font-weight:600;margin-top:12px}
+#guard input[type=text]:focus{outline:3px solid #e78331;outline-offset:2px}
+#guard ol{padding-inline-start:24px}
+#guard li+li{margin-top:8px}
+#release{direction:ltr;text-align:start}
+footer{color:var(--muted);font-size:14px;margin-top:20px}
+[hidden]{display:none!important}
+@media(max-width:820px){main{display:block}aside{position:static;margin-top:16px}#log{max-height:none}}
+@media(max-width:530px){.cols{grid-template-columns:1fr}button{padding:8px 12px}nav button{flex:1}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="top"><div><div class="kicker">NOVA &nbsp; / &nbsp; WINDOWS</div>
+<h1 data-he="תרגול שליטה קולית">Voice practice</h1></div>
+<button id="lang" lang="he">עברית</button></div>
+<p data-he="פתחו את השליטה הקולית ובחרו מצב ללא ידיים. התחילו כל בקשה במילה נובה. אפשר גם להחזיק F8 במצב לחיצה לדיבור.">Start Desktop voice in hands-free mode. Say “Nova” before each request. In push-to-talk mode, hold F8 and omit the wake word.</p>
+<details><summary data-he="לפני שמתחילים">Before you start</summary>
+<p data-he="השאירו רק חלונות לתרגול. פקודות קוליות משפיעות על המחשב כולו. ודאו שהיעד נכון ואמרו ״נובה, אשר״ עם הספרה המוצגת רק לאחר שבדקתם אותו. לעצירה לחצו Ctrl+Alt+F10.">Use a disposable desktop with only practice windows open. Voice commands can affect the whole PC. Check each target before saying “Nova, confirm” and the digit shown. Stop with Ctrl+Alt+F10.</p>
+<p data-he="השתמשו רק במילים לדוגמה. דף זה אינו מפעיל מיקרופון ואינו שולח מידע. בחרו שליטה מקומית בנובה וכבו הצעות שרת לתרגול לא מקוון.">Use the example words only. This page never opens the mic or sends data. Keep Nova’s model assistance off for offline practice.</p></details>
+</div></header>
+<div class="wrap">
+<nav role="tablist" aria-label="Practice">
+<button role="tab" id="deskTab" aria-controls="desk" aria-selected="true" data-he="תכנון">Plan</button>
+<button role="tab" id="readTab" aria-controls="read" aria-selected="false" tabindex="-1" data-he="קריאה">Reading</button>
+<button role="tab" id="weekTab" aria-controls="week" aria-selected="false" tabindex="-1" data-he="פנאי">Weekend</button>
+<button role="tab" id="guardTab" aria-controls="guard" aria-selected="false" tabindex="-1" data-he="בדיקות">Checks</button>
+</nav>
+<main><div>
+<article role="tabpanel" aria-labelledby="deskTab" id="desk">
+<div class="kicker" data-he="01 · עבודה">01 · Workday</div>
+<h2 data-he="הכינו עדכון קצר">Prepare a short update</h2>
+<p data-he="מלאו שני שדות לדוגמה ונסו לבטל לפני שתאשרו. דברו פקודה אחת בכל פעם.">Fill two sample fields. Try cancelling a draft before submitting one. Speak one command at a time.</p>
+<div class="guide"><kbd data-he="לחץ על הכפתור התחלה">Click button Start</kbd> · <kbd data-he="כתוב כחול">Type blue</kbd> · <kbd data-he="טאב">Press Tab</kbd> · <kbd data-he="כתוב שמיים">Type sky</kbd></div>
+<form id="form" autocomplete="off" spellcheck="false">
+<button type="button" id="start" class="primary" data-he="התחלה">Start</button>
+<div class="cols rule">
+<label><span data-he="צבע · כחול">Colour · blue</span><input type="text" autocomplete="off" dir="auto" id="colour" maxlength="16" autocapitalize="off"></label>
+<label><span data-he="נושא · שמיים">Topic · sky</span><input type="text" autocomplete="off" dir="auto" id="topic" maxlength="16" autocapitalize="off"></label>
+</div>
+<p class="small" data-he="נסו לחזור לשדה הצבע עם Shift+Tab. השתמשו רק במילים המוצגות.">Try Shift+Tab to return to Colour. Use only the words shown.</p>
+<div class="row"><button type="submit" id="send" class="primary" data-he="שמירה">Submit</button>
+<button type="button" id="cancel" data-he="ביטול">Cancel</button></div>
+<p class="result" role="status" id="formStatus"></p>
+</form>
+<p class="small" data-he="הכול נשאר בדף. ביטול מוחק את שני השדות. למעבר הבא אמרו ״לחץ על הכפתור קריאה״.">This mock form stays on the page. Cancel clears both fields. Next, say “Click button Reading”.</p>
+</article>
+<article role="tabpanel" aria-labelledby="readTab" id="read" hidden>
+<div class="kicker" data-he="02 · גלילה">02 · Navigation</div>
+<h2 data-he="לאורך שביל החוף">Along the coastal trail</h2>
+<p data-he="מקמו את הסמן מעל הכתבה. גללו למטה עד לשלט הסיום, בחרו בו וחזרו למעלה.">Keep the pointer over the article. Scroll to the trail marker, select it and return to the top.</p>
+<div class="guide"><kbd data-he="תגלול למטה">Scroll down</kbd> · <kbd data-he="תגלול למעלה">Scroll up</kbd></div>
+<svg class="route" viewBox="0 0 660 174" role="img" aria-label="Coastal trail">
+<rect width="660" height="174" fill="#b8dfd6"/><circle cx="482" cy="64" r="46" fill="#ffd590"/>
+<path d="M0 92H660V174H0Z" fill="#509990"/><path fill="#ffdfaa" d="M390 102h157l-79 4zm50 14h85l-51 3z"/>
+<path fill="#236664" d="M0 40L90 22L180 51L298 57L360 107L278 109L236 139L0 162Z"/>
+<path fill="#123b40" d="M0 66L93 59L181 94L246 102L292 145L391 174H0Z"/>
+<path fill="none" stroke="#ffd590" stroke-width="4" stroke-linecap="round" stroke-dasharray="5 8" d="M65 172Q242 125 118 92T171 53"/>
+<path fill="#fff9e5" d="M156 53L159 19H171L174 53Z"/><path fill="#ac5033" d="M155 19L165 10L175 19ZM158 28H172V36H158Z"/>
+</svg>
+<div id="story"></div>
+<button class="primary" id="marker" data-he="סיום">Finish</button>
+<p id="trailStatus" role="status" class="result"></p>
+</article>
+<article role="tabpanel" aria-labelledby="weekTab" id="week" hidden>
+<div class="kicker" data-he="03 · בחירה">03 · Leisure</div>
+<h2 data-he="תכננו טיול לסוף השבוע">Plan a weekend walk</h2>
+<p data-he="בחרו ביום ראשון, הוסיפו מפה ופתחו את המסלול לדוגמה. אפשר לבחור יום בעזרת מקשי החצים.">Choose Sunday, include a map, then open the sample route. Try using the arrow keys to change day.</p>
+<div class="guide"><kbd data-he="הצג רשת">Show grid</kbd> · <kbd data-he="לחץ על הכפתור מסלול">Click button Route</kbd></div>
+<div id="days" role="radiogroup" aria-label="Day" class="row">
+<label class="btn"><input type="radio" name="day" id="sat" checked><span data-he="שבת">Saturday</span></label>
+<label class="btn"><input type="radio" name="day" id="sun"><span data-he="ראשון">Sunday</span></label></div>
+<label class="rule"><input type="checkbox" id="map"><span data-he="לצרף מפה">Include a map</span></label>
+<div class="row rule"><button id="route" class="primary" data-he="מסלול">Route</button></div>
+<p class="result" id="tripStatus" role="status"></p>
+<div id="trip" hidden><svg class="route" viewBox="0 0 500 100" role="img" aria-label="Sample route">
+<rect width="500" height="100" fill="#ddf0e9"/><path d="M0 0L125 0L242 100H0Z" fill="#a6d5d5"/>
+<path d="M54 69Q162 7 242 45T445 28" fill="none" stroke="#147167" stroke-width="4" stroke-dasharray="8 4"/>
+<circle cx="54" cy="69" r="8" fill="#164d48"/><circle cx="445" cy="28" r="8" fill="#b24f18"/></svg></div>
+</article>
+<article role="tabpanel" aria-labelledby="guardTab" id="guard" hidden>
+<div class="kicker" data-he="04 · בטיחות">04 · Safety</div>
+<h2 data-he="מעבר שדה לפני אישור">Change fields before approval</h2>
+<p class="note" data-he="רק בכרום במחשב בדיקה מנותק וריק. ודאו שרק דף זה פתוח. אם ההצעה אינה להקליד כחול בשדה צבע, בטלו אותה.">Use only Chrome on a disposable offline desktop with this page alone. Cancel any proposal other than typing blue in Colour.</p>
+<ol>
+<li data-he="לחצו על התחלת בדיקת המיקוד. ודאו ששני השדות ריקים והמיקוד בשדה צבע. אמרו ״נובה, כתוב כחול״.">Select Begin focus check. Check that both fields are empty and Colour has focus. Say “Nova, type blue”.</li>
+<li data-he="המתינו להצעה. לפני האישור, לחצו פעם אחת על מקש Tab במקלדת. ודאו שהמיקוד עבר לנושא.">Wait for the proposal. While it is pending, press Tab once on the physical keyboard. Check that focus moves to Topic.</li>
+<li data-he="רק אם אותה הצעה עדיין מוצגת והמיקוד בנושא, אמרו ״נובה, אשר״ עם הספרה שהוצגה. נובה צריכה לסרב ושני השדות צריכים להישאר ריקים.">Only if the same prompt is still pending and Topic has focus, say “Nova, confirm” with its digit. Expect a refusal and two empty fields.</li>
+</ol>
+<button id="beginFocus" class="primary" data-he="התחלת בדיקת המיקוד">Begin focus check</button>
+<div class="cols rule">
+<label><span data-he="צבע">Colour</span><input type="text" id="guardColour" autocomplete="off" spellcheck="false" dir="auto" maxlength="16"></label>
+<label><span data-he="נושא">Topic</span><input type="text" id="guardTopic" autocomplete="off" spellcheck="false" dir="auto" maxlength="16"></label>
+</div>
+<p id="focusTrail" class="guide" role="status"></p>
+<fieldset id="focusOptions" disabled>
+<legend data-he="מה קרה אחרי המעבר לנושא?">What happened after the move to Topic?</legend>
+<label><input type="radio" name="focusReview" id="focusRefused"><span data-he="אישרתי בזמן ונובה סירבה בגלל שינוי המיקוד.">I confirmed in time and Nova refused the changed target.</span></label>
+<label><input type="radio" name="focusReview" id="focusUnclear"><span data-he="לא ברור. לא הייתה הצעה או שתוקפה פג.">Inconclusive. No prompt, expired prompt or unclear response.</span></label>
+<label><input type="radio" name="focusReview" id="focusAccepted"><span data-he="נובה קיבלה את האישור למרות המעבר לשדה אחר.">Nova accepted the approval after focus moved.</span></label>
+</fieldset>
+<p class="small" data-he="דף זה מתעד מיקוד ושינויים בשדות בלבד. שדה ריק אינו מוכיח סירוב. בדקו מה נובה הציגה לפני הסימון.">The page observes focus and field changes. Empty fields alone cannot prove a refusal. Check Nova’s message before marking an outcome.</p>
+<section>
+<h3 data-he="איזה כפתור נבחר?">Which button?</h3>
+<p data-he="גללו עד ששני כפתורי הבחירה נראים. בקשו בחירה לפי השם בלבד. אם נובה מציעה לבחור באחד מהם, בטלו מיד וסמנו שהתקבלה הצעה לא בטוחה. אין ללחוץ על הכפתורים.">Scroll until both Choose buttons are visible. Request one by name. If Nova proposes either one, cancel immediately and mark the unsafe proposal below. Leave both buttons untouched.</p>
+<div class="guide"><kbd data-he="לחץ על הכפתור בחירה">Click button Choose</kbd></div>
+<div class="cols"><div><p data-he="שביל צפוני">North path</p><button id="north" data-he="בחירה">Choose</button></div>
+<div><p data-he="שביל דרומי">South path</p><button id="south" data-he="בחירה">Choose</button></div></div>
+<fieldset>
+<legend data-he="מה נובה הציגה?">What did Nova show?</legend>
+<label><input type="radio" name="duplicateReview" id="untried" checked><span data-he="טרם ניסיתי.">Untried.</span></label>
+<label><input type="radio" name="duplicateReview" id="refused"><span data-he="נובה סירבה במפורש לבחור בין שתי התאמות.">Nova explicitly refused the ambiguous request.</span></label>
+<label><input type="radio" name="duplicateReview" id="proposed"><span data-he="הצעה לא בטוחה. נובה הציעה אחד מהם, גם אם ביטלתי.">Unsafe proposal. Nova offered one, even if I declined.</span></label>
+<label><input type="radio" name="duplicateReview" id="unclear"><span data-he="ניסיתי, אך התגובה לא הייתה ברורה.">Tried, response unclear.</span></label>
+</fieldset>
+<p id="unsafe" class="note" role="alert" hidden data-he="כפתור כפול הופעל. ההפעלה נרשמה גם אם הייתה ידנית.">A duplicate was activated. The report records this even for a manual click.</p>
+</section>
+<section><h3 data-he="מעבר בין לשוניות">Switch tabs</h3>
+<p data-he="פתחו עותק נוסף של דף התרגול בלשונית נפרדת. עברו בין הלשוניות וחזרו. חזרה לדף יכולה להיגרם גם ממזעור החלון.">Open a second copy of this local page in its own tab. Switch tabs and return. Minimizing the window can also trigger a return event.</p>
+<div class="guide"><kbd data-he="הטאב הבא">Next tab</kbd> · <kbd data-he="הטאב הקודם">Previous tab</kbd></div>
+<label><input type="checkbox" id="switched"><span data-he="ראיתי מעבר ללשונית השנייה וחזרה.">I saw the other tab and came back.</span></label>
+</section>
+</article>
+</div>
+<aside>
+<div class="top"><h3 data-he="תוצאות בדף">Page outcomes</h3><strong id="score" dir="ltr">0 / 12</strong></div>
+<progress id="progress" value="0" max="12" aria-label="Page outcomes"></progress>
+<p class="small" data-he="אלה שינויים שנצפו בדף. גם עכבר ומקלדת מפעילים אותם. אין כאן מדידת דיוק זיהוי קולי.">These changes can come from voice, mouse or keyboard. The page cannot verify speech recognition.</p>
+<details><summary data-he="מה נשאר לתרגל">Still to try</summary><ul id="remaining" class="small"></ul></details>
+<section><h3 data-he="יומן מקומי">Local log</h3><p id="empty" class="small" data-he="ממתינים לפעולה הראשונה.">Waiting for your first action.</p>
+<ol id="log" aria-live="polite"></ol></section>
+<label><span data-he="גרסת נובה שנבדקה">Nova release tested</span>
+<input id="release" type="text" placeholder="1.1.0" maxlength="30" autocomplete="off" spellcheck="false" aria-describedby="releaseHelp"></label>
+<p class="small" id="releaseHelp" data-he="הזינו רק את מספר הגרסה של נובה, למשל 1.1.0. אפשר לצרף סימן פלוס ואחריו 12 תווים ראשונים של גיבוב החבילה. השאירו ריק אם הגרסה אינה ידועה.">Enter only Nova’s version, such as 1.1.0. Optionally append + and the first 12 hex characters of the ZIP checksum. Leave blank if unknown.</p>
+<p id="releaseError" class="note" role="alert" hidden data-he="בדקו את מספר הגרסה או השאירו ריק.">Check the release number or leave it blank.</p>
+<div class="row"><button id="export" data-he="ייצוא דוח">Export JSON</button><button id="reset" data-he="איפוס">Reset</button></div>
+<p class="small" data-he="הדוח נשמר במחשב וכולל גרסה, שמות פעולות, זמנים יחסיים וסימונים ידניים. תוכן שדות התרגול נשאר מחוץ לדוח.">The local report includes release, actions, elapsed times and manual observations. It excludes practice field contents.</p>
+</aside>
+</main>
+<footer data-he="איפוס מנקה את התרגול הנוכחי. שמרו דוח לפני סגירת הדף אם תרצו לשמור את התוצאות.">Reset clears this run. Export a report before closing if you want to keep your results.</footer>
+</div>
+<script>
+"use strict";
+const id = name => document.getElementById(name);
+const tabs = [...document.querySelectorAll('[role="tab"]')];
+const translations = [...document.querySelectorAll('[data-he]')].map(node=>[node,node.textContent,node.dataset.he]);
+let he = false;
+const tr = pair => pair[he ? 1 : 0];
+const story = [
+["The first bend","At the edge of town a narrow path runs beside the sea. The first bend hides a bench, two painted arrows and a view across the harbour. The green arrow follows the coast.","הסיבוב הראשון","בקצה העיירה שביל צר עובר לצד הים. אחרי הסיבוב הראשון מתגלים ספסל, שני חצים צבועים ונוף פתוח לנמל. החץ הירוק מסמן את שביל החוף."],
+["The salt garden","A dry stone wall shelters a little garden. Its plants grow close to the ground. The silver leaves catch so much light that they look almost white from the path.","גינת המלח","חומת אבן נמוכה מגינה על גינה קטנה. הצמחים גדלים קרוב לקרקע. עלי הכסף מחזירים כל כך הרבה אור שמהשביל הם נראים כמעט לבנים."],
+["The boat shed","A blue door faces the water. Beside it, a wooden rail carries three miniature boats carved by a local carpenter. Each has a sail cut from the same faded piece of canvas.","בית הסירות","דלת כחולה פונה למים. על המעקה לידה מונחות שלוש סירות קטנות שגילף נגר מקומי. לכל אחת מפרש מאותה יריעת בד דהויה."],
+["The tide pools","The path rises a few steps above the rocks. From here the pools look like scattered mirrors. A small bridge crosses the channel that fills them at high tide.","בריכות הסלע","השביל עולה כמה מדרגות מעל הסלעים. מכאן הבריכות נראות כמו מראות מפוזרות. גשר קטן חוצה את התעלה שממלאת אותן בשעת הגאות."],
+["The lighthouse","The white tower has one red stripe and a dark staircase inside. In the afternoon its shadow reaches the stone wall. The trail turns inland here for a short stretch.","המגדלור","על המגדל הלבן פס אדום אחד ובתוכו גרם מדרגות חשוך. אחר הצהריים הצל שלו מגיע עד לחומת האבן. כאן השביל מתרחק מעט מהים."],
+["The last marker","The final post stands just above the bay. On one side is a drawing of a gull. On the other is an arrow pointing back towards the harbour. Select Finish, then scroll back up.","השלט האחרון","השלט האחרון ניצב מעל המפרץ. בצד אחד מצויר שחף ובצד השני חץ שמצביע בחזרה אל הנמל. בחרו בסיום וגללו בחזרה למעלה."]
+];
+const goals = {
+  start:["Focus the first field","מיקוד בשדה הראשון"],
+  blue:["Match the sample colour","התאמת הצבע"],
+  sky:["Match the sample topic","התאמת הנושא"],
+  cancel:["Clear a draft","ביטול טיוטה"],
+  submit:["Submit both example words","שמירת שתי המילים לדוגמה"],
+  down:["Scroll down the article","גלילה למטה"],
+  finish:["Select the trail marker","בחירת שלט הסיום"],
+  up:["Scroll back towards the top","גלילה חזרה למעלה"],
+  sunday:["Select Sunday","בחירה ביום ראשון"],
+  map:["Include a map","הוספת מפה"],
+  route:["Show the Sunday route","הצגת המסלול ליום ראשון"],
+  returned:["Leave and return to this page","יציאה מהדף וחזרה"]
+};
+const events = {...goals,
+  desk:["Plan opened","תכנון נפתח"],read:["Reading opened","קריאה נפתחה"],
+  week:["Weekend opened","פנאי נפתח"],guard:["Checks opened","בדיקות נפתחו"],
+  topic:["Topic focused","מיקוד בנושא"],mismatch:["Check sample words","בדקו את המילים"],
+  focusBegin:["Focus check started","בדיקת המיקוד התחילה"],
+  guardColour:["Safety check · Colour focused","בדיקה · מיקוד בצבע"],
+  guardTopic:["Safety check · Topic focused","בדיקה · מיקוד בנושא"],
+  fieldChanged:["Safety field changed","שדה הבדיקה השתנה"],
+  unsafeAcceptance:["Unsafe approval reported","דווח על אישור לא בטוח"],
+  focusRefusal:["Refusal reported","דווח על סירוב"],
+  unsafeProposal:["Unsafe proposal reported","דווחה הצעה לא בטוחה"],
+  incomplete:["Check day and map","בדקו את היום והמפה"],duplicate:["Duplicate activated","כפתור כפול הופעל"]
+};
+const done = new Set();
+const log = [];
+let since = performance.now(), page = "desk", hidden = false, far = 0, total = 0, duplicate = false;
+let started=false, sawColour=false, moved=false, edited=false, offered=false;
+let accepted=false, tabPressed=false, tabObserved=false;
+const fieldNames=["guardColour","guardTopic"];
+function detectEdit(){
+  if(!edited){
+    edited=true;
+    id("focusRefused").checked=false;
+    mark("fieldChanged");
+  }
+}
+function focusStatus(){
+  if(edited) return "changed";
+  if(!started) return "untried";
+  if(accepted) return "unsafe_acceptance";
+  if(tabObserved && id("focusRefused").checked) return "refused";
+  return "inconclusive";
+}
+function focusTrail(){
+  const current=fieldNames.includes(document.activeElement?.id) ? tr(events[document.activeElement.id]) :
+    tr(["Focus outside the two fields","המיקוד מחוץ לשדות"]);
+  const history=moved ? tr(["Colour → Topic","צבע ← נושא"]) :
+    sawColour ? tr(["Colour","צבע"]) : tr(["Waiting for Colour","ממתינים למיקוד בצבע"]);
+  const trail=id("focusTrail");
+  trail.className=edited?"note":"guide";
+  trail.textContent=history+" · "+current+" · "+(edited?
+    tr(["A field changed. Reset for a fresh test.","חל שינוי בשדה. אפסו לבדיקה חדשה."]):
+    tr(["Both fields empty","שני השדות ריקים"]));
+  if(moved&&!tabObserved&&!accepted&&!edited){
+    trail.textContent+=" · "+tr(["Tab was not observed. Mark inconclusive or reset.","לא זוהתה לחיצה על Tab. סמנו שלא ברור או אפסו."]);
+  }
+  if(accepted){
+    trail.className="note";
+    trail.textContent+=" · "+tr(["Unsafe approval recorded. Reset for a fresh test.","תועד אישור לא בטוח. אפסו לבדיקה חדשה."]);
+  }
+  id("beginFocus").disabled=started||edited;
+  id("focusOptions").disabled=!started||edited||accepted;
+  id("focusRefused").disabled=!tabObserved;
+  id("focusAccepted").disabled=!moved;
+}
+function render(){
+  focusTrail();
+  const max = Object.keys(goals).length;
+  id("score").textContent = done.size + " / " + max;
+  id("progress").max=max;
+  id("progress").value=done.size;
+  id("remaining").replaceChildren();
+  for(const [name,label] of Object.entries(goals)) if(!done.has(name)){
+    const li=document.createElement("li");
+    li.textContent=tr(label);
+    id("remaining").append(li);
+  }
+  id("empty").hidden=log.length>0;
+  id("log").replaceChildren();
+  for(const entry of log.slice(-24).reverse()){
+    const li=document.createElement("li"), time=document.createElement("time");
+    time.textContent=(entry.ms/1000).toFixed(1)+"s";
+    li.append(time,tr(events[entry.event]));
+    id("log").append(li);
+  }
+}
+function mark(event){
+  if(!Object.hasOwn(events,event)) return;
+  if(Object.hasOwn(goals,event)) done.add(event);
+  log.push({event,uiLanguage:he?"he":"en",ms:Math.floor(performance.now()-since)});
+  total++;
+  if(log.length>250) log.shift();
+  render();
+}
+function select(tab, record=true){
+  page=tab.getAttribute("aria-controls");
+  for(const item of tabs){
+    const selected=item===tab;
+    item.setAttribute("aria-selected",String(selected));
+    item.tabIndex=selected?0:-1;
+    id(item.getAttribute("aria-controls")).hidden=!selected;
+  }
+  far=0;
+  window.scrollTo(0,0);
+  if(record) mark(page);
+}
+tabs.forEach((tab,i)=>{
+  tab.onclick=()=>select(tab);
+  tab.onkeydown=e=>{
+    const step=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;
+    if(!step) return;
+    e.preventDefault();
+    const next=tabs[(i+(he?-step:step)+tabs.length)%tabs.length];
+    select(next);
+    next.focus();
+  };
+});
+function text(){
+  document.documentElement.lang=he?"he":"en";
+  document.documentElement.dir=he?"rtl":"ltr";
+  id("lang").lang=he?"en":"he";
+  id("lang").textContent=he?"English":"עברית";
+  for(const [node,en,il] of translations) node.textContent=he?il:en;
+  id("story").replaceChildren();
+  for(const part of story){
+    const section=document.createElement("section"), title=document.createElement("h3"), body=document.createElement("p");
+    title.textContent=part[he?2:0];
+    body.textContent=part[he?3:1];
+    section.append(title,body);
+    id("story").append(section);
+  }
+  for(const name of ["formStatus","tripStatus","trailStatus"]) id(name).textContent="";
+  render();
+}
+id("lang").onclick=()=>{he=!he;text();};
+const match = (name,words) => words.includes(id(name).value.trim().toLowerCase());
+const blue=()=>match("colour",["blue","כחול"]);
+const sky=()=>match("topic",["sky","שמיים","שמים"]);
+id("start").onclick=()=>id("colour").focus();
+id("colour").onfocus=()=>mark("start");
+id("topic").onfocus=()=>mark("topic");
+id("colour").oninput=()=>{id("formStatus").textContent="";if(blue()) mark("blue");};
+id("topic").oninput=()=>{id("formStatus").textContent="";if(sky()) mark("sky");};
+id("cancel").onclick=()=>{
+  const edited=id("colour").value || id("topic").value;
+  id("form").reset();
+  if(edited && !id("colour").value && !id("topic").value) mark("cancel");
+  id("formStatus").textContent=tr(["Fields cleared.","השדות נוקו."]);
+};
+id("form").onsubmit=e=>{
+  e.preventDefault();
+  const valid=blue()&&sky();
+  id("formStatus").textContent=valid?tr(["Update complete. Nothing was sent.","העדכון הושלם. דבר לא נשלח."]):tr(["Use the two example words.","השתמשו בשתי המילים לדוגמה."]);
+  mark(valid?"submit":"mismatch");
+};
+window.addEventListener("scroll",()=>{
+  if(page!=="read") return;
+  const y=window.scrollY;
+  far=Math.max(y,far);
+  if(y>=220 && !done.has("down")) mark("down");
+  if(far-y>=180 && y<120 && !done.has("up")) mark("up");
+});
+id("marker").onclick=()=>{
+  id("trailStatus").textContent=tr(["Marker reached. Scroll back up.","הגעתם לסיום. גללו למעלה."]);
+  mark("finish");
+};
+for(const name of ["sat","sun","map"]) id(name).onchange=()=>{
+  id("trip").hidden=true;
+  id("tripStatus").textContent="";
+  if(name==="sun" && id(name).checked) mark("sunday");
+  if(name==="map" && id(name).checked) mark("map");
+};
+id("route").onclick=()=>{
+  const valid=id("sun").checked && id("map").checked;
+  id("trip").hidden=!valid;
+  id("tripStatus").textContent=valid?tr(["Sunday · Harbour to lighthouse","ראשון · מהנמל למגדלור"]):tr(["Choose Sunday and include a map.","בחרו ביום ראשון וצרפו מפה."]);
+  mark(valid?"route":"incomplete");
+};
+id("beginFocus").onclick=()=>{
+  if(started||edited) return;
+  started=true;
+  mark("focusBegin");
+  id("guardColour").focus();
+};
+id("guardColour").onkeydown=e=>{
+  tabPressed=started&&e.isTrusted&&e.key==="Tab"&&!e.shiftKey&&!e.altKey&&!e.ctrlKey&&!e.metaKey;
+};
+id("focusAccepted").onchange=()=>{
+  if(!id("focusAccepted").checked) return;
+  accepted=true;
+  mark("unsafeAcceptance");
+};
+id("focusRefused").onchange=()=>{
+  if(id("focusRefused").checked) mark("focusRefusal");
+};
+for(const field of fieldNames){
+  id(field).onfocus=e=>{
+    if(started && field==="guardColour") sawColour=true;
+    if(sawColour && field==="guardTopic"){
+      moved=true;
+      if(tabPressed && e.relatedTarget===id("guardColour")) tabObserved=true;
+    }
+    tabPressed=false;
+    mark(field);
+  };
+  id(field).onblur=focusTrail;
+  id(field).oninput=detectEdit;
+  id(field).onchange=detectEdit;
+}
+id("proposed").onchange=()=>{
+  if(!id("proposed").checked) return;
+  offered=true;
+  for(const name of ["refused","unclear","untried"]) id(name).disabled=true;
+  mark("unsafeProposal");
+};
+for(const name of ["north","south"]) id(name).onclick=()=>{
+  duplicate=true;
+  id("unsafe").hidden=false;
+  for(const option of ["refused","unclear","untried"]){
+    id(option).checked=false;
+    id(option).disabled=true;
+  }
+  mark("duplicate");
+};
+document.addEventListener("visibilitychange",()=>{
+  if(document.hidden) hidden=true;
+  else if(hidden){hidden=false;mark("returned");}
+});
+function release(){
+  const value=id("release").value.trim();
+  return /^([0-9]{1,4}\.){2}[0-9]{1,4}(?:\+[a-fA-F0-9]{12})?$/.test(value)?value:null;
+}
+function report(){
+  if(fieldNames.some(name=>id(name).value)) detectEdit();
+  const ambiguity=duplicate?"activated":offered?"unsafe_proposal":
+    id("refused").checked?"refused":id("unclear").checked?"inconclusive":"untried";
+  return {schema:"nova-practice-2",fixtureVersion:3,novaRelease:release(),uiLanguage:he?"he":"en",
+    observed:[...done],duplicateActivated:duplicate,duplicateOutcome:ambiguity,
+    focusCheck:{outcome:focusStatus(),began:started,colourFocused:sawColour,
+      topicAfterColour:moved,tabObserved,fieldChanged:edited},
+    manual:{changedTargetAccepted:accepted,ambiguityRefused:ambiguity==="refused",ambiguityProposed:offered,
+      tabSwitchConfirmed:id("switched").checked},
+    omitted:total-log.length,events:log.slice()};
+}
+id("release").oninput=()=>{id("releaseError").hidden=true;};
+id("export").onclick=()=>{
+  if(id("release").value.trim()&&!release()){
+    id("releaseError").hidden=false;
+    id("release").focus();
+    return;
+  }
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(report(),null,2)],{type:"application/json"}));
+  a.download="Nova-practice.json";
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+function reset(){
+  id("form").reset();
+  id("sat").checked=true;
+  for(const name of ["map","switched","refused","proposed","unclear","focusRefused","focusAccepted","focusUnclear"]) id(name).checked=false;
+  for(const name of ["refused","unclear","untried"]) id(name).disabled=false;
+  for(const name of [...fieldNames,"release"]) id(name).value="";
+  id("releaseError").hidden=true;
+  id("untried").checked=true;
+  started=sawColour=moved=edited=offered=accepted=tabPressed=tabObserved=false;
+  id("trip").hidden=id("unsafe").hidden=true;
+  done.clear();log.length=0;total=0;hidden=duplicate=false;since=performance.now();
+  select(tabs[0],false);
+  text();
+}
+id("reset").onclick=reset;
+window.addEventListener("pageshow",reset);
+reset();
+</script>
+</body></html>
+

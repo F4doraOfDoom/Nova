@@ -9,9 +9,9 @@ from unittest.mock import patch
 
 from offline import ROOT, RUNTIME, UserError, voice
 from offline.checks import check_files
-from offline.policy import POLICY
+from offline.policy import COUNTS
 
-POLICY.install()
+COUNTS.install()
 
 
 class Damage(unittest.TestCase):
@@ -27,11 +27,11 @@ class Damage(unittest.TestCase):
 
     def setUp(self):
         self.stop = threading.Event()
-        self.counts = POLICY.denied, POLICY.lookups, POLICY.external_attempts
+        self.counts = COUNTS.lookups, COUNTS.external_attempts
         self.target = self.path / "runtime" / "models" / "whisper-small-quantized" / "added_tokens.json"
 
     def tearDown(self):
-        self.assertEqual(self.counts, (POLICY.denied, POLICY.lookups, POLICY.external_attempts))
+        self.assertEqual(self.counts, (COUNTS.lookups, COUNTS.external_attempts))
 
     def damage(self):
         original = self.target.read_bytes()
@@ -64,12 +64,47 @@ class Damage(unittest.TestCase):
         with self.assertRaisesRegex(UserError, "Changed file"):
             check_files(self.stop, self.path)
 
+    def test_changed_streaming_weights(self):
+        from offline import stream_asr
+
+        for lang in ("en", "he"):
+            with self.subTest(lang=lang):
+                folder = self.path / "runtime" / "models" / "stream"
+                self.target = folder / lang / "tokens.txt"
+                self.damage()
+                with self.assertRaisesRegex(UserError, "changed"):
+                    stream_asr.verify(folder, lang)
+
+    def test_missing_hebrew_reader(self):
+        model = self.path / "runtime" / "brain" / "read-he.onnx"
+        self.addCleanup(shutil.copyfile, RUNTIME / "brain" / model.name, model)
+        model.unlink()
+        with self.assertRaisesRegex(UserError, r"Missing file runtime/brain/read-he\.onnx"):
+            check_files(self.stop, self.path)
+
+    def test_damaged_font_is_detected(self):
+        self.target = self.path / "runtime" / "Heebo.ttf"
+        self.damage()
+        with self.assertRaisesRegex(UserError, "Changed file"):
+            check_files(self.stop, self.path)
+
     def test_unexpected_native_library(self):
         extra = self.path / "runtime" / "unexpected.dll"
         extra.write_bytes(b"not executable")
         self.addCleanup(extra.unlink)
         with self.assertRaisesRegex(UserError, "Unexpected program"):
             check_files(self.stop, self.path)
+
+    def test_leftover_code_or_model_metadata(self):
+        for leaf in ("older.py", "legacy_model.json", "extra.pth"):
+            with self.subTest(leaf=leaf):
+                extra = self.path / "runtime" / leaf
+                extra.write_bytes(b"not executable")
+                try:
+                    with self.assertRaisesRegex(UserError, leaf):
+                        check_files(self.stop, self.path)
+                finally:
+                    extra.unlink()
 
     def test_removed_client(self):
         name = self.path / "runtime" / "freefall-windows.exe"

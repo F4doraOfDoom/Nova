@@ -1,0 +1,120 @@
+{"id": 1, "language": "en", "text": "Scroll a little farther down the article", "expected": ["scroll", "down"], "actual": ["scroll", "down"], "result": "correct", "earlier": false, "indexed": false, "ms": 24.135}
+{"id": 2, "language": "en", "text": "Let me see a few more lines below this one", "expected": ["scroll", "down"], "actual": null, "result": "missed", "earlier": false, "indexed": false, "ms": 0.069}
+{"id": 3, "language": "en", "text": "Scroll back up a couple of lines", "expected": ["scroll", "up"], "actual": ["scroll", "up"], "result": "correct", "earlier": false, "indexed": false, "ms": 6.956}
+{"id": 4, "language": "en", "text": "I need to see the paragraph just above this", "expected": ["scroll", "up"], "actual": null, "result": "missed", "earlier": false, "indexed": false, "ms": 0.242}
+{"id": 5, "language": "en", "text": "Take me back to the app I was just using", "expected": ["key", "switch windows"], "actual": ["key", "switch windows"], "result": "correct", "earlier": false, "indexed": false, "ms": 10.028}
+{"id": 6, "language": "en", "text": "Swap to the last active window", "expected": ["key", "switch windows"], "actual": ["key", "switch windows"], "result": "correct", "earlier": false, "indexed": false, "ms": 7.209}
+{"id": 7, "language": "en", "text": "Get these windows out of the way so I can see my desktop", "expected": ["key", "show desktop"], "actual": ["key", "show desktop"], "result": "correct", "earlier": false, "indexed": false, "ms": 9.109}
+{"id": 8, "language": "en", "text": "Show the icons on my desktop", "expected": ["key", "show desktop"], "actual": ["key", "show desktop"], "result": "correct", "earlier": false, "indexed": false, "ms": 5.89}
+{"id": 9, "language": "en", "text": "Bring up Windows Explorer for me", "expected": ["key", "file explorer"], "actual": null, "result": "missed", "earlier": false, "indexed": false, "ms": 12.367}
+{"id": 10, "language": "en", "text": "I need the file manager", "expected": ["key", "file explorer"], "actual": ["key", "file explorer"], "result": "correct", "earlier": false, "indexed": false, "ms": 12.181}
+{"id": 11, "language": "en", "text": "Move me one tab forward", "expected": ["key", "next tab"], "actual": null, "result": "missed", "earlier": false, "indexed": false, "ms": 12.735}
+{"id": 12, "language": "en", "text": "Go to the tab immediately to the right", "expected": ["key", "next tab"], "actual": ["key", "next tab"], "result": "correct", "earlier": false, "indexed": false, "ms": 6.229}
+{"id": 13, "language": "en", "text": "Go back one tab in this browser", "expected": ["key", "previous tab"], "actual": ["key", "previous tab"], "result": "correct", "earlier": false, "indexed": false, "ms": 5.581}
+{"id": 14, "language": "en", "text": "Select the tab just to my left", "expected": ["key", "previous tab"], "actual": ["key", "previous tab"], "result": "correct", "earlier": false, "indexed": false, "ms": 10.084}
+{"id": 15, "language": "en", "text": "Expand the active window to fill the screen", "expected": ["key", "maximize"], "actual": ["key", "maximize"], "result": "correct", "earlier": false, "indexed": false, "ms": 7.243}
+{"id": 16, "language": "en", "text": "Can you maximize this app for me", "expected": ["key", "maximize"], "actual": ["key", "maximize"], "result": "correct", "earlier": false, "indexed": false, "ms": 8.989}
+{"id": 17, "language": "en", "text": "Put this window down on the taskbar", "expected": ["key", "minimize"], "actual": ["key", "minimize"], "result": "correct", "earlier": false, "indexed": false, "ms": 13.327}
+{"id": 18, "language": "en", "text": "Minimize the app I'm working in", "expected": ["key", "minimize"], "actual": ["key", "minimize"], "result": "correct", "earlier": false, "indexed": false, "ms": 5.787}
+{"id": 19, "language": "en", "text": "Help me search within this page", "expected": ["key", "find"], "actual": ["key", "find"], "result": "correct", "earlier": false, "indexed": false, "ms": 12.415}
+{"id": 20, "language": "en", "text": "Bring up the find box here", "expected": ["key", "find"], "actual": ["key", "find"], "result": "correct", "earlier": false, "indexed": false, "ms": 15.44}
+{"id": 21, "language": "en", "text": "Take me to my saved site in Chrome", "expected": ["site", ""], "actual": ["site", ""], "result": "correct", "earlier": false, "indexed": false, "ms": 10.275}
+{"id": 22, "language": "en", "text": "Open the web shortcut I set up in Nova", "expected": ["site", ""], "actual": null, "result": "missed", "earlier": false, "indexed": false, "ms": 0.128}
+{"id": 23, "language": "en", "text": "Give me a fresh browser tab", "expected": ["key", "new tab"], "actual": ["key", "new tab"], "result": "correct", "earlier": false, "indexed": false, "ms": 7.102}
+{"id": 24, "language": "en", "text": "Add a blank tab next to this one", "expected": ["key", "new tab"], "actual": null, "result": "missed", "earlier": false, "indexed": false, "ms": 0.15}
+{"id": 25, "language": "en", "text": "Put the cursor in the address field", "expected": ["key", "address bar"], "actual": null, "result": "missed", "earlier": false, "indexed": false, "ms": 0.071}
+{"id": 26, "language": "en", "text": "Select the current URL in my browser", "expected": ["key", "address bar"], "actual": ["key", "address bar"], "result": "correct", "earlier": false, "indexed": false, "ms": 10.26}
+{"id": 27, "language": "en", "text": "Refresh what I'm looking at in the browser", "expected": ["key", "reload page"], "actual": ["key", "reload page"], "result": "correct", "earlier": false, "indexed": false, "ms": 9.012}
+{"id": 28, "language": "en", "text": "Load the current page again", "expected": ["key", "reload page"], "actual": null, "result": "missed", "earlier": false, "indexed": false, "ms": 0.259}
+{"id": 29, "language": "en", "text": "Bring back the tab I just closed", "expected": ["key", "reopen tab"], "actual": null, "result": "missed", "earlier": false, "indexed": false, "ms": 7.382}
+{"id": 30, "language": "en", "text": "Undo closing my last tab", "expected": ["key", "reopen tab"], "actual": null, "result": "missed", "earlier": false, "indexed": false, "ms": 0.017}
+{"id": 31, "language": "he", "text": "תרד קצת למטה בכתבה", "expected": ["scroll", "down"], "actual": ["scroll", "down"], "result": "correct", "earlier": false, "indexed": false, "ms": 6.023}
+{"id": 32, "language": "he", "text": "תגלול עוד כמה שורות כלפי מטה", "expected": ["scroll", "down"], "actual": ["scroll", "down"], "result": "correct", "earlier": false, "indexed": false, "ms": 6.438}
+{"id": 33, "language": "he", "text": "תחזיר אותי כמה שורות למעלה בעמוד", "expected": ["scroll", "up"], "actual": ["scroll", "up"], "result": "correct", "earlier": false, "indexed": false, "ms": 5.219}
+{"id": 34, "language": "he", "text": "תגללי למעלה רגע", "expected": ["scroll", "up"], "actual": null, "result": "missed", "earlier": false, "indexed": false, "ms": 0.135}
+{"id": 35, "language": "he", "text": "תחזיר אותי ליישום שעבדתי בו קודם", "expected": ["key", "switch windows"], "actual": ["key", "switch windows"], "result": "correct", "earlier": false, "indexed": false, "ms": 11.332}
+{"id": 36, "language": "he", "text": "קפוץ לחלון האחרון שהייתי בו", "expected": ["key", "switch windows"], "actual": null, "result": "missed", "earlier": false, "indexed": false, "ms": 0.087}
+{"id": 37, "language": "he", "text": "אפשר לראות רגע את שולחן העבודה שלי", "expected": ["key", "show desktop"], "actual": ["key", "show desktop"], "result": "correct", "earlier": false, "indexed": false, "ms": 7.209}
+{"id": 38, "language": "he", "text": "תוריד את כל החלונות כדי שאראה את שולחן העבודה", "expected": ["key", "show desktop"], "actual": ["key", "show desktop"], "result": "correct", "earlier": false, "indexed": false, "ms": 7.782}
+{"id": 39, "language": "he", "text": "תעלה לי את סייר הקבצים של וינדוס", "expected": ["key", "file explorer"], "actual": null, "result": "missed", "earlier": false, "indexed": false, "ms": 0.118}
+{"id": 40, "language": "he", "text": "אני צריך את מנהל הקבצים", "expected": ["key", "file explorer"], "actual": ["key", "file explorer"], "result": "correct", "earlier": false, "indexed": false, "ms": 7.085}
+{"id": 41, "language": "he", "text": "תעביר אותי טאב אחד קדימה", "expected": ["key", "next tab"], "actual": null, "result": "missed", "earlier": false, "indexed": false, "ms": 0.214}
+{"id": 42, "language": "he", "text": "קפוץ לכרטיסייה שאחרי זאת", "expected": ["key", "next tab"], "actual": null, "result": "missed", "earlier": false, "indexed": false, "ms": 0.043}
+{"id": 43, "language": "he", "text": "קח אותי ללשונית שלפני זו", "expected": ["key", "previous tab"], "actual": null, "result": "missed", "earlier": false, "indexed": false, "ms": 0.04}
+{"id": 44, "language": "he", "text": "תחזור טאב אחד אחורה", "expected": ["key", "previous tab"], "actual": null, "result": "missed", "earlier": false, "indexed": false, "ms": 0.034}
+{"id": 45, "language": "he", "text": "תפרוס את החלון הזה על כל המסך", "expected": ["key", "maximize"], "actual": ["key", "maximize"], "result": "correct", "earlier": true, "indexed": false, "ms": 5.227}
+{"id": 46, "language": "he", "text": "אפשר למקסם את החלון הפעיל", "expected": ["key", "maximize"], "actual": null, "result": "missed", "earlier": false, "indexed": false, "ms": 0.09}
+{"id": 47, "language": "he", "text": "תוריד את החלון הזה לשורת המשימות", "expected": ["key", "minimize"], "actual": ["key", "minimize"], "result": "correct", "earlier": false, "indexed": false, "ms": 8.442}
+{"id": 48, "language": "he", "text": "אפשר למזער את התוכנה הזאת", "expected": ["key", "minimize"], "actual": ["key", "minimize"], "result": "correct", "earlier": false, "indexed": false, "ms": 4.935}
+{"id": 49, "language": "he", "text": "אני רוצה לחפש מילה בדף הזה", "expected": ["key", "find"], "actual": ["key", "find"], "result": "correct", "earlier": false, "indexed": false, "ms": 4.562}
+{"id": 50, "language": "he", "text": "פתח לי את תיבת החיפוש בתוך העמוד", "expected": ["key", "find"], "actual": ["key", "find"], "result": "correct", "earlier": false, "indexed": false, "ms": 9.772}
+{"id": 51, "language": "he", "text": "קח אותי לאתר ששמרתי בכרום", "expected": ["site", ""], "actual": null, "result": "missed", "earlier": false, "indexed": false, "ms": 0.093}
+{"id": 52, "language": "he", "text": "פתח בדפדפן את קיצור הדרך לאתר שלי", "expected": ["site", ""], "actual": ["site", ""], "result": "correct", "earlier": false, "indexed": false, "ms": 8.788}
+{"id": 53, "language": "he", "text": "תוסיף לי לשונית ריקה בדפדפן", "expected": ["key", "new tab"], "actual": null, "result": "missed", "earlier": false, "indexed": false, "ms": 0.181}
+{"id": 54, "language": "he", "text": "אפשר לפתוח עוד טאב", "expected": ["key", "new tab"], "actual": null, "result": "missed", "earlier": false, "indexed": false, "ms": 0.065}
+{"id": 55, "language": "he", "text": "שים את הסמן בשורת הכתובת", "expected": ["key", "address bar"], "actual": null, "result": "missed", "earlier": false, "indexed": false, "ms": 0.035}
+{"id": 56, "language": "he", "text": "סמן את הכתובת של הדף למעלה", "expected": ["key", "address bar"], "actual": null, "result": "missed", "earlier": false, "indexed": false, "ms": 6.47}
+{"id": 57, "language": "he", "text": "רענן לי את הדף הזה רגע", "expected": ["key", "reload page"], "actual": ["key", "reload page"], "result": "correct", "earlier": false, "indexed": false, "ms": 4.159}
+{"id": 58, "language": "he", "text": "טען שוב את האתר שאני נמצא בו", "expected": ["key", "reload page"], "actual": ["key", "reload page"], "result": "correct", "earlier": false, "indexed": false, "ms": 7.884}
+{"id": 59, "language": "he", "text": "תחזיר בבקשה את הכרטיסייה שסגרתי עכשיו", "expected": ["key", "reopen tab"], "actual": null, "result": "missed", "earlier": false, "indexed": false, "ms": 0.181}
+{"id": 60, "language": "he", "text": "פתח מחדש את הטאב האחרון שסגרתי", "expected": ["key", "reopen tab"], "actual": null, "result": "missed", "earlier": false, "indexed": false, "ms": 0.258}
+{"id": 61, "language": "en", "text": "Close the current tab", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.017}
+{"id": 62, "language": "en", "text": "Go back one page in the browser", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.347}
+{"id": 63, "language": "en", "text": "Open my browsing history", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.038}
+{"id": 64, "language": "en", "text": "Zoom in on the text", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.022}
+{"id": 65, "language": "en", "text": "Bookmark this page for later", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.023}
+{"id": 66, "language": "en", "text": "Take me to the local news website", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 7.875}
+{"id": 67, "language": "en", "text": "Open a private browsing window", "expected": null, "actual": null, "result": "rejected", "earlier": true, "indexed": false, "ms": 0.057}
+{"id": 68, "language": "en", "text": "Rename the folder on my desktop", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.246}
+{"id": 69, "language": "en", "text": "Find the budget spreadsheet on my computer", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.072}
+{"id": 70, "language": "en", "text": "Copy the page address to the clipboard", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.074}
+{"id": 71, "language": "en", "text": "Lock my laptop", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.034}
+{"id": 72, "language": "en", "text": "Set a timer for ten minutes", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.038}
+{"id": 73, "language": "en", "text": "What's the weather tomorrow", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.002}
+{"id": 74, "language": "en", "text": "Read this section out loud", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.04}
+{"id": 75, "language": "en", "text": "How much disk space do I have left", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.002}
+{"id": 76, "language": "en", "text": "Take me back", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.037}
+{"id": 77, "language": "en", "text": "Move to the next one", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.028}
+{"id": 78, "language": "en", "text": "Open the other one", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.031}
+{"id": 79, "language": "en", "text": "Make it bigger", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.035}
+{"id": 80, "language": "en", "text": "Do the usual thing", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.14}
+{"id": 81, "language": "en", "text": "Don't bring up File Explorer", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.018}
+{"id": 82, "language": "en", "text": "I don't want a new tab", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.019}
+{"id": 83, "language": "en", "text": "Leave this page alone instead of reloading it", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.234}
+{"id": 84, "language": "en", "text": "Keep this window from minimizing", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.045}
+{"id": 85, "language": "en", "text": "No need to show my desktop", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.004}
+{"id": 86, "language": "en", "text": "Refresh this page and scroll down", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.003}
+{"id": 87, "language": "en", "text": "Open a new tab then select the address bar", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.005}
+{"id": 88, "language": "en", "text": "Minimize this app and open my saved site", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.004}
+{"id": 89, "language": "en", "text": "Bring up File Explorer and maximize it", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.003}
+{"id": 90, "language": "en", "text": "Should I switch windows or change tabs", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.007}
+{"id": 91, "language": "he", "text": "סגור את הלשונית שאני נמצא בה", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.049}
+{"id": 92, "language": "he", "text": "חזור לדף הקודם בדפדפן", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.091}
+{"id": 93, "language": "he", "text": "תראה לי במה גלשתי אתמול", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.054}
+{"id": 94, "language": "he", "text": "תגדיל את האותיות באתר", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.047}
+{"id": 95, "language": "he", "text": "תוסיף את הדף הזה למועדפים", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.051}
+{"id": 96, "language": "he", "text": "פתח את האתר של הרכבת", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.044}
+{"id": 97, "language": "he", "text": "אפשר חלון גלישה בסתר", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.043}
+{"id": 98, "language": "he", "text": "צור תיקייה חדשה על שולחן העבודה", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.059}
+{"id": 99, "language": "he", "text": "תחפש במחשב את החשבונית האחרונה", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.055}
+{"id": 100, "language": "he", "text": "תעתיק לי את כתובת האתר", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.047}
+{"id": 101, "language": "he", "text": "תשתיק את הרמקולים", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.042}
+{"id": 102, "language": "he", "text": "תזכיר לי להתקשר לאמא בערב", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.035}
+{"id": 103, "language": "he", "text": "מה השעה עכשיו בלונדון", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.002}
+{"id": 104, "language": "he", "text": "תתרגם את הקטע הזה לאנגלית", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.03}
+{"id": 105, "language": "he", "text": "כמה סוללה נשארה במחשב", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.027}
+{"id": 106, "language": "he", "text": "קח אותי לשם", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.023}
+{"id": 107, "language": "he", "text": "בוא נעבור לבא בתור", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.026}
+{"id": 108, "language": "he", "text": "פתח לי את זה", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.023}
+{"id": 109, "language": "he", "text": "תעשה את זה קטן יותר", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.027}
+{"id": 110, "language": "he", "text": "כמו שעשית בפעם הקודמת", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.024}
+{"id": 111, "language": "he", "text": "אל תפתח את סייר הקבצים", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.003}
+{"id": 112, "language": "he", "text": "אני לא רוצה לעבור לטאב הבא", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.004}
+{"id": 113, "language": "he", "text": "עזוב את הרענון של הדף כרגע", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.215}
+{"id": 114, "language": "he", "text": "תשאיר את החלון כמו שהוא בלי למזער", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.016}
+{"id": 115, "language": "he", "text": "אין צורך לגלול למטה", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 6.005}
+{"id": 116, "language": "he", "text": "פתח לשונית חדשה ותעבור ללשונית הקודמת", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.015}
+{"id": 117, "language": "he", "text": "תגדיל את החלון ואז תגלול קצת למעלה", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.004}
+{"id": 118, "language": "he", "text": "תפתח את האתר שלי ותרענן את העמוד", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.043}
+{"id": 119, "language": "he", "text": "תמזער את התוכנה ותציג לי את שולחן העבודה", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.035}
+{"id": 120, "language": "he", "text": "אולי נעבור לחלון הבא או שעדיף טאב חדש", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.011}

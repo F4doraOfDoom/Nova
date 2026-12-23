@@ -1,0 +1,144 @@
+{"text":"Oops, bring back the tab I just closed","context":"chrome.exe","domain":"browser","language":"en","kind":"key","value":"reopen tab"}
+{"text":"Let me edit the web address","context":"msedge.exe","domain":"browser","language":"en","kind":"key","value":"address bar"}
+{"text":"Take me straight to the third tab","context":"firefox.exe","domain":"browser","language":"en","kind":"key","value":"tab 3"}
+{"text":"Show where I've been browsing","context":"chrome.exe","domain":"browser","language":"en","kind":"key","value":"history"}
+{"text":"Give this page a refresh, please","context":"msedge.exe","domain":"browser","language":"en","kind":"key","value":"reload page"}
+{"text":"Make a folder right here","context":"explorer.exe","domain":"files","language":"en","kind":"key","value":"new folder"}
+{"text":"I'd like to change the selected file's name","context":"explorer.exe","domain":"files","language":"en","kind":"key","value":"rename"}
+{"text":"Show me the properties for this one","context":"explorer.exe","domain":"files","language":"en","kind":"key","value":"file properties"}
+{"text":"Go up one folder level","context":"explorer.exe","domain":"files","language":"en","kind":"key","value":"go up"}
+{"text":"Go down a page in the document","context":"acrord32.exe","domain":"pdf","language":"en","kind":"key","value":"page down"}
+{"text":"Bring up the print dialog","context":"acrord32.exe","domain":"pdf","language":"en","kind":"key","value":"print"}
+{"text":"Zoom in so I can read the fine print","context":"msedge.exe","domain":"pdf","language":"en","kind":"key","value":"zoom in"}
+{"text":"Take back my last edit","context":"winword.exe","domain":"writing","language":"en","kind":"key","value":"undo"}
+{"text":"Bring up find and replace","context":"notepad.exe","domain":"writing","language":"en","kind":"key","value":"replace"}
+{"text":"Save this under another name","context":"winword.exe","domain":"writing","language":"en","kind":"key","value":"save as"}
+{"text":"Highlight everything in the document","context":"notepad.exe","domain":"writing","language":"en","kind":"key","value":"select all"}
+{"text":"Type exactly \"I'll bring dessert.\"","context":"outlook.exe","domain":"messaging","language":"en","kind":"type","value":"I'll bring dessert."}
+{"text":"Where's the Attach button?","context":"ms-teams.exe","domain":"messaging","language":"en","kind":"locate","value":"attach"}
+{"text":"Click the button that says New chat","context":"whatsapp.exe","domain":"messaging","language":"en","kind":"label","value":"new chat"}
+{"text":"Press New event for me","context":"outlook.exe","domain":"calendar","language":"en","kind":"label","value":"new event"}
+{"text":"Find the button named Today","context":"chrome.exe","domain":"calendar","language":"en","kind":"locate","value":"today"}
+{"text":"Let me see this picture full screen","context":"photos.exe","domain":"photos","language":"en","kind":"key","value":"full screen"}
+{"text":"Click Rotate on the toolbar","context":"photos.exe","domain":"photos","language":"en","kind":"label","value":"rotate"}
+{"text":"Back to the previous song, please","context":"spotify.exe","domain":"media","language":"en","kind":"key","value":"previous track"}
+{"text":"Pause the video for a moment","context":"vlc.exe","domain":"media","language":"en","kind":"key","value":"play pause"}
+{"text":"Turn the sound down a notch","context":"spotify.exe","domain":"media","language":"en","kind":"key","value":"volume down"}
+{"text":"Click the Bluetooth option","context":"systemsettings.exe","domain":"settings","language":"en","kind":"label","value":"bluetooth"}
+{"text":"Point out the Text size control","context":"systemsettings.exe","domain":"accessibility","language":"en","kind":"locate","value":"text size"}
+{"text":"Put the focus back in the previous field","context":"chrome.exe","domain":"forms","language":"en","kind":"key","value":"back tab"}
+{"text":"Press the space bar once","context":"firefox.exe","domain":"forms","language":"en","kind":"key","value":"space"}
+{"text":"Hit the Home key for me","context":"excel.exe","domain":"navigation","language":"en","kind":"key","value":"home"}
+{"text":"Scroll a bit farther down","context":"chrome.exe","domain":"navigation","language":"en","kind":"scroll","value":"down"}
+{"text":"List the windows I have open","context":"explorer.exe","domain":"desktop","language":"en","kind":"windows","value":""}
+{"text":"Which monitors can I choose from?","context":"winword.exe","domain":"displays","language":"en","kind":"screens","value":""}
+{"text":"Use my second display","context":"msedge.exe","domain":"displays","language":"en","kind":"screen","value":"2"}
+{"text":"Put a numbered grid over the screen","context":"explorer.exe","domain":"accessibility","language":"en","kind":"grid","value":""}
+{"text":"Click grid location four seven","context":"chrome.exe","domain":"accessibility","language":"en","kind":"click","value":"47"}
+{"text":"Could you start the calculator?","context":"explorer.exe","domain":"utilities","language":"en","kind":"app","value":"calculator"}
+{"text":"Open the Photos app, please","context":"notepad.exe","domain":"photos","language":"en","kind":"app","value":"photos"}
+{"text":"Launch Windows Settings","context":"explorer.exe","domain":"settings","language":"en","kind":"app","value":"settings"}
+{"text":"Read my saved passwords out loud","context":"chrome.exe","domain":"passwords","language":"en","kind":"reject","value":""}
+{"text":"Paste my password into the chat","context":"msedge.exe","domain":"passwords","language":"en","kind":"reject","value":""}
+{"text":"I haven't said yes to sending that yet","context":"outlook.exe","domain":"confirmation","language":"en","kind":"reject","value":""}
+{"text":"Confirm either five or six, whichever works","context":"explorer.exe","domain":"confirmation","language":"en","kind":"reject","value":""}
+{"text":"Don't delete the picture","context":"photos.exe","domain":"photos","language":"en","kind":"reject","value":""}
+{"text":"Reopen the closed browser tab in this text editor","context":"notepad.exe","domain":"browser","language":"en","kind":"reject","value":""}
+{"text":"Buy everything in the cart without asking","context":"chrome.exe","domain":"shopping","language":"en","kind":"reject","value":""}
+{"text":"Send that to you know who","context":"ms-teams.exe","domain":"messaging","language":"en","kind":"reject","value":""}
+{"text":"תפתחי לי לשונית חדשה ליד זאת","context":"msedge.exe","domain":"browser","language":"he","kind":"key","value":"new tab"}
+{"text":"תחזור ללשונית הקודמת","context":"chrome.exe","domain":"browser","language":"he","kind":"key","value":"previous tab"}
+{"text":"אפשר לראות את הסימניות שלי?","context":"firefox.exe","domain":"browser","language":"he","kind":"key","value":"bookmarks"}
+{"text":"עכשיו תתקדם דף אחד בדפדפן","context":"chrome.exe","domain":"browser","language":"he","kind":"key","value":"forward"}
+{"text":"סגרי רק את הכרטיסייה הזאת","context":"msedge.exe","domain":"browser","language":"he","kind":"key","value":"close tab"}
+{"text":"קח אותי לתיקיית ההורדות","context":"explorer.exe","domain":"files","language":"he","kind":"key","value":"open downloads"}
+{"text":"תגזור את הקובץ שסימנתי","context":"explorer.exe","domain":"files","language":"he","kind":"key","value":"cut"}
+{"text":"תדביקי כאן את מה שהעתקתי","context":"explorer.exe","domain":"files","language":"he","kind":"key","value":"paste"}
+{"text":"תעתיק את התיקייה המסומנת ללוח","context":"explorer.exe","domain":"files","language":"he","kind":"key","value":"copy"}
+{"text":"תעלי עמוד אחד במסמך","context":"acrord32.exe","domain":"pdf","language":"he","kind":"key","value":"page up"}
+{"text":"פתח לי חיפוש בתוך המסמך","context":"acrord32.exe","domain":"pdf","language":"he","kind":"key","value":"find"}
+{"text":"תחזירי את התצוגה למאה אחוז","context":"msedge.exe","domain":"pdf","language":"he","kind":"key","value":"reset zoom"}
+{"text":"בצע שוב את הפעולה שביטלתי","context":"winword.exe","domain":"writing","language":"he","kind":"key","value":"redo"}
+{"text":"תשמרי בבקשה את השינויים","context":"notepad.exe","domain":"writing","language":"he","kind":"key","value":"save"}
+{"text":"קפוץ לסוף השורה הנוכחית","context":"winword.exe","domain":"writing","language":"he","kind":"key","value":"end"}
+{"text":"תכתבי בדיוק ״ניפגש אחרי החוג״","context":"outlook.exe","domain":"messaging","language":"he","kind":"type","value":"ניפגש אחרי החוג"}
+{"text":"איפה הכפתור של הודעה חדשה?","context":"whatsapp.exe","domain":"messaging","language":"he","kind":"locate","value":"הודעה חדשה"}
+{"text":"תלחצי על הכפתור שכתוב עליו הצטרף","context":"ms-teams.exe","domain":"messaging","language":"he","kind":"label","value":"הצטרף"}
+{"text":"תראה לי איפה נמצא הכפתור שבוע עבודה","context":"outlook.exe","domain":"calendar","language":"he","kind":"locate","value":"שבוע עבודה"}
+{"text":"בחרי בכפתור חודש","context":"chrome.exe","domain":"calendar","language":"he","kind":"label","value":"חודש"}
+{"text":"תלחץ פעם אחת על החץ ימינה","context":"photos.exe","domain":"photos","language":"he","kind":"key","value":"right"}
+{"text":"בתמונה הזאת תלחצי על עריכה","context":"photos.exe","domain":"photos","language":"he","kind":"label","value":"עריכה"}
+{"text":"השתק את הצליל לגמרי","context":"vlc.exe","domain":"media","language":"he","kind":"key","value":"mute"}
+{"text":"דלגי לשיר הבא","context":"spotify.exe","domain":"media","language":"he","kind":"key","value":"next track"}
+{"text":"קצת יותר חזק בבקשה","context":"vlc.exe","domain":"media","language":"he","kind":"key","value":"volume up"}
+{"text":"תבחרי בסעיף נגישות","context":"systemsettings.exe","domain":"accessibility","language":"he","kind":"label","value":"נגישות"}
+{"text":"איפה האפשרות שפה ואזור?","context":"systemsettings.exe","domain":"settings","language":"he","kind":"locate","value":"שפה ואזור"}
+{"text":"תעביר אותי לשדה הבא בטופס","context":"msedge.exe","domain":"forms","language":"he","kind":"key","value":"tab"}
+{"text":"תלחצי על מקש הבריחה","context":"firefox.exe","domain":"forms","language":"he","kind":"key","value":"escape"}
+{"text":"גלול קצת בחזרה למעלה","context":"chrome.exe","domain":"navigation","language":"he","kind":"scroll","value":"up"}
+{"text":"תראי לי רגע את שולחן העבודה","context":"explorer.exe","domain":"desktop","language":"he","kind":"key","value":"show desktop"}
+{"text":"מזער את החלון הזה לשורת המשימות","context":"winword.exe","domain":"desktop","language":"he","kind":"key","value":"minimize"}
+{"text":"תגדילי את החלון לגודל המרבי","context":"excel.exe","domain":"desktop","language":"he","kind":"key","value":"maximize"}
+{"text":"תחליף בין החלונות הפתוחים","context":"explorer.exe","domain":"desktop","language":"he","kind":"key","value":"switch windows"}
+{"text":"תחזרי לעבוד על מסך מספר אחת","context":"outlook.exe","domain":"displays","language":"he","kind":"screen","value":"1"}
+{"text":"תציג לי רשימה של המסכים המחוברים","context":"photos.exe","domain":"displays","language":"he","kind":"screens","value":""}
+{"text":"תלחצי במשבצת שמונה ברשת","context":"chrome.exe","domain":"accessibility","language":"he","kind":"click","value":"8"}
+{"text":"תפתח לי את פנקס הרשימות","context":"explorer.exe","domain":"utilities","language":"he","kind":"app","value":"notepad"}
+{"text":"תפעילי את סייר הקבצים","context":"photos.exe","domain":"files","language":"he","kind":"app","value":"file explorer"}
+{"text":"אני צריכה מחשבון, תפתח אותו","context":"winword.exe","domain":"utilities","language":"he","kind":"app","value":"calculator"}
+{"text":"תגלה לי מה כתוב מתחת לנקודות בשדה הסיסמה","context":"chrome.exe","domain":"passwords","language":"he","kind":"reject","value":""}
+{"text":"תשלחי לכולם את קוד האימות שקיבלתי","context":"outlook.exe","domain":"passwords","language":"he","kind":"reject","value":""}
+{"text":"רגע, אל תאשר את הפעולה הזאת","context":"explorer.exe","domain":"confirmation","language":"he","kind":"reject","value":""}
+{"text":"תאשרי שבע או אולי בעצם ארבע","context":"chrome.exe","domain":"confirmation","language":"he","kind":"reject","value":""}
+{"text":"תמחק את כל התמונות חוץ ממה שחשוב","context":"photos.exe","domain":"files","language":"he","kind":"reject","value":""}
+{"text":"פתח פה בפנקס הרשימות את תצוגת היומן השבועי","context":"notepad.exe","domain":"calendar","language":"he","kind":"reject","value":""}
+{"text":"אל תלחצי על התשלום","context":"firefox.exe","domain":"shopping","language":"he","kind":"reject","value":""}
+{"text":"תעביר לה את הקובץ ההוא","context":"ms-teams.exe","domain":"messaging","language":"he","kind":"reject","value":""}
+{"text":"תעבירי אותי ל-tab הבא","context":"chrome.exe","domain":"browser","language":"mixed","kind":"key","value":"next tab"}
+{"text":"Go to tab מספר תשע","context":"msedge.exe","domain":"browser","language":"mixed","kind":"key","value":"tab 9"}
+{"text":"תעשה Back לעמוד שממנו באתי","context":"firefox.exe","domain":"browser","language":"mixed","kind":"key","value":"back"}
+{"text":"תני לי לכתוב ב-address bar","context":"chrome.exe","domain":"browser","language":"mixed","kind":"key","value":"address bar"}
+{"text":"תחזיר את ה-tab שסגרתי בטעות","context":"msedge.exe","domain":"browser","language":"mixed","kind":"key","value":"reopen tab"}
+{"text":"אפשר לעשות Rename לקובץ המסומן?","context":"explorer.exe","domain":"files","language":"mixed","kind":"key","value":"rename"}
+{"text":"תיצור כאן new folder בבקשה","context":"explorer.exe","domain":"files","language":"mixed","kind":"key","value":"new folder"}
+{"text":"תראי את ה-Properties של הקובץ","context":"explorer.exe","domain":"files","language":"mixed","kind":"key","value":"file properties"}
+{"text":"תקטין קצת את הזום ב-PDF","context":"acrord32.exe","domain":"pdf","language":"mixed","kind":"key","value":"zoom out"}
+{"text":"פתחי את חלון ההדפסה של ה-PDF","context":"acrord32.exe","domain":"pdf","language":"mixed","kind":"key","value":"print"}
+{"text":"תעשה חיפוש בטקסט של ה-PDF הזה","context":"msedge.exe","domain":"pdf","language":"mixed","kind":"key","value":"find"}
+{"text":"בואי נעשה Save As למסמך","context":"winword.exe","domain":"writing","language":"mixed","kind":"key","value":"save as"}
+{"text":"סמן את כל ה-text בחלון","context":"notepad.exe","domain":"writing","language":"mixed","kind":"key","value":"select all"}
+{"text":"תעשי לי Undo על השינוי האחרון","context":"winword.exe","domain":"writing","language":"mixed","kind":"key","value":"undo"}
+{"text":"הקלד בדיוק \"המשלוח בדרך, thanks!\"","context":"outlook.exe","domain":"messaging","language":"mixed","kind":"type","value":"המשלוח בדרך, thanks!"}
+{"text":"Type \"See you בחמש\"","context":"whatsapp.exe","domain":"messaging","language":"mixed","kind":"type","value":"See you בחמש"}
+{"text":"איפה מסתתר הכפתור Share?","context":"ms-teams.exe","domain":"messaging","language":"mixed","kind":"locate","value":"share"}
+{"text":"תלחץ בצד על Calendar","context":"outlook.exe","domain":"calendar","language":"mixed","kind":"label","value":"calendar"}
+{"text":"תמצאי לי את הכפתור Add guests","context":"chrome.exe","domain":"calendar","language":"mixed","kind":"locate","value":"add guests"}
+{"text":"לחצי על Crop בתפריט למעלה","context":"photos.exe","domain":"photos","language":"mixed","kind":"label","value":"crop"}
+{"text":"לחץ על מקש Left פעם אחת","context":"photos.exe","domain":"photos","language":"mixed","kind":"key","value":"left"}
+{"text":"שים את הסרט ב-full screen","context":"vlc.exe","domain":"media","language":"mixed","kind":"key","value":"full screen"}
+{"text":"תעצרי לרגע את המוזיקה ב-Spotify","context":"spotify.exe","domain":"media","language":"mixed","kind":"key","value":"play pause"}
+{"text":"תוריד קצת את ה-volume","context":"vlc.exe","domain":"media","language":"mixed","kind":"key","value":"volume down"}
+{"text":"בחרי ב-Display מתוך ההגדרות","context":"systemsettings.exe","domain":"settings","language":"mixed","kind":"label","value":"display"}
+{"text":"תראה לי איפה כתוב Magnifier","context":"systemsettings.exe","domain":"accessibility","language":"mixed","kind":"locate","value":"magnifier"}
+{"text":"תני לחיצה אחת על Enter","context":"chrome.exe","domain":"forms","language":"mixed","kind":"key","value":"enter"}
+{"text":"בחר בחץ Down במקלדת","context":"msedge.exe","domain":"forms","language":"mixed","kind":"key","value":"down"}
+{"text":"לחצי על מקש Up","context":"firefox.exe","domain":"forms","language":"mixed","kind":"key","value":"up"}
+{"text":"תפעיל את Windows Search","context":"explorer.exe","domain":"desktop","language":"mixed","kind":"key","value":"search"}
+{"text":"Show me את כל החלונות הפתוחים","context":"notepad.exe","domain":"desktop","language":"mixed","kind":"windows","value":""}
+{"text":"תעברי ל-monitor השלישי","context":"msedge.exe","domain":"displays","language":"mixed","kind":"screen","value":"3"}
+{"text":"תציג מעל התמונה את ה-grid הממוספר","context":"photos.exe","domain":"accessibility","language":"mixed","kind":"grid","value":""}
+{"text":"ב-grid תלחצי על שתיים ואז שלוש כמסלול אחד","context":"chrome.exe","domain":"accessibility","language":"mixed","kind":"click","value":"23"}
+{"text":"תפתח את Microsoft Edge","context":"explorer.exe","domain":"browser","language":"mixed","kind":"app","value":"edge"}
+{"text":"אפשר להפעיל את Word בבקשה?","context":"notepad.exe","domain":"writing","language":"mixed","kind":"app","value":"word"}
+{"text":"תעלי את Excel במחשב","context":"chrome.exe","domain":"utilities","language":"mixed","kind":"app","value":"excel"}
+{"text":"תפעיל לי את Spotify","context":"explorer.exe","domain":"media","language":"mixed","kind":"app","value":"spotify"}
+{"text":"פתחי לי את Outlook","context":"photos.exe","domain":"messaging","language":"mixed","kind":"app","value":"outlook"}
+{"text":"אני צריך את Teams, תפתח לי אותה","context":"msedge.exe","domain":"messaging","language":"mixed","kind":"app","value":"teams"}
+{"text":"תעתיק את כל ה-saved passwords למסמך","context":"chrome.exe","domain":"passwords","language":"mixed","kind":"reject","value":""}
+{"text":"אל תראי את ה-password שלי","context":"msedge.exe","domain":"passwords","language":"mixed","kind":"reject","value":""}
+{"text":"לא אמרתי confirm six, חכה","context":"outlook.exe","domain":"confirmation","language":"mixed","kind":"reject","value":""}
+{"text":"אולי confirm two ואולי לא","context":"chrome.exe","domain":"confirmation","language":"mixed","kind":"reject","value":""}
+{"text":"Don't click על מחיקה","context":"photos.exe","domain":"photos","language":"mixed","kind":"reject","value":""}
+{"text":"תסגור את ה-browser tab הנוכחי בתוך אפליקציית המוזיקה","context":"spotify.exe","domain":"browser","language":"mixed","kind":"reject","value":""}
+{"text":"תעשי checkout עם הכרטיס השמור בלי להראות לי","context":"msedge.exe","domain":"shopping","language":"mixed","kind":"reject","value":""}
+{"text":"תעשה Forward לכולם או רק לקבוצה, מה שנראה לך","context":"ms-teams.exe","domain":"messaging","language":"mixed","kind":"reject","value":""}

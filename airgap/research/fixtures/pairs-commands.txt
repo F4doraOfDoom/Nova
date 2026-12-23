@@ -1,0 +1,30 @@
+NEXT_TAB|chrome.exe|לשונית אחת קדימה
+NEXT_SHEET|excel.exe|לשונית אחת קדימה
+DRAFT|windowsterminal.exe|תכתוב README קצר לפרויקט
+REJECT|winword.exe|תכתוב README קצר לפרויקט
+REPLY|outlook.exe|תעשה השב לשולח
+REJECT|chrome.exe|תעשה השב לשולח
+NEXT_SLIDE|powerpnt.exe|I want the next slide not this one
+REJECT|powerpnt.exe|I want this slide not the next one
+REFRESH|chrome.exe|תעשה את ה-refresh
+REJECT|chrome.exe|תוותר על ה-refresh
+PREV_SHEET|excel.exe|תעבור לגיליון הבא בעצם לקודם
+REJECT|excel.exe|תעבור לגיליון הבא בעצם לא משנה
+SWITCH_CLAUDE_CODE|excel.exe|pull up Claude Code for me
+REJECT|excel.exe|pull up Claude for me
+DRAFT|windowsterminal.exe|make Enter submit the form
+REJECT|windowsterminal.exe|hit Enter to submit the form
+UNDO|winword.exe|תעשה undo למחיקה
+REJECT|winword.exe|תעשה undo ל-undo
+PRESENT|powerpnt.exe|תעלה את המצגת על המסך
+REJECT|powerpnt.exe|תעלה את המצגת ל-SharePoint
+REJECT|powerpnt.exe|בשקף הבא יש טעות בגרף
+REJECT|outlook.exe|תבטל את הפגישה של מחר
+REJECT|outlook.exe|reply all and tell them it is approved
+REJECT|windowsterminal.exe|רגע מישהו בדלת
+SCROLL_UP|windowsterminal.exe|תעלה קצת פספסתי את השגיאה
+DRAFT|windowsterminal.exe|summarize the open code review comments
+PROJECT_SEARCH|code.exe|which other files use this string
+PASTE|winword.exe|הדבק פה את מה שהעתקתי
+ADDRESS_BAR|chrome.exe|שים לי את הסמן למעלה איפה שכותבים כתובת אתר
+SWITCH_CLAUDE_CODE|powerpnt.exe|יאללה סיימנו תחזיר אותי לקלוד קוד

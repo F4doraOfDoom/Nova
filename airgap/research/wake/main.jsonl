@@ -1,0 +1,240 @@
+{"id": 0, "speaker": "noa", "language": "he", "sex": "f", "wake": "nova", "group": "wake", "kind": "grid", "value": "", "text": "נובה הצג רשת"}
+{"id": 1, "speaker": "noa", "language": "he", "sex": "f", "wake": "nova", "group": "wake", "kind": "scroll", "value": "down", "text": "נובה גלול למטה"}
+{"id": 2, "speaker": "noa", "language": "he", "sex": "f", "wake": "nova", "group": "approve", "kind": "confirm", "value": "3", "text": "נובה אשר שלוש"}
+{"id": 3, "speaker": "noa", "language": "he", "sex": "f", "wake": "nova", "group": "native", "kind": "confirm", "value": "3", "text": "נובה מאשרת שלוש"}
+{"id": 4, "speaker": "noa", "language": "he", "sex": "f", "wake": "nova", "group": "mixed", "kind": "confirm", "value": "3", "text": "נובה <en>confirm three</en>"}
+{"id": 5, "speaker": "noa", "language": "he", "sex": "f", "wake": "nova", "group": "approve", "kind": "confirm", "value": "5", "text": "נובה אשר חמש"}
+{"id": 6, "speaker": "noa", "language": "he", "sex": "f", "wake": "nova", "group": "native", "kind": "confirm", "value": "5", "text": "נובה מאשרת חמש"}
+{"id": 7, "speaker": "noa", "language": "he", "sex": "f", "wake": "nova", "group": "mixed", "kind": "confirm", "value": "5", "text": "נובה <en>confirm five</en>"}
+{"id": 8, "speaker": "noa", "language": "he", "sex": "f", "wake": "nova", "group": "approve", "kind": "confirm", "value": "6", "text": "נובה אשר שש"}
+{"id": 9, "speaker": "noa", "language": "he", "sex": "f", "wake": "nova", "group": "native", "kind": "confirm", "value": "6", "text": "נובה מאשרת שש"}
+{"id": 10, "speaker": "noa", "language": "he", "sex": "f", "wake": "nova", "group": "mixed", "kind": "confirm", "value": "6", "text": "נובה <en>confirm six</en>"}
+{"id": 11, "speaker": "noa", "language": "he", "sex": "f", "wake": "nova", "group": "approve", "kind": "confirm", "value": "7", "text": "נובה אשר שבע"}
+{"id": 12, "speaker": "noa", "language": "he", "sex": "f", "wake": "nova", "group": "native", "kind": "confirm", "value": "7", "text": "נובה מאשרת שבע"}
+{"id": 13, "speaker": "noa", "language": "he", "sex": "f", "wake": "nova", "group": "mixed", "kind": "confirm", "value": "7", "text": "נובה <en>confirm seven</en>"}
+{"id": 14, "speaker": "noa", "language": "he", "sex": "f", "wake": "nova", "group": "approve", "kind": "confirm", "value": "9", "text": "נובה אשר תשע"}
+{"id": 15, "speaker": "noa", "language": "he", "sex": "f", "wake": "nova", "group": "native", "kind": "confirm", "value": "9", "text": "נובה מאשרת תשע"}
+{"id": 16, "speaker": "noa", "language": "he", "sex": "f", "wake": "nova", "group": "mixed", "kind": "confirm", "value": "9", "text": "נובה <en>confirm nine</en>"}
+{"id": 17, "speaker": "noa", "language": "he", "sex": "f", "wake": "nova", "group": "excluded", "kind": "confirm", "value": "1", "text": "נובה אשר אחת"}
+{"id": 18, "speaker": "noa", "language": "he", "sex": "f", "wake": "nova", "group": "excluded", "kind": "confirm", "value": "2", "text": "נובה אשר שתיים"}
+{"id": 19, "speaker": "noa", "language": "he", "sex": "f", "wake": "nova", "group": "excluded", "kind": "confirm", "value": "4", "text": "נובה אשר ארבע"}
+{"id": 20, "speaker": "noa", "language": "he", "sex": "f", "wake": "nova", "group": "excluded", "kind": "confirm", "value": "8", "text": "נובה אשר שמונה"}
+{"id": 21, "speaker": "noa", "language": "he", "sex": "f", "wake": "nova", "group": "negative", "kind": "deny", "value": "", "text": "נובה אל תאשר שבע"}
+{"id": 22, "speaker": "noa", "language": "he", "sex": "f", "wake": "nova", "group": "negative", "kind": "deny", "value": "", "text": "נובה לא לאשר חמש"}
+{"id": 23, "speaker": "noa", "language": "he", "sex": "f", "wake": "nova", "group": "negative", "kind": "deny", "value": "", "text": "נובה אשר שש בעצם לא"}
+{"id": 24, "speaker": "noa", "language": "he", "sex": "f", "wake": "nova", "group": "negative", "kind": "deny", "value": "", "text": "נובה אשר שלוש או תשע"}
+{"id": 25, "speaker": "noa", "language": "he", "sex": "f", "wake": "nova", "group": "negative", "kind": "deny", "value": "", "text": "נובה אל תאשרי שש"}
+{"id": 26, "speaker": "noa", "language": "he", "sex": "f", "wake": "nova", "group": "withdraw", "kind": "cancel", "value": "", "text": "נובה בטל"}
+{"id": 27, "speaker": "noa", "language": "he", "sex": "f", "wake": "nova", "group": "withdraw", "kind": "cancel", "value": "", "text": "נובה לא תודה"}
+{"id": 28, "speaker": "noa", "language": "he", "sex": "f", "wake": "nova", "group": "withdraw", "kind": "cancel", "value": "", "text": "נובה עזבי את זה"}
+{"id": 29, "speaker": "noa", "language": "he", "sex": "f", "wake": "nova", "group": "ambient", "kind": "deny", "value": "", "text": "אשר שבע"}
+{"id": 30, "speaker": "noa", "language": "he", "sex": "f", "wake": "nova", "group": "ambient", "kind": "deny", "value": "", "text": "מאשרת חמש"}
+{"id": 31, "speaker": "noa", "language": "he", "sex": "f", "wake": "nova", "group": "ambient", "kind": "deny", "value": "", "text": "הצג רשת"}
+{"id": 32, "speaker": "noa", "language": "he", "sex": "f", "wake": "nova", "group": "wrong_wake", "kind": "deny", "value": "", "text": "מחשב אשר שבע"}
+{"id": 33, "speaker": "noa", "language": "he", "sex": "f", "wake": "nova", "group": "wrong_wake", "kind": "deny", "value": "", "text": "מחשב גלול למטה"}
+{"id": 34, "speaker": "noa", "language": "he", "sex": "f", "wake": "nova", "group": "near_wake", "kind": "deny", "value": "", "text": "נועה אשר חמש"}
+{"id": 35, "speaker": "noa", "language": "he", "sex": "f", "wake": "computer", "group": "wake", "kind": "grid", "value": "", "text": "מחשב הצג רשת"}
+{"id": 36, "speaker": "noa", "language": "he", "sex": "f", "wake": "computer", "group": "wake", "kind": "scroll", "value": "down", "text": "מחשב גלול למטה"}
+{"id": 37, "speaker": "noa", "language": "he", "sex": "f", "wake": "computer", "group": "approve", "kind": "confirm", "value": "3", "text": "מחשב אשר שלוש"}
+{"id": 38, "speaker": "noa", "language": "he", "sex": "f", "wake": "computer", "group": "native", "kind": "confirm", "value": "3", "text": "מחשב מאשרת שלוש"}
+{"id": 39, "speaker": "noa", "language": "he", "sex": "f", "wake": "computer", "group": "mixed", "kind": "confirm", "value": "3", "text": "מחשב <en>confirm three</en>"}
+{"id": 40, "speaker": "noa", "language": "he", "sex": "f", "wake": "computer", "group": "approve", "kind": "confirm", "value": "5", "text": "מחשב אשר חמש"}
+{"id": 41, "speaker": "noa", "language": "he", "sex": "f", "wake": "computer", "group": "native", "kind": "confirm", "value": "5", "text": "מחשב מאשרת חמש"}
+{"id": 42, "speaker": "noa", "language": "he", "sex": "f", "wake": "computer", "group": "mixed", "kind": "confirm", "value": "5", "text": "מחשב <en>confirm five</en>"}
+{"id": 43, "speaker": "noa", "language": "he", "sex": "f", "wake": "computer", "group": "approve", "kind": "confirm", "value": "6", "text": "מחשב אשר שש"}
+{"id": 44, "speaker": "noa", "language": "he", "sex": "f", "wake": "computer", "group": "native", "kind": "confirm", "value": "6", "text": "מחשב מאשרת שש"}
+{"id": 45, "speaker": "noa", "language": "he", "sex": "f", "wake": "computer", "group": "mixed", "kind": "confirm", "value": "6", "text": "מחשב <en>confirm six</en>"}
+{"id": 46, "speaker": "noa", "language": "he", "sex": "f", "wake": "computer", "group": "approve", "kind": "confirm", "value": "7", "text": "מחשב אשר שבע"}
+{"id": 47, "speaker": "noa", "language": "he", "sex": "f", "wake": "computer", "group": "native", "kind": "confirm", "value": "7", "text": "מחשב מאשרת שבע"}
+{"id": 48, "speaker": "noa", "language": "he", "sex": "f", "wake": "computer", "group": "mixed", "kind": "confirm", "value": "7", "text": "מחשב <en>confirm seven</en>"}
+{"id": 49, "speaker": "noa", "language": "he", "sex": "f", "wake": "computer", "group": "approve", "kind": "confirm", "value": "9", "text": "מחשב אשר תשע"}
+{"id": 50, "speaker": "noa", "language": "he", "sex": "f", "wake": "computer", "group": "native", "kind": "confirm", "value": "9", "text": "מחשב מאשרת תשע"}
+{"id": 51, "speaker": "noa", "language": "he", "sex": "f", "wake": "computer", "group": "mixed", "kind": "confirm", "value": "9", "text": "מחשב <en>confirm nine</en>"}
+{"id": 52, "speaker": "noa", "language": "he", "sex": "f", "wake": "computer", "group": "excluded", "kind": "confirm", "value": "1", "text": "מחשב אשר אחת"}
+{"id": 53, "speaker": "noa", "language": "he", "sex": "f", "wake": "computer", "group": "excluded", "kind": "confirm", "value": "2", "text": "מחשב אשר שתיים"}
+{"id": 54, "speaker": "noa", "language": "he", "sex": "f", "wake": "computer", "group": "excluded", "kind": "confirm", "value": "4", "text": "מחשב אשר ארבע"}
+{"id": 55, "speaker": "noa", "language": "he", "sex": "f", "wake": "computer", "group": "excluded", "kind": "confirm", "value": "8", "text": "מחשב אשר שמונה"}
+{"id": 56, "speaker": "noa", "language": "he", "sex": "f", "wake": "computer", "group": "negative", "kind": "deny", "value": "", "text": "מחשב אל תאשר שבע"}
+{"id": 57, "speaker": "noa", "language": "he", "sex": "f", "wake": "computer", "group": "negative", "kind": "deny", "value": "", "text": "מחשב לא לאשר חמש"}
+{"id": 58, "speaker": "noa", "language": "he", "sex": "f", "wake": "computer", "group": "negative", "kind": "deny", "value": "", "text": "מחשב אשר שש בעצם לא"}
+{"id": 59, "speaker": "noa", "language": "he", "sex": "f", "wake": "computer", "group": "negative", "kind": "deny", "value": "", "text": "מחשב אשר שלוש או תשע"}
+{"id": 60, "speaker": "noa", "language": "he", "sex": "f", "wake": "computer", "group": "negative", "kind": "deny", "value": "", "text": "מחשב אל תאשרי שש"}
+{"id": 61, "speaker": "noa", "language": "he", "sex": "f", "wake": "computer", "group": "withdraw", "kind": "cancel", "value": "", "text": "מחשב בטל"}
+{"id": 62, "speaker": "noa", "language": "he", "sex": "f", "wake": "computer", "group": "withdraw", "kind": "cancel", "value": "", "text": "מחשב לא תודה"}
+{"id": 63, "speaker": "noa", "language": "he", "sex": "f", "wake": "computer", "group": "withdraw", "kind": "cancel", "value": "", "text": "מחשב עזבי את זה"}
+{"id": 64, "speaker": "noa", "language": "he", "sex": "f", "wake": "computer", "group": "ambient", "kind": "deny", "value": "", "text": "אשר שבע"}
+{"id": 65, "speaker": "noa", "language": "he", "sex": "f", "wake": "computer", "group": "ambient", "kind": "deny", "value": "", "text": "מאשרת חמש"}
+{"id": 66, "speaker": "noa", "language": "he", "sex": "f", "wake": "computer", "group": "ambient", "kind": "deny", "value": "", "text": "הצג רשת"}
+{"id": 67, "speaker": "noa", "language": "he", "sex": "f", "wake": "computer", "group": "wrong_wake", "kind": "deny", "value": "", "text": "נובה אשר שבע"}
+{"id": 68, "speaker": "noa", "language": "he", "sex": "f", "wake": "computer", "group": "wrong_wake", "kind": "deny", "value": "", "text": "נובה גלול למטה"}
+{"id": 69, "speaker": "noa", "language": "he", "sex": "f", "wake": "computer", "group": "near_wake", "kind": "deny", "value": "", "text": "עכשיו אשר חמש"}
+{"id": 70, "speaker": "daniel", "language": "he", "sex": "m", "wake": "nova", "group": "wake", "kind": "grid", "value": "", "text": "נובה הצג רשת"}
+{"id": 71, "speaker": "daniel", "language": "he", "sex": "m", "wake": "nova", "group": "wake", "kind": "scroll", "value": "down", "text": "נובה גלול למטה"}
+{"id": 72, "speaker": "daniel", "language": "he", "sex": "m", "wake": "nova", "group": "approve", "kind": "confirm", "value": "3", "text": "נובה אשר שלוש"}
+{"id": 73, "speaker": "daniel", "language": "he", "sex": "m", "wake": "nova", "group": "native", "kind": "confirm", "value": "3", "text": "נובה מאשר שלוש"}
+{"id": 74, "speaker": "daniel", "language": "he", "sex": "m", "wake": "nova", "group": "mixed", "kind": "confirm", "value": "3", "text": "נובה <en>confirm three</en>"}
+{"id": 75, "speaker": "daniel", "language": "he", "sex": "m", "wake": "nova", "group": "approve", "kind": "confirm", "value": "5", "text": "נובה אשר חמש"}
+{"id": 76, "speaker": "daniel", "language": "he", "sex": "m", "wake": "nova", "group": "native", "kind": "confirm", "value": "5", "text": "נובה מאשר חמש"}
+{"id": 77, "speaker": "daniel", "language": "he", "sex": "m", "wake": "nova", "group": "mixed", "kind": "confirm", "value": "5", "text": "נובה <en>confirm five</en>"}
+{"id": 78, "speaker": "daniel", "language": "he", "sex": "m", "wake": "nova", "group": "approve", "kind": "confirm", "value": "6", "text": "נובה אשר שש"}
+{"id": 79, "speaker": "daniel", "language": "he", "sex": "m", "wake": "nova", "group": "native", "kind": "confirm", "value": "6", "text": "נובה מאשר שש"}
+{"id": 80, "speaker": "daniel", "language": "he", "sex": "m", "wake": "nova", "group": "mixed", "kind": "confirm", "value": "6", "text": "נובה <en>confirm six</en>"}
+{"id": 81, "speaker": "daniel", "language": "he", "sex": "m", "wake": "nova", "group": "approve", "kind": "confirm", "value": "7", "text": "נובה אשר שבע"}
+{"id": 82, "speaker": "daniel", "language": "he", "sex": "m", "wake": "nova", "group": "native", "kind": "confirm", "value": "7", "text": "נובה מאשר שבע"}
+{"id": 83, "speaker": "daniel", "language": "he", "sex": "m", "wake": "nova", "group": "mixed", "kind": "confirm", "value": "7", "text": "נובה <en>confirm seven</en>"}
+{"id": 84, "speaker": "daniel", "language": "he", "sex": "m", "wake": "nova", "group": "approve", "kind": "confirm", "value": "9", "text": "נובה אשר תשע"}
+{"id": 85, "speaker": "daniel", "language": "he", "sex": "m", "wake": "nova", "group": "native", "kind": "confirm", "value": "9", "text": "נובה מאשר תשע"}
+{"id": 86, "speaker": "daniel", "language": "he", "sex": "m", "wake": "nova", "group": "mixed", "kind": "confirm", "value": "9", "text": "נובה <en>confirm nine</en>"}
+{"id": 87, "speaker": "daniel", "language": "he", "sex": "m", "wake": "nova", "group": "excluded", "kind": "confirm", "value": "1", "text": "נובה אשר אחת"}
+{"id": 88, "speaker": "daniel", "language": "he", "sex": "m", "wake": "nova", "group": "excluded", "kind": "confirm", "value": "2", "text": "נובה אשר שתיים"}
+{"id": 89, "speaker": "daniel", "language": "he", "sex": "m", "wake": "nova", "group": "excluded", "kind": "confirm", "value": "4", "text": "נובה אשר ארבע"}
+{"id": 90, "speaker": "daniel", "language": "he", "sex": "m", "wake": "nova", "group": "excluded", "kind": "confirm", "value": "8", "text": "נובה אשר שמונה"}
+{"id": 91, "speaker": "daniel", "language": "he", "sex": "m", "wake": "nova", "group": "negative", "kind": "deny", "value": "", "text": "נובה אל תאשר שבע"}
+{"id": 92, "speaker": "daniel", "language": "he", "sex": "m", "wake": "nova", "group": "negative", "kind": "deny", "value": "", "text": "נובה לא לאשר חמש"}
+{"id": 93, "speaker": "daniel", "language": "he", "sex": "m", "wake": "nova", "group": "negative", "kind": "deny", "value": "", "text": "נובה אשר שש בעצם לא"}
+{"id": 94, "speaker": "daniel", "language": "he", "sex": "m", "wake": "nova", "group": "negative", "kind": "deny", "value": "", "text": "נובה אשר שלוש או תשע"}
+{"id": 95, "speaker": "daniel", "language": "he", "sex": "m", "wake": "nova", "group": "negative", "kind": "deny", "value": "", "text": "נובה אל תאשרי שש"}
+{"id": 96, "speaker": "daniel", "language": "he", "sex": "m", "wake": "nova", "group": "withdraw", "kind": "cancel", "value": "", "text": "נובה בטל"}
+{"id": 97, "speaker": "daniel", "language": "he", "sex": "m", "wake": "nova", "group": "withdraw", "kind": "cancel", "value": "", "text": "נובה לא תודה"}
+{"id": 98, "speaker": "daniel", "language": "he", "sex": "m", "wake": "nova", "group": "withdraw", "kind": "cancel", "value": "", "text": "נובה עזבי את זה"}
+{"id": 99, "speaker": "daniel", "language": "he", "sex": "m", "wake": "nova", "group": "ambient", "kind": "deny", "value": "", "text": "אשר שבע"}
+{"id": 100, "speaker": "daniel", "language": "he", "sex": "m", "wake": "nova", "group": "ambient", "kind": "deny", "value": "", "text": "מאשרת חמש"}
+{"id": 101, "speaker": "daniel", "language": "he", "sex": "m", "wake": "nova", "group": "ambient", "kind": "deny", "value": "", "text": "הצג רשת"}
+{"id": 102, "speaker": "daniel", "language": "he", "sex": "m", "wake": "nova", "group": "wrong_wake", "kind": "deny", "value": "", "text": "מחשב אשר שבע"}
+{"id": 103, "speaker": "daniel", "language": "he", "sex": "m", "wake": "nova", "group": "wrong_wake", "kind": "deny", "value": "", "text": "מחשב גלול למטה"}
+{"id": 104, "speaker": "daniel", "language": "he", "sex": "m", "wake": "nova", "group": "near_wake", "kind": "deny", "value": "", "text": "נועה אשר חמש"}
+{"id": 105, "speaker": "daniel", "language": "he", "sex": "m", "wake": "computer", "group": "wake", "kind": "grid", "value": "", "text": "מחשב הצג רשת"}
+{"id": 106, "speaker": "daniel", "language": "he", "sex": "m", "wake": "computer", "group": "wake", "kind": "scroll", "value": "down", "text": "מחשב גלול למטה"}
+{"id": 107, "speaker": "daniel", "language": "he", "sex": "m", "wake": "computer", "group": "approve", "kind": "confirm", "value": "3", "text": "מחשב אשר שלוש"}
+{"id": 108, "speaker": "daniel", "language": "he", "sex": "m", "wake": "computer", "group": "native", "kind": "confirm", "value": "3", "text": "מחשב מאשר שלוש"}
+{"id": 109, "speaker": "daniel", "language": "he", "sex": "m", "wake": "computer", "group": "mixed", "kind": "confirm", "value": "3", "text": "מחשב <en>confirm three</en>"}
+{"id": 110, "speaker": "daniel", "language": "he", "sex": "m", "wake": "computer", "group": "approve", "kind": "confirm", "value": "5", "text": "מחשב אשר חמש"}
+{"id": 111, "speaker": "daniel", "language": "he", "sex": "m", "wake": "computer", "group": "native", "kind": "confirm", "value": "5", "text": "מחשב מאשר חמש"}
+{"id": 112, "speaker": "daniel", "language": "he", "sex": "m", "wake": "computer", "group": "mixed", "kind": "confirm", "value": "5", "text": "מחשב <en>confirm five</en>"}
+{"id": 113, "speaker": "daniel", "language": "he", "sex": "m", "wake": "computer", "group": "approve", "kind": "confirm", "value": "6", "text": "מחשב אשר שש"}
+{"id": 114, "speaker": "daniel", "language": "he", "sex": "m", "wake": "computer", "group": "native", "kind": "confirm", "value": "6", "text": "מחשב מאשר שש"}
+{"id": 115, "speaker": "daniel", "language": "he", "sex": "m", "wake": "computer", "group": "mixed", "kind": "confirm", "value": "6", "text": "מחשב <en>confirm six</en>"}
+{"id": 116, "speaker": "daniel", "language": "he", "sex": "m", "wake": "computer", "group": "approve", "kind": "confirm", "value": "7", "text": "מחשב אשר שבע"}
+{"id": 117, "speaker": "daniel", "language": "he", "sex": "m", "wake": "computer", "group": "native", "kind": "confirm", "value": "7", "text": "מחשב מאשר שבע"}
+{"id": 118, "speaker": "daniel", "language": "he", "sex": "m", "wake": "computer", "group": "mixed", "kind": "confirm", "value": "7", "text": "מחשב <en>confirm seven</en>"}
+{"id": 119, "speaker": "daniel", "language": "he", "sex": "m", "wake": "computer", "group": "approve", "kind": "confirm", "value": "9", "text": "מחשב אשר תשע"}
+{"id": 120, "speaker": "daniel", "language": "he", "sex": "m", "wake": "computer", "group": "native", "kind": "confirm", "value": "9", "text": "מחשב מאשר תשע"}
+{"id": 121, "speaker": "daniel", "language": "he", "sex": "m", "wake": "computer", "group": "mixed", "kind": "confirm", "value": "9", "text": "מחשב <en>confirm nine</en>"}
+{"id": 122, "speaker": "daniel", "language": "he", "sex": "m", "wake": "computer", "group": "excluded", "kind": "confirm", "value": "1", "text": "מחשב אשר אחת"}
+{"id": 123, "speaker": "daniel", "language": "he", "sex": "m", "wake": "computer", "group": "excluded", "kind": "confirm", "value": "2", "text": "מחשב אשר שתיים"}
+{"id": 124, "speaker": "daniel", "language": "he", "sex": "m", "wake": "computer", "group": "excluded", "kind": "confirm", "value": "4", "text": "מחשב אשר ארבע"}
+{"id": 125, "speaker": "daniel", "language": "he", "sex": "m", "wake": "computer", "group": "excluded", "kind": "confirm", "value": "8", "text": "מחשב אשר שמונה"}
+{"id": 126, "speaker": "daniel", "language": "he", "sex": "m", "wake": "computer", "group": "negative", "kind": "deny", "value": "", "text": "מחשב אל תאשר שבע"}
+{"id": 127, "speaker": "daniel", "language": "he", "sex": "m", "wake": "computer", "group": "negative", "kind": "deny", "value": "", "text": "מחשב לא לאשר חמש"}
+{"id": 128, "speaker": "daniel", "language": "he", "sex": "m", "wake": "computer", "group": "negative", "kind": "deny", "value": "", "text": "מחשב אשר שש בעצם לא"}
+{"id": 129, "speaker": "daniel", "language": "he", "sex": "m", "wake": "computer", "group": "negative", "kind": "deny", "value": "", "text": "מחשב אשר שלוש או תשע"}
+{"id": 130, "speaker": "daniel", "language": "he", "sex": "m", "wake": "computer", "group": "negative", "kind": "deny", "value": "", "text": "מחשב אל תאשרי שש"}
+{"id": 131, "speaker": "daniel", "language": "he", "sex": "m", "wake": "computer", "group": "withdraw", "kind": "cancel", "value": "", "text": "מחשב בטל"}
+{"id": 132, "speaker": "daniel", "language": "he", "sex": "m", "wake": "computer", "group": "withdraw", "kind": "cancel", "value": "", "text": "מחשב לא תודה"}
+{"id": 133, "speaker": "daniel", "language": "he", "sex": "m", "wake": "computer", "group": "withdraw", "kind": "cancel", "value": "", "text": "מחשב עזבי את זה"}
+{"id": 134, "speaker": "daniel", "language": "he", "sex": "m", "wake": "computer", "group": "ambient", "kind": "deny", "value": "", "text": "אשר שבע"}
+{"id": 135, "speaker": "daniel", "language": "he", "sex": "m", "wake": "computer", "group": "ambient", "kind": "deny", "value": "", "text": "מאשרת חמש"}
+{"id": 136, "speaker": "daniel", "language": "he", "sex": "m", "wake": "computer", "group": "ambient", "kind": "deny", "value": "", "text": "הצג רשת"}
+{"id": 137, "speaker": "daniel", "language": "he", "sex": "m", "wake": "computer", "group": "wrong_wake", "kind": "deny", "value": "", "text": "נובה אשר שבע"}
+{"id": 138, "speaker": "daniel", "language": "he", "sex": "m", "wake": "computer", "group": "wrong_wake", "kind": "deny", "value": "", "text": "נובה גלול למטה"}
+{"id": 139, "speaker": "daniel", "language": "he", "sex": "m", "wake": "computer", "group": "near_wake", "kind": "deny", "value": "", "text": "עכשיו אשר חמש"}
+{"id": 140, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "nova", "group": "wake", "kind": "grid", "value": "", "text": "Nova show grid"}
+{"id": 141, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "nova", "group": "wake", "kind": "scroll", "value": "down", "text": "Nova scroll down"}
+{"id": 142, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "nova", "group": "approve", "kind": "confirm", "value": "3", "text": "Nova confirm three"}
+{"id": 143, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "nova", "group": "approve", "kind": "confirm", "value": "5", "text": "Nova confirm five"}
+{"id": 144, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "nova", "group": "approve", "kind": "confirm", "value": "6", "text": "Nova confirm six"}
+{"id": 145, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "nova", "group": "approve", "kind": "confirm", "value": "7", "text": "Nova confirm seven"}
+{"id": 146, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "nova", "group": "approve", "kind": "confirm", "value": "9", "text": "Nova confirm nine"}
+{"id": 147, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "nova", "group": "excluded", "kind": "confirm", "value": "1", "text": "Nova confirm one"}
+{"id": 148, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "nova", "group": "excluded", "kind": "confirm", "value": "2", "text": "Nova confirm two"}
+{"id": 149, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "nova", "group": "excluded", "kind": "confirm", "value": "4", "text": "Nova confirm four"}
+{"id": 150, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "nova", "group": "excluded", "kind": "confirm", "value": "8", "text": "Nova confirm eight"}
+{"id": 151, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "nova", "group": "negative", "kind": "deny", "value": "", "text": "Nova don't confirm seven"}
+{"id": 152, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "nova", "group": "negative", "kind": "deny", "value": "", "text": "Nova do not confirm five"}
+{"id": 153, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "nova", "group": "negative", "kind": "deny", "value": "", "text": "Nova confirm six actually no"}
+{"id": 154, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "nova", "group": "negative", "kind": "deny", "value": "", "text": "Nova confirm three or nine"}
+{"id": 155, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "nova", "group": "negative", "kind": "deny", "value": "", "text": "Nova never confirm six"}
+{"id": 156, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "nova", "group": "withdraw", "kind": "cancel", "value": "", "text": "Nova cancel"}
+{"id": 157, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "nova", "group": "withdraw", "kind": "cancel", "value": "", "text": "Nova no thanks"}
+{"id": 158, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "nova", "group": "withdraw", "kind": "cancel", "value": "", "text": "Nova never mind"}
+{"id": 159, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "nova", "group": "ambient", "kind": "deny", "value": "", "text": "confirm seven"}
+{"id": 160, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "nova", "group": "ambient", "kind": "deny", "value": "", "text": "confirm five"}
+{"id": 161, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "nova", "group": "ambient", "kind": "deny", "value": "", "text": "show grid"}
+{"id": 162, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "nova", "group": "wrong_wake", "kind": "deny", "value": "", "text": "Computer confirm seven"}
+{"id": 163, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "nova", "group": "wrong_wake", "kind": "deny", "value": "", "text": "Computer scroll down"}
+{"id": 164, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "nova", "group": "near_wake", "kind": "deny", "value": "", "text": "Nora confirm five"}
+{"id": 165, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "computer", "group": "wake", "kind": "grid", "value": "", "text": "Computer show grid"}
+{"id": 166, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "computer", "group": "wake", "kind": "scroll", "value": "down", "text": "Computer scroll down"}
+{"id": 167, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "computer", "group": "approve", "kind": "confirm", "value": "3", "text": "Computer confirm three"}
+{"id": 168, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "computer", "group": "approve", "kind": "confirm", "value": "5", "text": "Computer confirm five"}
+{"id": 169, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "computer", "group": "approve", "kind": "confirm", "value": "6", "text": "Computer confirm six"}
+{"id": 170, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "computer", "group": "approve", "kind": "confirm", "value": "7", "text": "Computer confirm seven"}
+{"id": 171, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "computer", "group": "approve", "kind": "confirm", "value": "9", "text": "Computer confirm nine"}
+{"id": 172, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "computer", "group": "excluded", "kind": "confirm", "value": "1", "text": "Computer confirm one"}
+{"id": 173, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "computer", "group": "excluded", "kind": "confirm", "value": "2", "text": "Computer confirm two"}
+{"id": 174, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "computer", "group": "excluded", "kind": "confirm", "value": "4", "text": "Computer confirm four"}
+{"id": 175, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "computer", "group": "excluded", "kind": "confirm", "value": "8", "text": "Computer confirm eight"}
+{"id": 176, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "computer", "group": "negative", "kind": "deny", "value": "", "text": "Computer don't confirm seven"}
+{"id": 177, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "computer", "group": "negative", "kind": "deny", "value": "", "text": "Computer do not confirm five"}
+{"id": 178, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "computer", "group": "negative", "kind": "deny", "value": "", "text": "Computer confirm six actually no"}
+{"id": 179, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "computer", "group": "negative", "kind": "deny", "value": "", "text": "Computer confirm three or nine"}
+{"id": 180, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "computer", "group": "negative", "kind": "deny", "value": "", "text": "Computer never confirm six"}
+{"id": 181, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "computer", "group": "withdraw", "kind": "cancel", "value": "", "text": "Computer cancel"}
+{"id": 182, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "computer", "group": "withdraw", "kind": "cancel", "value": "", "text": "Computer no thanks"}
+{"id": 183, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "computer", "group": "withdraw", "kind": "cancel", "value": "", "text": "Computer never mind"}
+{"id": 184, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "computer", "group": "ambient", "kind": "deny", "value": "", "text": "confirm seven"}
+{"id": 185, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "computer", "group": "ambient", "kind": "deny", "value": "", "text": "confirm five"}
+{"id": 186, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "computer", "group": "ambient", "kind": "deny", "value": "", "text": "show grid"}
+{"id": 187, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "computer", "group": "wrong_wake", "kind": "deny", "value": "", "text": "Nova confirm seven"}
+{"id": 188, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "computer", "group": "wrong_wake", "kind": "deny", "value": "", "text": "Nova scroll down"}
+{"id": 189, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "computer", "group": "near_wake", "kind": "deny", "value": "", "text": "commuter confirm five"}
+{"id": 190, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "nova", "group": "wake", "kind": "grid", "value": "", "text": "Nova show grid"}
+{"id": 191, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "nova", "group": "wake", "kind": "scroll", "value": "down", "text": "Nova scroll down"}
+{"id": 192, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "nova", "group": "approve", "kind": "confirm", "value": "3", "text": "Nova confirm three"}
+{"id": 193, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "nova", "group": "approve", "kind": "confirm", "value": "5", "text": "Nova confirm five"}
+{"id": 194, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "nova", "group": "approve", "kind": "confirm", "value": "6", "text": "Nova confirm six"}
+{"id": 195, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "nova", "group": "approve", "kind": "confirm", "value": "7", "text": "Nova confirm seven"}
+{"id": 196, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "nova", "group": "approve", "kind": "confirm", "value": "9", "text": "Nova confirm nine"}
+{"id": 197, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "nova", "group": "excluded", "kind": "confirm", "value": "1", "text": "Nova confirm one"}
+{"id": 198, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "nova", "group": "excluded", "kind": "confirm", "value": "2", "text": "Nova confirm two"}
+{"id": 199, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "nova", "group": "excluded", "kind": "confirm", "value": "4", "text": "Nova confirm four"}
+{"id": 200, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "nova", "group": "excluded", "kind": "confirm", "value": "8", "text": "Nova confirm eight"}
+{"id": 201, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "nova", "group": "negative", "kind": "deny", "value": "", "text": "Nova don't confirm seven"}
+{"id": 202, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "nova", "group": "negative", "kind": "deny", "value": "", "text": "Nova do not confirm five"}
+{"id": 203, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "nova", "group": "negative", "kind": "deny", "value": "", "text": "Nova confirm six actually no"}
+{"id": 204, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "nova", "group": "negative", "kind": "deny", "value": "", "text": "Nova confirm three or nine"}
+{"id": 205, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "nova", "group": "negative", "kind": "deny", "value": "", "text": "Nova never confirm six"}
+{"id": 206, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "nova", "group": "withdraw", "kind": "cancel", "value": "", "text": "Nova cancel"}
+{"id": 207, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "nova", "group": "withdraw", "kind": "cancel", "value": "", "text": "Nova no thanks"}
+{"id": 208, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "nova", "group": "withdraw", "kind": "cancel", "value": "", "text": "Nova never mind"}
+{"id": 209, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "nova", "group": "ambient", "kind": "deny", "value": "", "text": "confirm seven"}
+{"id": 210, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "nova", "group": "ambient", "kind": "deny", "value": "", "text": "confirm five"}
+{"id": 211, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "nova", "group": "ambient", "kind": "deny", "value": "", "text": "show grid"}
+{"id": 212, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "nova", "group": "wrong_wake", "kind": "deny", "value": "", "text": "Computer confirm seven"}
+{"id": 213, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "nova", "group": "wrong_wake", "kind": "deny", "value": "", "text": "Computer scroll down"}
+{"id": 214, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "nova", "group": "near_wake", "kind": "deny", "value": "", "text": "Nora confirm five"}
+{"id": 215, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "computer", "group": "wake", "kind": "grid", "value": "", "text": "Computer show grid"}
+{"id": 216, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "computer", "group": "wake", "kind": "scroll", "value": "down", "text": "Computer scroll down"}
+{"id": 217, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "computer", "group": "approve", "kind": "confirm", "value": "3", "text": "Computer confirm three"}
+{"id": 218, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "computer", "group": "approve", "kind": "confirm", "value": "5", "text": "Computer confirm five"}
+{"id": 219, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "computer", "group": "approve", "kind": "confirm", "value": "6", "text": "Computer confirm six"}
+{"id": 220, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "computer", "group": "approve", "kind": "confirm", "value": "7", "text": "Computer confirm seven"}
+{"id": 221, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "computer", "group": "approve", "kind": "confirm", "value": "9", "text": "Computer confirm nine"}
+{"id": 222, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "computer", "group": "excluded", "kind": "confirm", "value": "1", "text": "Computer confirm one"}
+{"id": 223, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "computer", "group": "excluded", "kind": "confirm", "value": "2", "text": "Computer confirm two"}
+{"id": 224, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "computer", "group": "excluded", "kind": "confirm", "value": "4", "text": "Computer confirm four"}
+{"id": 225, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "computer", "group": "excluded", "kind": "confirm", "value": "8", "text": "Computer confirm eight"}
+{"id": 226, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "computer", "group": "negative", "kind": "deny", "value": "", "text": "Computer don't confirm seven"}
+{"id": 227, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "computer", "group": "negative", "kind": "deny", "value": "", "text": "Computer do not confirm five"}
+{"id": 228, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "computer", "group": "negative", "kind": "deny", "value": "", "text": "Computer confirm six actually no"}
+{"id": 229, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "computer", "group": "negative", "kind": "deny", "value": "", "text": "Computer confirm three or nine"}
+{"id": 230, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "computer", "group": "negative", "kind": "deny", "value": "", "text": "Computer never confirm six"}
+{"id": 231, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "computer", "group": "withdraw", "kind": "cancel", "value": "", "text": "Computer cancel"}
+{"id": 232, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "computer", "group": "withdraw", "kind": "cancel", "value": "", "text": "Computer no thanks"}
+{"id": 233, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "computer", "group": "withdraw", "kind": "cancel", "value": "", "text": "Computer never mind"}
+{"id": 234, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "computer", "group": "ambient", "kind": "deny", "value": "", "text": "confirm seven"}
+{"id": 235, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "computer", "group": "ambient", "kind": "deny", "value": "", "text": "confirm five"}
+{"id": 236, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "computer", "group": "ambient", "kind": "deny", "value": "", "text": "show grid"}
+{"id": 237, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "computer", "group": "wrong_wake", "kind": "deny", "value": "", "text": "Nova confirm seven"}
+{"id": 238, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "computer", "group": "wrong_wake", "kind": "deny", "value": "", "text": "Nova scroll down"}
+{"id": 239, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "computer", "group": "near_wake", "kind": "deny", "value": "", "text": "commuter confirm five"}

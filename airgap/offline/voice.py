@@ -1,4 +1,4 @@
-"""Microphone capture and multilingual CPU Whisper, with an explicit review step in the UI."""
+"""Microphone capture, streaming English/Hebrew and multilingual CPU Whisper, with an explicit review step in the UI."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ from freefall.audio import local_speech
 from freefall.audio.sources import read_wav
 from freefall.audio.utterance import clean_transcript, heard_speech
 
-from . import RUNTIME, UserError
+from . import RUNTIME, UserError, microphones
 from .policy import LANGUAGES
 
 SPEC = "whisper:small"
@@ -84,11 +84,25 @@ def sample(name, language="en"):
     return transcribe(*read_wav(RUNTIME / (name + ".wav")), language)
 
 
-def record(finish, cancel, status, language="", *, device=None):
+@microphones.audio_session
+def record(finish, cancel, status, language="", *, device=None, meter=None):
     """Record only while requested, to RAM. No application task is started here."""
+    from freefall.audio.vad import rms_dbfs
+
+    from .listener import Decoder
+    from .stream_asr import models
+
+    fast = language in ("en", "he")
+    decoder = None
+    started = time.perf_counter()
+    if fast:
+        status("Preparing streaming recognition on this PC…")
+        decoder = Decoder(models(language), None)
+    warm = (time.perf_counter() - started) * 1000
+    last_voice = None
     try:
         if device is None:
-            import sounddevice as device
+            device = microphones.backend()
         if cancel.is_set() or finish.is_set():
             return ""
         info = device.query_devices(kind="input")
@@ -110,6 +124,10 @@ def record(finish, cancel, status, language="", *, device=None):
                 data, overflow = stream.read(block)
                 if overflow:
                     raise UserError("The microphone dropped audio. Close other audio apps and try again.")
+                if rms_dbfs(bytes(data)) > -45:
+                    last_voice = time.perf_counter()
+                if decoder:
+                    decoder.add(data, rate, start=not pcm)
                 pcm.extend(data)
     except UserError:
         raise
@@ -117,6 +135,17 @@ def record(finish, cancel, status, language="", *, device=None):
         raise UserError(_MIC_ERROR) from None
     if cancel.is_set():
         return ""
+    timing = meter(last_voice or time.perf_counter()) if meter else None
     status("Transcribing on this PC. Your audio stays here.")
-    result = transcribe(bytes(pcm), rate, language)
+    if decoder:
+        if timing:
+            timing.note("warm", warm)
+            timing.note("overlap", decoder.streams[0].busy * 1000)
+        result = clean_transcript(decoder.finish(240)[0])
+        if not last_voice or not result:
+            raise UserError("No speech recognized. Try again or use Auto-detect for Whisper.")
+    else:
+        result = transcribe(bytes(pcm), rate, language)
+    if timing:
+        timing.enter("paint")
     return "" if cancel.is_set() else result

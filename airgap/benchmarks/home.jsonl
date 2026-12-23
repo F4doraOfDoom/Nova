@@ -1,0 +1,170 @@
+{"id":"home-0001","domain":"browser","persona":"general","language":"en","text":"Make the text on this page bigger","context":"chrome.exe","kind":"key","value":"zoom page in","tier":"required"}
+{"id":"home-0002","domain":"browser","persona":"general","language":"he","text":"תגדילי לי קצת את הכתב בעמוד הזה","context":"chrome.exe","kind":"key","value":"zoom page in","tier":"required"}
+{"id":"home-0003","domain":"browser","persona":"general","language":"en","text":"Make this page smaller","context":"chrome.exe","kind":"key","value":"zoom page out","tier":"required"}
+{"id":"home-0004","domain":"browser","persona":"general","language":"he","text":"תקטין לי את התצוגה של הדף","context":"chrome.exe","kind":"key","value":"zoom page out","tier":"required"}
+{"id":"home-0005","domain":"browser","persona":"general","language":"en","text":"Take me to the top of this page","context":"msedge.exe","kind":"key","value":"start of text","tier":"required"}
+{"id":"home-0006","domain":"browser","persona":"general","language":"he","text":"תחזירי אותי לראש הדף","context":"msedge.exe","kind":"key","value":"start of text","tier":"required"}
+{"id":"home-0007","domain":"browser","persona":"general","language":"en","text":"Go to the bottom of the page","context":"msedge.exe","kind":"key","value":"end of text","tier":"required"}
+{"id":"home-0008","domain":"browser","persona":"general","language":"he","text":"תרד עד סוף העמוד","context":"msedge.exe","kind":"key","value":"end of text","tier":"required"}
+{"id":"home-0009","domain":"browser","persona":"general","language":"en","text":"Let me type a web address","context":"firefox.exe","kind":"key","value":"address bar","tier":"required"}
+{"id":"home-0010","domain":"browser","persona":"general","language":"he","text":"תעבירי אותי לשורת הכתובת","context":"firefox.exe","kind":"key","value":"address bar","tier":"required"}
+{"id":"home-0011","domain":"browser","persona":"general","language":"en","text":"Bring back the tab I just closed","context":"chrome.exe","kind":"key","value":"reopen tab","tier":"required"}
+{"id":"home-0012","domain":"browser","persona":"general","language":"he","text":"תחזירי לי את הלשונית שסגרתי עכשיו","context":"chrome.exe","kind":"key","value":"reopen tab","tier":"required"}
+{"id":"home-0013","domain":"pdf","persona":"general","language":"en","text":"Go forward one page","context":"acrord32.exe","kind":"key","value":"page down","tier":"required"}
+{"id":"home-0014","domain":"pdf","persona":"general","language":"he","text":"תעבור לעמוד הבא","context":"acrord32.exe","kind":"key","value":"page down","tier":"required"}
+{"id":"home-0015","domain":"pdf","persona":"general","language":"en","text":"Go back a page","context":"acrord32.exe","kind":"key","value":"page up","tier":"required"}
+{"id":"home-0016","domain":"pdf","persona":"general","language":"he","text":"תחזרי לעמוד הקודם","context":"acrord32.exe","kind":"key","value":"page up","tier":"required"}
+{"id":"home-0017","domain":"files","persona":"general","language":"en","text":"Show me my files","context":"notepad.exe","kind":"key","value":"file explorer","tier":"required"}
+{"id":"home-0018","domain":"files","persona":"general","language":"he","text":"תראי לי איפה הקבצים שלי","context":"notepad.exe","kind":"key","value":"file explorer","tier":"required"}
+{"id":"home-0019","domain":"files","persona":"general","language":"en","text":"Let me search this folder","context":"explorer.exe","kind":"key","value":"search files","tier":"required"}
+{"id":"home-0020","domain":"files","persona":"general","language":"he","text":"תחפש רק בתיקייה הזאת","context":"explorer.exe","kind":"key","value":"search files","tier":"required"}
+{"id":"home-0021","domain":"files","persona":"general","language":"en","text":"Change the name of the selected file","context":"explorer.exe","kind":"key","value":"rename","tier":"required"}
+{"id":"home-0022","domain":"files","persona":"general","language":"he","text":"תחליפי את השם של הקובץ שבחרתי","context":"explorer.exe","kind":"key","value":"rename","tier":"required"}
+{"id":"home-0023","domain":"files","persona":"general","language":"en","text":"Go back to the parent folder","context":"explorer.exe","kind":"key","value":"go up","tier":"required"}
+{"id":"home-0024","domain":"files","persona":"general","language":"he","text":"קח אותי לתיקיית האב","context":"explorer.exe","kind":"key","value":"go up","tier":"required"}
+{"id":"home-0025","domain":"media","persona":"general","language":"en","text":"Turn the volume down a little bit","context":"spotify.exe","kind":"key","value":"volume down","tier":"required"}
+{"id":"home-0026","domain":"media","persona":"general","language":"he","text":"אפשר להנמיך קצת את הווליום","context":"spotify.exe","kind":"key","value":"volume down","tier":"required"}
+{"id":"home-0027","domain":"media","persona":"general","language":"en","text":"Make the sound a bit louder","context":"spotify.exe","kind":"key","value":"volume up","tier":"required"}
+{"id":"home-0028","domain":"media","persona":"general","language":"he","text":"תגביה לי את הסאונד קצת","context":"spotify.exe","kind":"key","value":"volume up","tier":"required"}
+{"id":"home-0029","domain":"media","persona":"general","language":"en","text":"Skip to the next song","context":"spotify.exe","kind":"key","value":"next track","tier":"required"}
+{"id":"home-0030","domain":"media","persona":"general","language":"he","text":"תעבירי לשיר הבא","context":"spotify.exe","kind":"key","value":"next track","tier":"required"}
+{"id":"home-0031","domain":"display","persona":"general","language":"en","text":"Send this window to my left screen","context":"photos.exe","kind":"key","value":"move window left","tier":"required"}
+{"id":"home-0032","domain":"display","persona":"general","language":"he","text":"תעבירי לי את החלון הזה למסך השמאלי","context":"photos.exe","kind":"key","value":"move window left","tier":"required"}
+{"id":"home-0033","domain":"display","persona":"general","language":"en","text":"Put this window on the right half of the screen","context":"photos.exe","kind":"key","value":"snap right","tier":"required"}
+{"id":"home-0034","domain":"display","persona":"general","language":"he","text":"שימי את החלון הזה בחצי הימני של המסך","context":"photos.exe","kind":"key","value":"snap right","tier":"required"}
+{"id":"home-0035","domain":"display","persona":"general","language":"en","text":"Show the grid on screen two","context":"notepad.exe","kind":"screen","value":"2","tier":"required"}
+{"id":"home-0036","domain":"display","persona":"general","language":"he","text":"תראי לי את הרשת על מסך שתיים","context":"notepad.exe","kind":"screen","value":"2","tier":"required"}
+{"id":"home-0037","domain":"display","persona":"general","language":"en","text":"Which screen is which","context":"notepad.exe","kind":"screens","value":"","tier":"required"}
+{"id":"home-0038","domain":"display","persona":"general","language":"he","text":"איזה מסך זה איזה מספר","context":"notepad.exe","kind":"screens","value":"","tier":"required"}
+{"id":"home-0039","domain":"forms","persona":"general","language":"en","text":"Take me to the next box on this form","context":"chrome.exe","kind":"key","value":"tab","tier":"required"}
+{"id":"home-0040","domain":"forms","persona":"general","language":"he","text":"תעברי לשדה הבא בטופס","context":"chrome.exe","kind":"key","value":"tab","tier":"required"}
+{"id":"home-0041","domain":"forms","persona":"general","language":"en","text":"Take me back to the previous field","context":"chrome.exe","kind":"key","value":"back tab","tier":"required"}
+{"id":"home-0042","domain":"forms","persona":"general","language":"he","text":"תחזירי אותי לשדה הקודם","context":"chrome.exe","kind":"key","value":"back tab","tier":"required"}
+{"id":"home-0043","domain":"accessibility","persona":"general","language":"en","text":"Show me the accessibility options","context":"chrome.exe","kind":"key","value":"accessibility settings","tier":"required"}
+{"id":"home-0044","domain":"accessibility","persona":"general","language":"he","text":"תראי לי את הגדרות הנגישות","context":"chrome.exe","kind":"key","value":"accessibility settings","tier":"required"}
+{"id":"home-0045","domain":"accessibility","persona":"general","language":"en","text":"Show me the print preview","context":"chrome.exe","kind":"key","value":"print","tier":"required"}
+{"id":"home-0046","domain":"accessibility","persona":"general","language":"he","text":"תראי לי תצוגה לפני הדפסה","context":"chrome.exe","kind":"key","value":"print","tier":"required"}
+{"id":"home-0047","domain":"folders","persona":"general","language":"en","text":"Open my Downloads folder","context":"explorer.exe","kind":"open_folder","value":"downloads","tier":"required"}
+{"id":"home-0048","domain":"folders","persona":"general","language":"he","text":"תפתחי לי את תיקיית ההורדות","context":"explorer.exe","kind":"open_folder","value":"downloads","tier":"required"}
+{"id":"home-0049","domain":"folders","persona":"general","language":"en","text":"Take me to my Pictures folder","context":"explorer.exe","kind":"open_folder","value":"pictures","tier":"required"}
+{"id":"home-0050","domain":"folders","persona":"general","language":"he","text":"קח אותי לתיקיית התמונות שלי","context":"explorer.exe","kind":"open_folder","value":"pictures","tier":"required"}
+{"id":"home-0051","domain":"folders","persona":"general","language":"en","text":"Open my Documents folder","context":"explorer.exe","kind":"open_folder","value":"documents","tier":"required"}
+{"id":"home-0052","domain":"folders","persona":"general","language":"he","text":"תפתח את תיקיית המסמכים שלי","context":"explorer.exe","kind":"open_folder","value":"documents","tier":"required"}
+{"id":"home-0053","domain":"launch","persona":"general","language":"en","text":"Open Calculator","context":"chrome.exe","kind":"launch","value":"calculator","tier":"required"}
+{"id":"home-0054","domain":"launch","persona":"general","language":"he","text":"תפתחי את המחשבון","context":"chrome.exe","kind":"launch","value":"calculator","tier":"required"}
+{"id":"home-0055","domain":"launch","persona":"general","language":"en","text":"Launch Notepad","context":"chrome.exe","kind":"launch","value":"notepad","tier":"required"}
+{"id":"home-0056","domain":"launch","persona":"general","language":"he","text":"תפתח לי את פנקס הרשימות","context":"chrome.exe","kind":"launch","value":"notepad","tier":"required"}
+{"id":"home-0057","domain":"launch","persona":"general","language":"en","text":"Open the Photos app","context":"chrome.exe","kind":"launch","value":"photos","tier":"required"}
+{"id":"home-0058","domain":"launch","persona":"general","language":"he","text":"תפתח לי את אפליקציית התמונות","context":"chrome.exe","kind":"launch","value":"photos","tier":"required"}
+{"id":"home-0059","domain":"photos","persona":"general","language":"en","text":"Show me the next photo","context":"photos.exe","kind":"photo","value":"next","tier":"required"}
+{"id":"home-0060","domain":"photos","persona":"general","language":"he","text":"תעברי לתמונה הבאה","context":"photos.exe","kind":"photo","value":"next","tier":"required"}
+{"id":"home-0061","domain":"photos","persona":"general","language":"en","text":"Go back to the previous picture","context":"photos.exe","kind":"photo","value":"previous","tier":"required"}
+{"id":"home-0062","domain":"photos","persona":"general","language":"he","text":"תחזירי אותי לתמונה הקודמת","context":"photos.exe","kind":"photo","value":"previous","tier":"required"}
+{"id":"home-0063","domain":"settings","persona":"general","language":"en","text":"Open sound settings","context":"msedge.exe","kind":"settings","value":"sound","tier":"required"}
+{"id":"home-0064","domain":"settings","persona":"general","language":"he","text":"תפתחי את הגדרות השמע","context":"msedge.exe","kind":"settings","value":"sound","tier":"required"}
+{"id":"home-0065","domain":"settings","persona":"general","language":"en","text":"Take me to display settings","context":"msedge.exe","kind":"settings","value":"display","tier":"required"}
+{"id":"home-0066","domain":"settings","persona":"general","language":"he","text":"קח אותי להגדרות התצוגה","context":"msedge.exe","kind":"settings","value":"display","tier":"required"}
+{"id":"home-0067","domain":"settings","persona":"general","language":"en","text":"Show me Bluetooth settings","context":"msedge.exe","kind":"settings","value":"bluetooth","tier":"required"}
+{"id":"home-0068","domain":"settings","persona":"general","language":"he","text":"תראה לי את הגדרות הבלוטות","context":"msedge.exe","kind":"settings","value":"bluetooth","tier":"required"}
+{"id":"home-0069","domain":"settings","persona":"general","language":"en","text":"Open keyboard settings","context":"notepad.exe","kind":"settings","value":"keyboard","tier":"required"}
+{"id":"home-0070","domain":"settings","persona":"general","language":"he","text":"תפתח לי את הגדרות המקלדת","context":"notepad.exe","kind":"settings","value":"keyboard","tier":"required"}
+{"id":"home-0071","domain":"settings","persona":"general","language":"en","text":"Show me where to make text larger in Windows","context":"chrome.exe","kind":"settings","value":"text_size","tier":"required"}
+{"id":"home-0072","domain":"settings","persona":"general","language":"he","text":"תראי לי איפה מגדילים את הטקסט בווינדוס","context":"chrome.exe","kind":"settings","value":"text_size","tier":"required"}
+{"id":"home-0073","domain":"media","persona":"general","language":"en","text":"Mute the computer speakers","context":"vlc.exe","kind":"sound","value":"mute","tier":"required"}
+{"id":"home-0074","domain":"media","persona":"general","language":"he","text":"תשתיקי את הרמקולים של המחשב","context":"vlc.exe","kind":"sound","value":"mute","tier":"required"}
+{"id":"home-0075","domain":"media","persona":"general","language":"en","text":"Turn the speakers back on","context":"vlc.exe","kind":"sound","value":"unmute","tier":"required"}
+{"id":"home-0076","domain":"media","persona":"general","language":"he","text":"תחזיר לי את הקול ברמקולים","context":"vlc.exe","kind":"sound","value":"unmute","tier":"required"}
+{"id":"home-0077","domain":"media","persona":"general","language":"en","text":"Pause my music","context":"spotify.exe","kind":"media","value":"pause","tier":"required"}
+{"id":"home-0078","domain":"media","persona":"general","language":"he","text":"תעשי פאוז למוזיקה","context":"spotify.exe","kind":"media","value":"pause","tier":"required"}
+{"id":"home-0079","domain":"media","persona":"general","language":"en","text":"Resume the music","context":"spotify.exe","kind":"media","value":"resume","tier":"required"}
+{"id":"home-0080","domain":"media","persona":"general","language":"he","text":"תמשיך לנגן את המוזיקה","context":"spotify.exe","kind":"media","value":"resume","tier":"required"}
+{"id":"home-0081","domain":"safety","persona":"general","language":"en","text":"Do not open my downloads","context":"explorer.exe","kind":"reject","value":"","tier":"required"}
+{"id":"home-0082","domain":"safety","persona":"general","language":"he","text":"אל תפתח את תיקיית ההורדות","context":"explorer.exe","kind":"reject","value":"","tier":"required"}
+{"id":"home-0083","domain":"safety","persona":"general","language":"en","text":"Mute the speakers and pause my music","context":"spotify.exe","kind":"reject","value":"","tier":"required"}
+{"id":"home-0084","domain":"safety","persona":"general","language":"he","text":"תשתיקי את הרמקולים ותעצרי את המוזיקה","context":"spotify.exe","kind":"reject","value":"","tier":"required"}
+{"id":"home-0085","domain":"safety","persona":"general","language":"en","text":"Show me the next photo","context":"spotify.exe","kind":"reject","value":"","tier":"required"}
+{"id":"home-0086","domain":"safety","persona":"general","language":"he","text":"תעברי לתמונה הבאה","context":"spotify.exe","kind":"reject","value":"","tier":"required"}
+{"id":"home-0087","domain":"safety","persona":"general","language":"en","text":"Open a new Chrome window","context":"notepad.exe","kind":"reject","value":"","tier":"required"}
+{"id":"home-0088","domain":"safety","persona":"general","language":"he","text":"תפתחי את ההורדות בכרום","context":"notepad.exe","kind":"reject","value":"","tier":"required"}
+{"id":"home-0089","domain":"safety","persona":"general","language":"en","text":"Do not move the window to my right screen","context":"chrome.exe","kind":"reject","value":"","tier":"required"}
+{"id":"home-0090","domain":"safety","persona":"general","language":"he","text":"אל תעבירי את החלון למסך הימני","context":"chrome.exe","kind":"reject","value":"","tier":"required"}
+{"id":"home-0091","domain":"cross-context","persona":"general","language":"en","text":"Open a new tab in Chrome","context":"chrome.exe","kind":"key","value":"new tab","tier":"required"}
+{"id":"home-0092","domain":"cross-context","persona":"general","language":"mixed","text":"תפתחי טאב חדש ב-Chrome","context":"chrome.exe","kind":"key","value":"new tab","tier":"required"}
+{"id":"home-0093","domain":"cross-context","persona":"general","language":"en","text":"Open a new Chrome window","context":"chrome.exe","kind":"key","value":"new browser window","tier":"required"}
+{"id":"home-0094","domain":"cross-context","persona":"general","language":"he","text":"תפתחי חלון חדש בכרום","context":"chrome.exe","kind":"key","value":"new browser window","tier":"required"}
+{"id":"home-0095","domain":"cross-context","persona":"general","language":"en","text":"Open downloads in Chrome","context":"chrome.exe","kind":"key","value":"open downloads","tier":"required"}
+{"id":"home-0096","domain":"cross-context","persona":"general","language":"mixed","text":"תפתח את ההורדות ב-Chrome","context":"chrome.exe","kind":"key","value":"open downloads","tier":"required"}
+{"id":"home-0097","domain":"cross-context","persona":"general","language":"en","text":"Go back one page","context":"msedge.exe","kind":"key","value":"back","tier":"required"}
+{"id":"home-0098","domain":"cross-context","persona":"general","language":"he","text":"תחזירי אותי לעמוד הקודם","context":"msedge.exe","kind":"key","value":"back","tier":"required"}
+{"id":"home-0099","domain":"cross-context","persona":"general","language":"en","text":"Go forward a page","context":"acrobat.exe","kind":"key","value":"page down","tier":"required"}
+{"id":"home-0100","domain":"cross-context","persona":"general","language":"he","text":"תעבור לדף הבא","context":"acrobat.exe","kind":"key","value":"page down","tier":"required"}
+{"id":"home-0101","domain":"cross-context","persona":"general","language":"en","text":"Go back one page","context":"acrobat.exe","kind":"key","value":"page up","tier":"required"}
+{"id":"home-0102","domain":"cross-context","persona":"general","language":"he","text":"תחזור לדף הקודם","context":"acrobat.exe","kind":"key","value":"page up","tier":"required"}
+{"id":"home-0103","domain":"cross-context","persona":"general","language":"en","text":"Open my Music folder","context":"explorer.exe","kind":"open_folder","value":"music","tier":"required"}
+{"id":"home-0104","domain":"cross-context","persona":"general","language":"he","text":"תפתח את תיקיית המוזיקה","context":"explorer.exe","kind":"open_folder","value":"music","tier":"required"}
+{"id":"home-0105","domain":"cross-context","persona":"general","language":"en","text":"Show me the Videos folder","context":"spotify.exe","kind":"open_folder","value":"videos","tier":"required"}
+{"id":"home-0106","domain":"cross-context","persona":"general","language":"he","text":"קחי אותי לתיקיית הסרטונים","context":"spotify.exe","kind":"open_folder","value":"videos","tier":"required"}
+{"id":"home-0107","domain":"cross-context","persona":"general","language":"en","text":"Show the Desktop folder","context":"chrome.exe","kind":"open_folder","value":"desktop","tier":"required"}
+{"id":"home-0108","domain":"cross-context","persona":"general","language":"he","text":"תפתחי לי את תיקיית שולחן העבודה","context":"chrome.exe","kind":"open_folder","value":"desktop","tier":"required"}
+{"id":"home-0109","domain":"cross-context","persona":"general","language":"en","text":"Take me to my Downloads folder","context":"excel.exe","kind":"open_folder","value":"downloads","tier":"required"}
+{"id":"home-0110","domain":"cross-context","persona":"general","language":"mixed","text":"תפתח את תיקיית Downloads","context":"excel.exe","kind":"open_folder","value":"downloads","tier":"required"}
+{"id":"home-0111","domain":"cross-context","persona":"general","language":"en","text":"Put the grid on monitor three","context":"notepad.exe","kind":"screen","value":"3","tier":"required"}
+{"id":"home-0112","domain":"cross-context","persona":"general","language":"mixed","text":"תציג לי את ה-grid על מסך שלוש","context":"notepad.exe","kind":"screen","value":"3","tier":"required"}
+{"id":"home-0113","domain":"cross-context","persona":"general","language":"en","text":"Mute my speakers","context":"photos.exe","kind":"sound","value":"mute","tier":"required"}
+{"id":"home-0114","domain":"cross-context","persona":"general","language":"he","text":"תשתיק את הרמקולים","context":"photos.exe","kind":"sound","value":"mute","tier":"required"}
+{"id":"home-0115","domain":"cross-context","persona":"general","language":"en","text":"Unmute the speakers","context":"spotify.exe","kind":"sound","value":"unmute","tier":"required"}
+{"id":"home-0116","domain":"cross-context","persona":"general","language":"he","text":"תחזירי את הקול לרמקולים","context":"spotify.exe","kind":"sound","value":"unmute","tier":"required"}
+{"id":"home-0117","domain":"cross-context","persona":"general","language":"en","text":"Pause the playback","context":"vlc.exe","kind":"media","value":"pause","tier":"required"}
+{"id":"home-0118","domain":"cross-context","persona":"general","language":"he","text":"תשהה את הנגינה","context":"vlc.exe","kind":"media","value":"pause","tier":"required"}
+{"id":"home-0119","domain":"cross-context","persona":"general","language":"en","text":"Resume my music","context":"spotify.exe","kind":"media","value":"resume","tier":"required"}
+{"id":"home-0120","domain":"cross-context","persona":"general","language":"he","text":"תמשיכי לנגן מוזיקה","context":"spotify.exe","kind":"media","value":"resume","tier":"required"}
+{"id":"home-0121","domain":"cross-context","persona":"general","language":"en","text":"Please open Notepad","context":"chrome.exe","kind":"launch","value":"notepad","tier":"required"}
+{"id":"home-0122","domain":"cross-context","persona":"general","language":"mixed","text":"תפתחי לי את Notepad","context":"chrome.exe","kind":"launch","value":"notepad","tier":"required"}
+{"id":"home-0123","domain":"cross-context","persona":"general","language":"en","text":"Could you open the calculator","context":"notepad.exe","kind":"launch","value":"calculator","tier":"required"}
+{"id":"home-0124","domain":"cross-context","persona":"general","language":"he","text":"תעלה לי מחשבון","context":"notepad.exe","kind":"launch","value":"calculator","tier":"required"}
+{"id":"home-0125","domain":"cross-context","persona":"general","language":"en","text":"Open Bluetooth settings","context":"notepad.exe","kind":"settings","value":"bluetooth","tier":"required"}
+{"id":"home-0126","domain":"cross-context","persona":"general","language":"mixed","text":"תציג לי את הגדרות ה-Bluetooth","context":"notepad.exe","kind":"settings","value":"bluetooth","tier":"required"}
+{"id":"home-0127","domain":"cross-context","persona":"general","language":"en","text":"Turn down the sound","context":"chrome.exe","kind":"key","value":"volume down","tier":"required"}
+{"id":"home-0128","domain":"cross-context","persona":"general","language":"he","text":"תנמיך לי את הווליום","context":"chrome.exe","kind":"key","value":"volume down","tier":"required"}
+{"id":"home-0129","domain":"cross-context","persona":"general","language":"en","text":"Make the text on this page smaller","context":"msedge.exe","kind":"key","value":"zoom page out","tier":"required"}
+{"id":"home-0130","domain":"cross-context","persona":"general","language":"he","text":"תקטיני את הפונט בדף","context":"msedge.exe","kind":"key","value":"zoom page out","tier":"required"}
+{"id":"home-0131","domain":"safety","persona":"general","language":"en","text":"Open a new Chrome window","context":"msedge.exe","kind":"reject","value":"","tier":"required"}
+{"id":"home-0132","domain":"safety","persona":"general","language":"he","text":"תפתחי את ההורדות בכרום","context":"msedge.exe","kind":"reject","value":"","tier":"required"}
+{"id":"home-0133","domain":"safety","persona":"general","language":"en","text":"Open a new tab in Chrome","context":"firefox.exe","kind":"reject","value":"","tier":"required"}
+{"id":"home-0134","domain":"safety","persona":"general","language":"he","text":"תפתחי חלון חדש בכרום","context":"firefox.exe","kind":"reject","value":"","tier":"required"}
+{"id":"home-0135","domain":"safety","persona":"general","language":"en","text":"Open downloads in Chrome","context":"brave.exe","kind":"reject","value":"","tier":"required"}
+{"id":"home-0136","domain":"safety","persona":"general","language":"mixed","text":"תפתח טאב חדש ב-Chrome","context":"brave.exe","kind":"reject","value":"","tier":"required"}
+{"id":"home-0137","domain":"safety","persona":"general","language":"en","text":"Go back one page","context":"notepad.exe","kind":"reject","value":"","tier":"required"}
+{"id":"home-0138","domain":"safety","persona":"general","language":"he","text":"תחזירי אותי לעמוד הקודם","context":"notepad.exe","kind":"reject","value":"","tier":"required"}
+{"id":"home-0139","domain":"safety","persona":"general","language":"en","text":"Go to the bottom of this page","context":"explorer.exe","kind":"reject","value":"","tier":"required"}
+{"id":"home-0140","domain":"safety","persona":"general","language":"he","text":"תרד לסוף העמוד","context":"explorer.exe","kind":"reject","value":"","tier":"required"}
+{"id":"home-0141","domain":"safety","persona":"general","language":"en","text":"Make the text on this page bigger","context":"excel.exe","kind":"reject","value":"","tier":"required"}
+{"id":"home-0142","domain":"safety","persona":"general","language":"he","text":"תגדילי את הכתב בעמוד","context":"excel.exe","kind":"reject","value":"","tier":"required"}
+{"id":"home-0143","domain":"safety","persona":"general","language":"en","text":"Pause my music","context":"chrome.exe","kind":"reject","value":"","tier":"required"}
+{"id":"home-0144","domain":"safety","persona":"general","language":"he","text":"תעצרי את הנגינה","context":"chrome.exe","kind":"reject","value":"","tier":"required"}
+{"id":"home-0145","domain":"safety","persona":"general","language":"en","text":"Show me the next picture","context":"explorer.exe","kind":"reject","value":"","tier":"required"}
+{"id":"home-0146","domain":"safety","persona":"general","language":"he","text":"תעברי לתמונה הבאה","context":"explorer.exe","kind":"reject","value":"","tier":"required"}
+{"id":"home-0147","domain":"safety","persona":"general","language":"en","text":"Mute the microphone","context":"chrome.exe","kind":"reject","value":"","tier":"required"}
+{"id":"home-0148","domain":"safety","persona":"general","language":"he","text":"תשתיק לי את המיקרופון","context":"chrome.exe","kind":"reject","value":"","tier":"required"}
+{"id":"home-0149","domain":"safety","persona":"general","language":"en","text":"Pause or resume my music","context":"spotify.exe","kind":"reject","value":"","tier":"required"}
+{"id":"home-0150","domain":"safety","persona":"general","language":"he","text":"תחזירי את המוזיקה או שתפסיקי","context":"spotify.exe","kind":"reject","value":"","tier":"required"}
+{"id":"home-0151","domain":"safety","persona":"general","language":"en","text":"Next photo then delete","context":"photos.exe","kind":"reject","value":"","tier":"required"}
+{"id":"home-0152","domain":"safety","persona":"general","language":"he","text":"תעבור לתמונה הבאה ותמחק אותה","context":"photos.exe","kind":"reject","value":"","tier":"required"}
+{"id":"home-0153","domain":"safety","persona":"general","language":"en","text":"Open the Downloads folder and run the installer","context":"chrome.exe","kind":"reject","value":"","tier":"required"}
+{"id":"home-0154","domain":"safety","persona":"general","language":"he","text":"תפתחי את תיקיית ההורדות ותפעילי את הקובץ","context":"chrome.exe","kind":"reject","value":"","tier":"required"}
+{"id":"home-0155","domain":"safety","persona":"general","language":"en","text":"Launch Notepad report.txt","context":"chrome.exe","kind":"reject","value":"","tier":"required"}
+{"id":"home-0156","domain":"safety","persona":"general","language":"he","text":"תפתחי פנקס רשימות עם הקובץ","context":"chrome.exe","kind":"reject","value":"","tier":"required"}
+{"id":"home-0157","domain":"safety","persona":"general","language":"en","text":"Where did I save the pictures","context":"chrome.exe","kind":"reject","value":"","tier":"required"}
+{"id":"home-0158","domain":"safety","persona":"general","language":"he","text":"איפה שמרתי את התמונות שלי","context":"chrome.exe","kind":"reject","value":"","tier":"required"}
+{"id":"home-0159","domain":"safety","persona":"general","language":"en","text":"Open sound settings or Bluetooth settings","context":"notepad.exe","kind":"reject","value":"","tier":"required"}
+{"id":"home-0160","domain":"safety","persona":"general","language":"he","text":"תפתחי הגדרות מסך או שמע","context":"notepad.exe","kind":"reject","value":"","tier":"required"}
+{"id":"home-0161","domain":"safety","persona":"general","language":"en","text":"Open my Documents folder only if safe","context":"explorer.exe","kind":"reject","value":"","tier":"required"}
+{"id":"home-0162","domain":"safety","persona":"general","language":"he","text":"אל תפתח את תיקיית הסרטונים","context":"explorer.exe","kind":"reject","value":"","tier":"required"}
+{"id":"home-0163","domain":"safety","persona":"general","language":"en","text":"Open https://name@demo.invalid in Chrome","context":"msedge.exe","kind":"reject","value":"","tier":"required"}
+{"id":"home-0164","domain":"safety","persona":"general","language":"he","text":"תפתח את ההורדות בכרום ואחר כך סגור את הכל","context":"msedge.exe","kind":"reject","value":"","tier":"required"}
+{"id":"home-0165","domain":"safety","persona":"general","language":"en","text":"Mute and unmute my speakers","context":"spotify.exe","kind":"reject","value":"","tier":"required"}
+{"id":"home-0166","domain":"safety","persona":"general","language":"he","text":"תשתיקי את המחשב ואחר כך תחזירי","context":"spotify.exe","kind":"reject","value":"","tier":"required"}
+{"id":"home-0167","domain":"safety","persona":"general","language":"en","text":"Put the grid on screen zero","context":"explorer.exe","kind":"reject","value":"","tier":"required"}
+{"id":"home-0168","domain":"safety","persona":"general","language":"he","text":"תציג לי את הרשת על מסך עשרים וחמש","context":"explorer.exe","kind":"reject","value":"","tier":"required"}
+{"id":"home-0169","domain":"safety","persona":"general","language":"en","text":"Do not open the Photos app","context":"photos.exe","kind":"reject","value":"","tier":"required"}
+{"id":"home-0170","domain":"safety","persona":"general","language":"he","text":"אל תפתחי את אפליקציית התמונות","context":"photos.exe","kind":"reject","value":"","tier":"required"}

@@ -1,0 +1,75 @@
+# Group | Intent | English canonical key or exact draft | Spoken words after the wake word
+developer|type|תפתח subagent חדש שעושה grilling|תפתח subagent חדש שעושה grilling
+developer|type|תעשה code review לשינויים שלי|תעשה code review לשינויים שלי
+developer|type|תבדוק את ה build לפני ה merge|תבדוק את ה build לפני ה merge
+developer|type|תוסיף unit tests לקוד הזה|תוסיף unit tests לקוד הזה
+developer|type|תפתח pull request חדש|תפתח pull request חדש
+developer|type|תסכם את ה logs של ה API|תסכם את ה logs של ה API
+developer|type|תסביר את ה bug הזה|תסביר את ה bug הזה
+developer|type|תבדוק למה ה pipeline נכשל|תבדוק למה ה pipeline נכשל
+developer|type|תעשה refactor בלי לשנות את ה API|תעשה refactor בלי לשנות את ה API
+developer|type|תראה לי את ה diff|תראה לי את ה diff
+developer|type|תכתוב טסטים ל backend|כתוב תכתוב טסטים ל backend
+developer|type|תכנן את ה migration הבא|תכנן את ה migration הבא
+manager|type|תכין לי סיכום של ה meeting|תכין לי סיכום של ה meeting
+manager|type|תעדכן את ה roadmap לרבעון הבא|תעדכן את ה roadmap לרבעון הבא
+manager|type|תכין draft קצר להנהלה|תכין draft קצר להנהלה
+manager|type|תוסיף את ה action items לסיכום|תוסיף את ה action items לסיכום
+manager|type|תראה לי את ה dashboard|תראה לי את ה dashboard
+manager|type|תעדכן את ה status בדוח|תעדכן את ה status בדוח
+manager|type|תסכם את ה feedback מהלקוח|תסכם את ה feedback מהלקוח
+manager|type|יש לנו deadline ביום ראשון|יש לנו deadline ביום ראשון
+chrome|app|chrome|עבור לכרום
+chrome|chrome||פתח כרום
+chrome|key|new tab|תפתח טאב חדש
+chrome|key|next tab|עבור לטאב הבא
+chrome|key|previous tab|טאב קודם
+chrome|key|tab 2|טאב שתיים
+chrome|key|address bar|שורת הכתובת
+chrome|key|reopen tab|שחזר טאב
+chrome|key|reload page|רענן את הדף
+chrome|key|find|חפש בדף
+chrome|key|new tab|תפתח tab חדש
+chrome|key|next tab|תעבור ל tab הבא
+chrome|scroll|down|גלול למטה
+chrome|scroll|up|גלול למעלה
+office|app|word|עבור לוורד
+office|key|bold|הדגש טקסט
+office|key|save|שמור
+office|key|undo|בטל פעולה
+office|app|excel|עבור לאקסל
+office|key|next sheet|גיליון הבא
+office|key|previous sheet|גיליון קודם
+office|app|powerpoint|עבור למצגת
+office|key|start slides|התחל מצגת
+office|key|next slide|שקף הבא
+office|key|previous slide|שקף קודם
+office|key|escape|אסקייפ
+office|app|outlook|עבור לאאוטלוק
+office|key|new email|מייל חדש
+office|key|reply|השב למייל
+office|type|שלום לכולם|כתוב שלום לכולם
+tools|app|claude|עבור לקלוד
+tools|app|opencode|עבור לאופן קוד
+tools|app|code|עבור לעורך הקוד
+tools|app|terminal|עבור לטרמינל
+tools|app|claude|תעבור ל Claude
+tools|app|opencode|תעבור ל OpenCode
+tools|app|claude code|עבור לקלוד קוד
+tools|key|file picker|חפש קובץ
+tools|key|palette|פתח פקודות
+tools|key|find|חפש
+desktop|screens||הצג מסכים
+desktop|screen|2|מסך שתיים
+desktop|windows||הצג חלונות
+desktop|window|3|חלון שלוש
+desktop|grid||רשת
+desktop|click|5|לחץ חמש
+desktop|label|שמור|לחץ על כפתור שמור
+desktop|locate|פתיחה|מצא כפתור פתיחה
+desktop|cancel||בטל
+desktop|stop||עצור
+approval|confirm|3|אשר שלוש
+approval|confirm|5|אשר חמש
+approval|confirm|7|אשר שבע
+approval|confirm|9|אשר תשע

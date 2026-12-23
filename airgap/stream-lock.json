@@ -1,0 +1,62 @@
+[
+  {
+    "name": "en/README.md",
+    "url": "https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-en-2023-06-21/resolve/9a65b6ea94c311ca770c2bf895b30f456a22d703/README.md",
+    "sha256": "eca6e2608d835c6b7ad596b659006dab216ab364928358a96d414e3e1ea4de04",
+    "size": 231
+  },
+  {
+    "name": "en/decoder.int8.onnx",
+    "url": "https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-en-2023-06-21/resolve/9a65b6ea94c311ca770c2bf895b30f456a22d703/decoder-epoch-99-avg-1.int8.onnx",
+    "sha256": "093e23c90869898f761f60aa3363f96d43b9c6e5c06a57860c3a5b3407ab8320",
+    "size": 539246
+  },
+  {
+    "name": "en/encoder.int8.onnx",
+    "url": "https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-en-2023-06-21/resolve/9a65b6ea94c311ca770c2bf895b30f456a22d703/encoder-epoch-99-avg-1.int8.onnx",
+    "sha256": "32c98281c7bd8b63e3e142d007251b37f120572e8fdea9a4f5a79ce22b10ec4f",
+    "size": 187823992
+  },
+  {
+    "name": "en/joiner.int8.onnx",
+    "url": "https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-en-2023-06-21/resolve/9a65b6ea94c311ca770c2bf895b30f456a22d703/joiner-epoch-99-avg-1.int8.onnx",
+    "sha256": "831477d390e59a61f1b6a6f763b9903e6c6366ff6034f1ddba613be82637122f",
+    "size": 259335
+  },
+  {
+    "name": "en/tokens.txt",
+    "url": "https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-en-2023-06-21/resolve/9a65b6ea94c311ca770c2bf895b30f456a22d703/tokens.txt",
+    "sha256": "49e3c2646595fd907228b3c6787069658f67b17377c60aeb8619c4551b2316fb",
+    "size": 5048
+  },
+  {
+    "name": "he/README.md",
+    "url": "https://huggingface.co/thewh1teagle/zipformer2-66m-streaming-he/resolve/6c07526ebfdfc71d12ed4ce6aaebe32774a2613a/README.md",
+    "sha256": "22682db4469f60a4da510fc6ee552696890f8dc8ef11c8b408df6f2813a8a9fa",
+    "size": 5003
+  },
+  {
+    "name": "he/decoder.int8.onnx",
+    "url": "https://huggingface.co/thewh1teagle/zipformer2-66m-streaming-he/resolve/6c07526ebfdfc71d12ed4ce6aaebe32774a2613a/sherpa-onnx/decoder.int8.onnx",
+    "sha256": "feb03e7c8aa761593a9284a6fa1e91259be3702de75f630062256c1a59c5a906",
+    "size": 1049105
+  },
+  {
+    "name": "he/encoder.int8.onnx",
+    "url": "https://huggingface.co/thewh1teagle/zipformer2-66m-streaming-he/resolve/6c07526ebfdfc71d12ed4ce6aaebe32774a2613a/sherpa-onnx/encoder.int8.onnx",
+    "sha256": "6c6febcb74a09435315a1d872a6539f6e7fc2c333533f14c74edc0e85c49ffcd",
+    "size": 70478964
+  },
+  {
+    "name": "he/joiner.int8.onnx",
+    "url": "https://huggingface.co/thewh1teagle/zipformer2-66m-streaming-he/resolve/6c07526ebfdfc71d12ed4ce6aaebe32774a2613a/sherpa-onnx/joiner.int8.onnx",
+    "sha256": "1d2c6d8e6dabc5eb52de52e95718e9bdfbffbfe7ead3808fb5ffd74e83bd9cae",
+    "size": 771805
+  },
+  {
+    "name": "he/tokens.txt",
+    "url": "https://huggingface.co/thewh1teagle/zipformer2-66m-streaming-he/resolve/6c07526ebfdfc71d12ed4ce6aaebe32774a2613a/sherpa-onnx/tokens.txt",
+    "sha256": "e4ebb5e72a6aeef47437a55fa2308ebbedb7c51c557de7a89bf965c23ea9af4a",
+    "size": 17086
+  }
+]

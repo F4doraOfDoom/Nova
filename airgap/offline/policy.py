@@ -1,14 +1,8 @@
-"""No discovery, automatic fallback, or inherited network configuration.
-
-Resolve only the supplied host. Reject mixed private/public answers, pin a vetted
-numeric destination for the request and retain the original name for Host/SNI.
-The audit hook is a second check for Python sockets. It isn't a host firewall.
-"""
+"""Use the explicit inference URL, preserving Host and SNI. Network boundaries are set by the site."""
 
 from __future__ import annotations
 
 import asyncio
-import contextlib
 import ipaddress
 import os
 import re
@@ -21,21 +15,7 @@ from urllib.parse import urlsplit
 
 from . import MODEL, UserError
 
-RANGES = tuple(
-    map(
-        ipaddress.ip_network,
-        (
-            "127.0.0.0/8",
-            "10.0.0.0/8",
-            "172.16.0.0/12",
-            "192.168.0.0/16",
-            "100.64.0.0/10",
-            "::1/128",
-            "fc00::/7",
-        ),
-    )
-)
-DNS_LABEL = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?")
+DNS_LABEL = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9_-]{0,61}[A-Za-z0-9])?")
 LANGUAGES = {
     "": "Auto-detect",
     "en": "English",
@@ -68,11 +48,6 @@ def address(host):
         return None
 
 
-def private(host):
-    ip = address(host)
-    return ip is not None and any(ip in network for network in RANGES)
-
-
 def loopback(host):
     ip = address(host)
     return ip is not None and ip.is_loopback
@@ -82,17 +57,44 @@ def loopback(host):
 class Settings:
     url: str = ""
     model: str = MODEL
-    images: bool = True
+    images: bool = False
     streaming: bool = True
     allow_http: bool = False
     ca_file: str = ""
     language: str = ""
     disable_thinking: bool = False
+    vllm: bool = False
+    effort_none: bool = False
+    structured: bool = False
+    max_tokens: int = 8192
+    exact_path: bool = False
+    wake: str = "nova"
+    replies: str = "permissions"
+    speaker: str = "auto"
+
+    @property
+    def thinking_mode(self):
+        if not self.disable_thinking:
+            return "default"
+        return "vllm" if self.vllm else "none" if self.effort_none else "deepseek"
 
     def checked(self):
         for k, v in asdict(Settings()).items():
             if type(getattr(self, k)) is not type(v):
                 raise UserError("Invalid setting. Reset the connection settings.")
+        if not 256 <= self.max_tokens <= 32768:
+            raise UserError("Choose a maximum reply size between 256 and 32768 tokens.")
+        if self.vllm and self.effort_none:
+            raise UserError("Choose a single thinking mode.")
+        if self.wake not in ("nova", "computer"):
+            raise UserError("Choose a supported wake word.")
+        if self.replies not in ("off", "permissions", "actions") or self.speaker not in (
+            "auto",
+            "he",
+            "en",
+            "custom",
+        ):
+            raise UserError("Choose a supported reply mode and voice.")
         if self.language not in LANGUAGES:
             raise UserError("Choose a supported voice language or automatic detection.")
         if not self.model.strip() or len(self.model) > 190 or not self.model.isprintable():
@@ -109,7 +111,7 @@ class Settings:
         return self
 
     def public(self):
-        # Only these seven settings and the language are ever persisted. No key, task or transcript.
+        # Only nonsecret preferences are persisted. No key, task or transcript.
         return asdict(self.checked())
 
 
@@ -138,17 +140,17 @@ def authority(host, port, scheme):
 
 
 def parse(cfg: Settings):
-    s = cfg.checked().url.strip().rstrip("/")
+    s = cfg.checked().url.strip()
     if not s:
         raise UserError("Add the address of your internal inference server in Connection.")
     if (
         len(s) > 1500
-        or any(c in s for c in "\\@?#%")
+        or any(c in s for c in "\\@?#")
         or not s.isascii()
         or not s.isprintable()
         or any(c.isspace() for c in s)
     ):
-        raise UserError("Use the internal URL without spaces, credentials, query parameters or fragments.")
+        raise UserError("Use a URL without spaces, credentials, query parameters or fragments.")
     try:
         u = urlsplit(s)
         host = u.hostname
@@ -161,32 +163,31 @@ def parse(cfg: Settings):
         or port == 0
         or u.netloc.endswith(":")
         or len(host) > 253
-        or not re.fullmatch(r"[/A-Za-z0-9_.~-]*", u.path)
+        or not re.fullmatch(r"[/A-Za-z0-9_.~:!$&'()*+,;=%-]*", u.path)
+        or re.search(r"%(?![0-9A-Fa-f]{2})", u.path)
+        or "%" in host
         or any(p in (".", "..") for p in u.path.split("/"))
     ):
         raise UserError("Enter an http:// or https:// address with a valid host and path.")
-    ip = address(host)
-    if ip is not None:
-        if not private(host):
-            raise UserError("Public and link-local destinations are blocked. Use an internal address.")
-    elif not all(DNS_LABEL.fullmatch(label) for label in host.split(".")):
-        raise UserError("Check the internal DNS name.")
+    if address(host) is None and not all(
+        DNS_LABEL.fullmatch(label) for label in host.removesuffix(".").split(".")
+    ):
+        raise UserError("Check the DNS name or IP address.")
     if u.scheme == "http" and host != "localhost" and not loopback(host) and not cfg.allow_http:
-        raise UserError("Use HTTPS, or explicitly allow unencrypted HTTP for this private network.")
-    path = u.path or "/v1"
+        raise UserError("Use HTTPS, or explicitly allow unencrypted HTTP to this server.")
+    if cfg.exact_path:
+        return Endpoint(u.scheme, host, port or (443 if u.scheme == "https" else 80), u.path or "/")
+    path = u.path.rstrip("/") or "/v1"
     if not path.endswith("/chat/completions"):
         path += "/chat/completions"
     return Endpoint(u.scheme, host, port or (443 if u.scheme == "https" else 80), path)
 
 
-class SocketPolicy:
-    """The desktop app runs only one session/check at a time. Loopback is always available."""
+class SocketCounts:
+    """Passive counters for an explicit diagnostic. Never intercept or refuse a connection."""
 
     def __init__(self):
-        self.host = None
-        self.destinations = frozenset()
         self.installed = False
-        self.denied = 0
         self.external_attempts = 0
         self.lookups = 0
 
@@ -195,64 +196,37 @@ class SocketPolicy:
             sys.addaudithook(self.audit)
             self.installed = True
 
-    def refuse(self):
-        self.denied += 1
-        raise PermissionError("Outside the Freefall on-prem network policy.")
-
     def audit(self, event, args):
-        if not event.startswith("socket."):
+        if not event.startswith("socket.") or not args:
             return
         if event in ("socket.getaddrinfo", "socket.gethostbyname", "socket.gethostbyaddr"):
             host = args[0]
             if isinstance(host, bytes):
                 host = host.decode("ascii", "replace")
-            if loopback(host):
-                return
-            if host and (host == self.host or any(a == host for a, _ in self.destinations)):
-                if address(host) is None:
-                    self.lookups += 1
-                return
-            self.refuse()
-        if event in ("socket.connect", "socket.bind", "socket.sendto", "socket.sendmsg"):
-            sock, target = args[0], args[-1]
-            if sock.family not in (socket.AF_INET, socket.AF_INET6):
-                return
-            if not isinstance(target, tuple) or len(target) < 2:
-                self.refuse()
-            host, port = target[:2]
-            if loopback(host):
-                return
-            # Windows Proactor sockets bind an ephemeral source before ConnectEx.
-            if event == "socket.bind" and host in ("", "0.0.0.0", "::") and port == 0:
-                return
-            self.external_attempts += 1
-            if event != "socket.connect" or (host, port) not in self.destinations or not private(host):
-                self.refuse()
-
-    @contextlib.contextmanager
-    def grant(self, destinations):
-        if self.destinations or not all(private(ip) for ip, _ in destinations):
-            raise UserError("Could not authorize the private destination.")
-        self.destinations = frozenset(destinations)
-        try:
-            yield
-        finally:
-            self.destinations = frozenset()
+            if host and address(host) is None:
+                self.lookups += 1
+        elif event in ("socket.connect", "socket.sendto", "socket.sendmsg"):
+            target = args[-1]
+            if getattr(args[0], "family", None) in (socket.AF_INET, socket.AF_INET6):
+                # Connected sends can omit their destination (e.g. asyncio
+                # uses sendmsg for buffered loopback writes on macOS).
+                if target is None and event != "socket.connect":
+                    try:
+                        target = args[0].getpeername()
+                    except OSError:
+                        pass
+                if not isinstance(target, tuple) or not target or not loopback(target[0]):
+                    self.external_attempts += 1
 
 
-POLICY = SocketPolicy()
+COUNTS = SocketCounts()
 
 
 async def resolve(ep: Endpoint):
     if ep.host == "localhost":
         return ("127.0.0.1", "::1")
     if address(ep.host) is not None:
-        if not private(ep.host):
-            raise UserError("Blocked a non-private IP address.")
         return (ep.host,)
-    if POLICY.host is not None:
-        raise UserError("Another connection is being checked.")
-    POLICY.host = ep.host
     try:
         rows = await asyncio.wait_for(
             asyncio.get_running_loop().getaddrinfo(
@@ -261,14 +235,10 @@ async def resolve(ep: Endpoint):
             timeout=8,
         )
     except (OSError, TimeoutError, UnicodeError):
-        raise UserError(
-            "Internal DNS could not resolve the server. Check the host or use a private IP."
-        ) from None
-    finally:
-        POLICY.host = None
+        raise UserError("DNS could not resolve the server. Check the host or try an IP address.") from None
     ips = tuple(dict.fromkeys(row[4][0] for row in rows))
-    if not ips or not all(private(ip) for ip in ips):
-        raise UserError("The name resolves outside the permitted private ranges. No model data was sent.")
+    if not ips or any(address(ip) is None for ip in ips):
+        raise UserError("DNS returned no usable server address.")
     return tuple(sorted(ips, key=lambda x: ":" in x))
 
 
@@ -277,12 +247,16 @@ def tls(cfg):
         ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
         ctx.minimum_version = ssl.TLSVersion.TLSv1_2
         if cfg.ca_file:
-            p = Path(cfg.ca_file)
+            from .settings import local_drive
+
+            p = local_drive(cfg.ca_file)
             if not p.is_file() or p.stat().st_size > 4 * 1024 * 1024:
                 raise ValueError
             content = p.read_bytes()
             ctx.load_verify_locations(
-                cadata=content.decode("ascii") if b"-----BEGIN CERTIFICATE-----" in content else content
+                cadata=content.removeprefix(b"\xef\xbb\xbf").decode("ascii")
+                if b"-----BEGIN CERTIFICATE-----" in content
+                else content
             )
         else:
             ctx.load_default_certs(ssl.Purpose.SERVER_AUTH)

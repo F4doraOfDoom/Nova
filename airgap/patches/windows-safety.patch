@@ -1,0 +1,930 @@
+--- a/windows/src/background.rs
++++ b/windows/src/background.rs
+@@ -77,7 +77,12 @@
+                 // A drag needs WM_MOUSEMOVE *with the held button bits*.
+                 // A cursor update alone delivers just down/up to Paint.
+                 if buttons != 0 {
+-                    out.push(Msg::Mouse { msg: 0x0200, x: *x, y: *y, wparam: buttons });
++                    out.push(Msg::Mouse {
++                        msg: 0x0200,
++                        x: *x,
++                        y: *y,
++                        wparam: buttons,
++                    });
+                 }
+             }
+             PlannedEvent::MouseDown { button } | PlannedEvent::MouseUp { button } => {
+@@ -155,6 +160,59 @@
+     Ok(out)
+ }
+
++/// Hold one destination throughout a message stream. A vanished focus
++/// never falls back to an active window, caret owner or sibling.
++pub fn pin_focus<T: Copy + Eq>(pinned: &mut Option<T>, current: Option<T>) -> Result<T, String> {
++    let Some(now) = current else {
++        return Err("nova_target_changed: no focused control".into());
++    };
++    if *pinned.get_or_insert(now) != now {
++        return Err("nova_target_changed: keyboard focus moved".into());
++    }
++    Ok(now)
++}
++
++/// Recheck input even across explicit pauses. If a press is interrupted
++/// cancel that control's interaction instead of synthesizing a click.
++pub fn deliver(
++    msgs: Vec<Msg>,
++    epoch: u64,
++    input_count: impl Fn() -> u64,
++    mut emit: impl FnMut(Msg) -> Result<(), String>,
++    cancel: impl FnOnce() -> Result<(), String>,
++) -> Result<(), String> {
++    let mut pressed = false;
++    let result = (|| {
++        for msg in msgs {
++            keys::uninterrupted(epoch, input_count())?;
++            if let Msg::Sleep { ms } = msg {
++                let mut remaining = ms;
++                while remaining > 0 {
++                    let step = remaining.min(10);
++                    std::thread::sleep(std::time::Duration::from_millis(step));
++                    keys::uninterrupted(epoch, input_count())?;
++                    remaining -= step;
++                }
++                continue;
++            }
++            let next = match &msg {
++                Msg::Mouse { wparam, .. } => *wparam != 0,
++                _ => pressed,
++            };
++            emit(msg)?;
++            pressed = next;
++        }
++        if pressed {
++            return Err("input: incomplete background gesture".into());
++        }
++        Ok(())
++    })();
++    if pressed {
++        cancel()?;
++    }
++    result
++}
++
+ /// lParam of a WM_KEYDOWN or WM_KEYUP: repeat count 1, the scan code, and
+ /// for key up the previous-state and transition bits.
+ pub fn key_lparam(msg: u32, scan: u32, extended: bool) -> isize {
+@@ -185,11 +243,29 @@
+             PlannedEvent::MouseMove { x: -91.0, y: 88.5 },
+             PlannedEvent::MouseUp { button: Button::Left },
+         ];
+-        assert_eq!(messages(&events).unwrap(), vec![
+-            Msg::Mouse { msg: WM_LBUTTONDOWN, x: -240., y: 10., wparam: MK_LBUTTON },
+-            Msg::Mouse { msg: 0x0200, x: -91., y: 88.5, wparam: MK_LBUTTON },
+-            Msg::Mouse { msg: WM_LBUTTONUP, x: -91., y: 88.5, wparam: 0 },
+-        ]);
++        assert_eq!(
++            messages(&events).unwrap(),
++            vec![
++                Msg::Mouse {
++                    msg: WM_LBUTTONDOWN,
++                    x: -240.,
++                    y: 10.,
++                    wparam: MK_LBUTTON
++                },
++                Msg::Mouse {
++                    msg: 0x0200,
++                    x: -91.,
++                    y: 88.5,
++                    wparam: MK_LBUTTON
++                },
++                Msg::Mouse {
++                    msg: WM_LBUTTONUP,
++                    x: -91.,
++                    y: 88.5,
++                    wparam: 0
++                },
++            ]
++        );
+     }
+
+     #[test]
+@@ -327,3 +403,77 @@
+         );
+     }
+ }
++
++#[cfg(test)]
++mod nova_tests {
++    use super::*;
++    use std::cell::Cell;
++
++    #[test]
++    fn interrupted_click_cancels_without_posting_up() {
++        let planned = messages(&[
++            PlannedEvent::MouseMove { x: 42., y: 45. },
++            PlannedEvent::MouseDown { button: Button::Left },
++            PlannedEvent::MouseUp { button: Button::Left },
++        ])
++        .unwrap();
++        for fault in 0..3 {
++            let epoch = Cell::new(10);
++            let mut sent = vec![];
++            let mut cancelled = false;
++            let result = deliver(
++                planned.clone(),
++                10,
++                || epoch.get(),
++                |msg| {
++                    if fault == 2 && !sent.is_empty() {
++                        return Err("covered".into());
++                    }
++                    sent.push(msg);
++                    epoch.set(if fault == 0 {
++                        11
++                    } else if fault == 1 {
++                        u64::MAX
++                    } else {
++                        10
++                    });
++                    Ok(())
++                },
++                || {
++                    cancelled = true;
++                    Ok(())
++                },
++            );
++            assert!(result.is_err() && cancelled);
++            assert_eq!(sent, planned[..1]);
++        }
++    }
++
++    #[test]
++    fn missing_or_changed_focus_stops_text_at_last_verified_character() {
++        for next in [None, Some(23)] {
++            let mut current = [Some(12), Some(12), next].into_iter();
++            let mut pinned = None;
++            let mut units = Vec::new();
++            let msgs = messages(&[PlannedEvent::Unicode { text: "abcd".into() }]).unwrap();
++            assert!(
++                deliver(
++                    msgs,
++                    8,
++                    || 8,
++                    |m| {
++                        pin_focus(&mut pinned, current.next().unwrap())?;
++                        if let Msg::Char { unit } = m {
++                            units.push(unit);
++                        }
++                        Ok(())
++                    },
++                    || panic!("no click")
++                )
++                .is_err()
++            );
++            assert_eq!(String::from_utf16(&units).unwrap(), "ab");
++        }
++        assert!(pin_focus::<usize>(&mut None, None).is_err());
++    }
++}
+--- a/windows/src/keys.rs
++++ b/windows/src/keys.rs
+@@ -305,6 +305,56 @@
+ /// see it and the arbiter ignores the agent's own input.
+ pub const EXTRA_INFO: usize = freefall_client_core::safety::EVENT_TAG as usize;
+
++/// Bind the physical buttons before planning so even a delayed release
++/// uses the button that actually went down.
++pub fn physical_buttons(events: &[PlannedEvent], swapped: bool) -> Vec<PlannedEvent> {
++    let mut events = events.to_vec();
++    if swapped {
++        for e in &mut events {
++            if let PlannedEvent::MouseDown { button } | PlannedEvent::MouseUp { button } = e {
++                *button = match button {
++                    Button::Left => Button::Right,
++                    Button::Right => Button::Left,
++                    Button::Middle => Button::Middle,
++                };
++            }
++        }
++    }
++    events
++}
++
++pub fn releases_only(records: &[Record]) -> bool {
++    records.iter().all(|r| {
++        matches!(r, Record::Key { flags, .. } if flags & KEYEVENTF_KEYUP != 0)
++            || matches!(r, Record::Mouse { flags: 4 | 16 | 64, .. })
++    })
++}
++
++/// Shared by every foreground batch and each background message.
++pub fn uninterrupted(epoch: u64, now: u64) -> Result<(), String> {
++    if epoch == u64::MAX || now != epoch {
++        return Err("interrupted: user input or missing monitor".into());
++    }
++    Ok(())
++}
++
++/// Called for each distinct SendInput group, including batches after a pause.
++/// Cleanup may only release already injected input, even after focus loss.
++pub fn guarded_send(
++    records: &[Record],
++    epoch: u64,
++    same_target: impl FnOnce() -> bool,
++    modifiers_clear: impl FnOnce() -> bool,
++    input_count: impl FnOnce() -> u64,
++    send: impl FnOnce(&[Record]) -> usize,
++) -> usize {
++    if !releases_only(records) && (!same_target() || !modifiers_clear() || uninterrupted(epoch, input_count()).is_err())
++    {
++        return 0;
++    }
++    send(records)
++}
++
+ /// Drive mode never starts while the user holds Shift, Ctrl, Alt or Win:
+ /// plain agent input would combine with it into another shortcut.
+ /// `is_down` answers GetAsyncKeyState's high bit for a virtual key, which
+@@ -381,6 +431,55 @@
+     sleep: &mut dyn FnMut(u64),
+     pause: &mut dyn FnMut(u64, &Held) -> Result<(), String>,
+ ) -> Result<(), String> {
++    drive_pending(events, screen, layout, (held, &mut Vec::new()), send, sleep, pause)
++}
++
++/// Remember an interrupted Unicode record separately from the named holds.
++/// A failed release remains pending for session cleanup, never for replay.
++pub fn release_pending(
++    held: &mut Held,
++    pending: &mut Vec<Record>,
++    screen: VirtualScreen,
++    layout: &dyn Fn(char) -> Option<i16>,
++    send: &mut dyn FnMut(&[Record]) -> usize,
++) -> Result<(), String> {
++    let events = held.release_events();
++    let mut records = pending.clone();
++    for event in &events {
++        let next = records_with(std::slice::from_ref(event), screen, layout)?;
++        if next.len() != 1 {
++            return Err("input: unresolved held input".into());
++        }
++        records.extend(next);
++    }
++    if records.is_empty() {
++        return Ok(());
++    }
++    let sent = send(&records).min(records.len());
++    let dangling = pending.len();
++    pending.drain(..sent.min(dangling));
++    for event in events.iter().take(sent.saturating_sub(dangling)) {
++        held.apply(event);
++    }
++    if sent < records.len() {
++        return Err("input: Windows blocked cleanup, inputs may still be held".into());
++    }
++    Ok(())
++}
++
++pub fn drive_pending(
++    events: &[PlannedEvent],
++    screen: VirtualScreen,
++    layout: &dyn Fn(char) -> Option<i16>,
++    state: (&mut Held, &mut Vec<Record>),
++    send: &mut dyn FnMut(&[Record]) -> usize,
++    sleep: &mut dyn FnMut(u64),
++    pause: &mut dyn FnMut(u64, &Held) -> Result<(), String>,
++) -> Result<(), String> {
++    let (held, pending) = state;
++    if !pending.is_empty() {
++        return Err("input: Windows has an unresolved key release".into());
++    }
+     let (paced, gaps) = pace_typing(events);
+     let events = &paced[..];
+     let per_event: Vec<Vec<Record>> = events
+@@ -393,11 +492,7 @@
+             if !gaps[i] {
+                 sleep(ms);
+             } else if let Err(e) = pause(ms, held) {
+-                let release = release_records(held, screen, layout);
+-                held.clear();
+-                if !release.is_empty() {
+-                    send(&release);
+-                }
++                release_pending(held, pending, screen, layout, send)?;
+                 return Err(e);
+             }
+             i += 1;
+@@ -425,13 +520,9 @@
+             }
+         }
+         if sent < batch.len() {
+-            let mut release = dangling;
+-            release.extend(release_records(held, screen, layout));
+-            held.clear();
+-            if !release.is_empty() {
+-                send(&release);
+-            }
+-            return Err("input: SendInput was blocked part way (UIPI or a secure desktop); held keys released".into());
++            *pending = dangling;
++            release_pending(held, pending, screen, layout, send)?;
++            return Err("input: Windows input interrupted or blocked, held inputs released".into());
+         }
+         i = end;
+     }
+@@ -1448,3 +1539,171 @@
+         );
+     }
+ }
++
++#[cfg(test)]
++mod nova_tests {
++    use super::*;
++    use PlannedEvent::*;
++    const VIEW: VirtualScreen = [0, 0, 800, 600];
++
++    #[test]
++    fn partial_cleanup_credits_only_accepted_ups() {
++        for prefix in 0..=3 {
++            let mut held = Held::default();
++            for key in ["ctrl", "shift", "z"] {
++                held.apply(&KeyDown { key: key.into() });
++            }
++            let mut pending = Vec::new();
++            let expected = release_records(&held, VIEW, &|_| None);
++            let result = release_pending(&mut held, &mut pending, VIEW, &|_| None, &mut |_| prefix);
++            assert_eq!(result.is_ok(), prefix == 3);
++            assert_eq!(held.keys().len(), 3 - prefix);
++            let mut retry = Vec::new();
++            release_pending(&mut held, &mut pending, VIEW, &|_| None, &mut |r| {
++                retry.extend_from_slice(r);
++                r.len()
++            })
++            .unwrap();
++            assert_eq!(retry, expected[prefix..]);
++            assert!(held.is_empty());
++        }
++    }
++
++    #[test]
++    fn blocked_unicode_up_survives_for_cleanup_without_retyping() {
++        let mut held = Held::default();
++        let mut pending = Vec::new();
++        let mut accepts = [1, 0].into_iter();
++        let result = drive_pending(
++            &[Unicode { text: "א".into() }],
++            VIEW,
++            &|_| None,
++            (&mut held, &mut pending),
++            &mut |_| accepts.next().unwrap(),
++            &mut |_| {},
++            &mut |_, _| Ok(()),
++        );
++        assert!(result.unwrap_err().contains("cleanup"));
++        assert_eq!(pending.len(), 1);
++        assert!(releases_only(&pending));
++        release_pending(&mut held, &mut pending, VIEW, &|_| None, &mut |r| {
++            assert_eq!(
++                r,
++                &[Record::Key {
++                    vk: 0,
++                    scan: 'א' as u16,
++                    flags: KEYEVENTF_UNICODE | KEYEVENTF_KEYUP
++                }]
++            );
++            r.len()
++        })
++        .unwrap();
++        assert!(pending.is_empty());
++    }
++
++    #[test]
++    fn modifier_pressed_between_drag_batches_blocks_move_but_allows_release() {
++        use std::cell::Cell;
++        let modified = Cell::new(false);
++        let mut held = Held::default();
++        let mut sent = vec![];
++        let events = [
++            MouseMove { x: 1., y: 3. },
++            MouseDown { button: Button::Left },
++            Sleep { ms: 3 },
++            MouseMove { x: 20., y: 50. },
++            MouseUp { button: Button::Left },
++        ];
++        let result = drive(
++            &events,
++            VIEW,
++            &|_| None,
++            &mut held,
++            &mut |records| {
++                guarded_send(
++                    records,
++                    0,
++                    || true,
++                    || modifier_guard(&|_| modified.get(), &[]).is_ok(),
++                    || 0,
++                    |group| {
++                        sent.extend_from_slice(group);
++                        group.len()
++                    },
++                )
++            },
++            &mut |_| modified.set(true),
++            &mut |_, _| Ok(()),
++        );
++        assert!(result.is_err() && held.is_empty());
++        assert_eq!(sent.len(), 3);
++        assert!(matches!(sent[1], Record::Mouse { flags: 2, .. }));
++        assert!(matches!(sent[2], Record::Mouse { flags: 4, .. }));
++    }
++
++    #[test]
++    fn same_window_field_drift_stops_the_next_character() {
++        let mut held = Held::default();
++        let mut sent = vec![];
++        let mut targets = [true, true, false].into_iter();
++        let result = drive(
++            &[Unicode { text: "abc".into() }],
++            VIEW,
++            &|_| None,
++            &mut held,
++            &mut |records| {
++                guarded_send(
++                    records,
++                    7,
++                    || targets.next().unwrap(),
++                    || true,
++                    || 7,
++                    |group| {
++                        sent.extend_from_slice(group);
++                        group.len()
++                    },
++                )
++            },
++            &mut |_| {},
++            &mut |_, _| Ok(()),
++        );
++        assert!(result.is_err());
++        assert_eq!(sent, records(&[Unicode { text: "ab".into() }], VIEW).unwrap());
++    }
++
++    #[test]
++    fn swapped_drag_interruption_releases_the_physical_right_only() {
++        let events = physical_buttons(
++            &[
++                MouseMove { x: 10., y: 10. },
++                MouseDown { button: Button::Left },
++                Sleep { ms: 1 },
++                MouseMove { x: 12., y: 12. },
++                MouseUp { button: Button::Left },
++            ],
++            true,
++        );
++        let mut held = Held::default();
++        let mut sent = Vec::new();
++        assert!(
++            drive(
++                &events,
++                VIEW,
++                &|_| None,
++                &mut held,
++                &mut |r| {
++                    sent.push(r.to_vec());
++                    if sent.len() == 2 { 0 } else { r.len() }
++                },
++                &mut |_| {},
++                &mut |_, _| Ok(())
++            )
++            .is_err()
++        );
++        assert!(matches!(sent[0][1], Record::Mouse { flags: 8, .. }));
++        assert!(!releases_only(&sent[1]));
++        assert!(matches!(sent[2][0], Record::Mouse { flags: 16, .. }));
++        assert_eq!(sent[2].len(), 1);
++        assert!(held.is_empty());
++    }
++}
+--- a/windows/src/win/ax.rs
++++ b/windows/src/win/ax.rs
+@@ -231,6 +231,7 @@
+     }
+
+     fn act(&mut self, target: TargetBinding, element: &AxElement, action: &AxAction) -> Result<&'static str, String> {
++        let epoch = super::monitor::user_input_count();
+         if !self.background {
+             super::nova_target::foreground(target)?;
+         }
+@@ -239,6 +240,9 @@
+             .ok_or("stale_target")?
+             .clone();
+         let live = self.store.get(found.handle).ok_or("stale_target")?.clone();
++        if !self.background {
++            super::nova_target::verify_element(&self.uia, &live, target, false)?;
++        }
+         let mut e = found;
+         e.patterns = Self::patterns(&live);
+         // The current text, to append to (never read for a password field:
+@@ -261,13 +265,14 @@
+         };
+         let act = uia::plan_act(&e, action, current.as_deref(), self.background)?;
+         if !self.background {
+-            super::nova_target::foreground(target)?;
+-        }
++            super::nova_target::verify_element(&self.uia, &live, target, false)?;
++        }
++        crate::keys::uninterrupted(epoch, super::monitor::user_input_count())?;
+         // SAFETY: pattern calls on a live element of the bound target.
+         unsafe {
+             match &act {
+                 UiaAct::Invoke | UiaAct::DefaultAction | UiaAct::Expand => {
+-                    return super::nova_target::button(&self.uia, &live, target, self.background);
++                    return super::nova_target::button(&self.uia, &live, target, self.background, epoch);
+                 }
+                 UiaAct::Toggle => live
+                     .GetCurrentPatternAs::<IUIAutomationTogglePattern>(UIA_TogglePatternId)
+--- a/windows/src/win/input.rs
++++ b/windows/src/win/input.rs
+@@ -23,16 +23,19 @@
+     PostMessageW, SM_CXVIRTUALSCREEN, SM_CYVIRTUALSCREEN, SM_XVIRTUALSCREEN, SM_YVIRTUALSCREEN, WindowFromPoint,
+ };
+
++use super::nova_target;
+ use super::{monitor, probe};
+ use crate::background::{self, Msg};
+ use crate::keys::{self, EXTRA_INFO, Record};
+-use crate::winlist;
++use windows::Win32::UI::WindowsAndMessaging::{SM_SWAPBUTTON, WM_CANCELMODE};
+
+ /// Holds what the agent holds down in drive mode, so the modifier guard
+ /// skips it and `release_all` lets go of it.
+ #[derive(Default)]
+ pub struct WinInput {
+     held: Held,
++    pending: Vec<Record>,
++    cleanup_failed: bool,
+     /// The layout the keys in `held` went down with (public #1561).
+     held_layout: keys::HeldLayout<HKL>,
+ }
+@@ -46,35 +49,31 @@
+     !h.0.is_null() && probe::pid_of(h) == target.pid && probe::start_time(target.pid) == Some(target.start_time)
+ }
+
+-/// The target's control that takes keys: the thread's focus window; when
+-/// that is null (the app is in the background, so Windows reports no
+-/// focus), the caret's window, then the thread's active window, then the
+-/// topmost window. Each candidate must belong to the target.
+-fn focus_window(target: TargetBinding) -> Result<HWND, String> {
+-    let windows = probe::windows();
+-    let top = winlist::paint_order(&windows, target)
+-        .last()
+-        .map(|(h, _)| probe::hwnd(*h))
+-        .ok_or("off_target_window")?;
+-    // A Store app's input thread is its CoreWindow's, not the frame host's.
+-    let top = probe::hwnd(probe::owner_of(top).1);
+-    // SAFETY: plain queries on a window of the target.
++/// Only the actual focus of this exact window can receive key input.
++fn focus_window(root: HWND, target: TargetBinding, text: bool) -> Result<HWND, String> {
++    // SAFETY: plain queries on the bound window and its focus.
+     unsafe {
+-        let thread = GetWindowThreadProcessId(top, None);
++        let thread = GetWindowThreadProcessId(root, None);
+         let mut gui = GUITHREADINFO {
+             cbSize: size_of::<GUITHREADINFO>() as u32,
+             ..Default::default()
+         };
+-        let candidates = if GetGUIThreadInfo(thread, &mut gui).is_ok() {
+-            [gui.hwndFocus, gui.hwndCaret, gui.hwndActive].map(|h| h.0 as isize)
+-        } else {
+-            [0; 3]
+-        };
+-        let h = probe::hwnd(winlist::first_window(&candidates, top.0 as isize));
+-        if !owned_by(h, target) {
+-            return Err("off_target_window".into());
+-        }
+-        Ok(h)
++        if thread == 0
++            || GetGUIThreadInfo(thread, &mut gui).is_err()
++            || !owned_by(gui.hwndFocus, target)
++            || windows::Win32::UI::WindowsAndMessaging::GetAncestor(
++                gui.hwndFocus,
++                windows::Win32::UI::WindowsAndMessaging::GA_ROOT,
++            ) != root
++            || !windows::Win32::UI::Input::KeyboardAndMouse::IsWindowEnabled(gui.hwndFocus).as_bool()
++            || !windows::Win32::UI::WindowsAndMessaging::IsWindowVisible(gui.hwndFocus).as_bool()
++        {
++            return Err("nova_target_changed: no focused control in the selected window".into());
++        }
++        if text && !nova_target::editable_hwnd(gui.hwndFocus) {
++            return Err("nova_target_changed: expected a writable, non-password native edit control".into());
++        }
++        Ok(gui.hwndFocus)
+     }
+ }
+
+@@ -84,14 +83,24 @@
+ }
+
+ fn background(events: &[PlannedEvent], target: TargetBinding) -> Result<&'static str, String> {
++    let epoch = monitor::user_input_count();
++    let root = nova_target::background(target)?;
++    let typing = events.iter().any(|event| matches!(event, PlannedEvent::Unicode { .. }));
+     let msgs = background::messages(events)?;
+     let mut focus: Option<HWND> = None;
++    let emit = |h, msg, wparam, lparam| {
++        keys::uninterrupted(epoch, monitor::user_input_count())?;
++        post(h, msg, wparam, lparam)
++    };
+     // Preflight every mouse point before posting anything. A stroke
+     // cannot start on one canvas and end on another control or window.
+     let mut destination = None;
+     for m in &msgs {
+         if let Msg::Mouse { x, y, .. } = m {
+-            let screen = POINT { x: x.floor() as i32, y: y.floor() as i32 };
++            let screen = POINT {
++                x: x.floor() as i32,
++                y: y.floor() as i32,
++            };
+             // SAFETY: read-only query, rechecked immediately before post.
+             let h = unsafe { WindowFromPoint(screen) };
+             if !owned_by(h, target) || destination.is_some_and(|old| old != h) {
+@@ -100,83 +109,79 @@
+             destination = Some(h);
+         }
+     }
+-    let mut pending_up: Option<(HWND, u32, isize)> = None;
+-    let result = (|| -> Result<(), String> {
+-    for m in msgs {
+-        match m {
+-            Msg::Mouse { msg, x, y, wparam } => {
+-                let screen = POINT {
+-                    x: x.floor() as i32,
+-                    y: y.floor() as i32,
+-                };
+-                // SAFETY: plain queries; the result is checked before use.
+-                let h = unsafe { WindowFromPoint(screen) };
+-                if Some(h) != destination || !owned_by(h, target) {
+-                    return Err("nova_target_changed: covered or moved window".into());
++    background::deliver(
++        msgs,
++        epoch,
++        monitor::user_input_count,
++        |m| {
++            match m {
++                Msg::Mouse { msg, x, y, wparam } => {
++                    let screen = POINT {
++                        x: x.floor() as i32,
++                        y: y.floor() as i32,
++                    };
++                    // SAFETY: plain queries; the result is checked before use.
++                    let h = unsafe { WindowFromPoint(screen) };
++                    if Some(h) != destination || !owned_by(h, target) {
++                        return Err("nova_target_changed: covered or moved window".into());
++                    }
++                    let mut client = screen;
++                    // SAFETY: valid window and out pointer. Reject coordinate truncation.
++                    if !unsafe { ScreenToClient(h, &mut client) }.as_bool()
++                        || i16::try_from(client.x).is_err()
++                        || i16::try_from(client.y).is_err()
++                    {
++                        return Err("bad_command: point outside the Windows client coordinate range".into());
++                    }
++                    let lp = background::point_lparam(client.x, client.y);
++                    emit(h, msg, wparam, lp)?;
+                 }
+-                let mut client = screen;
+-                // SAFETY: valid window and out pointer. Reject coordinate truncation.
+-                if !unsafe { ScreenToClient(h, &mut client) }.as_bool()
+-                    || i16::try_from(client.x).is_err() || i16::try_from(client.y).is_err() {
+-                    return Err("bad_command: point outside the Windows client coordinate range".into());
++                Msg::Wheel { msg, x, y, delta } => {
++                    let screen = POINT {
++                        x: x.floor() as i32,
++                        y: y.floor() as i32,
++                    };
++                    // SAFETY: as above.
++                    let h = unsafe { WindowFromPoint(screen) };
++                    if !owned_by(h, target) {
++                        return Err("off_target_window".into());
++                    }
++                    if i16::try_from(screen.x).is_err() || i16::try_from(screen.y).is_err() {
++                        return Err("bad_command: wheel coordinate overflow".into());
++                    }
++                    emit(
++                        h,
++                        msg,
++                        ((delta as u16) as usize) << 16,
++                        background::point_lparam(screen.x, screen.y),
++                    )?;
+                 }
+-                let lp = background::point_lparam(client.x, client.y);
+-                post(h, msg, wparam, lp)?;
+-                match msg {
+-                    0x0201 | 0x0204 | 0x0207 => pending_up = Some((h, msg + 1, lp)),
+-                    0x0202 | 0x0205 | 0x0208 => pending_up = None,
+-                    _ => {}
++                Msg::Key { msg, vk } => {
++                    let h = background::pin_focus(&mut focus, focus_window(root, target, typing).ok())?;
++                    // SAFETY: a pure mapping call.
++                    let scan = unsafe { MapVirtualKeyW(vk as u32, MAPVK_VK_TO_VSC) };
++                    let extended = keys::EXTENDED_VKS.contains(&vk);
++                    if !owned_by(h, target) {
++                        return Err("nova_target_changed: the bound control changed".into());
++                    }
++                    emit(h, msg, vk as usize, background::key_lparam(msg, scan, extended))?;
+                 }
++                Msg::Char { unit } => {
++                    let h = background::pin_focus(&mut focus, focus_window(root, target, true).ok())?;
++                    if !owned_by(h, target) {
++                        return Err("nova_target_changed: the bound control changed".into());
++                    }
++                    emit(h, background::WM_CHAR, unit as usize, 1)?;
++                }
++                Msg::Sleep { .. } => unreachable!(),
+             }
+-            Msg::Wheel { msg, x, y, delta } => {
+-                let screen = POINT {
+-                    x: x.floor() as i32,
+-                    y: y.floor() as i32,
+-                };
+-                // SAFETY: as above.
+-                let h = unsafe { WindowFromPoint(screen) };
+-                if !owned_by(h, target) {
+-                    return Err("off_target_window".into());
+-                }
+-                post(
+-                    h,
+-                    msg,
+-                    ((delta as u16) as usize) << 16,
+-                    background::point_lparam(screen.x, screen.y),
+-                )?;
+-            }
+-            Msg::Key { msg, vk } => {
+-                let h = match focus {
+-                    Some(h) => h,
+-                    None => *focus.insert(focus_window(target)?),
+-                };
+-                // SAFETY: a pure mapping call.
+-                let scan = unsafe { MapVirtualKeyW(vk as u32, MAPVK_VK_TO_VSC) };
+-                let extended = keys::EXTENDED_VKS.contains(&vk);
+-                if !owned_by(h, target) {
+-                    return Err("nova_target_changed: the bound control changed".into());
+-                }
+-                post(h, msg, vk as usize, background::key_lparam(msg, scan, extended))?;
+-            }
+-            Msg::Char { unit } => {
+-                let h = match focus {
+-                    Some(h) => h,
+-                    None => *focus.insert(focus_window(target)?),
+-                };
+-                if !owned_by(h, target) {
+-                    return Err("nova_target_changed: the bound control changed".into());
+-                }
+-                post(h, background::WM_CHAR, unit as usize, 1)?;
+-            }
+-            Msg::Sleep { ms } => std::thread::sleep(Duration::from_millis(ms)),
+-        }
+-    }
+-    Ok(())
+-    })();
+-    if let Some((h, up, lp)) = pending_up.filter(|(h, _, _)| owned_by(*h, target)) {
+-        let _ = post(h, up, 0, lp);
+-    }
+-    result?;
++            Ok(())
++        },
++        || {
++            let h = destination.ok_or("nova_target_changed: no original pointer destination")?;
++            post(h, WM_CANCELMODE, 0, 0)
++        },
++    )?;
+     Ok("pid-events")
+ }
+
+@@ -246,6 +251,7 @@
+
+ impl WinInput {
+     fn drive(&mut self, events: &[PlannedEvent], target: Option<TargetBinding>) -> Result<&'static str, String> {
++        let epoch = monitor::user_input_count();
+         let binding = target.ok_or("no_target_app")?;
+         let approved = super::nova_target::check(events, binding)?;
+         // SAFETY: GetAsyncKeyState only reads key state.
+@@ -294,20 +300,35 @@
+         let front = || unsafe { GetForegroundWindow() }.0 as isize;
+         let on_target = |w: isize| target.is_none_or(|t| owned_by(HWND(w as *mut _), t));
+         let mut watch = keys::TypingWatch::new(&user_input, &modifiers, &front, &on_target);
+-        let driven = keys::drive(
+-            events,
++        let typing = events.iter().any(|e| matches!(e, PlannedEvent::Unicode { .. }));
++        let field = if typing {
++            Some(nova_target::DriveField::capture(binding)?)
++        } else {
++            None
++        };
++        // SAFETY: read the current logical-to-physical mapping once.
++        let swapped = unsafe { GetSystemMetrics(SM_SWAPBUTTON) } != 0;
++        let physical = keys::physical_buttons(events, swapped);
++        let held_before = keys::held_vks(&self.held);
++        let driven = keys::drive_pending(
++            &physical,
+             screen,
+             &layout_fn(layout),
+-            &mut self.held,
++            (&mut self.held, &mut self.pending),
+             &mut |records| {
+-                // Recheck every batch, including the first typed character.
+-                // Releases must still work when foreground ownership changes.
+-                if super::nova_target::foreground(binding).ok() != Some(approved) &&
+-                    !records.iter().all(|r| matches!(r, Record::Key { flags, .. } if flags & 2 != 0)
+-                        || matches!(r, Record::Mouse { flags, .. } if *flags == 4 || *flags == 16 || *flags == 64)) {
+-                    return 0;
+-                }
+-                send(records)
++                // SAFETY: read-only checks immediately before each non-release batch.
++                keys::guarded_send(
++                    records,
++                    epoch,
++                    || {
++                        field.as_ref().is_none_or(|f| f.unchanged(binding))
++                            && nova_target::check(events, binding).ok() == Some(approved)
++                            && (unsafe { GetSystemMetrics(SM_SWAPBUTTON) } != 0) == swapped
++                    },
++                    || keys::modifier_guard(&|vk| unsafe { GetAsyncKeyState(vk as i32) } < 0, &held_before).is_ok(),
++                    monitor::user_input_count,
++                    send,
++                )
+             },
+             &mut |ms| std::thread::sleep(Duration::from_millis(ms)),
+             &mut |ms, held| {
+@@ -316,6 +337,7 @@
+             },
+         );
+         self.held_layout.after_batch(&self.held, layout);
++        self.cleanup_failed = driven.is_err() && (!self.held.is_empty() || !self.pending.is_empty());
+         driven?;
+         Ok("hid-events")
+     }
+@@ -332,6 +354,9 @@
+         mode: Mode,
+         target: Option<TargetBinding>,
+     ) -> Result<&'static str, String> {
++        if self.cleanup_failed {
++            return Err("input: previous release blocked, no new input allowed".into());
++        }
+         match mode {
+             Mode::Background => background(events, target.ok_or("no_target_app")?),
+             Mode::Drive => self.drive(events, target),
+@@ -340,34 +365,29 @@
+     }
+
+     fn held(&self) -> Vec<String> {
+-        self.held.names()
++        let mut names = self.held.names();
++        if !self.pending.is_empty() {
++            names.push("interrupted unicode key".to_owned());
++        }
++        names
+     }
+
+     fn release_all(&mut self) -> Result<Vec<String>, String> {
+-        self.release_with(keys::release_records)
++        let names = self.held();
++        if names.is_empty() {
++            return Ok(names);
++        }
++        let (screen, front) = screen_and_layout();
++        let layout = self.held_layout.for_batch(front);
++        self.cleanup_failed = true;
++        keys::release_pending(&mut self.held, &mut self.pending, screen, &layout_fn(layout), &mut send)?;
++        self.cleanup_failed = false;
++        self.held_layout.after_batch(&self.held, layout);
++        Ok(names)
+     }
+
+     fn let_go(&mut self) -> Result<Vec<String>, String> {
+-        self.release_with(keys::let_go_records)
+-    }
+-}
+-
+-type Records = fn(&Held, keys::VirtualScreen, &dyn Fn(char) -> Option<i16>) -> Vec<keys::Record>;
+-
+-impl WinInput {
+-    fn release_with(&mut self, records_for: Records) -> Result<Vec<String>, String> {
+-        if self.held.is_empty() {
+-            return Ok(Vec::new());
+-        }
+-        let names = self.held.names();
+-        let (screen, front_layout) = screen_and_layout();
+-        let layout = self.held_layout.for_release(front_layout);
+-        let records = records_for(&self.held, screen, &layout_fn(layout));
+-        // Forget them either way: retrying a blocked release would only repeat.
+-        self.held.clear();
+-        if send(&records) < records.len() {
+-            return Err(format!("input: Windows blocked releasing {}", names.join(", ")));
+-        }
+-        Ok(names)
+-    }
+-}
++        // Never move the pointer back over a control on an interrupted press.
++        self.release_all()
++    }
++}

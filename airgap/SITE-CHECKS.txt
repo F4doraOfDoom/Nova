@@ -1,13 +1,13 @@
-Freefall On-Prem   |   Optional on-site checks for Windows x64
+Nova   |   Optional on-site checks for Windows x64
 
-This kit uses Freefall's own interpreter. The only archive required to
+This kit uses Nova's own interpreter. The only archive required to
 run the app is the Windows x64 release ZIP. Keep the kit outside the app.
 Verify both archive hashes against your approved transfer record.
 
 Extract the Windows ZIP and the kit in the same parent directory.
 For example, in C:\Test you should see
 
-    Freefall\Freefall.exe
+    Nova\Nova.exe
     diagnostics\Check model.cmd
     diagnostics\README.md
     maintenance\Read-FreefallNetwork.ps1
@@ -35,24 +35,42 @@ The first command reads Windows Security events 5156 and 5157.
 Use Event Viewer or approved site logs where script policy requires it.
 No matching records, missing audit coverage or insufficient permissions
 are inconclusive. Check the full application path, time, process ID and
-direction. The script matches the six program names including Python.
+direction. The script matches the Nova and Freefall program names including Python.
 Review the controlled application, DNS and inference service separately.
 Keep the logs private. No policy or firewall changes are made by the reader.
 
 1. Test without any server
 
-Open Freefall.exe. Try Offline check > Run offline check, then Test a real
+Open Nova.exe. In Offline check, clear Include my model if shown.
+Run the offline check, then Test in Nova’s sample
 window for Local typing, App controls and App images if supported. Try
 Dictate > Finish and confirm that you can edit the words before using them.
 Expect only local loopback traffic for the tests. Look for blocked attempts
 as well as completed connections. Repeat startup after saving an endpoint.
 
+While disconnected, try Desktop voice on an empty standard-user window.
+Test both languages, F8 release, a spoken approval, Cancel and Ctrl+Alt+F10.
+Use Show screens, switch displays and target a test window on each monitor.
+If a monitor changes, voice must stop. Test the grid without app images.
+Run Benchmarking > Test scroll, then Test my voice with 20 runs. Capture
+the median, P95, misses and count under 100 ms for each language. Repeat
+under normal load. An input acknowledgement cannot establish a repaint.
+Keep the report inside the organization. Verify microphone redirection and
+Graphics Capture separately on any RDP session.
+
 2. Test only the approved internal route
 
-Allow access to the private inference service and any required internal DNS.
-In Connection, enter the private /v1/chat/completions URL, exact model ID
+Allow access to the approved inference service and any required internal DNS.
+In Connection, enter the approved /v1/chat/completions URL, exact model ID
 and any required CA or session key. Choose Test and save. Check the saved
 image mode. The test uses a generated text challenge and optional colors.
+
+Select Offline check > Include my model. Review the exact URL and model.
+Compare the two 20-trial results. Confirm 21 requests at the server, one
+warm-up and 20 timed requests. Use Copy timings to record the stages. Also
+try Benchmarking > Test model and choose 20 microphone runs for each language.
+Record missed commands along with the best, median, P95 and worst time.
+Confirm that the target window visibly changes. Repeat under normal load.
 
 Double-click diagnostics\Check model.cmd. Verify the destination, type TEST
 to proceed and enter the session key at the hidden prompt if required.
@@ -72,7 +90,7 @@ service, plus approved DNS. Investigate any other destination.
 
 With the service unavailable, a planning request should fail without
 switching to any other provider. Local commands and voice should still
-work. Close Freefall and remove the optional kit when finished.
+work. Close Nova and remove the optional kit when finished.
 
 Full procedure on a connected staging machine
-https://github.com/F4doraOfDoom/freefall-airgap/blob/main/airgap/UPDATE.md
+https://github.com/F4doraOfDoom/Nova/blob/main/airgap/UPDATE.md

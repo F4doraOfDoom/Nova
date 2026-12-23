@@ -1,0 +1,21 @@
+{"model": "ivrit-ai/whisper-large-v3-turbo-ct2", "batch": "dual", "initial_prompt": "נובה, AI, API, dashboard, subagent, branch, commit, testing, roadmap, grilling, code review, feedback, meeting, deadline, Claude, OpenCode, build, merge, backend, bug, action items, status, refactor, draft, unit tests, migration, logs, pipeline, pull request, diff.", "load_ms": 3047.185}
+{"id": 1, "group": "developer", "expected": ["type", "תפתח subagent חדש שעושה grilling"], "texts": ["נובה, תפתח, subagent, חדש שעושה, גרילינג."], "decode_ms": [7198.111]}
+{"id": 2, "group": "developer", "expected": ["type", "תעשה code review לשינויים שלי"], "texts": ["נובה, תעשה code review לשינויים שלי."], "decode_ms": [7342.507]}
+{"id": 3, "group": "developer", "expected": ["type", "תבדוק את ה build לפני ה merge"], "texts": ["נובה, תבדוק את ה-אל, לפני ה-Murge."], "decode_ms": [6314.479]}
+{"id": 4, "group": "developer", "expected": ["type", "תוסיף unit tests לקוד הזה"], "texts": ["נובה, תוסיף unit tests לקוד הזה."], "decode_ms": [6104.008]}
+{"id": 5, "group": "developer", "expected": ["type", "תפתח pull request חדש"], "texts": ["נובה, תפתח, full request, חדש."], "decode_ms": [6105.025]}
+{"id": 6, "group": "developer", "expected": ["type", "תסכם את ה logs של ה API"], "texts": ["נובה, תסכם את ה-Logs של ה-API."], "decode_ms": [6758.795]}
+{"id": 7, "group": "developer", "expected": ["type", "תסביר את ה bug הזה"], "texts": ["נובה, תסביר את הפג הזה."], "decode_ms": [6751.192]}
+{"id": 8, "group": "developer", "expected": ["type", "תבדוק למה ה pipeline נכשל"], "texts": ["נובה, תבדוק למה ה-Pipeline נכשל."], "decode_ms": [6364.565]}
+{"id": 9, "group": "developer", "expected": ["type", "תעשה refactor בלי לשנות את ה API"], "texts": ["נובה, תעשה Refactor, בלי לשנות את ה-API."], "decode_ms": [6786.158]}
+{"id": 10, "group": "developer", "expected": ["type", "תראה לי את ה diff"], "texts": ["נובה, תראה לי את היטב."], "decode_ms": [5754.175]}
+{"id": 11, "group": "developer", "expected": ["type", "תכתוב טסטים ל backend"], "texts": ["נובה, כתוב תכתוב טסטים למד, פאק אנד."], "decode_ms": [7511.42]}
+{"id": 12, "group": "developer", "expected": ["type", "תכנן את ה migration הבא"], "texts": ["נובה, תכנן את ה-Migration הבא."], "decode_ms": [6664.937]}
+{"id": 13, "group": "manager", "expected": ["type", "תכין לי סיכום של ה meeting"], "texts": ["נובה, תכין לי סיכום של ה-Meeting."], "decode_ms": [5970.347]}
+{"id": 14, "group": "manager", "expected": ["type", "תעדכן את ה roadmap לרבעון הבא"], "texts": ["נובה, תעדכן את ה-Roadmap לרבעון הבא."], "decode_ms": [6195.876]}
+{"id": 15, "group": "manager", "expected": ["type", "תכין draft קצר להנהלה"], "texts": ["נובה, תכין draft, קצר להנהלה."], "decode_ms": [5819.454]}
+{"id": 16, "group": "manager", "expected": ["type", "תוסיף את ה action items לסיכום"], "texts": ["נובה, תוסיף את ה-action items, לסיכום."], "decode_ms": [6790.693]}
+{"id": 17, "group": "manager", "expected": ["type", "תראה לי את ה dashboard"], "texts": ["נובה, תראה לי את ה-Tashboard."], "decode_ms": [6978.73]}
+{"id": 18, "group": "manager", "expected": ["type", "תעדכן את ה status בדוח"], "texts": ["נובה, תעדכן את ה-Status בדוח."], "decode_ms": [5711.618]}
+{"id": 19, "group": "manager", "expected": ["type", "תסכם את ה feedback מהלקוח"], "texts": ["נובה, תסכם את הפידבק מהלקוח."], "decode_ms": [6229.936]}
+{"id": 20, "group": "manager", "expected": ["type", "יש לנו deadline ביום ראשון"], "texts": ["נובה, יש לנו, Deadline, ביום ראשון."], "decode_ms": [6612.069]}

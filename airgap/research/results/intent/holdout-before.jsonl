@@ -1,0 +1,60 @@
+{"id": 1, "language": "en", "text": "Let me see what's farther down the page", "expected": ["scroll", "down"], "actual": ["scroll", "down"], "result": "correct", "earlier": false, "indexed": false, "ms": 5.62}
+{"id": 2, "language": "en", "text": "Take me a little higher on this page", "expected": ["scroll", "up"], "actual": ["scroll", "up"], "result": "correct", "earlier": false, "indexed": false, "ms": 2.557}
+{"id": 3, "language": "en", "text": "Bring the last app I was in back to the front", "expected": ["key", "switch windows"], "actual": ["key", "switch windows"], "result": "correct", "earlier": false, "indexed": false, "ms": 2.623}
+{"id": 4, "language": "en", "text": "Can I see the icons on my desktop?", "expected": ["key", "show desktop"], "actual": ["key", "show desktop"], "result": "correct", "earlier": false, "indexed": false, "ms": 2.571}
+{"id": 5, "language": "en", "text": "Bring up the Windows file manager", "expected": ["key", "file explorer"], "actual": ["key", "file explorer"], "result": "correct", "earlier": false, "indexed": false, "ms": 2.277}
+{"id": 6, "language": "en", "text": "Go one browser tab to the right", "expected": ["key", "next tab"], "actual": ["key", "next tab"], "result": "correct", "earlier": false, "indexed": false, "ms": 2.779}
+{"id": 7, "language": "en", "text": "Back up one tab in this browser", "expected": ["key", "previous tab"], "actual": ["key", "previous tab"], "result": "correct", "earlier": false, "indexed": false, "ms": 2.681}
+{"id": 8, "language": "en", "text": "Make this window fill the whole desktop", "expected": ["key", "maximize"], "actual": ["key", "maximize"], "result": "correct", "earlier": false, "indexed": false, "ms": 2.436}
+{"id": 9, "language": "en", "text": "Tuck the current window into the taskbar", "expected": ["key", "minimize"], "actual": ["key", "minimize"], "result": "correct", "earlier": false, "indexed": false, "ms": 2.481}
+{"id": 10, "language": "en", "text": "Let me look for a word on this page", "expected": ["key", "find"], "actual": ["key", "find"], "result": "correct", "earlier": false, "indexed": false, "ms": 2.621}
+{"id": 11, "language": "en", "text": "Launch my saved web address in Chrome", "expected": ["site", ""], "actual": ["site", ""], "result": "correct", "earlier": false, "indexed": false, "ms": 2.817}
+{"id": 12, "language": "en", "text": "Sketch some pine trees below snowy peaks", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.046}
+{"id": 13, "language": "en", "text": "Draw a distant planet with stars behind it", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.029}
+{"id": 14, "language": "en", "text": "Paint a lighthouse overlooking the waves", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.025}
+{"id": 15, "language": "en", "text": "Give me a drawing of the downtown skyline", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.026}
+{"id": 16, "language": "en", "text": "Don't scroll down yet", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.003}
+{"id": 17, "language": "en", "text": "Please don't make the window smaller", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.003}
+{"id": 18, "language": "en", "text": "No need to open my saved site", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.003}
+{"id": 19, "language": "en", "text": "I said not to draw a lighthouse", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.003}
+{"id": 20, "language": "en", "text": "Scroll down a bit and switch to the next tab", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.003}
+{"id": 21, "language": "en", "text": "Open the file manager, then look for my invoices", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.001}
+{"id": 22, "language": "en", "text": "Sketch a city and a separate picture of space", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.003}
+{"id": 23, "language": "en", "text": "Find a word before minimizing this window", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.003}
+{"id": 24, "language": "en", "text": "Which shortcut shows the desktop?", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.001}
+{"id": 25, "language": "en", "text": "What does the previous tab button do?", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.001}
+{"id": 26, "language": "en", "text": "Open a private browsing window", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.02}
+{"id": 27, "language": "en", "text": "Rename this folder to drafts", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.021}
+{"id": 28, "language": "en", "text": "Refresh the current webpage", "expected": null, "actual": ["key", "reload page"], "result": "unsupported", "earlier": false, "indexed": false, "ms": 2.486}
+{"id": 29, "language": "en", "text": "Draw a bowl of oranges", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.038}
+{"id": 30, "language": "en", "text": "Mute all the sound", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.021}
+{"id": 31, "language": "he", "text": "אפשר לרדת קצת כדי לראות את המשך העמוד?", "expected": ["scroll", "down"], "actual": ["scroll", "down"], "result": "correct", "earlier": false, "indexed": false, "ms": 3.677}
+{"id": 32, "language": "he", "text": "תגלול טיפה חזרה למעלה", "expected": ["scroll", "up"], "actual": ["scroll", "up"], "result": "correct", "earlier": false, "indexed": false, "ms": 2.396}
+{"id": 33, "language": "he", "text": "תחזיר אותי לחלון שעבדתי בו קודם", "expected": ["key", "switch windows"], "actual": ["key", "switch windows"], "result": "correct", "earlier": false, "indexed": false, "ms": 2.989}
+{"id": 34, "language": "he", "text": "תראה לי את שולחן העבודה בלי החלונות שמעליו", "expected": ["key", "show desktop"], "actual": null, "result": "missed", "earlier": false, "indexed": false, "ms": 0.013}
+{"id": 35, "language": "he", "text": "אפשר לפתוח את הסייר של וינדוס?", "expected": ["key", "file explorer"], "actual": ["key", "file explorer"], "result": "correct", "earlier": false, "indexed": false, "ms": 2.528}
+{"id": 36, "language": "he", "text": "תתקדם לטאב הבא בדפדפן", "expected": ["key", "next tab"], "actual": ["key", "next tab"], "result": "correct", "earlier": false, "indexed": false, "ms": 2.315}
+{"id": 37, "language": "he", "text": "תחזור ללשונית שהייתה לפני זאת", "expected": ["key", "previous tab"], "actual": ["key", "previous tab"], "result": "correct", "earlier": false, "indexed": false, "ms": 2.644}
+{"id": 38, "language": "he", "text": "תפרוס את החלון הזה על כל המסך", "expected": ["key", "maximize"], "actual": ["key", "maximize"], "result": "correct", "earlier": false, "indexed": false, "ms": 4.125}
+{"id": 39, "language": "he", "text": "תוריד את החלון הנוכחי לשורת המשימות", "expected": ["key", "minimize"], "actual": ["key", "minimize"], "result": "correct", "earlier": false, "indexed": false, "ms": 3.335}
+{"id": 40, "language": "he", "text": "תפתח לי חיפוש של מילה בתוך הדף", "expected": ["key", "find"], "actual": ["key", "find"], "result": "correct", "earlier": false, "indexed": false, "ms": 2.457}
+{"id": 41, "language": "he", "text": "תעלה בכרום את האתר ששמרתי מראש", "expected": ["site", ""], "actual": ["site", ""], "result": "correct", "earlier": false, "indexed": false, "ms": 2.913}
+{"id": 42, "language": "he", "text": "תצייר נוף של הרים עם יער למרגלותיהם", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.039}
+{"id": 43, "language": "he", "text": "בא לי ציור של כוכבים בחלל", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.05}
+{"id": 44, "language": "he", "text": "צייר לי חוף ים עם מגדלור קטן", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.028}
+{"id": 45, "language": "he", "text": "תכין לי איור של גורדי שחקים בעיר", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.027}
+{"id": 46, "language": "he", "text": "אל תעביר אותי לטאב הבא", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.003}
+{"id": 47, "language": "he", "text": "בבקשה לא לגלול למעלה", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.003}
+{"id": 48, "language": "he", "text": "אני לא רוצה לראות את שולחן העבודה", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.004}
+{"id": 49, "language": "he", "text": "אל תצייר לי הרים", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.002}
+{"id": 50, "language": "he", "text": "תפתח את האתר השמור ואז תגלול עד למטה", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.003}
+{"id": 51, "language": "he", "text": "תעבור לחלון הקודם ותגדיל אותו", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.005}
+{"id": 52, "language": "he", "text": "תצייר גם חלל וגם חוף ים בשתי תמונות", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.003}
+{"id": 53, "language": "he", "text": "קודם תחפש בעמוד ואחר כך תעבור לטאב אחר", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.003}
+{"id": 54, "language": "he", "text": "איך קוראים לתוכנה שמציגה קבצים בווינדוס?", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.001}
+{"id": 55, "language": "he", "text": "מה יקרה אם אמזער את החלון הזה?", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.001}
+{"id": 56, "language": "he", "text": "תסגור את כל הלשוניות חוץ מזאת", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.001}
+{"id": 57, "language": "he", "text": "שלח את הקישור הזה במייל", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.003}
+{"id": 58, "language": "he", "text": "תשנה את הרקע של שולחן העבודה", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.001}
+{"id": 59, "language": "he", "text": "תצייר לי חתול ישן על כורסה", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.024}
+{"id": 60, "language": "he", "text": "תפתח את לוח השנה להיום", "expected": null, "actual": null, "result": "rejected", "earlier": false, "indexed": false, "ms": 0.022}

@@ -16,6 +16,7 @@ import pefile
 
 import build_controls
 import build_launcher
+import build_models
 import inventory
 from inputs import ARTIFACTS, MSI, MSI_MEMBER, MSI_SHA, PYSIDE, QT, artifacts
 from offline import VERSION
@@ -118,13 +119,18 @@ def inspect_runtime():
                 ):
                     continue
                 raise ValueError(f"{p.name} needs a non-system library {name}")
-    for p in [TARGET / "Freefall.exe", RT / "FreefallTestPad.exe", RT / "FreefallControls.exe"]:
+    for p in [
+        TARGET / "Nova.exe",
+        RT / "FreefallTestPad.exe",
+        RT / "FreefallControls.exe",
+        RT / "freefall-windows.exe",
+    ]:
         raw = p.read_bytes()
         for home in (Path.home(), BASE, ROOT):
             if len(str(home)) > 4 and any(str(home).encode(enc) in raw for enc in ("utf-8", "utf-16-le")):
                 raise ValueError("Remove build paths from " + p.name)
     if set(p.name for p in native if p.suffix.lower() == ".exe") != {
-        "Freefall.exe",
+        "Nova.exe",
         "FreefallTestPad.exe",
         "FreefallControls.exe",
         "freefall-windows.exe",
@@ -166,13 +172,13 @@ def archive(out, items, method):
 
 def release():
     OUT.mkdir(exist_ok=True, parents=True)
-    program = OUT / f"Freefall-Airgap-{VERSION}-Windows-x64.zip"
-    sources = OUT / f"Freefall-Airgap-{VERSION}-Qt-Sources.zip"
+    program = OUT / f"Nova-{VERSION}-Windows-x64.zip"
+    sources = OUT / f"Nova-{VERSION}-Qt-Sources.zip"
     inventory.prepare()
     inspect_runtime()
     archive(
         program,
-        [(p, "Freefall/" + p.relative_to(TARGET).as_posix()) for p in files() + [MANIFEST]],
+        [(p, "Nova/" + p.relative_to(TARGET).as_posix()) for p in files() + [MANIFEST]],
         zipfile.ZIP_DEFLATED,
     )
     archive(
@@ -180,7 +186,7 @@ def release():
         [(verified(CACHE / name, ARTIFACTS[name][1]), name) for name in (QT, PYSIDE)],
         zipfile.ZIP_STORED,
     )
-    inventory_copy = OUT / f"Freefall-Airgap-{VERSION}-SBOM.cdx.json"
+    inventory_copy = OUT / f"Nova-{VERSION}-SBOM.cdx.json"
     shutil.copyfile(TARGET / "Info/components.cdx.json", inventory_copy)
     checksums = "".join(f"{digest(p)}  {p.name}\n" for p in (program, sources, inventory_copy))
     write(OUT / "SHA256SUMS.txt", checksums)
@@ -198,5 +204,6 @@ if __name__ == "__main__":
         stage_packages()
         stage_code()
         build_launcher.build()
+        build_models.build()
         build_controls.build()
         release()

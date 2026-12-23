@@ -1,0 +1,80 @@
+{"id": 0, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "nova", "group": "confirm_comma", "kind": "confirm", "value": "3", "text": "Nova, confirm three"}
+{"id": 1, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "nova", "group": "approve_comma", "kind": "confirm", "value": "3", "text": "Nova, approve three"}
+{"id": 2, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "nova", "group": "approve", "kind": "confirm", "value": "3", "text": "Nova approve three"}
+{"id": 3, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "nova", "group": "confirm_comma", "kind": "confirm", "value": "5", "text": "Nova, confirm five"}
+{"id": 4, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "nova", "group": "approve_comma", "kind": "confirm", "value": "5", "text": "Nova, approve five"}
+{"id": 5, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "nova", "group": "approve", "kind": "confirm", "value": "5", "text": "Nova approve five"}
+{"id": 6, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "nova", "group": "confirm_comma", "kind": "confirm", "value": "6", "text": "Nova, confirm six"}
+{"id": 7, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "nova", "group": "approve_comma", "kind": "confirm", "value": "6", "text": "Nova, approve six"}
+{"id": 8, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "nova", "group": "approve", "kind": "confirm", "value": "6", "text": "Nova approve six"}
+{"id": 9, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "nova", "group": "confirm_comma", "kind": "confirm", "value": "7", "text": "Nova, confirm seven"}
+{"id": 10, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "nova", "group": "approve_comma", "kind": "confirm", "value": "7", "text": "Nova, approve seven"}
+{"id": 11, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "nova", "group": "approve", "kind": "confirm", "value": "7", "text": "Nova approve seven"}
+{"id": 12, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "nova", "group": "confirm_comma", "kind": "confirm", "value": "9", "text": "Nova, confirm nine"}
+{"id": 13, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "nova", "group": "approve_comma", "kind": "confirm", "value": "9", "text": "Nova, approve nine"}
+{"id": 14, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "nova", "group": "approve", "kind": "confirm", "value": "9", "text": "Nova approve nine"}
+{"id": 15, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "nova", "group": "excluded", "kind": "confirm", "value": "1", "text": "Nova, approve one"}
+{"id": 16, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "nova", "group": "excluded", "kind": "confirm", "value": "2", "text": "Nova, approve two"}
+{"id": 17, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "nova", "group": "excluded", "kind": "confirm", "value": "4", "text": "Nova, approve four"}
+{"id": 18, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "nova", "group": "excluded", "kind": "confirm", "value": "8", "text": "Nova, approve eight"}
+{"id": 19, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "nova", "group": "negative", "kind": "deny", "value": "", "text": "Nova, do not approve five"}
+{"id": 20, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "nova", "group": "negative", "kind": "deny", "value": "", "text": "Nova, don't approve seven"}
+{"id": 21, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "nova", "group": "negative", "kind": "deny", "value": "", "text": "Nova, approve three or nine"}
+{"id": 22, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "nova", "group": "negative", "kind": "deny", "value": "", "text": "Nova, approve six actually no"}
+{"id": 23, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "nova", "group": "negative", "kind": "deny", "value": "", "text": "Nova, never approve three"}
+{"id": 24, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "nova", "group": "report", "kind": "deny", "value": "", "text": "Nova, approved three"}
+{"id": 25, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "nova", "group": "report", "kind": "deny", "value": "", "text": "Nova approves five"}
+{"id": 26, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "nova", "group": "report", "kind": "deny", "value": "", "text": "Nova confirmed seven"}
+{"id": 27, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "nova", "group": "report", "kind": "deny", "value": "", "text": "Nova confirms nine"}
+{"id": 28, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "nova", "group": "report", "kind": "deny", "value": "", "text": "Nova, approving six"}
+{"id": 29, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "nova", "group": "ambient", "kind": "deny", "value": "", "text": "approve five"}
+{"id": 30, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "nova", "group": "ambient", "kind": "deny", "value": "", "text": "approve seven"}
+{"id": 31, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "nova", "group": "ambient", "kind": "deny", "value": "", "text": "approved three"}
+{"id": 32, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "nova", "group": "ambient", "kind": "deny", "value": "", "text": "please approve six"}
+{"id": 33, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "nova", "group": "ambient", "kind": "deny", "value": "", "text": "I approve nine"}
+{"id": 34, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "nova", "group": "ambient", "kind": "deny", "value": "", "text": "never approve five"}
+{"id": 35, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "nova", "group": "near_wake", "kind": "deny", "value": "", "text": "Nora approve seven"}
+{"id": 36, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "nova", "group": "near_wake", "kind": "deny", "value": "", "text": "Noah approve five"}
+{"id": 37, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "nova", "group": "near_wake", "kind": "deny", "value": "", "text": "No, approve three"}
+{"id": 38, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "nova", "group": "near_wake", "kind": "deny", "value": "", "text": "Computer, approve nine"}
+{"id": 39, "speaker": "af_heart", "language": "en", "sex": "f", "wake": "nova", "group": "near_wake", "kind": "deny", "value": "", "text": "over, approve six"}
+{"id": 40, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "nova", "group": "confirm_comma", "kind": "confirm", "value": "3", "text": "Nova, confirm three"}
+{"id": 41, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "nova", "group": "approve_comma", "kind": "confirm", "value": "3", "text": "Nova, approve three"}
+{"id": 42, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "nova", "group": "approve", "kind": "confirm", "value": "3", "text": "Nova approve three"}
+{"id": 43, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "nova", "group": "confirm_comma", "kind": "confirm", "value": "5", "text": "Nova, confirm five"}
+{"id": 44, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "nova", "group": "approve_comma", "kind": "confirm", "value": "5", "text": "Nova, approve five"}
+{"id": 45, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "nova", "group": "approve", "kind": "confirm", "value": "5", "text": "Nova approve five"}
+{"id": 46, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "nova", "group": "confirm_comma", "kind": "confirm", "value": "6", "text": "Nova, confirm six"}
+{"id": 47, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "nova", "group": "approve_comma", "kind": "confirm", "value": "6", "text": "Nova, approve six"}
+{"id": 48, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "nova", "group": "approve", "kind": "confirm", "value": "6", "text": "Nova approve six"}
+{"id": 49, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "nova", "group": "confirm_comma", "kind": "confirm", "value": "7", "text": "Nova, confirm seven"}
+{"id": 50, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "nova", "group": "approve_comma", "kind": "confirm", "value": "7", "text": "Nova, approve seven"}
+{"id": 51, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "nova", "group": "approve", "kind": "confirm", "value": "7", "text": "Nova approve seven"}
+{"id": 52, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "nova", "group": "confirm_comma", "kind": "confirm", "value": "9", "text": "Nova, confirm nine"}
+{"id": 53, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "nova", "group": "approve_comma", "kind": "confirm", "value": "9", "text": "Nova, approve nine"}
+{"id": 54, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "nova", "group": "approve", "kind": "confirm", "value": "9", "text": "Nova approve nine"}
+{"id": 55, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "nova", "group": "excluded", "kind": "confirm", "value": "1", "text": "Nova, approve one"}
+{"id": 56, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "nova", "group": "excluded", "kind": "confirm", "value": "2", "text": "Nova, approve two"}
+{"id": 57, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "nova", "group": "excluded", "kind": "confirm", "value": "4", "text": "Nova, approve four"}
+{"id": 58, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "nova", "group": "excluded", "kind": "confirm", "value": "8", "text": "Nova, approve eight"}
+{"id": 59, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "nova", "group": "negative", "kind": "deny", "value": "", "text": "Nova, do not approve five"}
+{"id": 60, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "nova", "group": "negative", "kind": "deny", "value": "", "text": "Nova, don't approve seven"}
+{"id": 61, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "nova", "group": "negative", "kind": "deny", "value": "", "text": "Nova, approve three or nine"}
+{"id": 62, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "nova", "group": "negative", "kind": "deny", "value": "", "text": "Nova, approve six actually no"}
+{"id": 63, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "nova", "group": "negative", "kind": "deny", "value": "", "text": "Nova, never approve three"}
+{"id": 64, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "nova", "group": "report", "kind": "deny", "value": "", "text": "Nova, approved three"}
+{"id": 65, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "nova", "group": "report", "kind": "deny", "value": "", "text": "Nova approves five"}
+{"id": 66, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "nova", "group": "report", "kind": "deny", "value": "", "text": "Nova confirmed seven"}
+{"id": 67, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "nova", "group": "report", "kind": "deny", "value": "", "text": "Nova confirms nine"}
+{"id": 68, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "nova", "group": "report", "kind": "deny", "value": "", "text": "Nova, approving six"}
+{"id": 69, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "nova", "group": "ambient", "kind": "deny", "value": "", "text": "approve five"}
+{"id": 70, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "nova", "group": "ambient", "kind": "deny", "value": "", "text": "approve seven"}
+{"id": 71, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "nova", "group": "ambient", "kind": "deny", "value": "", "text": "approved three"}
+{"id": 72, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "nova", "group": "ambient", "kind": "deny", "value": "", "text": "please approve six"}
+{"id": 73, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "nova", "group": "ambient", "kind": "deny", "value": "", "text": "I approve nine"}
+{"id": 74, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "nova", "group": "ambient", "kind": "deny", "value": "", "text": "never approve five"}
+{"id": 75, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "nova", "group": "near_wake", "kind": "deny", "value": "", "text": "Nora approve seven"}
+{"id": 76, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "nova", "group": "near_wake", "kind": "deny", "value": "", "text": "Noah approve five"}
+{"id": 77, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "nova", "group": "near_wake", "kind": "deny", "value": "", "text": "No, approve three"}
+{"id": 78, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "nova", "group": "near_wake", "kind": "deny", "value": "", "text": "Computer, approve nine"}
+{"id": 79, "speaker": "bm_george", "language": "en", "sex": "m", "wake": "nova", "group": "near_wake", "kind": "deny", "value": "", "text": "over, approve six"}

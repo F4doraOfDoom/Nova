@@ -1,0 +1,21 @@
+{"model": "mobile-word/rec.onnx", "input": [["x", ["DynamicDimension.0", 3, 48, "DynamicDimension.1"]]], "output": [["DynamicDimension.0", "Reshape_551_o0__d2", 122]]}
+{"batch": "chrome-workspace-1", "model": "mobile-word/rec.onnx", "query": "הבא", "targets": [["הבא", 0.8386]], "n": 29, "detect_ms": 28.994, "rec_ms": 193.521}
+{"batch": "chrome-workspace-2", "model": "mobile-word/rec.onnx", "query": "הבא", "targets": [["הבא", 0.949]], "n": 29, "detect_ms": 14.393, "rec_ms": 171.436}
+{"batch": "chrome-workspace-3", "model": "mobile-word/rec.onnx", "query": "הבא", "targets": [["הבא", 0.9016]], "n": 31, "detect_ms": 15.072, "rec_ms": 225.085}
+{"batch": "chrome-workspace-4", "model": "mobile-word/rec.onnx", "query": "הבא", "targets": [["הבא", 0.9988]], "n": 27, "detect_ms": 15.223, "rec_ms": 220.654}
+{"batch": "office-workspace-1", "model": "mobile-word/rec.onnx", "query": "שיתוף", "targets": [["שיתוף", 0.9368]], "n": 22, "detect_ms": 14.563, "rec_ms": 147.912}
+{"batch": "office-workspace-2", "model": "mobile-word/rec.onnx", "query": "שיתוף", "targets": [["שיתוף", 0.9406]], "n": 30, "detect_ms": 14.337, "rec_ms": 179.475}
+{"batch": "office-workspace-3", "model": "mobile-word/rec.onnx", "query": "שיתוף", "targets": [["שיתוף", 0.9143]], "n": 24, "detect_ms": 13.338, "rec_ms": 227.172}
+{"batch": "office-workspace-4", "model": "mobile-word/rec.onnx", "query": "שיתוף", "targets": [["שיתוף", 0.9603]], "n": 23, "detect_ms": 24.437, "rec_ms": 171.02}
+{"batch": "ide-workspace-1", "model": "mobile-word/rec.onnx", "query": "חדש", "targets": [["חדש", 0.9965]], "n": 36, "detect_ms": 14.586, "rec_ms": 240.623}
+{"batch": "ide-workspace-2", "model": "mobile-word/rec.onnx", "query": "חדש", "targets": [["חדש", 0.9794]], "n": 45, "detect_ms": 13.001, "rec_ms": 223.106}
+{"batch": "ide-workspace-3", "model": "mobile-word/rec.onnx", "query": "חדש", "targets": [["חדש", 0.9008]], "n": 36, "detect_ms": 13.212, "rec_ms": 182.306}
+{"batch": "ide-workspace-4", "model": "mobile-word/rec.onnx", "query": "חדש", "targets": [["חדש", 0.8391]], "n": 40, "detect_ms": 14.56, "rec_ms": 249.346}
+{"batch": "chat-workspace-1", "model": "mobile-word/rec.onnx", "query": "שליחה", "targets": [["שליחה", 0.8233]], "n": 28, "detect_ms": 27.373, "rec_ms": 257.309}
+{"batch": "chat-workspace-2", "model": "mobile-word/rec.onnx", "query": "שליחה", "targets": [["שליחה", 0.9013]], "n": 28, "detect_ms": 13.702, "rec_ms": 161.156}
+{"batch": "chat-workspace-3", "model": "mobile-word/rec.onnx", "query": "שליחה", "targets": [["שליחה", 0.9238]], "n": 27, "detect_ms": 13.422, "rec_ms": 132.531}
+{"batch": "chat-workspace-4", "model": "mobile-word/rec.onnx", "query": "שליחה", "targets": [["שליחה", 0.9254]], "n": 26, "detect_ms": 14.82, "rec_ms": 216.802}
+{"batch": "dashboard-workspace-1", "model": "mobile-word/rec.onnx", "query": "חיפוש", "targets": [["חיפוש", 0.9617]], "n": 28, "detect_ms": 14.473, "rec_ms": 163.494}
+{"batch": "dashboard-workspace-2", "model": "mobile-word/rec.onnx", "query": "חיפוש", "targets": [["חיפוש", 0.8586]], "n": 32, "detect_ms": 13.394, "rec_ms": 213.324}
+{"batch": "dashboard-workspace-3", "model": "mobile-word/rec.onnx", "query": "חיפוש", "targets": [["חיפוש", 0.9857]], "n": 25, "detect_ms": 12.164, "rec_ms": 132.948}
+{"batch": "dashboard-workspace-4", "model": "mobile-word/rec.onnx", "query": "חיפוש", "targets": [["חיפוש", 0.8428]], "n": 20, "detect_ms": 13.816, "rec_ms": 161.149}

@@ -1,8 +1,8 @@
-Freefall On-Prem 1.0.0    |    Software notices
+Nova 1.1.0    |    Software notices
 
 This community edition derives from Freefall by Walid Boulanouar and
 contributors, under the MIT license in Freefall-LICENSE.txt. It uses the
-upstream Windows x64 client, selected Python modules, original icon and
+upstream Windows x64 sources, selected Python modules and upstream
 voice test recordings. The fork includes its source and packaging changes.
 See Version.txt for the source revision. No upstream endorsement is implied.
 
@@ -18,7 +18,60 @@ Whisper Small by OpenAI is distributed here in quantized ONNX form from
 onnx-community/whisper-small, revision
 36050c46d777d46dc4b5f43f6d90574fc38f8732.
 See Licenses\Whisper-LICENSE.txt. The five model files retain the hashes
-pinned in Freefall. No model for task planning is included.
+pinned in Freefall. The optional planning service runs separately.
+
+Streaming voice assets are bundled unchanged, including the model cards.
+* English, csukuangfj/sherpa-onnx-streaming-zipformer-en-2023-06-21.
+  See Licenses\Apache-2.0.txt and runtime\models\stream\en\README.md.
+  https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-en-2023-06-21
+* Hebrew, Zipformer2 66M streaming by Yakov Kolani (thewh1teagle).
+  https://huggingface.co/thewh1teagle/zipformer2-66m-streaming-he
+  Licensed under Creative Commons Attribution 4.0 International.
+  https://creativecommons.org/licenses/by/4.0/
+  See Licenses\CC-BY-4.0.txt and runtime\models\stream\he\README.md.
+  The author credits k2-fsa/icefall and Hebrew audio from ivrit.ai.
+  Model attribution does not imply endorsement. No training audio is shipped.
+See runtime\stream-lock.json for exact upstream revisions and SHA-256 digests.
+
+Local inference and sample recordings
+
+* intfloat/multilingual-e5-small, MIT, Licenses\E5-MIT.txt.
+  https://huggingface.co/intfloat/multilingual-e5-small
+  commands.bin is a derived index of the phrases in offline/matching.py.
+* PaddlePaddle PP-OCRv6 tiny detection and recognition. See
+  Licenses\Apache-2.0.txt. The tiny character list is included separately.
+  https://huggingface.co/PaddlePaddle/PP-OCRv6_tiny_det_onnx
+  https://huggingface.co/PaddlePaddle/PP-OCRv6_tiny_rec_onnx
+* Hebrew mobile word recognition, Copyright 2026 paddleocr-hebrew
+  contributors. Licenses\PaddleHebrew-LICENSE.txt and
+  Licenses\PaddleHebrew-NOTICE.txt apply.
+  https://huggingface.co/Rivok/paddleocr-hebrew
+
+The static reply clips and six samples under runtime\samples are
+synthesized, trimmed, level-adjusted and resampled recordings made for
+Nova. No TTS generator weights or voice cloning service are bundled.
+English speech used Kokoro-82M, bm_george, via kokoro-onnx.
+https://huggingface.co/hexgrad/Kokoro-82M
+https://github.com/thewh1teagle/kokoro-onnx
+
+Hebrew speech used BlueV3 ONNX by Maxim Melichov and contributors,
+Daniel style. RenikudPlus provided Hebrew pronunciation. Its audio
+decoder is derived from the Supertonic-3 vocoder by Supertone Inc.
+The style uses LibriTTS-R speaker 6209 under CC BY 4.0. Credit to
+Y. Koizumi et al., LibriTTS-R, Interspeech 2023, derived from LibriTTS
+by H. Zen et al., 2019, and LibriVox public-domain audiobook recordings.
+The new synthetic sentences, speed, gain and audio format differ from
+the source recordings. No endorsement is implied.
+https://huggingface.co/notmax123/BlueV3-onnx/blob/main/LICENSES.md
+https://github.com/maxmelichov/BlueTTS
+https://www.openslr.org/141/
+https://creativecommons.org/licenses/by/4.0/
+See Licenses\CC-BY-4.0.txt and the fork's airgap/assets/README.md.
+
+Instrument Sans, Newsreader, Heebo and JetBrains Mono are distributed under
+the SIL Open Font License 1.1. See the corresponding *-OFL.txt files in
+Licenses. No Anthropic font files are distributed. The original Nova icon
+and star field were generated for this fork with OpenAI image generation.
 
 Qt 6.12.1, PySide6 Essentials and Shiboken6 are used under the GNU Lesser
 General Public License version 3. Copyright The Qt Company Ltd. and other
@@ -33,16 +86,16 @@ reports changes and does not prevent launching a modified copy.
 
 The corresponding Qt Base and PySide source archives, including build
 scripts and third-party notices, are provided in the same GitHub release
-as Freefall-Airgap-1.0.0-Qt-Sources.zip. They can be transferred separately
+as Nova-1.1.0-Qt-Sources.zip. They can be transferred separately
 for review or rebuilding.
-https://github.com/F4doraOfDoom/freefall-airgap/releases/tag/airgap-1.0.0
+https://github.com/F4doraOfDoom/Nova/releases/tag/airgap-1.1.0-rc.1
 
 Windows binary components include Microsoft runtime libraries provided in
 the Python and Qt distributions. The Windows operating system is supplied
 by the user. See Licenses\MinGW-runtime-LICENSE.txt, Licenses\LLVM-LICENSE.txt
-and the Rust notices in Licenses. The controls-only client uses the upstream
-Rust workspace with a replacement for pixel acquisition. It retains the
-private process binding, safety protocol and Windows input handling.
+and the Rust notices in Licenses. Both Windows clients are rebuilt
+from pinned Rust source with Nova input, focus and timing changes. The
+controls-only variant also replaces pixel acquisition with a blank frame.
 
 components.cdx.json identifies the main components of this build. The
 inventory is supplemented by build-inputs.json and windows-wheels.json.

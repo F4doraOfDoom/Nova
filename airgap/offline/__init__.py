@@ -1,8 +1,8 @@
-"""Freefall On-Prem, Windows x64."""
+"""Nova, the air-gapped Skyfall, Windows x64."""
 
 from pathlib import Path
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 RUNTIME = Path(__file__).resolve().parents[2]
 ROOT = RUNTIME.parent
 MODEL = "deepseek-v4.1-flash-1214"

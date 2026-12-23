@@ -12,7 +12,9 @@ import sounddevice
 from freefall.audio.sources import read_wav
 
 from offline import RUNTIME
-from offline.policy import POLICY
+from offline.policy import COUNTS
+
+COUNTS.install()
 from offline.voice import record
 
 
@@ -51,16 +53,16 @@ class Recording:
 class Audio(unittest.TestCase):
     def run_sample(self, sample, rate, language, expected):
         self.assertGreater(sounddevice.get_portaudio_version()[0], 0)
-        counts = (POLICY.lookups, POLICY.external_attempts, POLICY.denied)
+        counts = (COUNTS.lookups, COUNTS.external_attempts)
         finish = threading.Event()
         device = Recording(sample, rate, finish)
         updates = []
         text = record(finish, threading.Event(), updates.append, language, device=device)
         self.assertIn(expected, text.casefold())
         self.assertTrue(device.closed and finish.is_set())
-        self.assertIn("Recording", updates[0])
+        self.assertIn("Recording", " ".join(updates))
         self.assertIn("Transcribing", updates[-1])
-        self.assertEqual(counts, (POLICY.lookups, POLICY.external_attempts, POLICY.denied))
+        self.assertEqual(counts, (COUNTS.lookups, COUNTS.external_attempts))
 
     def test_48k_auto(self):
         self.run_sample("click", 48000, "", "click the search button")

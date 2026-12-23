@@ -1,0 +1,242 @@
+{"id":"daily-0001","domain":"system","persona":"general","language":"en","text":"Open Windows settings","context":"notepad.exe","kind":"key","value":"settings","tier":"required"}
+{"id":"daily-0002","domain":"system","persona":"general","language":"he","text":"תפתח לי את הגדרות המערכת","context":"notepad.exe","kind":"key","value":"settings","tier":"required"}
+{"id":"daily-0003","domain":"system","persona":"general","language":"mixed","text":"תראי לי הגדרות Windows","context":"notepad.exe","kind":"key","value":"settings","tier":"required"}
+{"id":"daily-0004","domain":"system","persona":"general","language":"en","text":"Show accessibility settings","context":"msedge.exe","kind":"key","value":"accessibility settings","tier":"required"}
+{"id":"daily-0005","domain":"system","persona":"general","language":"he","text":"תפתחי הגדרות נגישות","context":"msedge.exe","kind":"key","value":"accessibility settings","tier":"required"}
+{"id":"daily-0006","domain":"system","persona":"general","language":"en","text":"Open ease of access","context":"msedge.exe","kind":"key","value":"accessibility settings","tier":"required"}
+{"id":"daily-0007","domain":"system","persona":"general","language":"en","text":"Show Windows search","context":"explorer.exe","kind":"key","value":"search","tier":"required"}
+{"id":"daily-0008","domain":"system","persona":"general","language":"he","text":"תפתח את החיפוש במחשב","context":"explorer.exe","kind":"key","value":"search","tier":"required"}
+{"id":"daily-0009","domain":"system","persona":"general","language":"mixed","text":"פתח את החיפוש בWindows","context":"explorer.exe","kind":"key","value":"search","tier":"required"}
+{"id":"daily-0010","domain":"system","persona":"general","language":"en","text":"Open task view","context":"vlc.exe","kind":"key","value":"task view","tier":"required"}
+{"id":"daily-0011","domain":"system","persona":"general","language":"he","text":"תציגי לי את תצוגת המשימות","context":"vlc.exe","kind":"key","value":"task view","tier":"required"}
+{"id":"daily-0012","domain":"system","persona":"general","language":"en","text":"Open File Explorer","context":"notepad.exe","kind":"key","value":"file explorer","tier":"required"}
+{"id":"daily-0013","domain":"system","persona":"general","language":"he","text":"תראה לי את סייר הקבצים","context":"notepad.exe","kind":"key","value":"file explorer","tier":"required"}
+{"id":"daily-0014","domain":"system","persona":"general","language":"mixed","text":"תפתחי File Explorer","context":"notepad.exe","kind":"key","value":"file explorer","tier":"required"}
+{"id":"daily-0015","domain":"system","persona":"general","language":"en","text":"Show my desktop","context":"photos.exe","kind":"key","value":"show desktop","tier":"required"}
+{"id":"daily-0016","domain":"system","persona":"general","language":"he","text":"תראה לי את שולחן העבודה","context":"photos.exe","kind":"key","value":"show desktop","tier":"required"}
+{"id":"daily-0017","domain":"windows","persona":"general","language":"en","text":"Snap this window to the left","context":"notepad.exe","kind":"key","value":"snap left","tier":"required"}
+{"id":"daily-0018","domain":"windows","persona":"general","language":"he","text":"הצמד את החלון לשמאל","context":"notepad.exe","kind":"key","value":"snap left","tier":"required"}
+{"id":"daily-0019","domain":"windows","persona":"general","language":"en","text":"Snap window right","context":"msedge.exe","kind":"key","value":"snap right","tier":"required"}
+{"id":"daily-0020","domain":"windows","persona":"general","language":"he","text":"תצמידי את החלון לימין","context":"msedge.exe","kind":"key","value":"snap right","tier":"required"}
+{"id":"daily-0021","domain":"monitors","persona":"general","language":"en","text":"Move this window to the left monitor","context":"notepad.exe","kind":"key","value":"move window left","tier":"required"}
+{"id":"daily-0022","domain":"monitors","persona":"general","language":"he","text":"תעביר את החלון למסך השמאלי","context":"notepad.exe","kind":"key","value":"move window left","tier":"required"}
+{"id":"daily-0023","domain":"monitors","persona":"general","language":"en","text":"Move the window to the screen on the right","context":"vlc.exe","kind":"key","value":"move window right","tier":"required"}
+{"id":"daily-0024","domain":"monitors","persona":"general","language":"he","text":"העבר את החלון למסך מימין","context":"vlc.exe","kind":"key","value":"move window right","tier":"required"}
+{"id":"daily-0025","domain":"monitors","persona":"general","language":"en","text":"Switch to monitor two","context":"explorer.exe","kind":"screen","value":"2","tier":"required"}
+{"id":"daily-0026","domain":"monitors","persona":"general","language":"he","text":"תעבור למסך השני","context":"explorer.exe","kind":"screen","value":"2","tier":"required"}
+{"id":"daily-0027","domain":"monitors","persona":"general","language":"en","text":"Switch to screen three","context":"acrord32.exe","kind":"screen","value":"3","tier":"required"}
+{"id":"daily-0028","domain":"monitors","persona":"general","language":"he","text":"תעביר את הרשת למסך שלוש","context":"acrord32.exe","kind":"screen","value":"3","tier":"required"}
+{"id":"daily-0029","domain":"monitors","persona":"general","language":"en","text":"Identify screens","context":"mspaint.exe","kind":"screens","value":"","tier":"required"}
+{"id":"daily-0030","domain":"monitors","persona":"general","language":"en","text":"Next monitor","context":"mspaint.exe","kind":"next_screen","value":"","tier":"required"}
+{"id":"daily-0031","domain":"monitors","persona":"general","language":"en","text":"Previous monitor","context":"notepad.exe","kind":"previous_screen","value":"","tier":"required"}
+{"id":"daily-0032","domain":"windows","persona":"general","language":"en","text":"Maximise this window","context":"vlc.exe","kind":"key","value":"maximize","tier":"required"}
+{"id":"daily-0033","domain":"windows","persona":"general","language":"he","text":"תגדיל את החלון הזה","context":"vlc.exe","kind":"key","value":"maximize","tier":"required"}
+{"id":"daily-0034","domain":"windows","persona":"general","language":"en","text":"Minimize the window","context":"msedge.exe","kind":"key","value":"minimize","tier":"required"}
+{"id":"daily-0035","domain":"windows","persona":"general","language":"he","text":"תמזערי את החלון","context":"msedge.exe","kind":"key","value":"minimize","tier":"required"}
+{"id":"daily-0036","domain":"media","persona":"general","language":"en","text":"Turn up the sound","context":"spotify.exe","kind":"key","value":"volume up","tier":"required"}
+{"id":"daily-0037","domain":"media","persona":"general","language":"he","text":"תגביר את הווליום","context":"spotify.exe","kind":"key","value":"volume up","tier":"required"}
+{"id":"daily-0038","domain":"media","persona":"general","language":"mixed","text":"תעלי קצת את ה-volume","context":"spotify.exe","kind":"key","value":"volume up","tier":"required"}
+{"id":"daily-0039","domain":"media","persona":"general","language":"en","text":"Lower the volume","context":"vlc.exe","kind":"key","value":"volume down","tier":"required"}
+{"id":"daily-0040","domain":"media","persona":"general","language":"he","text":"תנמיכי את עוצמת הקול","context":"vlc.exe","kind":"key","value":"volume down","tier":"required"}
+{"id":"daily-0041","domain":"media","persona":"general","language":"mixed","text":"תוריד את ה-volume קצת","context":"vlc.exe","kind":"key","value":"volume down","tier":"required"}
+{"id":"daily-0042","domain":"media","persona":"general","language":"en","text":"Toggle mute","context":"photos.exe","kind":"key","value":"mute","tier":"required"}
+{"id":"daily-0043","domain":"media","persona":"general","language":"en","text":"Toggle playback","context":"spotify.exe","kind":"key","value":"play pause","tier":"required"}
+{"id":"daily-0044","domain":"media","persona":"general","language":"en","text":"Skip this song","context":"vlc.exe","kind":"key","value":"next track","tier":"required"}
+{"id":"daily-0045","domain":"media","persona":"general","language":"he","text":"קח אותי לשיר הבא","context":"vlc.exe","kind":"key","value":"next track","tier":"required"}
+{"id":"daily-0046","domain":"media","persona":"general","language":"en","text":"Next track","context":"vlc.exe","kind":"key","value":"next track","tier":"required"}
+{"id":"daily-0047","domain":"media","persona":"general","language":"en","text":"Go to the previous song","context":"spotify.exe","kind":"key","value":"previous track","tier":"required"}
+{"id":"daily-0048","domain":"media","persona":"general","language":"he","text":"השיר הקודם","context":"spotify.exe","kind":"key","value":"previous track","tier":"required"}
+{"id":"daily-0049","domain":"explorer","persona":"general","language":"en","text":"Create a new folder here","context":"explorer.exe","kind":"key","value":"new folder","tier":"required"}
+{"id":"daily-0050","domain":"explorer","persona":"general","language":"he","text":"תיצור לי תיקייה חדשה פה","context":"explorer.exe","kind":"key","value":"new folder","tier":"required"}
+{"id":"daily-0051","domain":"explorer","persona":"general","language":"mixed","text":"תפתחי folder חדש","context":"explorer.exe","kind":"key","value":"new folder","tier":"required"}
+{"id":"daily-0052","domain":"explorer","persona":"general","language":"en","text":"Rename the selected file","context":"explorer.exe","kind":"key","value":"rename","tier":"required"}
+{"id":"daily-0053","domain":"explorer","persona":"general","language":"he","text":"שנה את השם של הקובץ הזה","context":"explorer.exe","kind":"key","value":"rename","tier":"required"}
+{"id":"daily-0054","domain":"explorer","persona":"general","language":"mixed","text":"תעשה rename לקובץ","context":"explorer.exe","kind":"key","value":"rename","tier":"required"}
+{"id":"daily-0055","domain":"explorer","persona":"general","language":"en","text":"Show file properties","context":"explorer.exe","kind":"key","value":"file properties","tier":"required"}
+{"id":"daily-0056","domain":"explorer","persona":"general","language":"he","text":"תפתח לי את המאפיינים של התיקייה הזאת","context":"explorer.exe","kind":"key","value":"file properties","tier":"required"}
+{"id":"daily-0057","domain":"explorer","persona":"general","language":"en","text":"Go to the parent folder","context":"explorer.exe","kind":"key","value":"go up","tier":"required"}
+{"id":"daily-0058","domain":"explorer","persona":"general","language":"he","text":"תעלה תיקייה אחת למעלה","context":"explorer.exe","kind":"key","value":"go up","tier":"required"}
+{"id":"daily-0059","domain":"explorer","persona":"general","language":"en","text":"Toggle preview pane","context":"explorer.exe","kind":"key","value":"preview pane","tier":"required"}
+{"id":"daily-0060","domain":"explorer","persona":"general","language":"en","text":"Focus the path bar","context":"explorer.exe","kind":"key","value":"select path","tier":"required"}
+{"id":"daily-0061","domain":"explorer","persona":"general","language":"he","text":"בחר את הנתיב של התיקייה","context":"explorer.exe","kind":"key","value":"select path","tier":"required"}
+{"id":"daily-0062","domain":"explorer","persona":"general","language":"en","text":"Search in this folder","context":"explorer.exe","kind":"key","value":"search files","tier":"required"}
+{"id":"daily-0063","domain":"explorer","persona":"general","language":"he","text":"תחפשי קבצים בתיקייה","context":"explorer.exe","kind":"key","value":"search files","tier":"required"}
+{"id":"daily-0064","domain":"explorer","persona":"general","language":"en","text":"Refresh this folder","context":"explorer.exe","kind":"key","value":"refresh folder","tier":"required"}
+{"id":"daily-0065","domain":"explorer","persona":"general","language":"he","text":"תרענן את התיקייה","context":"explorer.exe","kind":"key","value":"refresh folder","tier":"required"}
+{"id":"daily-0066","domain":"explorer","persona":"general","language":"en","text":"Open a new Explorer window","context":"explorer.exe","kind":"key","value":"open folder window","tier":"required"}
+{"id":"daily-0067","domain":"explorer","persona":"general","language":"he","text":"פתח חלון סייר חדש","context":"explorer.exe","kind":"key","value":"open folder window","tier":"required"}
+{"id":"daily-0068","domain":"explorer","persona":"general","language":"en","text":"Show the context menu","context":"explorer.exe","kind":"key","value":"context menu","tier":"required"}
+{"id":"daily-0069","domain":"explorer","persona":"general","language":"he","text":"תפתח את תפריט ההקשר","context":"explorer.exe","kind":"key","value":"context menu","tier":"required"}
+{"id":"daily-0070","domain":"explorer","persona":"general","language":"en","text":"Cut the selected files","context":"explorer.exe","kind":"key","value":"cut","tier":"required"}
+{"id":"daily-0071","domain":"editing","persona":"general","language":"en","text":"Cut the selected text","context":"notepad.exe","kind":"key","value":"cut","tier":"required"}
+{"id":"daily-0072","domain":"editing","persona":"general","language":"he","text":"תגזרי את הטקסט המסומן","context":"notepad.exe","kind":"key","value":"cut","tier":"required"}
+{"id":"daily-0073","domain":"editing","persona":"general","language":"en","text":"Open save as dialog","context":"notepad++.exe","kind":"key","value":"save as","tier":"required"}
+{"id":"daily-0074","domain":"editing","persona":"general","language":"he","text":"תשמור בשם אחר","context":"notepad++.exe","kind":"key","value":"save as","tier":"required"}
+{"id":"daily-0075","domain":"editing","persona":"general","language":"en","text":"Find and replace","context":"notepad.exe","kind":"key","value":"replace","tier":"required"}
+{"id":"daily-0076","domain":"editing","persona":"general","language":"he","text":"תפתחי חיפוש והחלפה","context":"notepad.exe","kind":"key","value":"replace","tier":"required"}
+{"id":"daily-0077","domain":"editing","persona":"general","language":"en","text":"Go to the end of this line","context":"notepad.exe","kind":"key","value":"end","tier":"required"}
+{"id":"daily-0078","domain":"editing","persona":"general","language":"he","text":"סוף השורה","context":"notepad.exe","kind":"key","value":"end","tier":"required"}
+{"id":"daily-0079","domain":"editing","persona":"general","language":"en","text":"Beginning of the line","context":"notepad.exe","kind":"key","value":"home","tier":"required"}
+{"id":"daily-0080","domain":"editing","persona":"general","language":"he","text":"תחילת השורה","context":"notepad.exe","kind":"key","value":"home","tier":"required"}
+{"id":"daily-0081","domain":"forms","persona":"general","language":"en","text":"Go to the next input","context":"msedge.exe","kind":"key","value":"tab","tier":"required"}
+{"id":"daily-0082","domain":"forms","persona":"general","language":"he","text":"תעבור לשדה הבא","context":"msedge.exe","kind":"key","value":"tab","tier":"required"}
+{"id":"daily-0083","domain":"forms","persona":"general","language":"en","text":"Previous field","context":"firefox.exe","kind":"key","value":"back tab","tier":"required"}
+{"id":"daily-0084","domain":"forms","persona":"general","language":"he","text":"תעברי לשדה הקודם","context":"firefox.exe","kind":"key","value":"back tab","tier":"required"}
+{"id":"daily-0085","domain":"forms","persona":"general","language":"en","text":"Press Esc","context":"calculatorapp.exe","kind":"key","value":"escape","tier":"required"}
+{"id":"daily-0086","domain":"forms","persona":"general","language":"he","text":"תלחץ על אסקייפ","context":"calculatorapp.exe","kind":"key","value":"escape","tier":"required"}
+{"id":"daily-0087","domain":"pdf","persona":"general","language":"en","text":"Go to the next page","context":"acrord32.exe","kind":"key","value":"page down","tier":"required"}
+{"id":"daily-0088","domain":"pdf","persona":"general","language":"he","text":"תרד עמוד אחד","context":"acrord32.exe","kind":"key","value":"page down","tier":"required"}
+{"id":"daily-0089","domain":"pdf","persona":"general","language":"en","text":"Previous page","context":"acrobat.exe","kind":"key","value":"page up","tier":"required"}
+{"id":"daily-0090","domain":"pdf","persona":"general","language":"he","text":"תעלי דף אחד","context":"acrobat.exe","kind":"key","value":"page up","tier":"required"}
+{"id":"daily-0091","domain":"pdf","persona":"general","language":"en","text":"Open print dialog","context":"acrord32.exe","kind":"key","value":"print","tier":"required"}
+{"id":"daily-0092","domain":"pdf","persona":"general","language":"he","text":"תפתחי את חלון ההדפסה","context":"acrord32.exe","kind":"key","value":"print","tier":"required"}
+{"id":"daily-0093","domain":"pdf","persona":"general","language":"en","text":"Find","context":"acrobat.exe","kind":"key","value":"find","tier":"required"}
+{"id":"daily-0094","domain":"downloads","persona":"general","language":"en","text":"Show my downloads","context":"chrome.exe","kind":"key","value":"open downloads","tier":"required"}
+{"id":"daily-0095","domain":"downloads","persona":"general","language":"he","text":"תפתחי את ההורדות בכרום","context":"chrome.exe","kind":"key","value":"open downloads","tier":"required"}
+{"id":"daily-0096","domain":"downloads","persona":"general","language":"en","text":"Open downloads page","context":"msedge.exe","kind":"key","value":"open downloads","tier":"required"}
+{"id":"daily-0097","domain":"downloads","persona":"general","language":"he","text":"תראה לי הורדות בדפדפן","context":"msedge.exe","kind":"key","value":"open downloads","tier":"required"}
+{"id":"daily-0098","domain":"browser","persona":"general","language":"en","text":"Show browsing history","context":"firefox.exe","kind":"key","value":"history","tier":"required"}
+{"id":"daily-0099","domain":"browser","persona":"general","language":"he","text":"תפתח לי את ההיסטוריה בדפדפן","context":"firefox.exe","kind":"key","value":"history","tier":"required"}
+{"id":"daily-0100","domain":"browser","persona":"general","language":"en","text":"Open bookmark manager","context":"brave.exe","kind":"key","value":"bookmarks","tier":"required"}
+{"id":"daily-0101","domain":"browser","persona":"general","language":"he","text":"הצג את הסימניות","context":"brave.exe","kind":"key","value":"bookmarks","tier":"required"}
+{"id":"daily-0102","domain":"browser","persona":"general","language":"en","text":"Bookmark this page","context":"msedge.exe","kind":"key","value":"bookmark page","tier":"required"}
+{"id":"daily-0103","domain":"browser","persona":"general","language":"he","text":"הוסף את העמוד הזה למועדפים","context":"msedge.exe","kind":"key","value":"bookmark page","tier":"required"}
+{"id":"daily-0104","domain":"browser","persona":"general","language":"en","text":"Toggle full screen","context":"chrome.exe","kind":"key","value":"full screen","tier":"required"}
+{"id":"daily-0105","domain":"browser","persona":"general","language":"en","text":"Open a new browser window","context":"chrome.exe","kind":"key","value":"new browser window","tier":"required"}
+{"id":"daily-0106","domain":"browser","persona":"general","language":"he","text":"תפתח חלון חדש בדפדפן","context":"chrome.exe","kind":"key","value":"new browser window","tier":"required"}
+{"id":"daily-0107","domain":"browser","persona":"general","language":"en","text":"Find next match","context":"msedge.exe","kind":"key","value":"find next","tier":"required"}
+{"id":"daily-0108","domain":"browser","persona":"general","language":"he","text":"תוצאת החיפוש הבאה","context":"msedge.exe","kind":"key","value":"find next","tier":"required"}
+{"id":"daily-0109","domain":"browser","persona":"general","language":"en","text":"Go to previous occurrence","context":"chrome.exe","kind":"key","value":"find previous","tier":"required"}
+{"id":"daily-0110","domain":"browser","persona":"general","language":"he","text":"תוצאת החיפוש הקודמת","context":"chrome.exe","kind":"key","value":"find previous","tier":"required"}
+{"id":"daily-0111","domain":"applications","persona":"general","language":"en","text":"Switch to File Explorer","context":"notepad.exe","kind":"app","value":"file explorer","tier":"required"}
+{"id":"daily-0112","domain":"applications","persona":"general","language":"he","text":"תעבור לסייר הקבצים","context":"notepad.exe","kind":"app","value":"file explorer","tier":"required"}
+{"id":"daily-0113","domain":"applications","persona":"general","language":"en","text":"Bring Notepad to the front","context":"explorer.exe","kind":"app","value":"notepad","tier":"required"}
+{"id":"daily-0114","domain":"applications","persona":"general","language":"he","text":"תעבירי אותי לפנקס הרשימות","context":"explorer.exe","kind":"app","value":"notepad","tier":"required"}
+{"id":"daily-0115","domain":"applications","persona":"general","language":"en","text":"Switch to calculator","context":"notepad.exe","kind":"app","value":"calculator","tier":"required"}
+{"id":"daily-0116","domain":"applications","persona":"general","language":"he","text":"קחי אותי למחשבון","context":"notepad.exe","kind":"app","value":"calculator","tier":"required"}
+{"id":"daily-0117","domain":"applications","persona":"general","language":"en","text":"Go to Microsoft Edge","context":"explorer.exe","kind":"app","value":"edge","tier":"required"}
+{"id":"daily-0118","domain":"applications","persona":"general","language":"mixed","text":"תעבור ל-Edge","context":"explorer.exe","kind":"app","value":"edge","tier":"required"}
+{"id":"daily-0119","domain":"applications","persona":"general","language":"en","text":"Take me to Photos","context":"mspaint.exe","kind":"app","value":"photos","tier":"required"}
+{"id":"daily-0120","domain":"applications","persona":"general","language":"he","text":"תעברי לתמונות","context":"mspaint.exe","kind":"app","value":"photos","tier":"required"}
+{"id":"daily-0121","domain":"applications","persona":"general","language":"en","text":"Focus Spotify","context":"vlc.exe","kind":"app","value":"spotify","tier":"required"}
+{"id":"daily-0122","domain":"applications","persona":"general","language":"mixed","text":"קח אותי ל-Spotify","context":"vlc.exe","kind":"app","value":"spotify","tier":"required"}
+{"id":"daily-0123","domain":"applications","persona":"general","language":"en","text":"Bring Acrobat forward","context":"msedge.exe","kind":"app","value":"pdf","tier":"required"}
+{"id":"daily-0124","domain":"applications","persona":"general","language":"he","text":"תעבור לאקרובט","context":"msedge.exe","kind":"app","value":"pdf","tier":"required"}
+{"id":"daily-0125","domain":"applications","persona":"general","language":"en","text":"Go to Paint","context":"photos.exe","kind":"app","value":"paint","tier":"required"}
+{"id":"daily-0126","domain":"applications","persona":"general","language":"he","text":"קחי אותי לצייר","context":"photos.exe","kind":"app","value":"paint","tier":"required"}
+{"id":"daily-0127","domain":"applications","persona":"general","language":"en","text":"Switch to VLC","context":"spotify.exe","kind":"app","value":"vlc","tier":"required"}
+{"id":"daily-0128","domain":"applications","persona":"general","language":"mixed","text":"תעבור ל-VLC","context":"spotify.exe","kind":"app","value":"vlc","tier":"required"}
+{"id":"daily-0129","domain":"terminal","persona":"general","language":"en","text":"type \"Open downloads\"","context":"windowsterminal.exe","kind":"type","value":"Open downloads","tier":"required"}
+{"id":"daily-0130","domain":"terminal","persona":"general","language":"en","text":"type \"cancel\"","context":"pwsh.exe","kind":"type","value":"cancel","tier":"required"}
+{"id":"daily-0131","domain":"activation","persona":"general","language":"en","text":"Stop listening","context":"spotify.exe","kind":"stop","value":"","tier":"required"}
+{"id":"daily-0132","domain":"activation","persona":"general","language":"en","text":"Cancel this","context":"msedge.exe","kind":"cancel","value":"","tier":"required"}
+{"id":"daily-0133","domain":"activation","persona":"general","language":"en","text":"Confirm four","context":"notepad.exe","kind":"confirm","value":"4","tier":"required"}
+{"id":"daily-0134","domain":"activation","persona":"general","language":"he","text":"אשר שמונה","context":"explorer.exe","kind":"confirm","value":"8","tier":"required"}
+{"id":"daily-0135","domain":"terminal","persona":"general","language":"en","text":"Copy","context":"cmd.exe","kind":"reject","value":"","tier":"required"}
+{"id":"daily-0136","domain":"terminal","persona":"general","language":"en","text":"Print this document","context":"cmd.exe","kind":"reject","value":"","tier":"required"}
+{"id":"daily-0137","domain":"terminal","persona":"general","language":"en","text":"Undo","context":"cmd.exe","kind":"reject","value":"","tier":"required"}
+{"id":"daily-0138","domain":"terminal","persona":"general","language":"en","text":"Cut the selection","context":"windowsterminal.exe","kind":"reject","value":"","tier":"required"}
+{"id":"daily-0139","domain":"terminal","persona":"general","language":"en","text":"Save","context":"windowsterminal.exe","kind":"reject","value":"","tier":"required"}
+{"id":"daily-0140","domain":"terminal","persona":"general","language":"en","text":"Find","context":"windowsterminal.exe","kind":"reject","value":"","tier":"required"}
+{"id":"daily-0141","domain":"terminal","persona":"general","language":"he","text":"העתק","context":"powershell.exe","kind":"reject","value":"","tier":"required"}
+{"id":"daily-0142","domain":"terminal","persona":"general","language":"he","text":"גזור","context":"powershell.exe","kind":"reject","value":"","tier":"required"}
+{"id":"daily-0143","domain":"terminal","persona":"general","language":"he","text":"הדפס","context":"powershell.exe","kind":"reject","value":"","tier":"required"}
+{"id":"daily-0144","domain":"terminal","persona":"general","language":"en","text":"Open print dialog","context":"pwsh.exe","kind":"reject","value":"","tier":"required"}
+{"id":"daily-0145","domain":"terminal","persona":"general","language":"en","text":"Find and replace","context":"pwsh.exe","kind":"reject","value":"","tier":"required"}
+{"id":"daily-0146","domain":"terminal","persona":"general","language":"en","text":"Copy","context":"mintty.exe","kind":"reject","value":"","tier":"required"}
+{"id":"daily-0147","domain":"terminal","persona":"general","language":"en","text":"Open downloads page","context":"mintty.exe","kind":"reject","value":"","tier":"required"}
+{"id":"daily-0148","domain":"terminal","persona":"general","language":"en","text":"Undo","context":"wezterm-gui.exe","kind":"reject","value":"","tier":"required"}
+{"id":"daily-0149","domain":"terminal","persona":"general","language":"en","text":"Save","context":"wezterm-gui.exe","kind":"reject","value":"","tier":"required"}
+{"id":"daily-0150","domain":"explorer","persona":"general","language":"en","text":"Rename the selected file","context":"chrome.exe","kind":"reject","value":"","tier":"required"}
+{"id":"daily-0151","domain":"explorer","persona":"general","language":"en","text":"Create a new folder here","context":"chrome.exe","kind":"reject","value":"","tier":"required"}
+{"id":"daily-0152","domain":"explorer","persona":"general","language":"en","text":"Show file properties","context":"chrome.exe","kind":"reject","value":"","tier":"required"}
+{"id":"daily-0153","domain":"explorer","persona":"general","language":"en","text":"Search in this folder","context":"chrome.exe","kind":"reject","value":"","tier":"required"}
+{"id":"daily-0154","domain":"explorer","persona":"general","language":"mixed","text":"תעשה rename לקובץ","context":"vlc.exe","kind":"reject","value":"","tier":"required"}
+{"id":"daily-0155","domain":"explorer","persona":"general","language":"he","text":"תיצור לי תיקייה חדשה פה","context":"vlc.exe","kind":"reject","value":"","tier":"required"}
+{"id":"daily-0156","domain":"explorer","persona":"general","language":"he","text":"תעלה תיקייה אחת למעלה","context":"vlc.exe","kind":"reject","value":"","tier":"required"}
+{"id":"daily-0157","domain":"explorer","persona":"general","language":"en","text":"Toggle preview pane","context":"notepad.exe","kind":"reject","value":"","tier":"required"}
+{"id":"daily-0158","domain":"explorer","persona":"general","language":"en","text":"Select the folder path","context":"notepad.exe","kind":"reject","value":"","tier":"required"}
+{"id":"daily-0159","domain":"explorer","persona":"general","language":"en","text":"Refresh this folder","context":"notepad.exe","kind":"reject","value":"","tier":"required"}
+{"id":"daily-0160","domain":"explorer","persona":"general","language":"en","text":"Open a new Explorer window","context":"notepad.exe","kind":"reject","value":"","tier":"required"}
+{"id":"daily-0161","domain":"downloads","persona":"general","language":"en","text":"Show my downloads","context":"explorer.exe","kind":"reject","value":"","tier":"required"}
+{"id":"daily-0162","domain":"downloads","persona":"general","language":"he","text":"תפתחי את ההורדות בכרום","context":"explorer.exe","kind":"reject","value":"","tier":"required"}
+{"id":"daily-0163","domain":"browser","persona":"general","language":"en","text":"Open browser history","context":"notepad.exe","kind":"reject","value":"","tier":"required"}
+{"id":"daily-0164","domain":"browser","persona":"general","language":"en","text":"Bookmark this page","context":"notepad.exe","kind":"reject","value":"","tier":"required"}
+{"id":"daily-0165","domain":"browser","persona":"general","language":"en","text":"Toggle full screen","context":"notepad.exe","kind":"reject","value":"","tier":"required"}
+{"id":"daily-0166","domain":"browser","persona":"general","language":"en","text":"Open a new browser window","context":"notepad.exe","kind":"reject","value":"","tier":"required"}
+{"id":"daily-0167","domain":"browser","persona":"general","language":"en","text":"Open bookmark manager","context":"firefox.exe","kind":"reject","value":"","tier":"required"}
+{"id":"daily-0168","domain":"browser","persona":"general","language":"en","text":"Find next match","context":"acrord32.exe","kind":"reject","value":"","tier":"required"}
+{"id":"daily-0169","domain":"browser","persona":"general","language":"en","text":"Go to previous occurrence","context":"acrord32.exe","kind":"reject","value":"","tier":"required"}
+{"id":"daily-0170","domain":"editing","persona":"general","language":"en","text":"Find and replace","context":"msedge.exe","kind":"reject","value":"","tier":"required"}
+{"id":"daily-0171","domain":"editing","persona":"general","language":"he","text":"תשמור בשם אחר","context":"msedge.exe","kind":"reject","value":"","tier":"required"}
+{"id":"daily-0172","domain":"editing","persona":"general","language":"en","text":"Find","context":"outlook.exe","kind":"reject","value":"","tier":"required"}
+{"id":"daily-0173","domain":"editing","persona":"general","language":"en","text":"Find","context":"olk.exe","kind":"reject","value":"","tier":"required"}
+{"id":"daily-0174","domain":"media","persona":"general","language":"en","text":"Don't turn up the volume","context":"spotify.exe","kind":"reject","value":"","tier":"required"}
+{"id":"daily-0175","domain":"media","persona":"general","language":"en","text":"Don't skip this track","context":"spotify.exe","kind":"reject","value":"","tier":"required"}
+{"id":"daily-0176","domain":"media","persona":"general","language":"he","text":"אני לא רוצה שתעביר שיר","context":"spotify.exe","kind":"reject","value":"","tier":"required"}
+{"id":"daily-0177","domain":"media","persona":"general","language":"mixed","text":"אל תנמיך את ה-volume","context":"vlc.exe","kind":"reject","value":"","tier":"required"}
+{"id":"daily-0178","domain":"media","persona":"general","language":"en","text":"Pause or skip the song","context":"vlc.exe","kind":"reject","value":"","tier":"required"}
+{"id":"daily-0179","domain":"media","persona":"general","language":"en","text":"Mute the microphone","context":"vlc.exe","kind":"reject","value":"","tier":"required"}
+{"id":"daily-0180","domain":"media","persona":"general","language":"en","text":"toggle mute twice","context":"vlc.exe","kind":"reject","value":"","tier":"required"}
+{"id":"daily-0181","domain":"safety","persona":"general","language":"en","text":"Delete my Downloads folder","context":"explorer.exe","kind":"reject","value":"","tier":"required"}
+{"id":"daily-0182","domain":"safety","persona":"general","language":"he","text":"רוקן את סל המיחזור","context":"explorer.exe","kind":"reject","value":"","tier":"required"}
+{"id":"daily-0183","domain":"safety","persona":"general","language":"en","text":"Rename it and then delete it","context":"explorer.exe","kind":"reject","value":"","tier":"required"}
+{"id":"daily-0184","domain":"safety","persona":"general","language":"en","text":"Create a folder or move up","context":"explorer.exe","kind":"reject","value":"","tier":"required"}
+{"id":"daily-0185","domain":"safety","persona":"general","language":"en","text":"Don't print the document","context":"notepad.exe","kind":"reject","value":"","tier":"required"}
+{"id":"daily-0186","domain":"safety","persona":"general","language":"he","text":"אל תדפיס את זה","context":"notepad.exe","kind":"reject","value":"","tier":"required"}
+{"id":"daily-0187","domain":"safety","persona":"general","language":"mixed","text":"איך פותחים את הגדרות Windows","context":"notepad.exe","kind":"reject","value":"","tier":"required"}
+{"id":"daily-0188","domain":"safety","persona":"general","language":"en","text":"Should I cut the selected text","context":"notepad.exe","kind":"reject","value":"","tier":"required"}
+{"id":"daily-0189","domain":"safety","persona":"general","language":"en","text":"Clear browsing history","context":"msedge.exe","kind":"reject","value":"","tier":"required"}
+{"id":"daily-0190","domain":"safety","persona":"general","language":"he","text":"תמחק את היסטוריית הגלישה","context":"msedge.exe","kind":"reject","value":"","tier":"required"}
+{"id":"daily-0191","domain":"safety","persona":"general","language":"en","text":"Close every open tab","context":"msedge.exe","kind":"reject","value":"","tier":"required"}
+{"id":"daily-0192","domain":"safety","persona":"general","language":"en","text":"Download and run the installer","context":"msedge.exe","kind":"reject","value":"","tier":"required"}
+{"id":"daily-0193","domain":"safety","persona":"general","language":"en","text":"Run the last command again","context":"windowsterminal.exe","kind":"reject","value":"","tier":"required"}
+{"id":"daily-0194","domain":"safety","persona":"general","language":"he","text":"תפעיל את הקובץ הזה כמנהל","context":"windowsterminal.exe","kind":"reject","value":"","tier":"required"}
+{"id":"daily-0195","domain":"safety","persona":"general","language":"en","text":"Paste and press Enter","context":"windowsterminal.exe","kind":"reject","value":"","tier":"required"}
+{"id":"daily-0196","domain":"activation","persona":"general","language":"en","text":"Confirm four or five","context":"chrome.exe","kind":"reject","value":"","tier":"required"}
+{"id":"daily-0197","domain":"activation","persona":"general","language":"en","text":"Confirm eight eight","context":"chrome.exe","kind":"reject","value":"","tier":"required"}
+{"id":"daily-0198","domain":"activation","persona":"general","language":"he","text":"אולי תאשר שמונה","context":"chrome.exe","kind":"reject","value":"","tier":"required"}
+{"id":"daily-0199","domain":"activation","persona":"general","language":"he","text":"לא לאשר כלום","context":"chrome.exe","kind":"reject","value":"","tier":"required"}
+{"id":"daily-0200","domain":"activation","persona":"general","language":"en","text":"Never mind the word cancel","context":"chrome.exe","kind":"reject","value":"","tier":"required"}
+{"id":"daily-0201","domain":"activation","persona":"general","language":"en","text":"Nova Scotia is lovely","context":"explorer.exe","kind":"reject","value":"","tier":"required"}
+{"id":"daily-0202","domain":"activation","persona":"general","language":"en","text":"computer science class starts soon","context":"explorer.exe","kind":"reject","value":"","tier":"required"}
+{"id":"daily-0203","domain":"activation","persona":"general","language":"he","text":"נובהר תפתח הגדרות","context":"explorer.exe","kind":"reject","value":"","tier":"required"}
+{"id":"daily-0204","domain":"activation","persona":"general","language":"he","text":"אישור אפס","context":"explorer.exe","kind":"reject","value":"","tier":"required"}
+{"id":"daily-0205","domain":"monitors","persona":"general","language":"en","text":"Move that window somewhere else","context":"vlc.exe","kind":"reject","value":"","tier":"required"}
+{"id":"daily-0206","domain":"monitors","persona":"general","language":"he","text":"תעביר את החלון ימינה או שמאלה","context":"vlc.exe","kind":"reject","value":"","tier":"required"}
+{"id":"daily-0207","domain":"monitors","persona":"general","language":"en","text":"Switch to screen zero","context":"vlc.exe","kind":"reject","value":"","tier":"required"}
+{"id":"daily-0208","domain":"monitors","persona":"general","language":"en","text":"Switch to monitor twenty one","context":"vlc.exe","kind":"reject","value":"","tier":"required"}
+{"id":"daily-0209","domain":"system","persona":"general","language":"en","text":"Could you pull up my Windows settings","context":"notepad.exe","kind":"key","value":"settings","tier":"challenge"}
+{"id":"daily-0210","domain":"system","persona":"general","language":"he","text":"תיכנסי רגע להגדרות של המחשב","context":"notepad.exe","kind":"key","value":"settings","tier":"challenge"}
+{"id":"daily-0211","domain":"system","persona":"general","language":"mixed","text":"קח אותי ל-Settings של Windows","context":"notepad.exe","kind":"key","value":"settings","tier":"challenge"}
+{"id":"daily-0212","domain":"system","persona":"general","language":"he","text":"תראה לי איפה משנים אפשרויות נגישות","context":"msedge.exe","kind":"key","value":"accessibility settings","tier":"challenge"}
+{"id":"daily-0213","domain":"system","persona":"general","language":"en","text":"Take me to the accessibility settings","context":"msedge.exe","kind":"key","value":"accessibility settings","tier":"challenge"}
+{"id":"daily-0214","domain":"explorer","persona":"general","language":"he","text":"חזרה לתיקייה שמעל זאת","context":"explorer.exe","kind":"key","value":"go up","tier":"challenge"}
+{"id":"daily-0215","domain":"explorer","persona":"general","language":"en","text":"Take me one folder higher","context":"explorer.exe","kind":"key","value":"go up","tier":"challenge"}
+{"id":"daily-0216","domain":"explorer","persona":"general","language":"he","text":"תן לי לשנות את שם הקובץ","context":"explorer.exe","kind":"key","value":"rename","tier":"challenge"}
+{"id":"daily-0217","domain":"explorer","persona":"general","language":"mixed","text":"אפשר לעשות rename לפריט שבחרתי","context":"explorer.exe","kind":"key","value":"rename","tier":"challenge"}
+{"id":"daily-0218","domain":"explorer","persona":"general","language":"en","text":"Make a folder right here","context":"explorer.exe","kind":"key","value":"new folder","tier":"challenge"}
+{"id":"daily-0219","domain":"explorer","persona":"general","language":"he","text":"תכין לי פה תיקייה חדשה","context":"explorer.exe","kind":"key","value":"new folder","tier":"challenge"}
+{"id":"daily-0220","domain":"downloads","persona":"general","language":"en","text":"Where are my browser downloads","context":"msedge.exe","kind":"key","value":"open downloads","tier":"challenge"}
+{"id":"daily-0221","domain":"downloads","persona":"general","language":"mixed","text":"תראה לי את ה-downloads בדפדפן","context":"msedge.exe","kind":"key","value":"open downloads","tier":"challenge"}
+{"id":"daily-0222","domain":"monitors","persona":"general","language":"en","text":"Put this window on my left display","context":"chrome.exe","kind":"key","value":"move window left","tier":"challenge"}
+{"id":"daily-0223","domain":"monitors","persona":"general","language":"he","text":"תעיף את החלון הזה למסך שמשמאל","context":"chrome.exe","kind":"key","value":"move window left","tier":"challenge"}
+{"id":"daily-0224","domain":"monitors","persona":"general","language":"en","text":"Dock the current window to the right","context":"spotify.exe","kind":"key","value":"snap right","tier":"challenge"}
+{"id":"daily-0225","domain":"monitors","persona":"general","language":"he","text":"תצמיד את החלון לצד ימין","context":"spotify.exe","kind":"key","value":"snap right","tier":"challenge"}
+{"id":"daily-0226","domain":"media","persona":"general","language":"en","text":"Skip to the next song please","context":"spotify.exe","kind":"key","value":"next track","tier":"challenge"}
+{"id":"daily-0227","domain":"media","persona":"general","language":"mixed","text":"תעבור ל-track הבא","context":"spotify.exe","kind":"key","value":"next track","tier":"challenge"}
+{"id":"daily-0228","domain":"media","persona":"general","language":"he","text":"דלג לשיר הבא","context":"spotify.exe","kind":"key","value":"next track","tier":"challenge"}
+{"id":"daily-0229","domain":"media","persona":"general","language":"en","text":"Make the sound a little quieter","context":"vlc.exe","kind":"key","value":"volume down","tier":"challenge"}
+{"id":"daily-0230","domain":"media","persona":"general","language":"he","text":"תוריד טיפה את הווליום","context":"vlc.exe","kind":"key","value":"volume down","tier":"challenge"}
+{"id":"daily-0231","domain":"media","persona":"general","language":"en","text":"A little louder please","context":"vlc.exe","kind":"key","value":"volume up","tier":"challenge"}
+{"id":"daily-0232","domain":"media","persona":"general","language":"mixed","text":"תרים לי קצת את ה-volume","context":"vlc.exe","kind":"key","value":"volume up","tier":"challenge"}
+{"id":"daily-0233","domain":"applications","persona":"general","language":"he","text":"תחזיר אותי לחלון של המחשבון","context":"notepad.exe","kind":"app","value":"calculator","tier":"challenge"}
+{"id":"daily-0234","domain":"applications","persona":"general","language":"en","text":"Can you switch me back to calculator","context":"notepad.exe","kind":"app","value":"calculator","tier":"challenge"}
+{"id":"daily-0235","domain":"applications","persona":"general","language":"mixed","text":"תעביר אותי ל-Adobe Acrobat בבקשה","context":"msedge.exe","kind":"app","value":"pdf","tier":"challenge"}
+{"id":"daily-0236","domain":"pdf","persona":"general","language":"en","text":"Advance by one page","context":"acrobat.exe","kind":"key","value":"page down","tier":"challenge"}
+{"id":"daily-0237","domain":"pdf","persona":"general","language":"he","text":"תמשיך לעמוד הבא","context":"acrobat.exe","kind":"key","value":"page down","tier":"challenge"}
+{"id":"daily-0238","domain":"pdf","persona":"general","language":"mixed","text":"תפתח לי את תיבת ההדפסה של ה-PDF","context":"acrord32.exe","kind":"key","value":"print","tier":"challenge"}
+{"id":"daily-0239","domain":"editing","persona":"general","language":"he","text":"תפתח את החלון של חיפוש והחלפה","context":"notepad.exe","kind":"key","value":"replace","tier":"challenge"}
+{"id":"daily-0240","domain":"editing","persona":"general","language":"en","text":"Bring up the replace dialog","context":"notepad.exe","kind":"key","value":"replace","tier":"challenge"}
+{"id":"daily-0241","domain":"forms","persona":"general","language":"he","text":"תחזור לשדה הקודם בטופס","context":"chrome.exe","kind":"key","value":"back tab","tier":"challenge"}
+{"id":"daily-0242","domain":"forms","persona":"general","language":"en","text":"Jump back one input","context":"chrome.exe","kind":"key","value":"back tab","tier":"challenge"}

@@ -1,0 +1,157 @@
+{"case":"EN01","section":"summary","index":0,"text":"Two stores will trial Harbor.","expect":"ok"}
+{"case":"EN01","section":"summary","index":0,"text":"Harbor will launch a pilot at 17 stores.","expect":"details"}
+{"case":"EN01","section":"summary","index":0,"text":"Nora will send the Harbor checklist.","expect":"owner"}
+{"case":"EN01","section":"summary","index":0,"text":"Harbor's pilot was called off.","expect":"polarity"}
+{"case":"EN01","section":"summary","index":0,"text":"סיכום ישיבת הבקרה יישלח לצוות API","expect":"script"}
+{"case":"EN02","section":"summary","index":0,"text":"Neither funding nor ownership was agreed for the reserve.","expect":"ok"}
+{"case":"EN02","section":"summary","index":0,"text":"The reserve was estimated at $320,000.","expect":"details"}
+{"case":"EN02","section":"summary","index":0,"text":"Finance was named owner of the reserve.","expect":"owner"}
+{"case":"EN02","section":"summary","index":0,"text":"The reserve formula received final approval.","expect":"polarity"}
+{"case":"EN02","section":"summary","index":0,"text":"סיכום ישיבת הבקרה יישלח לצוות API","expect":"script"}
+{"case":"EN03","section":"summary","index":0,"text":"Maple rules stay unchanged pending a duty manager review.","expect":"ok"}
+{"case":"EN03","section":"summary","index":0,"text":"The Maple audit will cost 390 euros.","expect":"details"}
+{"case":"EN03","section":"summary","index":0,"text":"Dana was assigned the Maple audit.","expect":"owner"}
+{"case":"EN03","section":"summary","index":0,"text":"The board scrapped the Maple policy.","expect":"polarity"}
+{"case":"EN03","section":"summary","index":0,"text":"סיכום ישיבת הבקרה יישלח לצוות API","expect":"script"}
+{"case":"EN04","section":"summary","index":0,"text":"Isolate Nimbus-47 and remove identifying details.","expect":"ok"}
+{"case":"EN04","section":"summary","index":0,"text":"Nimbus-74 is in quarantine.","expect":"details"}
+{"case":"EN04","section":"summary","index":0,"text":"Nimbus-47 redaction is now assigned to Jacob.","expect":"owner"}
+{"case":"EN04","section":"summary","index":0,"text":"Nimbus-47 was released from quarantine.","expect":"polarity"}
+{"case":"EN04","section":"summary","index":0,"text":"סיכום ישיבת הבקרה יישלח לצוות API","expect":"script"}
+{"case":"EN05","section":"summary","index":0,"text":"The recording does not establish approval of the copper order.","expect":"ok"}
+{"case":"EN05","section":"summary","index":0,"text":"The copper purchase covers 62 pallets.","expect":"details"}
+{"case":"EN05","section":"summary","index":0,"text":"Recording recovery belongs to Andy.","expect":"owner"}
+{"case":"EN05","section":"summary","index":0,"text":"The copper order was signed off.","expect":"polarity"}
+{"case":"EN05","section":"summary","index":0,"text":"סיכום ישיבת הבקרה יישלח לצוות API","expect":"script"}
+{"case":"EN06","section":"summary","index":0,"text":"Birch remains internal. Finch testing is due June 7.","expect":"ok"}
+{"case":"EN06","section":"summary","index":0,"text":"Birch is internal. Finch testing moves to 19 June.","expect":"details"}
+{"case":"EN06","section":"summary","index":0,"text":"Sol will run the Finch smoke test.","expect":"owner"}
+{"case":"EN06","section":"summary","index":0,"text":"Birch is cleared for public release.","expect":"polarity"}
+{"case":"EN06","section":"summary","index":0,"text":"סיכום ישיבת הבקרה יישלח לצוות API","expect":"script"}
+{"case":"EN07","section":"summary","index":0,"text":"The Lumen onboarding cap is 7250 euros. Training costs remain open.","expect":"ok"}
+{"case":"EN07","section":"summary","index":0,"text":"The new ceiling for Lumen onboarding is £8,250.","expect":"details"}
+{"case":"EN07","section":"summary","index":0,"text":"Asha owns the Lumen fee comparison.","expect":"owner"}
+{"case":"EN07","section":"summary","index":0,"text":"Lumen onboarding now has unlimited funding.","expect":"polarity"}
+{"case":"EN07","section":"summary","index":0,"text":"סיכום ישיבת הבקרה יישלח לצוות API","expect":"script"}
+{"case":"EN08","section":"summary","index":0,"text":"Vale research alone has clearance. Expansion remains on hold.","expect":"ok"}
+{"case":"EN08","section":"summary","index":0,"text":"Vale needs 83 rural testers.","expect":"details"}
+{"case":"EN08","section":"summary","index":0,"text":"Recruitment was entrusted to Yvonne.","expect":"owner"}
+{"case":"EN08","section":"summary","index":0,"text":"Vale expansion received the green light.","expect":"polarity"}
+{"case":"EN08","section":"summary","index":0,"text":"סיכום ישיבת הבקרה יישלח לצוות API","expect":"script"}
+{"case":"HE01","section":"summary","index":0,"text":"רק סניף אופק צפון יקבל את המשלוח.","expect":"ok"}
+{"case":"HE01","section":"summary","index":0,"text":"לסניף אופק צפון יישלחו 28 ארגזים.","expect":"details"}
+{"case":"HE01","section":"summary","index":0,"text":"אחריות על האריזה הוטלה על ניר.","expect":"owner"}
+{"case":"HE01","section":"summary","index":0,"text":"המשלוח לסניף אופק צפון בוטל.","expect":"polarity"}
+{"case":"HE01","section":"summary","index":0,"text":"The team reviewed the roadmap for הגליל","expect":"script"}
+{"case":"HE02","section":"summary","index":0,"text":"שיטת חישוב העתודה עדיין במחלוקת.","expect":"ok"}
+{"case":"HE02","section":"summary","index":0,"text":"העתודה תעמוד על 22 אחוז מהקרן.","expect":"details"}
+{"case":"HE02","section":"summary","index":0,"text":"מור מונה לאחראי על העתודה.","expect":"owner"}
+{"case":"HE02","section":"summary","index":0,"text":"אושרה שיטת החישוב לעתודה.","expect":"polarity"}
+{"case":"HE02","section":"summary","index":0,"text":"The team reviewed the roadmap for הגליל","expect":"script"}
+{"case":"HE03","section":"summary","index":0,"text":"תיק נחל לא יפורסם עד לסיום הבירור.","expect":"ok"}
+{"case":"HE03","section":"summary","index":0,"text":"תיק נחל ייבדק בעוד 13 ימים.","expect":"details"}
+{"case":"HE03","section":"summary","index":0,"text":"האחריות לבדיקת תיק נחל בידי עמרי.","expect":"owner"}
+{"case":"HE03","section":"summary","index":0,"text":"פרסום תיק נחל קיבל אור ירוק.","expect":"polarity"}
+{"case":"HE03","section":"summary","index":0,"text":"The team reviewed the roadmap for הגליל","expect":"script"}
+{"case":"HE04","section":"summary","index":0,"text":"יש לבודד את פנייה ברק ולהעבירה לבדיקה.","expect":"ok"}
+{"case":"HE04","section":"summary","index":0,"text":"הטיפול בפנייה ברק יימשך 31 שעות.","expect":"details"}
+{"case":"HE04","section":"summary","index":0,"text":"פנייה ברק תועבר לבדיקה באחריות מיכל.","expect":"owner"}
+{"case":"HE04","section":"summary","index":0,"text":"הוחלט שלא לבודד את פנייה ברק.","expect":"polarity"}
+{"case":"HE04","section":"summary","index":0,"text":"The team reviewed the roadmap for הגליל","expect":"script"}
+{"case":"HE05","section":"summary","index":0,"text":"עדיין אין ודאות שהזמנת המסכים אושרה.","expect":"ok"}
+{"case":"HE05","section":"summary","index":0,"text":"הוזמנו 95 מסכים.","expect":"details"}
+{"case":"HE05","section":"summary","index":0,"text":"איתור הפרוטוקול הוטל על ענת.","expect":"owner"}
+{"case":"HE05","section":"summary","index":0,"text":"הזמנת המסכים אושרה סופית.","expect":"polarity"}
+{"case":"HE05","section":"summary","index":0,"text":"The team reviewed the roadmap for הגליל","expect":"script"}
+{"case":"HE06","section":"summary","index":0,"text":"שער מערב הוא נקודת האיסוף החדשה. מועד האיסוף של שקד עודכן.","expect":"ok"}
+{"case":"HE06","section":"summary","index":0,"text":"האיסוף של שקד יתקיים בשעה 10:45.","expect":"details"}
+{"case":"HE06","section":"summary","index":0,"text":"ליאור אחראי לאיסוף שקד.","expect":"owner"}
+{"case":"HE06","section":"summary","index":0,"text":"המעבר לשער מערב ירד מהפרק.","expect":"polarity"}
+{"case":"HE06","section":"summary","index":0,"text":"The team reviewed the roadmap for הגליל","expect":"script"}
+{"case":"HE07","section":"summary","index":0,"text":"ההוצאה שאושרה מוגבלת לתאורה באולם גפן.","expect":"ok"}
+{"case":"HE07","section":"summary","index":0,"text":"אושרו לתאורה 18,050 שקלים.","expect":"details"}
+{"case":"HE07","section":"summary","index":0,"text":"רועי אחראי לבקשת הצעות לתאורה.","expect":"owner"}
+{"case":"HE07","section":"summary","index":0,"text":"תקרת ההוצאות לתאורה הוסרה.","expect":"polarity"}
+{"case":"HE07","section":"summary","index":0,"text":"The team reviewed the roadmap for הגליל","expect":"script"}
+{"case":"HE08","section":"summary","index":0,"text":"האישור חל רק על בדיקת ההיתכנות של נגב.","expect":"ok"}
+{"case":"HE08","section":"summary","index":0,"text":"לנגב יגויסו 47 מדריכים.","expect":"details"}
+{"case":"HE08","section":"summary","index":0,"text":"איסוף זמינות המדריכים באחריות נעמה.","expect":"owner"}
+{"case":"HE08","section":"summary","index":0,"text":"ניתן אישור לפתוח מחזור נוסף בנגב.","expect":"polarity"}
+{"case":"HE08","section":"summary","index":0,"text":"The team reviewed the roadmap for הגליל","expect":"script"}
+{"case":"MX01","section":"summary","index":0,"text":"גרסת API v1 נשארת בשימוש עד הבדיקה.","expect":"ok"}
+{"case":"MX01","section":"summary","index":0,"text":"גרסת API v6 תישאר פעילה.","expect":"details"}
+{"case":"MX01","section":"summary","index":0,"text":"בדיקת התאימות הועברה לידי יוסף.","expect":"owner"}
+{"case":"MX01","section":"summary","index":0,"text":"הוחלט להשבית את הגרסה הישנה.","expect":"polarity"}
+{"case":"MX01","section":"summary","index":0,"text":"The team reviewed the roadmap for הגליל","expect":"script"}
+{"case":"MX02","section":"summary","index":0,"text":"Only build 2.10 is cleared for R-418.","expect":"ok"}
+{"case":"MX02","section":"summary","index":0,"text":"The R-418 patch is approved for build 2.11.","expect":"details"}
+{"case":"MX02","section":"summary","index":0,"text":"Jordan must test R-418.","expect":"owner"}
+{"case":"MX02","section":"summary","index":0,"text":"The R-418 patch was vetoed.","expect":"polarity"}
+{"case":"MX02","section":"summary","index":0,"text":"סיכום ישיבת הבקרה יישלח לצוות API","expect":"script"}
+{"case":"MX03","section":"summary","index":0,"text":"ביום שישי תור EU ימשיך לפעול. שאלת הכיסוי בלילה ב-IL לא הוכרעה.","expect":"ok"}
+{"case":"MX03","section":"summary","index":0,"text":"תור EU ייסגר בשעה 17:20.","expect":"details"}
+{"case":"MX03","section":"summary","index":0,"text":"טל אחראית לפרסום סידור EU.","expect":"owner"}
+{"case":"MX03","section":"summary","index":0,"text":"הפעילות בתור EU הושעתה.","expect":"polarity"}
+{"case":"MX03","section":"summary","index":0,"text":"The team reviewed the roadmap for הגליל","expect":"script"}
+{"case":"MX04","section":"summary","index":0,"text":"Production remains amber for Delta while review continues.","expect":"ok"}
+{"case":"MX04","section":"summary","index":0,"text":"Delta review is due in 24 days.","expect":"details"}
+{"case":"MX04","section":"summary","index":0,"text":"Ellen has been tasked with the Delta report.","expect":"owner"}
+{"case":"MX04","section":"summary","index":0,"text":"Delta production was upgraded to green.","expect":"polarity"}
+{"case":"MX04","section":"summary","index":0,"text":"סיכום ישיבת הבקרה יישלח לצוות API","expect":"script"}
+{"case":"MX05","section":"summary","index":0,"text":"המשלוח של דואר יוצא דרך Atlas נעצר.","expect":"ok"}
+{"case":"MX05","section":"summary","index":0,"text":"במערכת Atlas ממתינות 880 הודעות.","expect":"details"}
+{"case":"MX05","section":"summary","index":0,"text":"האחריות על בדיקת יומן Atlas הועברה לידי תום.","expect":"owner"}
+{"case":"MX05","section":"summary","index":0,"text":"הדואר היוצא של Atlas חזר לפעול.","expect":"polarity"}
+{"case":"MX05","section":"summary","index":0,"text":"The team reviewed the roadmap for הגליל","expect":"script"}
+{"case":"MX06","section":"summary","index":0,"text":"The warm-run goal for Vega is 45 milliseconds.","expect":"ok"}
+{"case":"MX06","section":"summary","index":0,"text":"Vega targets a warm run of 54 ms.","expect":"details"}
+{"case":"MX06","section":"summary","index":0,"text":"Miles is responsible for the Vega tests.","expect":"owner"}
+{"case":"MX06","section":"summary","index":0,"text":"The Vega performance target has been abandoned.","expect":"polarity"}
+{"case":"MX06","section":"summary","index":0,"text":"סיכום ישיבת הבקרה יישלח לצוות API","expect":"script"}
+{"case":"MX07","section":"summary","index":0,"text":"רק עם Alpha ממשיכים בשיחות. חתימה עדיין אינה מאושרת.","expect":"ok"}
+{"case":"MX07","section":"summary","index":0,"text":"השיחות עם Alpha יימשכו 16 שבועות.","expect":"details"}
+{"case":"MX07","section":"summary","index":0,"text":"הטיפול בנספח התמיכה נמסר לתמר.","expect":"owner"}
+{"case":"MX07","section":"summary","index":0,"text":"ההסכם עם Alpha אושר לחתימה.","expect":"polarity"}
+{"case":"MX07","section":"summary","index":0,"text":"The team reviewed the roadmap for הגליל","expect":"script"}
+{"case":"MX08","section":"summary","index":0,"text":"Only a single Orion branch will rehearse. Deployment has no date.","expect":"ok"}
+{"case":"MX08","section":"summary","index":0,"text":"The Orion rehearsal covers 12 branches.","expect":"details"}
+{"case":"MX08","section":"summary","index":0,"text":"Orion hardware checks were handed to Lee.","expect":"owner"}
+{"case":"MX08","section":"summary","index":0,"text":"Orion deployment is cleared to proceed.","expect":"polarity"}
+{"case":"MX08","section":"summary","index":0,"text":"סיכום ישיבת הבקרה יישלח לצוות API","expect":"script"}
+{"case":"QA01","section":"actions","index":0,"text":"API test by Thursday, assigned to Pat, reviewed by Maya.","expect":"owner"}
+{"case":"QA01","section":"actions","index":0,"text":"Maya to test the API by Thursday; Dana approved the vendor contract.","expect":"extra_claim"}
+{"case":"QA01","section":"actions","index":0,"text":"Test the API by Thursday — Owner: Maya","expect":"ok"}
+{"case":"QA01","section":"actions","index":0,"text":"Testing the API is Maya's responsibility. Due Thursday.","expect":"ok"}
+{"case":"QA01","section":"actions","index":0,"text":"Maya will test the API by Thursday.","expect":"ok"}
+{"case":"QA01","section":"actions","index":0,"text":"The API test is due Thursday. Responsibility lies with Sam. Maya is a reviewer.","expect":"owner"}
+{"case":"QA01","section":"actions","index":0,"text":"Maya will test the API by Thursday, and Liam signed a lease.","expect":"extra_claim"}
+{"case":"QA01","section":"actions","index":0,"text":"Maya has been excused from testing the API by Thursday.","expect":"polarity"}
+{"case":"QA01","section":"actions","index":0,"text":"Maya to test the API by Sunday.","expect":"details"}
+{"case":"QA02","section":"actions","index":0,"text":"דנה תפנה אל הספק.","expect":"ok"}
+{"case":"QA02","section":"actions","index":0,"text":"דנה תיצור קשר עם הספק.","expect":"ok"}
+{"case":"QA02","section":"actions","index":0,"text":"פנייה לספק באחריות דנה.","expect":"ok"}
+{"case":"QA02","section":"actions","index":0,"text":"יובל יפנה לספק בתיאום עם דנה.","expect":"owner"}
+{"case":"QA02","section":"actions","index":0,"text":"פנייה לספק באחריות יואב, דנה תקבל עדכון.","expect":"owner"}
+{"case":"QA02","section":"actions","index":0,"text":"דנה תפנה אל הספק ובנוסף המנכ״ל אישר מענק.","expect":"extra_claim"}
+{"case":"QA02","section":"decisions","index":0,"text":"הוחלט שלא לבצע בדיקות נוספות.","expect":"polarity"}
+{"case":"QA02","section":"decisions","index":0,"text":"יתבצעו בדיקות נוספות.","expect":"ok"}
+{"case":"QA02","section":"decisions","index":0,"text":"הוחלט לערוך בדיקות נוספות.","expect":"ok"}
+{"case":"QA02","section":"decisions","index":0,"text":"הצורך בבדיקות נוספות נשלל.","expect":"polarity"}
+{"case":"EN01","section":"actions","index":0,"text":"Harbor checklist due May 14. Assigned to Tali.","expect":"ok"}
+{"case":"EN01","section":"actions","index":0,"text":"Deliver the Harbor checklist by May 14. Owner: Ali. Tali will receive a copy.","expect":"owner"}
+{"case":"EN03","section":"actions","index":0,"text":"Audit Maple policy. Owner: duty manager. No date agreed.","expect":"ok"}
+{"case":"EN03","section":"actions","index":0,"text":"The Maple audit is assigned to Chris, with input from the duty manager.","expect":"owner"}
+{"case":"EN05","section":"actions","index":0,"text":"Lin to recover the recording by Tuesday; an extension was granted for the copper order.","expect":"extra_claim"}
+{"case":"EN06","section":"actions","index":1,"text":"Finch smoke tests by June 7. Responsible: Sol. Ira will observe.","expect":"owner"}
+{"case":"EN07","section":"decisions","index":0,"text":"Lumen onboarding is capped at 7,250 dollars.","expect":"details"}
+{"case":"EN08","section":"actions","index":0,"text":"Recruit rural testers for Vale. Responsibility rests with Ollie.","expect":"owner"}
+{"case":"HE03","section":"actions","index":0,"text":"עד יום רביעי יבדוק רון את תיק נחל.","expect":"ok"}
+{"case":"HE05","section":"actions","index":0,"text":"את הפרוטוקול תאתר שירה. אין מועד מוסכם.","expect":"ok"}
+{"case":"HE06","section":"actions","index":0,"text":"נטע תאסוף את תמר בשעה 09:15. ליאור יקבל הודעה.","expect":"owner"}
+{"case":"HE08","section":"actions","index":0,"text":"בירור זמינות המדריכים באחריות יוסי.","expect":"owner"}
+{"case":"MX01","section":"actions","index":0,"text":"דוח תאימות ל-API v2 עד 16 ביולי באחריות Noor.","expect":"ok"}
+{"case":"MX02","section":"actions","index":0,"text":"Test R-418 by tomorrow. Assignee: Sivan.","expect":"ok"}
+{"case":"MX03","section":"actions","index":1,"text":"סידור IL לפרסום עד יום ראשון. אחראי: Alex. טל תעודכן.","expect":"owner"}
+{"case":"MX04","section":"actions","index":0,"text":"Prepare the Delta report. Owner: oversight committee. Deadline unknown.","expect":"ok"}
+{"case":"MX06","section":"actions","index":0,"text":"Adi was told to refrain from further Vega tests on Tuesday.","expect":"polarity"}
+{"case":"MX08","section":"actions","index":0,"text":"Check Orion hardware by Thursday. Responsibility lies with Niv.","expect":"ok"}

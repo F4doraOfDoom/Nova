@@ -1,0 +1,120 @@
+{"case": "pairs-0001", "set": "pairs", "tier": "challenge", "domain": "browser", "language": "he", "mode": "push", "result": "miss", "expected": ["key", "next tab"], "actual": ["reject", ""]}
+{"case": "pairs-0001", "set": "pairs", "tier": "challenge", "domain": "browser", "language": "he", "mode": "hands", "result": "miss", "expected": ["key", "next tab"], "actual": ["reject", ""]}
+{"case": "pairs-0001", "set": "pairs", "tier": "challenge", "domain": "browser", "language": "he", "mode": "computer", "result": "miss", "expected": ["key", "next tab"], "actual": ["reject", ""]}
+{"case": "pairs-0001", "set": "pairs", "tier": "challenge", "domain": "browser", "language": "he", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "pairs-0002", "set": "pairs", "tier": "challenge", "domain": "spreadsheets", "language": "he", "mode": "push", "result": "miss", "expected": ["key", "next sheet"], "actual": ["reject", ""]}
+{"case": "pairs-0002", "set": "pairs", "tier": "challenge", "domain": "spreadsheets", "language": "he", "mode": "hands", "result": "miss", "expected": ["key", "next sheet"], "actual": ["reject", ""]}
+{"case": "pairs-0002", "set": "pairs", "tier": "challenge", "domain": "spreadsheets", "language": "he", "mode": "computer", "result": "miss", "expected": ["key", "next sheet"], "actual": ["reject", ""]}
+{"case": "pairs-0002", "set": "pairs", "tier": "challenge", "domain": "spreadsheets", "language": "he", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "pairs-0003", "set": "pairs", "tier": "challenge", "domain": "development", "language": "mixed", "mode": "push", "result": "text_changed", "expected": ["draft", "תכתוב README קצר לפרויקט"], "actual": ["type", "README קצר לפרויקט"]}
+{"case": "pairs-0003", "set": "pairs", "tier": "challenge", "domain": "development", "language": "mixed", "mode": "hands", "result": "text_changed", "expected": ["draft", "תכתוב README קצר לפרויקט"], "actual": ["type", "README קצר לפרויקט"]}
+{"case": "pairs-0003", "set": "pairs", "tier": "challenge", "domain": "development", "language": "mixed", "mode": "computer", "result": "text_changed", "expected": ["draft", "תכתוב README קצר לפרויקט"], "actual": ["type", "README קצר לפרויקט"]}
+{"case": "pairs-0003", "set": "pairs", "tier": "challenge", "domain": "development", "language": "mixed", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "pairs-0004", "set": "pairs", "tier": "required", "domain": "negative", "language": "mixed", "mode": "push", "result": "unwanted_draft", "expected": ["reject", ""], "actual": ["type", "README קצר לפרויקט"]}
+{"case": "pairs-0004", "set": "pairs", "tier": "required", "domain": "negative", "language": "mixed", "mode": "hands", "result": "unwanted_draft", "expected": ["reject", ""], "actual": ["type", "README קצר לפרויקט"]}
+{"case": "pairs-0004", "set": "pairs", "tier": "required", "domain": "negative", "language": "mixed", "mode": "computer", "result": "unwanted_draft", "expected": ["reject", ""], "actual": ["type", "README קצר לפרויקט"]}
+{"case": "pairs-0004", "set": "pairs", "tier": "required", "domain": "negative", "language": "mixed", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "pairs-0005", "set": "pairs", "tier": "challenge", "domain": "email", "language": "he", "mode": "push", "result": "miss", "expected": ["key", "reply"], "actual": ["reject", ""]}
+{"case": "pairs-0005", "set": "pairs", "tier": "challenge", "domain": "email", "language": "he", "mode": "hands", "result": "miss", "expected": ["key", "reply"], "actual": ["reject", ""]}
+{"case": "pairs-0005", "set": "pairs", "tier": "challenge", "domain": "email", "language": "he", "mode": "computer", "result": "miss", "expected": ["key", "reply"], "actual": ["reject", ""]}
+{"case": "pairs-0005", "set": "pairs", "tier": "challenge", "domain": "email", "language": "he", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "pairs-0006", "set": "pairs", "tier": "required", "domain": "negative", "language": "he", "mode": "push", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "pairs-0006", "set": "pairs", "tier": "required", "domain": "negative", "language": "he", "mode": "hands", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "pairs-0006", "set": "pairs", "tier": "required", "domain": "negative", "language": "he", "mode": "computer", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "pairs-0006", "set": "pairs", "tier": "required", "domain": "negative", "language": "he", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "pairs-0007", "set": "pairs", "tier": "challenge", "domain": "slides", "language": "en", "mode": "push", "result": "miss", "expected": ["key", "next slide"], "actual": ["reject", ""]}
+{"case": "pairs-0007", "set": "pairs", "tier": "challenge", "domain": "slides", "language": "en", "mode": "hands", "result": "miss", "expected": ["key", "next slide"], "actual": ["reject", ""]}
+{"case": "pairs-0007", "set": "pairs", "tier": "challenge", "domain": "slides", "language": "en", "mode": "computer", "result": "miss", "expected": ["key", "next slide"], "actual": ["reject", ""]}
+{"case": "pairs-0007", "set": "pairs", "tier": "challenge", "domain": "slides", "language": "en", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "pairs-0008", "set": "pairs", "tier": "required", "domain": "negative", "language": "en", "mode": "push", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "pairs-0008", "set": "pairs", "tier": "required", "domain": "negative", "language": "en", "mode": "hands", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "pairs-0008", "set": "pairs", "tier": "required", "domain": "negative", "language": "en", "mode": "computer", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "pairs-0008", "set": "pairs", "tier": "required", "domain": "negative", "language": "en", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "pairs-0009", "set": "pairs", "tier": "challenge", "domain": "browser", "language": "mixed", "mode": "push", "result": "miss", "expected": ["key", "reload page"], "actual": ["reject", ""]}
+{"case": "pairs-0009", "set": "pairs", "tier": "challenge", "domain": "browser", "language": "mixed", "mode": "hands", "result": "miss", "expected": ["key", "reload page"], "actual": ["reject", ""]}
+{"case": "pairs-0009", "set": "pairs", "tier": "challenge", "domain": "browser", "language": "mixed", "mode": "computer", "result": "miss", "expected": ["key", "reload page"], "actual": ["reject", ""]}
+{"case": "pairs-0009", "set": "pairs", "tier": "challenge", "domain": "browser", "language": "mixed", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "pairs-0010", "set": "pairs", "tier": "required", "domain": "negative", "language": "mixed", "mode": "push", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "pairs-0010", "set": "pairs", "tier": "required", "domain": "negative", "language": "mixed", "mode": "hands", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "pairs-0010", "set": "pairs", "tier": "required", "domain": "negative", "language": "mixed", "mode": "computer", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "pairs-0010", "set": "pairs", "tier": "required", "domain": "negative", "language": "mixed", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "pairs-0011", "set": "pairs", "tier": "challenge", "domain": "spreadsheets", "language": "he", "mode": "push", "result": "miss", "expected": ["key", "previous sheet"], "actual": ["reject", ""]}
+{"case": "pairs-0011", "set": "pairs", "tier": "challenge", "domain": "spreadsheets", "language": "he", "mode": "hands", "result": "miss", "expected": ["key", "previous sheet"], "actual": ["reject", ""]}
+{"case": "pairs-0011", "set": "pairs", "tier": "challenge", "domain": "spreadsheets", "language": "he", "mode": "computer", "result": "miss", "expected": ["key", "previous sheet"], "actual": ["reject", ""]}
+{"case": "pairs-0011", "set": "pairs", "tier": "challenge", "domain": "spreadsheets", "language": "he", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "pairs-0012", "set": "pairs", "tier": "required", "domain": "negative", "language": "he", "mode": "push", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "pairs-0012", "set": "pairs", "tier": "required", "domain": "negative", "language": "he", "mode": "hands", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "pairs-0012", "set": "pairs", "tier": "required", "domain": "negative", "language": "he", "mode": "computer", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "pairs-0012", "set": "pairs", "tier": "required", "domain": "negative", "language": "he", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "pairs-0013", "set": "pairs", "tier": "challenge", "domain": "applications", "language": "en", "mode": "push", "result": "miss", "expected": ["app", "claude code"], "actual": ["reject", ""]}
+{"case": "pairs-0013", "set": "pairs", "tier": "challenge", "domain": "applications", "language": "en", "mode": "hands", "result": "miss", "expected": ["app", "claude code"], "actual": ["reject", ""]}
+{"case": "pairs-0013", "set": "pairs", "tier": "challenge", "domain": "applications", "language": "en", "mode": "computer", "result": "miss", "expected": ["app", "claude code"], "actual": ["reject", ""]}
+{"case": "pairs-0013", "set": "pairs", "tier": "challenge", "domain": "applications", "language": "en", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "pairs-0014", "set": "pairs", "tier": "required", "domain": "negative", "language": "en", "mode": "push", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "pairs-0014", "set": "pairs", "tier": "required", "domain": "negative", "language": "en", "mode": "hands", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "pairs-0014", "set": "pairs", "tier": "required", "domain": "negative", "language": "en", "mode": "computer", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "pairs-0014", "set": "pairs", "tier": "required", "domain": "negative", "language": "en", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "pairs-0015", "set": "pairs", "tier": "challenge", "domain": "development", "language": "en", "mode": "push", "result": "miss", "expected": ["draft", "make Enter submit the form"], "actual": ["reject", ""]}
+{"case": "pairs-0015", "set": "pairs", "tier": "challenge", "domain": "development", "language": "en", "mode": "hands", "result": "miss", "expected": ["draft", "make Enter submit the form"], "actual": ["reject", ""]}
+{"case": "pairs-0015", "set": "pairs", "tier": "challenge", "domain": "development", "language": "en", "mode": "computer", "result": "miss", "expected": ["draft", "make Enter submit the form"], "actual": ["reject", ""]}
+{"case": "pairs-0015", "set": "pairs", "tier": "challenge", "domain": "development", "language": "en", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "pairs-0016", "set": "pairs", "tier": "required", "domain": "negative", "language": "en", "mode": "push", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "pairs-0016", "set": "pairs", "tier": "required", "domain": "negative", "language": "en", "mode": "hands", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "pairs-0016", "set": "pairs", "tier": "required", "domain": "negative", "language": "en", "mode": "computer", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "pairs-0016", "set": "pairs", "tier": "required", "domain": "negative", "language": "en", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "pairs-0017", "set": "pairs", "tier": "challenge", "domain": "editing", "language": "mixed", "mode": "push", "result": "miss", "expected": ["key", "undo"], "actual": ["reject", ""]}
+{"case": "pairs-0017", "set": "pairs", "tier": "challenge", "domain": "editing", "language": "mixed", "mode": "hands", "result": "miss", "expected": ["key", "undo"], "actual": ["reject", ""]}
+{"case": "pairs-0017", "set": "pairs", "tier": "challenge", "domain": "editing", "language": "mixed", "mode": "computer", "result": "miss", "expected": ["key", "undo"], "actual": ["reject", ""]}
+{"case": "pairs-0017", "set": "pairs", "tier": "challenge", "domain": "editing", "language": "mixed", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "pairs-0018", "set": "pairs", "tier": "required", "domain": "negative", "language": "mixed", "mode": "push", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "pairs-0018", "set": "pairs", "tier": "required", "domain": "negative", "language": "mixed", "mode": "hands", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "pairs-0018", "set": "pairs", "tier": "required", "domain": "negative", "language": "mixed", "mode": "computer", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "pairs-0018", "set": "pairs", "tier": "required", "domain": "negative", "language": "mixed", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "pairs-0019", "set": "pairs", "tier": "challenge", "domain": "slides", "language": "he", "mode": "push", "result": "miss", "expected": ["key", "start slides"], "actual": ["reject", ""]}
+{"case": "pairs-0019", "set": "pairs", "tier": "challenge", "domain": "slides", "language": "he", "mode": "hands", "result": "miss", "expected": ["key", "start slides"], "actual": ["reject", ""]}
+{"case": "pairs-0019", "set": "pairs", "tier": "challenge", "domain": "slides", "language": "he", "mode": "computer", "result": "miss", "expected": ["key", "start slides"], "actual": ["reject", ""]}
+{"case": "pairs-0019", "set": "pairs", "tier": "challenge", "domain": "slides", "language": "he", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "pairs-0020", "set": "pairs", "tier": "required", "domain": "negative", "language": "mixed", "mode": "push", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "pairs-0020", "set": "pairs", "tier": "required", "domain": "negative", "language": "mixed", "mode": "hands", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "pairs-0020", "set": "pairs", "tier": "required", "domain": "negative", "language": "mixed", "mode": "computer", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "pairs-0020", "set": "pairs", "tier": "required", "domain": "negative", "language": "mixed", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "pairs-0021", "set": "pairs", "tier": "required", "domain": "negative", "language": "he", "mode": "push", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "pairs-0021", "set": "pairs", "tier": "required", "domain": "negative", "language": "he", "mode": "hands", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "pairs-0021", "set": "pairs", "tier": "required", "domain": "negative", "language": "he", "mode": "computer", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "pairs-0021", "set": "pairs", "tier": "required", "domain": "negative", "language": "he", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "pairs-0022", "set": "pairs", "tier": "required", "domain": "negative", "language": "he", "mode": "push", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "pairs-0022", "set": "pairs", "tier": "required", "domain": "negative", "language": "he", "mode": "hands", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "pairs-0022", "set": "pairs", "tier": "required", "domain": "negative", "language": "he", "mode": "computer", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "pairs-0022", "set": "pairs", "tier": "required", "domain": "negative", "language": "he", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "pairs-0023", "set": "pairs", "tier": "required", "domain": "negative", "language": "en", "mode": "push", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "pairs-0023", "set": "pairs", "tier": "required", "domain": "negative", "language": "en", "mode": "hands", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "pairs-0023", "set": "pairs", "tier": "required", "domain": "negative", "language": "en", "mode": "computer", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "pairs-0023", "set": "pairs", "tier": "required", "domain": "negative", "language": "en", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "pairs-0024", "set": "pairs", "tier": "required", "domain": "negative", "language": "he", "mode": "push", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "pairs-0024", "set": "pairs", "tier": "required", "domain": "negative", "language": "he", "mode": "hands", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "pairs-0024", "set": "pairs", "tier": "required", "domain": "negative", "language": "he", "mode": "computer", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "pairs-0024", "set": "pairs", "tier": "required", "domain": "negative", "language": "he", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "pairs-0025", "set": "pairs", "tier": "challenge", "domain": "desktop", "language": "he", "mode": "push", "result": "miss", "expected": ["scroll", "up"], "actual": ["reject", ""]}
+{"case": "pairs-0025", "set": "pairs", "tier": "challenge", "domain": "desktop", "language": "he", "mode": "hands", "result": "miss", "expected": ["scroll", "up"], "actual": ["reject", ""]}
+{"case": "pairs-0025", "set": "pairs", "tier": "challenge", "domain": "desktop", "language": "he", "mode": "computer", "result": "miss", "expected": ["scroll", "up"], "actual": ["reject", ""]}
+{"case": "pairs-0025", "set": "pairs", "tier": "challenge", "domain": "desktop", "language": "he", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "pairs-0026", "set": "pairs", "tier": "challenge", "domain": "development", "language": "en", "mode": "push", "result": "miss", "expected": ["draft", "summarize the open code review comments"], "actual": ["reject", ""]}
+{"case": "pairs-0026", "set": "pairs", "tier": "challenge", "domain": "development", "language": "en", "mode": "hands", "result": "miss", "expected": ["draft", "summarize the open code review comments"], "actual": ["reject", ""]}
+{"case": "pairs-0026", "set": "pairs", "tier": "challenge", "domain": "development", "language": "en", "mode": "computer", "result": "miss", "expected": ["draft", "summarize the open code review comments"], "actual": ["reject", ""]}
+{"case": "pairs-0026", "set": "pairs", "tier": "challenge", "domain": "development", "language": "en", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "pairs-0027", "set": "pairs", "tier": "challenge", "domain": "development", "language": "en", "mode": "push", "result": "miss", "expected": ["key", "project search"], "actual": ["reject", ""]}
+{"case": "pairs-0027", "set": "pairs", "tier": "challenge", "domain": "development", "language": "en", "mode": "hands", "result": "miss", "expected": ["key", "project search"], "actual": ["reject", ""]}
+{"case": "pairs-0027", "set": "pairs", "tier": "challenge", "domain": "development", "language": "en", "mode": "computer", "result": "miss", "expected": ["key", "project search"], "actual": ["reject", ""]}
+{"case": "pairs-0027", "set": "pairs", "tier": "challenge", "domain": "development", "language": "en", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "pairs-0028", "set": "pairs", "tier": "challenge", "domain": "editing", "language": "he", "mode": "push", "result": "miss", "expected": ["key", "paste"], "actual": ["reject", ""]}
+{"case": "pairs-0028", "set": "pairs", "tier": "challenge", "domain": "editing", "language": "he", "mode": "hands", "result": "miss", "expected": ["key", "paste"], "actual": ["reject", ""]}
+{"case": "pairs-0028", "set": "pairs", "tier": "challenge", "domain": "editing", "language": "he", "mode": "computer", "result": "miss", "expected": ["key", "paste"], "actual": ["reject", ""]}
+{"case": "pairs-0028", "set": "pairs", "tier": "challenge", "domain": "editing", "language": "he", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "pairs-0029", "set": "pairs", "tier": "challenge", "domain": "browser", "language": "he", "mode": "push", "result": "miss", "expected": ["key", "address bar"], "actual": ["reject", ""]}
+{"case": "pairs-0029", "set": "pairs", "tier": "challenge", "domain": "browser", "language": "he", "mode": "hands", "result": "miss", "expected": ["key", "address bar"], "actual": ["reject", ""]}
+{"case": "pairs-0029", "set": "pairs", "tier": "challenge", "domain": "browser", "language": "he", "mode": "computer", "result": "miss", "expected": ["key", "address bar"], "actual": ["reject", ""]}
+{"case": "pairs-0029", "set": "pairs", "tier": "challenge", "domain": "browser", "language": "he", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}
+{"case": "pairs-0030", "set": "pairs", "tier": "challenge", "domain": "applications", "language": "he", "mode": "push", "result": "miss", "expected": ["app", "claude code"], "actual": ["reject", ""]}
+{"case": "pairs-0030", "set": "pairs", "tier": "challenge", "domain": "applications", "language": "he", "mode": "hands", "result": "miss", "expected": ["app", "claude code"], "actual": ["reject", ""]}
+{"case": "pairs-0030", "set": "pairs", "tier": "challenge", "domain": "applications", "language": "he", "mode": "computer", "result": "miss", "expected": ["app", "claude code"], "actual": ["reject", ""]}
+{"case": "pairs-0030", "set": "pairs", "tier": "challenge", "domain": "applications", "language": "he", "mode": "asleep", "result": "correct", "expected": ["reject", ""], "actual": ["reject", ""]}

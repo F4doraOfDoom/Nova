@@ -6,6 +6,7 @@ import ctypes
 import json
 import os
 import tempfile
+from dataclasses import replace
 from pathlib import Path
 
 from . import UserError
@@ -28,11 +29,11 @@ def file_name():
     return local_drive(path) / "Freefall On-Prem" / "settings.json"
 
 
-def validate(cfg):
+def validate(cfg, *, check_drive=True):
     cfg.checked()
     if cfg.url:
         parse(cfg)
-    if cfg.ca_file:
+    if cfg.ca_file and check_drive:
         local_drive(cfg.ca_file)
     return cfg
 
@@ -44,11 +45,13 @@ def load(path=None):
             return Settings()
         if p.stat().st_size > 32768:
             raise ValueError
-        values = json.loads(p.read_text(encoding="utf-8"))
-        return validate(Settings(**values))
+        values = json.loads(p.read_text(encoding="utf-8-sig"))
+        # A disconnected local CA drive must not erase the other preferences.
+        # The TLS loader checks the drive again before reading any certificate.
+        return validate(Settings(**values), check_drive=False)
     except (TypeError, ValueError, OSError, UnicodeError, RecursionError, UserError):
         raise UserError(
-            "Saved settings could not be read. The connection has been cleared. Enter and save it again."
+            "Saved settings could not be read. The file is unchanged. Fix it or use Forget connection."
         ) from None
 
 
@@ -81,3 +84,23 @@ def reset(path=None):
         p.unlink(missing_ok=True)
     except OSError:
         raise UserError("Could not remove saved settings. Check your Windows profile permissions.") from None
+
+
+def bearer(cfg, credential):
+    """Never fetch a service credential for an implicit or changed destination."""
+    if not credential or not any(credential):
+        return ""
+    endpoint, key = credential
+    # Accept the same configured API base or its resolved URL. Never infer a
+    # new destination for exact paths, or compare only the origin.
+    paired = bool(cfg.url and key and endpoint and parse(cfg).url == endpoint)
+    if not paired and cfg.url and key and endpoint and not cfg.exact_path:
+        supplied = parse(replace(cfg, url=endpoint, exact_path=True))
+        paired = supplied.url.rstrip("/") == parse(cfg).url.removesuffix("/chat/completions")
+    if not paired:
+        raise UserError(
+            "NOVA_ENDPOINT must match the saved API base or full request URL. The process key was not loaded."
+        )
+    if not key.isascii() or not key.isprintable() or " " in key or len(key) > 4096:
+        raise UserError("The process bearer key must be a single token.")
+    return key

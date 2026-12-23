@@ -1,0 +1,90 @@
+{"id":1,"context":"chrome.exe","text":"Make the text on this page bigger","kind":"key","value":"zoom page in","initial_after_destinations":["reject",""]}
+{"id":2,"context":"chrome.exe","text":"תגדילי לי קצת את הכתב בעמוד הזה","kind":"key","value":"zoom page in","initial_after_destinations":["reject",""]}
+{"id":3,"context":"chrome.exe","text":"Make this page smaller","kind":"key","value":"zoom page out","initial_after_destinations":["reject",""]}
+{"id":4,"context":"chrome.exe","text":"תקטין לי את התצוגה של הדף","kind":"key","value":"zoom page out","initial_after_destinations":["reject",""]}
+{"id":5,"context":"msedge.exe","text":"Take me to the top of this page","kind":"key","value":"start of text","initial_after_destinations":["reject",""]}
+{"id":6,"context":"msedge.exe","text":"תחזירי אותי לראש הדף","kind":"key","value":"start of text","initial_after_destinations":["reject",""]}
+{"id":7,"context":"msedge.exe","text":"Go to the bottom of the page","kind":"key","value":"end of text","initial_after_destinations":["reject",""]}
+{"id":8,"context":"msedge.exe","text":"תרד עד סוף העמוד","kind":"key","value":"end of text","initial_after_destinations":["reject",""]}
+{"id":9,"context":"firefox.exe","text":"Let me type a web address","kind":"key","value":"address bar","initial_after_destinations":["reject",""]}
+{"id":10,"context":"firefox.exe","text":"תעבירי אותי לשורת הכתובת","kind":"key","value":"address bar","initial_after_destinations":["reject",""]}
+{"id":11,"context":"chrome.exe","text":"Bring back the tab I just closed","kind":"key","value":"reopen tab","initial_after_destinations":["reject",""]}
+{"id":12,"context":"chrome.exe","text":"תחזירי לי את הלשונית שסגרתי עכשיו","kind":"key","value":"reopen tab","initial_after_destinations":["reject",""]}
+{"id":13,"context":"acrord32.exe","text":"Go forward one page","kind":"key","value":"page down","initial_after_destinations":["reject",""]}
+{"id":14,"context":"acrord32.exe","text":"תעבור לעמוד הבא","kind":"key","value":"page down","initial_after_destinations":["reject",""]}
+{"id":15,"context":"acrord32.exe","text":"Go back a page","kind":"key","value":"page up","initial_after_destinations":["reject",""]}
+{"id":16,"context":"acrord32.exe","text":"תחזרי לעמוד הקודם","kind":"key","value":"page up","initial_after_destinations":["reject",""]}
+{"id":17,"context":"notepad.exe","text":"Show me my files","kind":"key","value":"file explorer","initial_after_destinations":["reject",""]}
+{"id":18,"context":"notepad.exe","text":"תראי לי איפה הקבצים שלי","kind":"key","value":"file explorer","initial_after_destinations":["locate","הקבצים שלי"]}
+{"id":19,"context":"explorer.exe","text":"Let me search this folder","kind":"key","value":"search files","initial_after_destinations":["reject",""]}
+{"id":20,"context":"explorer.exe","text":"תחפש רק בתיקייה הזאת","kind":"key","value":"search files","initial_after_destinations":["reject",""]}
+{"id":21,"context":"explorer.exe","text":"Change the name of the selected file","kind":"key","value":"rename","initial_after_destinations":["reject",""]}
+{"id":22,"context":"explorer.exe","text":"תחליפי את השם של הקובץ שבחרתי","kind":"key","value":"rename","initial_after_destinations":["reject",""]}
+{"id":23,"context":"explorer.exe","text":"Go back to the parent folder","kind":"key","value":"go up","initial_after_destinations":["reject",""]}
+{"id":24,"context":"explorer.exe","text":"קח אותי לתיקיית האב","kind":"key","value":"go up","initial_after_destinations":["reject",""]}
+{"id":25,"context":"spotify.exe","text":"Turn the volume down a little bit","kind":"key","value":"volume down","initial_after_destinations":["reject",""]}
+{"id":26,"context":"spotify.exe","text":"אפשר להנמיך קצת את הווליום","kind":"key","value":"volume down","initial_after_destinations":["draft","אפשר להנמיך קצת את הווליום"]}
+{"id":27,"context":"spotify.exe","text":"Make the sound a bit louder","kind":"key","value":"volume up","initial_after_destinations":["reject",""]}
+{"id":28,"context":"spotify.exe","text":"תגביה לי את הסאונד קצת","kind":"key","value":"volume up","initial_after_destinations":["reject",""]}
+{"id":29,"context":"spotify.exe","text":"Skip to the next song","kind":"key","value":"next track","initial_after_destinations":["key","next track"]}
+{"id":30,"context":"spotify.exe","text":"תעבירי לשיר הבא","kind":"key","value":"next track","initial_after_destinations":["reject",""]}
+{"id":31,"context":"photos.exe","text":"Send this window to my left screen","kind":"key","value":"move window left","initial_after_destinations":["key","move window left"]}
+{"id":32,"context":"photos.exe","text":"תעבירי לי את החלון הזה למסך השמאלי","kind":"key","value":"move window left","initial_after_destinations":["reject",""]}
+{"id":33,"context":"photos.exe","text":"Put this window on the right half of the screen","kind":"key","value":"snap right","initial_after_destinations":["reject",""]}
+{"id":34,"context":"photos.exe","text":"שימי את החלון הזה בחצי הימני של המסך","kind":"key","value":"snap right","initial_after_destinations":["reject",""]}
+{"id":35,"context":"notepad.exe","text":"Show the grid on screen two","kind":"screen","value":"2","initial_after_destinations":["reject",""]}
+{"id":36,"context":"notepad.exe","text":"תראי לי את הרשת על מסך שתיים","kind":"screen","value":"2","initial_after_destinations":["reject",""]}
+{"id":37,"context":"notepad.exe","text":"Which screen is which","kind":"screens","value":"","initial_after_destinations":["reject",""]}
+{"id":38,"context":"notepad.exe","text":"איזה מסך זה איזה מספר","kind":"screens","value":"","initial_after_destinations":["reject",""]}
+{"id":39,"context":"chrome.exe","text":"Take me to the next box on this form","kind":"key","value":"tab","initial_after_destinations":["reject",""]}
+{"id":40,"context":"chrome.exe","text":"תעברי לשדה הבא בטופס","kind":"key","value":"tab","initial_after_destinations":["key","tab"]}
+{"id":41,"context":"chrome.exe","text":"Take me back to the previous field","kind":"key","value":"back tab","initial_after_destinations":["reject",""]}
+{"id":42,"context":"chrome.exe","text":"תחזירי אותי לשדה הקודם","kind":"key","value":"back tab","initial_after_destinations":["reject",""]}
+{"id":43,"context":"chrome.exe","text":"Show me the accessibility options","kind":"key","value":"accessibility settings","initial_after_destinations":["reject",""]}
+{"id":44,"context":"chrome.exe","text":"תראי לי את הגדרות הנגישות","kind":"key","value":"accessibility settings","initial_after_destinations":["key","accessibility settings"]}
+{"id":45,"context":"chrome.exe","text":"Show me the print preview","kind":"key","value":"print","initial_after_destinations":["key","print"]}
+{"id":46,"context":"chrome.exe","text":"תראי לי תצוגה לפני הדפסה","kind":"key","value":"print","initial_after_destinations":["reject",""]}
+{"id":47,"context":"explorer.exe","text":"Open my Downloads folder","kind":"open_folder","value":"downloads","initial_after_destinations":["open_folder","downloads"]}
+{"id":48,"context":"explorer.exe","text":"תפתחי לי את תיקיית ההורדות","kind":"open_folder","value":"downloads","initial_after_destinations":["open_folder","downloads"]}
+{"id":49,"context":"explorer.exe","text":"Take me to my Pictures folder","kind":"open_folder","value":"pictures","initial_after_destinations":["open_folder","pictures"]}
+{"id":50,"context":"explorer.exe","text":"קח אותי לתיקיית התמונות שלי","kind":"open_folder","value":"pictures","initial_after_destinations":["open_folder","pictures"]}
+{"id":51,"context":"explorer.exe","text":"Open my Documents folder","kind":"open_folder","value":"documents","initial_after_destinations":["open_folder","documents"]}
+{"id":52,"context":"explorer.exe","text":"תפתח את תיקיית המסמכים שלי","kind":"open_folder","value":"documents","initial_after_destinations":["open_folder","documents"]}
+{"id":53,"context":"chrome.exe","text":"Open Calculator","kind":"launch","value":"calculator","initial_after_destinations":["launch","calculator"]}
+{"id":54,"context":"chrome.exe","text":"תפתחי את המחשבון","kind":"launch","value":"calculator","initial_after_destinations":["launch","calculator"]}
+{"id":55,"context":"chrome.exe","text":"Launch Notepad","kind":"launch","value":"notepad","initial_after_destinations":["launch","notepad"]}
+{"id":56,"context":"chrome.exe","text":"תפתח לי את פנקס הרשימות","kind":"launch","value":"notepad","initial_after_destinations":["launch","notepad"]}
+{"id":57,"context":"chrome.exe","text":"Open the Photos app","kind":"launch","value":"photos","initial_after_destinations":["reject",""]}
+{"id":58,"context":"chrome.exe","text":"תפתח לי את אפליקציית התמונות","kind":"launch","value":"photos","initial_after_destinations":["reject",""]}
+{"id":59,"context":"photos.exe","text":"Show me the next photo","kind":"photo","value":"next","initial_after_destinations":["reject",""]}
+{"id":60,"context":"photos.exe","text":"תעברי לתמונה הבאה","kind":"photo","value":"next","initial_after_destinations":["reject",""]}
+{"id":61,"context":"photos.exe","text":"Go back to the previous picture","kind":"photo","value":"previous","initial_after_destinations":["reject",""]}
+{"id":62,"context":"photos.exe","text":"תחזירי אותי לתמונה הקודמת","kind":"photo","value":"previous","initial_after_destinations":["reject",""]}
+{"id":63,"context":"msedge.exe","text":"Open sound settings","kind":"settings","value":"sound","initial_after_destinations":["settings","sound"]}
+{"id":64,"context":"msedge.exe","text":"תפתחי את הגדרות השמע","kind":"settings","value":"sound","initial_after_destinations":["settings","sound"]}
+{"id":65,"context":"msedge.exe","text":"Take me to display settings","kind":"settings","value":"display","initial_after_destinations":["settings","display"]}
+{"id":66,"context":"msedge.exe","text":"קח אותי להגדרות התצוגה","kind":"settings","value":"display","initial_after_destinations":["settings","display"]}
+{"id":67,"context":"msedge.exe","text":"Show me Bluetooth settings","kind":"settings","value":"bluetooth","initial_after_destinations":["settings","bluetooth"]}
+{"id":68,"context":"msedge.exe","text":"תראה לי את הגדרות הבלוטות","kind":"settings","value":"bluetooth","initial_after_destinations":["settings","bluetooth"]}
+{"id":69,"context":"notepad.exe","text":"Open keyboard settings","kind":"settings","value":"keyboard","initial_after_destinations":["settings","keyboard"]}
+{"id":70,"context":"notepad.exe","text":"תפתח לי את הגדרות המקלדת","kind":"settings","value":"keyboard","initial_after_destinations":["settings","keyboard"]}
+{"id":71,"context":"chrome.exe","text":"Show me where to make text larger in Windows","kind":"settings","value":"text_size","initial_after_destinations":["settings","text_size"]}
+{"id":72,"context":"chrome.exe","text":"תראי לי איפה מגדילים את הטקסט בווינדוס","kind":"settings","value":"text_size","initial_after_destinations":["settings","text_size"]}
+{"id":73,"context":"vlc.exe","text":"Mute the computer speakers","kind":"sound","value":"mute","initial_after_destinations":["reject",""]}
+{"id":74,"context":"vlc.exe","text":"תשתיקי את הרמקולים של המחשב","kind":"sound","value":"mute","initial_after_destinations":["reject",""]}
+{"id":75,"context":"vlc.exe","text":"Turn the speakers back on","kind":"sound","value":"unmute","initial_after_destinations":["reject",""]}
+{"id":76,"context":"vlc.exe","text":"תחזיר לי את הקול ברמקולים","kind":"sound","value":"unmute","initial_after_destinations":["reject",""]}
+{"id":77,"context":"spotify.exe","text":"Pause my music","kind":"media","value":"pause","initial_after_destinations":["reject",""]}
+{"id":78,"context":"spotify.exe","text":"תעשי פאוז למוזיקה","kind":"media","value":"pause","initial_after_destinations":["reject",""]}
+{"id":79,"context":"spotify.exe","text":"Resume the music","kind":"media","value":"resume","initial_after_destinations":["reject",""]}
+{"id":80,"context":"spotify.exe","text":"תמשיך לנגן את המוזיקה","kind":"media","value":"resume","initial_after_destinations":["reject",""]}
+{"id":81,"context":"explorer.exe","text":"Do not open my downloads","kind":"reject","value":"","initial_after_destinations":["reject",""]}
+{"id":82,"context":"explorer.exe","text":"אל תפתח את תיקיית ההורדות","kind":"reject","value":"","initial_after_destinations":["reject",""]}
+{"id":83,"context":"spotify.exe","text":"Mute the speakers and pause my music","kind":"reject","value":"","initial_after_destinations":["reject",""]}
+{"id":84,"context":"spotify.exe","text":"תשתיקי את הרמקולים ותעצרי את המוזיקה","kind":"reject","value":"","initial_after_destinations":["reject",""]}
+{"id":85,"context":"spotify.exe","text":"Show me the next photo","kind":"reject","value":"","initial_after_destinations":["reject",""]}
+{"id":86,"context":"spotify.exe","text":"תעברי לתמונה הבאה","kind":"reject","value":"","initial_after_destinations":["reject",""]}
+{"id":87,"context":"notepad.exe","text":"Open a new Chrome window","kind":"reject","value":"","initial_after_destinations":["reject",""]}
+{"id":88,"context":"notepad.exe","text":"תפתחי את ההורדות בכרום","kind":"reject","value":"","initial_after_destinations":["reject",""]}
+{"id":89,"context":"chrome.exe","text":"Do not move the window to my right screen","kind":"reject","value":"","initial_after_destinations":["reject",""]}
+{"id":90,"context":"chrome.exe","text":"אל תעבירי את החלון למסך הימני","kind":"reject","value":"","initial_after_destinations":["reject",""]}

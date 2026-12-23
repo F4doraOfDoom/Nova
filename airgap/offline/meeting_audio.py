@@ -1,0 +1,460 @@
+"""One explicitly started microphone, local WAV, live timestamped transcript. Never sends any data."""
+
+from __future__ import annotations
+
+import hashlib
+import os
+import queue
+import struct
+import threading
+import wave
+from collections import deque
+from contextlib import contextmanager
+from dataclasses import dataclass
+from pathlib import Path
+
+from freefall.audio.sources import resample
+from freefall.audio.vad import rms_dbfs
+
+from . import ROOT, UserError
+from .microphones import input_stream, level, meeting_session, resolve, still_closing
+from .settings import local_drive
+
+RATE = 16000
+BLOCK = RATE // 10
+BYTES = BLOCK * 2
+# One byte per ~100 ms of audio. Keep room for the RIFF trailer even
+# at unusual device rates where resampling rounds down by two frames.
+MIN_BLOCK = BLOCK - 2
+LIMIT = (2**32 - 128) // (2 * MIN_BLOCK + 1) * (2 * MIN_BLOCK)
+RESUMED, LOST = 1, 2
+
+
+def timestamp(seconds):
+    n = int(seconds)
+    return f"{n // 3600:02}:{n // 60 % 60:02}:{n % 60:02}"
+
+
+def local_file(value, extensions, *, new=True):
+    """Select a local regular file outside the application. No drive-relative or UNC paths."""
+    try:
+        path = local_drive(Path(value))
+        if os.name == "nt" and (":" in str(path)[2:] or os.path.isreserved(path)):
+            raise UserError("Choose a regular file on this PC.")
+        if path.suffix.lower() not in extensions:
+            raise UserError("Use a file ending in " + " or ".join(extensions) + ".")
+        parent = local_drive(path.parent.resolve(strict=True))
+        if new and parent.is_relative_to(ROOT.resolve()):
+            raise UserError("Save outside the Nova program folder.")
+        p = parent / path.name
+        if new and (p.exists() or p.is_symlink()):
+            raise UserError("That name is taken. Choose a new file name to keep the existing copy.")
+        if not new and (p.is_symlink() or not p.is_file() or local_drive(p.resolve(strict=True)) != p):
+            raise UserError("Select a regular WAV file on this PC.")
+        return p
+    except (ValueError, OSError) as exc:
+        raise UserError("Choose an existing local folder on this PC.") from exc
+
+
+class Controls:
+    """Discard any input buffer crossing a pause or stop. A resume gets a fresh device stream."""
+
+    def __init__(self):
+        self.lock = threading.Lock()
+        self.epoch = 0
+        self.wake = None
+        self.microphone = None
+        self.paused = False
+        self.stopped = threading.Event()
+
+    def change(self):
+        with self.lock:
+            if not self.stopped.is_set():
+                self.epoch += 1
+                self.paused = not self.paused
+            return self.paused
+
+    def stop(self):
+        self.stopped.set()
+
+    def snapshot(self):
+        with self.lock:
+            return self.epoch, self.paused
+
+
+@dataclass(frozen=True)
+class Result:
+    seconds: float
+    segments: int
+    gaps: int
+    path: Path
+    dropouts: int = 0
+    interrupted: bool = False
+    unverified: bool = False
+
+
+def _finish_wav(raw, frames, flags, interrupted, checksum):
+    """Standard PCM followed by an ignorable RIFF chunk. No transcript or device name.
+
+    nv01 stores the resampled block length, interruption flag and one byte per
+    block. Bit 0 marks resume and bit 1 marks a dropout before this block.
+    The digest binds this information to the PCM for accidental edit detection.
+    """
+    header = struct.pack("<HH", frames, int(interrupted))
+    checksum.update(header)
+    checksum.update(flags)
+    size = len(header) + len(flags) + checksum.digest_size
+    raw.seek(0, os.SEEK_END)
+    raw.write(struct.pack("<4sI", b"nv01", size))
+    raw.write(header)
+    raw.write(flags)
+    raw.write(checksum.digest())
+    if size % 2:
+        raw.write(b"\0")
+    total = raw.tell()
+    raw.seek(4)
+    raw.write(struct.pack("<I", total - 8))
+
+
+def _recording_info(raw, wav):
+    """Only interpret this writer's exact PCM layout. Other imports remain unverified."""
+    start = raw.tell()
+    if start != 44 or wav.getframerate() != RATE:
+        return None
+    try:
+        raw.seek(0)
+        header = raw.read(44)
+        samples = wav.getnframes()
+        end = start + 2 * samples
+        raw.seek(end)
+        extra = raw.read(12)
+        if not samples or len(extra) != 12 or extra[:4] != b"nv01":
+            return None
+        size, frames, interrupted = struct.unpack("<IHH", extra[4:])
+        if not MIN_BLOCK <= frames <= BLOCK or samples % frames or interrupted > 1:
+            return None
+        count = samples // frames
+        total = end + 8 + size + size % 2
+        if (
+            size != count + 36
+            or raw.seek(0, os.SEEK_END) != total
+            or struct.unpack_from("<I", header, 4)[0] != total - 8
+            or header[36:40] != b"data"
+            or struct.unpack_from("<I", header, 40)[0] != 2 * samples
+        ):
+            return None
+        raw.seek(end + 12)
+        flags = raw.read(count)
+        if len(flags) != count or flags[0] & RESUMED or any(f > 3 for f in flags):
+            return None
+        return frames, flags, bool(interrupted), extra[8:], raw.read(32)
+    finally:
+        raw.seek(start)
+
+
+class Boundaries:
+    """Cut at a pause, a speaker gap or a duration limit. All offsets refer to the saved audio."""
+
+    def __init__(self, send):
+        self.send = send
+        self.cursor = 0
+        self.start = 0
+        self.last = 0
+        self.speaking = False
+        self.gate = 0
+
+    def split(self, *, pause=False):
+        if self.speaking:
+            end = min(self.cursor, self.last + 2 * BYTES)
+            if end - self.start >= 2 * BYTES:
+                self.send((self.start, end - self.start))
+            self.gate = end
+        self.speaking = False
+        if pause:
+            self.gate = self.cursor
+
+    def add(self, pcm):
+        if rms_dbfs(pcm) > -48:
+            if not self.speaking:
+                self.start = max(self.gate, self.cursor - 2 * BYTES)
+                self.speaking = True
+            self.last = self.cursor + len(pcm)
+        self.cursor += len(pcm)
+        if self.speaking and (self.cursor - self.last >= 5 * BYTES or self.cursor - self.start >= 150 * BYTES):
+            self.split()
+
+
+def speech(pcm, mode, terms):
+    from .vocabulary import render
+
+    if mode == "whisper":
+        from .voice import transcribe
+
+        text = transcribe(pcm, RATE, "he")
+    else:
+        from .listener import Decoder
+        from .stream_asr import models
+
+        decoder = Decoder(models(mode), None)
+        decoder.add(bytes(BYTES * 2) + pcm, RATE, start=True)
+        text = decoder.finish(240)[0]
+    return render(" ".join(text.split()), terms) if mode != "en" else " ".join(text.split())
+
+
+def transcribe_segments(read, mode, terms, publish, cancel, decode):
+    """One recognizer worker. The queue holds offsets only, never minutes of audio."""
+    work = queue.Queue()
+    totals = [0, 0]
+
+    def worker():
+        while not cancel.is_set():
+            item = work.get()
+            if item is None or cancel.is_set():
+                return
+            at, length = item
+            stamp = timestamp(at / (2 * RATE))
+            try:
+                pcm = read(at, length)
+                if len(pcm) != length:
+                    raise ValueError
+                text = decode(pcm, mode, terms)
+                if not text.strip():
+                    raise ValueError
+                text = " ".join(text.split())
+            except Exception:
+                totals[1] += 1
+                text = "[Unclear audio · בדקו את ההקלטה]"
+            if cancel.is_set():
+                return
+            totals[0] += 1
+            publish("line", f"[{stamp}] {text}")
+
+    thread = threading.Thread(target=worker, name="meeting-asr", daemon=True)
+    thread.start()
+    return work, thread, totals
+
+
+@contextmanager
+def _new_recording(path):
+    try:
+        raw = path.open("x+b")
+    except OSError as exc:
+        raise UserError("Cannot create this WAV. Choose a new name in a writable local folder.") from exc
+    # Only remove an empty, failed creation. Never unlink a pre-existing file,
+    # a replaced path or a partial recording, even on a driver failure.
+    with raw:
+        created = os.fstat(raw.fileno())
+        try:
+            yield raw
+        finally:
+            raw.close()
+            try:
+                current = path.lstat()
+                if current.st_size <= 44 and os.path.samestat(created, current):
+                    path.unlink()
+            except OSError:
+                pass
+
+
+@meeting_session
+def capture(path, controls, cancel, publish, mode="he", terms=(), *, device=None, decode=speech):
+    """Write only accepted buffers. Audio persists locally even after a later recognition error."""
+    if mode not in ("en", "he", "whisper"):
+        raise UserError("Select a meeting language.")
+    path = local_file(path, (".wav",))
+    if cancel.is_set() or controls.stopped.is_set():
+        raise UserError("Recording stopped before it began.")
+    device, mic = resolve(getattr(controls, "microphone", None), device)
+    rate = mic.rate
+    dropouts = 0
+    with _new_recording(path) as raw:
+        io_lock = threading.Lock()
+
+        def read(at, n):
+            with io_lock:
+                pos = raw.tell()
+                try:
+                    raw.seek(offset + at)
+                    return raw.read(n)
+                finally:
+                    raw.seek(pos)
+
+        failure = None
+        checksum = hashlib.sha256()
+        flags = bytearray()
+        frames = (rate // 10) * RATE // rate
+        try:
+            with wave.open(raw, "wb") as wav:
+                wav.setparams((1, 2, RATE, 0, "NONE", "not compressed"))
+                wav.writeframes(b"")
+                offset = raw.tell()
+                work, thread, totals = transcribe_segments(read, mode, terms, publish, cancel, decode)
+                cuts = Boundaries(work.put)
+                detector = None
+                try:
+                    if getattr(controls, "wake", None):
+                        from .recorder_control import RecorderControl
+
+                        detector = RecorderControl(controls, cancel, publish)
+                    while not controls.stopped.is_set() and not cancel.is_set():
+                        epoch, paused = controls.snapshot()
+                        if paused:
+                            controls.stopped.wait(0.05)
+                            continue
+
+                        def interrupted(epoch=epoch):
+                            return (
+                                controls.stopped.is_set()
+                                or cancel.is_set()
+                                or controls.snapshot() != (epoch, False)
+                            )
+
+                        with input_stream(mic, device, interrupted) as receive:
+                            recent_losses = deque(maxlen=10)
+                            boundary = RESUMED if flags else 0
+                            if receive is not None:
+                                publish("active", None)
+                            while receive is not None and not interrupted():
+                                block = receive()
+                                if block is None or interrupted():
+                                    break
+                                data, overflow = block
+                                chunk = resample(data, rate, RATE)
+                                if cuts.cursor + len(chunk) > LIMIT:
+                                    raise UserError("WAV length limit reached. Start a new file to continue.")
+                                if interrupted():
+                                    break
+                                recent_losses.append(bool(overflow))
+                                if overflow:
+                                    cuts.split(pause=True)
+                                    if detector:
+                                        detector.reset(-1)
+                                    dropouts += 1
+                                    publish("dropout", dropouts)
+                                with io_lock:
+                                    wav.writeframes(chunk)
+                                    raw.flush()
+                                checksum.update(chunk)
+                                flags.append(boundary | (LOST if overflow else 0))
+                                boundary = 0
+                                cuts.add(chunk)
+                                if detector:
+                                    detector.feed(epoch, chunk)
+                                publish("tick", (cuts.cursor / (RATE * 2), level(data)))
+                                if sum(recent_losses) >= 3:
+                                    raise UserError(
+                                        "Microphone repeatedly dropped audio. Check the partial WAV and close busy apps."
+                                    )
+                        cuts.split(pause=True)
+                        if controls.snapshot()[1]:
+                            publish("paused", None)
+                except UserError as exc:
+                    failure = exc
+                except OSError:
+                    failure = UserError(
+                        "Recording interrupted. Check the microphone and available disk space. Inspect the partial WAV."
+                    )
+                except Exception:
+                    failure = UserError(
+                        "Recording interrupted. Check microphone access and inspect the saved portion."
+                    )
+                finally:
+                    controls.stop()
+                    if detector:
+                        detector.close()
+                    cuts.split(pause=True)
+                    work.put(None)
+                    publish("draining", still_closing())
+                    thread.join()
+                    raw.flush()
+            if flags:
+                _finish_wav(raw, frames, flags, failure is not None or cancel.is_set(), checksum)
+                raw.flush()
+                os.fsync(raw.fileno())
+        except (OSError, wave.Error) as exc:
+            raise UserError(
+                "The WAV could not be finalized. Check the disk and keep any partial file."
+            ) from exc
+    if failure:
+        raise failure
+    if not cuts.cursor:
+        raise UserError("No audio captured. Choose a new name to try again.")
+    return Result(cuts.cursor / (2 * RATE), *totals, path, dropouts)
+
+
+def from_wav(path, cancel, publish, mode="he", terms=(), *, decode=speech):
+    path = local_file(path, (".wav",), new=False)
+    if mode not in ("en", "he", "whisper"):
+        raise UserError("Select a meeting language.")
+    try:
+        with path.open("rb") as raw, wave.open(raw, "rb") as wav:
+            rate = wav.getframerate()
+            if (
+                wav.getnchannels() != 1
+                or wav.getsampwidth() != 2
+                or not 8000 <= rate <= 96000
+                or wav.getcomptype() != "NONE"
+            ):
+                raise UserError("Open a mono, 16-bit PCM WAV, 8–96 kHz. Nova recordings use this format.")
+            info = _recording_info(raw, wav)
+            frames = info[0] if info else rate // 10
+            checksum = hashlib.sha256()
+            blocks = bytearray()
+            skipped = 0
+            count = 0
+            offset = 0
+
+            def emit(item):
+                nonlocal count, skipped
+                at, n = item
+                if cancel.is_set():
+                    return
+                try:
+                    pcm = bytes(blocks[at - offset : at - offset + n])
+                    if len(pcm) != n:
+                        raise ValueError
+                    text = " ".join(decode(pcm, mode, terms).split())
+                    if not text:
+                        raise ValueError
+                except Exception:
+                    text = "[Unclear audio · בדקו את ההקלטה]"
+                    skipped += 1
+                if cancel.is_set():
+                    return
+                count += 1
+                publish("line", f"[{timestamp(at / (2 * RATE))}] {text}")
+
+            cuts = Boundaries(emit)
+            while not cancel.is_set():
+                index = wav.tell() // frames
+                buf = wav.readframes(frames)
+                if not buf:
+                    if wav.tell() != wav.getnframes():
+                        raise UserError("The WAV ended early. Recover the original recording.")
+                    break
+                if len(buf) % 2:
+                    raise UserError("A WAV sample is incomplete. Recover the original recording.")
+                if info:
+                    checksum.update(buf)
+                    if info[1][index]:
+                        cuts.split(pause=True)
+                pcm = resample(buf, rate, RATE)
+                blocks.extend(pcm)
+                cuts.add(pcm)
+                keep = cuts.start if cuts.speaking else max(0, cuts.cursor - 2 * BYTES)
+                if keep > offset:
+                    del blocks[: keep - offset]
+                    offset = keep
+                if cuts.cursor % (10 * BYTES) == 0:
+                    publish("tick", (cuts.cursor / (2 * RATE), None))
+            cuts.split()
+            if info and not cancel.is_set():
+                _, flags, interrupted, header, digest = info
+                checksum.update(header)
+                checksum.update(flags)
+                if checksum.digest() == digest:
+                    losses = sum(bool(f & LOST) for f in flags)
+                    return Result(cuts.cursor / (2 * RATE), count, skipped, path, losses, interrupted)
+            return Result(cuts.cursor / (2 * RATE), count, skipped, path, unverified=True)
+    except (OSError, wave.Error, EOFError, ValueError, RuntimeError, OverflowError) as exc:
+        raise UserError("Could not read this WAV. Use a local mono PCM recording.") from exc

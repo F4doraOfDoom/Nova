@@ -1,4 +1,4 @@
-"""Wrap the original Freefall icon PNGs for Windows and cross-compile a GUI launcher."""
+"""Wrap the Nova icon PNGs for Windows and cross-compile a GUI launcher."""
 
 from __future__ import annotations
 
@@ -9,26 +9,19 @@ import subprocess
 import sys
 from pathlib import Path
 
-from stage import BASE, ROOT, RT, SRC, TARGET
+from stage import BASE, RT, SRC, TARGET
 
 
 def icons():
-    src = (ROOT / "app/Resources/AppIcon.icns").read_bytes()
-    if src[:4] != b"icns":
-        raise ValueError("unexpected upstream icon")
-    pos = 8
+    assets = SRC / "assets"
     images = {}
-    while pos < len(src):
-        size = struct.unpack_from(">I", src, pos + 4)[0]
-        if size < 8 or pos + size > len(src):
-            raise ValueError("invalid icon size")
-        chunk = src[pos + 8 : pos + size]
-        pos += size
-        if chunk.startswith(b"\x89PNG\r\n\x1a\n"):
-            w, h = struct.unpack_from(">II", chunk, 16)
-            if w == h and 0 < w <= 256:
-                images[w] = chunk
-    (RT / "Freefall.png").write_bytes(images[128])
+    for n in (16, 32, 48, 64, 128, 256):
+        chunk = (assets / f"Nova-{n}.png").read_bytes()
+        if not chunk.startswith(b"\x89PNG\r\n\x1a\n") or struct.unpack_from(">II", chunk, 16) != (n, n):
+            raise ValueError("Check the Nova icon files")
+        images[n] = chunk
+    (RT / "Nova.png").write_bytes(images[128])
+    shutil.copyfile(assets / "galaxy.jpg", RT / "galaxy.jpg")
     table = struct.pack("<HHH", 0, 1, len(images))
     pngs = b""
     for n, data in sorted(images.items()):
@@ -66,12 +59,12 @@ def build():
             "launcher.c",
             "app.res",
             "-o",
-            "Freefall.exe",
+            "Nova.exe",
         ],
         check=True,
         cwd=tmp,
     )
-    shutil.copyfile(tmp / "Freefall.exe", TARGET / "Freefall.exe")
+    shutil.copyfile(tmp / "Nova.exe", TARGET / "Nova.exe")
     subprocess.run(
         [
             sys.executable,

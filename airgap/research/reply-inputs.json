@@ -1,0 +1,74 @@
+{
+  "kokoro-v1.0.onnx": {
+    "bytes": 325505369,
+    "sha256": "beb0d1848dee9a49da392cc3df26958d46cfa35d321edf434f52949153f0df3a"
+  },
+  "voices-v1.0.bin": {
+    "bytes": 28214398,
+    "sha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d"
+  },
+  "bundle/LICENSE.OpenRAIL-M": {
+    "bytes": 15007,
+    "sha256": "0d944a9110fed9a9602d60e0423a272903e7bd21ab060490774efc77c2275e9f"
+  },
+  "bundle/MANIFEST.json": {
+    "bytes": 18317,
+    "sha256": "b6dee0ef132d2e77ff0572653d01cb695cf400344adcc7a7636b5c7d5aba812d"
+  },
+  "bundle/frontend/renikud/LICENSE": {
+    "bytes": 11357,
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "bundle/frontend/renikud/README.md": {
+    "bytes": 1020,
+    "sha256": "b5cea83f777253d943a58c6fd64a923a647ce656eca0c1b9bf09b4dfe50eca6b"
+  },
+  "bundle/frontend/renikud/model.onnx": {
+    "bytes": 1231264355,
+    "sha256": "618d2489b7afb51307a7c4ce4198e1bc2415e90393eff2772148705fda985a50"
+  },
+  "bundle/onnx/duration_predictor_style.onnx": {
+    "bytes": 1524267,
+    "sha256": "46197a2c10f06e151adc6dd109082889e6aaf903c46ce25d798eebaa7b07e313"
+  },
+  "bundle/onnx/export_check.json": {
+    "bytes": 10435,
+    "sha256": "f2ba11119e3a57b2c5ddf37b155e27f279e79ae3a01f85d3625097b3dbd87db7"
+  },
+  "bundle/onnx/reference_encoder.onnx": {
+    "bytes": 135735177,
+    "sha256": "11c0ddffa7187dd01aebf2099e2da8d32d2176bcddfd4b3b42c1f55f7cc32812"
+  },
+  "bundle/onnx/stats.npz": {
+    "bytes": 1920,
+    "sha256": "22a0352b4e4bb60dd4c4a45788006150a097fb5cfc84313093a95ed43ecbffe9"
+  },
+  "bundle/onnx/text_encoder.onnx": {
+    "bytes": 27951369,
+    "sha256": "9dd84651a48048dce980d9d54c11fd3c04170602fb4f9e66957c08eeee2e55ba"
+  },
+  "bundle/onnx/tts.json": {
+    "bytes": 8654,
+    "sha256": "38c65e35451577954dd94eaf7fc619b8231cc37b3328ffb95556fa821983ef48"
+  },
+  "bundle/onnx/uncond.npz": {
+    "bytes": 104174,
+    "sha256": "54995402c6c88d93d54fbd8b48096dd675dff8c8d3e6112cede33f4d90047a71"
+  },
+  "bundle/onnx/vector_estimator.onnx": {
+    "bytes": 256556761,
+    "sha256": "2f0e4af007f166afdc020331b863b1ea6b93c29258ae3b649f81234c1d7ad7c1"
+  },
+  "bundle/onnx/vocab.json": {
+    "bytes": 3382,
+    "sha256": "9cf96e595f62ea8a36d3be6724b06fb821614c2938d0724852d1a25feff5bad5"
+  },
+  "bundle/onnx/vocoder.onnx": {
+    "bytes": 101428551,
+    "sha256": "054a700e9ef17d43de203212dca335fa2cd000cd9ca7701df49fcc544b49ccbe"
+  },
+  "bundle/voices/daniel.json": {
+    "bytes": 288934,
+    "sha256": "4114b4183caa2f6336f575d380b877ea23015adc92f8d5184c9fef1b031c143a"
+  }
+}

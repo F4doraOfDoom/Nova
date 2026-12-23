@@ -28,16 +28,24 @@ function New-ExampleEvent([int]$Id, [string]$Program) {
 function Get-WinEvent {
     [CmdletBinding()]
     param([hashtable]$FilterHashtable)
+    if ($emptyLog) {
+        Write-Error -Message 'Empty synthetic event log' -ErrorId NoMatchingEventsFound
+    }
+    if ($deniedLog) {
+        Write-Error -Message 'Restricted synthetic event log' -ErrorId AccessDenied
+    }
     if ($FilterHashtable.StartTime -ne $from -or $FilterHashtable.EndTime -ne $until) {
         throw 'Incorrect time range'
     }
     if ($FilterHashtable.LogName -eq 'Security' -and ($FilterHashtable.Id -join ',') -eq '5156,5157') {
-        New-ExampleEvent 5156 'Freefall.exe'
+        New-ExampleEvent 5156 'Nova.exe'
         New-ExampleEvent 5156 'runtime\PYTHON.EXE'
         New-ExampleEvent 5157 'runtime\pythonw.exe'
         New-ExampleEvent 5157 'runtime\FreefallControls.exe'
         New-ExampleEvent 5157 'notpython.exe'
         New-ExampleEvent 5157 'Freefall.exe.old'
+        New-ExampleEvent 5157 'NotNova.exe'
+        New-ExampleEvent 5157 'Nova.exe.bak'
     } elseif ($FilterHashtable.LogName -eq 'Microsoft-Windows-Sysmon/Operational' -and ($FilterHashtable.Id -join ',') -eq '3,22') {
         New-ExampleEvent 3 'runtime\freefall-windows.exe'
         New-ExampleEvent 22 'runtime\FreefallTestPad.exe'
@@ -52,4 +60,17 @@ if ($wfp.Count -ne 4 -or $wfp[0].Result -ne 'Allowed' -or $wfp[1].Destination -n
 $sysmon = @(& $reader -StartTime $from -EndTime $until -Sysmon)
 if ($sysmon.Count -ne 2 -or $sysmon[0].DestinationPort -ne '51000' -or $sysmon[1].Query -ne 'saved-server.invalid' -or
     $sysmon[1].Result -ne 'DNS' -or $sysmon[1].QueryStatus -ne '9003') { throw 'Incorrect Sysmon results' }
+$emptyLog = $true
+$empty = @(& $reader -StartTime $from -EndTime $until 3>&1)
+if ($empty.Count -ne 1 -or $empty[0].ToString() -notmatch 'Inconclusive') {
+    throw 'An empty query must be inconclusive'
+}
+$emptyLog = $false
+$deniedLog = $true
+try {
+    & $reader -StartTime $from -EndTime $until
+    throw 'Access denied was misclassified as an empty log'
+} catch {
+    if (($_.FullyQualifiedErrorId -split ',')[0] -ne 'AccessDenied') { throw }
+}
 Write-Output 'PASS   Synthetic Security and Sysmon events. No live Windows logs were used.'

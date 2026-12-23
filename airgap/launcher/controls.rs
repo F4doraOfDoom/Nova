@@ -45,7 +45,7 @@ impl Capture for WinCapture {
             return Err("expected an app-only plan".to_owned());
         }
         let target = self.target;
-        let live = probe::windows().into_iter().any(|(_, w)| w.on_screen && w.owner == target);
+        let live = super::nova_target::checked_windows(target)?.into_iter().any(|(_, w)| w.on_screen && w.owner == target);
         if !live || probe::start_time(target.pid) != Some(target.start_time) {
             return Err("the selected app changed or has no visible windows".to_owned());
         }

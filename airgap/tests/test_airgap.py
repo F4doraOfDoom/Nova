@@ -19,9 +19,9 @@ from pathlib import Path
 from unittest.mock import patch
 
 from offline import UserError, settings
-from offline.policy import POLICY, Settings, SocketPolicy, parse, private, resolve, tls
+from offline.policy import COUNTS, Settings, SocketCounts, parse, resolve, tls
 
-POLICY.install()
+COUNTS.install()
 from freefall.config import ConfigError
 from freefall.providers import get_provider
 from freefall.providers.base import ProviderError, StreamTiming
@@ -56,7 +56,8 @@ class NetworkPolicy(unittest.TestCase):
             "::ffff:10.5.0.1",
         ):
             with self.subTest(host=host):
-                self.assertTrue(private(host))
+                label = f"[{host}]" if ":" in host else host
+                self.assertEqual(parse(Settings(url=f"https://{label}/v1")).host, host)
 
     def test_nonprivate_literals(self):
         for host in (
@@ -78,10 +79,13 @@ class NetworkPolicy(unittest.TestCase):
             "255.255.255.255",
         ):
             with self.subTest(host=host):
-                self.assertFalse(private(host))
-                host = f"[{host}]" if ":" in host else host
-                with self.assertRaises(UserError):
-                    parse(Settings(url=f"https://{host}/v1"))
+                label = f"[{host}]" if ":" in host else host
+                self.assertEqual(parse(Settings(url=f"https://{label}/v1")).host, host)
+
+    def test_exact_path(self):
+        for suffix in ("/", "/custom:route/", "/token%20path", "/preview/v1/chat/completions/"):
+            url = "https://203.0.113.8:9443" + suffix
+            self.assertEqual(parse(Settings(url=url, exact_path=True)).url, url)
 
     def test_normalization(self):
         for src, expected in (
@@ -102,7 +106,7 @@ class NetworkPolicy(unittest.TestCase):
             "https://[bad",
             "https://localhost/#hello",
             "https://localhost?token=123",
-            "https://localhost/%41",
+            "https://localhost/%4X",
             "https://localhost/../api",
             "https://localhost:65536",
             "https://localhost:0",
@@ -122,8 +126,7 @@ class NetworkPolicy(unittest.TestCase):
     def test_http_requires_explicit_opt_in(self):
         ep = parse(Settings(url="http://10.0.0.1", allow_http=True))
         self.assertEqual(ep.port, 80)
-        with self.assertRaises(UserError):
-            parse(Settings(url="http://203.0.113.1", allow_http=True))
+        self.assertEqual(parse(Settings(url="http://203.0.113.1", allow_http=True)).port, 80)
 
     def test_no_bad_types_or_unc(self):
         for cfg in (
@@ -137,35 +140,21 @@ class NetworkPolicy(unittest.TestCase):
             with self.assertRaises(UserError):
                 cfg.checked()
 
-    def test_no_py_socket_side_channel(self):
-        # Test the audit callback directly. No address is contacted.
-        guard = SocketPolicy()
+    def test_diagnostics_are_passive(self):
+        counts = SocketCounts()
         with socket.socket() as sock:
-            for name, args in (
-                ("connect", (sock, ("192.0.2.1", 443))),
-                ("bind", (sock, ("0.0.0.0", 4545))),
-                ("sendto", (sock, ("10.0.0.1", 53))),
-                ("getaddrinfo", ("host.invalid", 443)),
-                ("gethostbyname", ("host.invalid",)),
-            ):
-                with self.assertRaises(PermissionError):
-                    guard.audit("socket." + name, args)
-            with guard.grant({("10.0.0.2", 8000)}):
-                guard.audit("socket.connect", (sock, ("10.0.0.2", 8000)))
-                with self.assertRaises(PermissionError):
-                    guard.audit("socket.connect", (sock, ("10.0.0.2", 8001)))
-            with self.assertRaises(PermissionError):
-                guard.audit("socket.connect", (sock, ("10.0.0.2", 8000)))
-            with self.assertRaises(UserError):
-                with guard.grant({("203.0.113.2", 8000)}):
-                    pass
+            counts.audit("socket.connect", (sock, ("127.0.0.1", 5432)))
+            counts.audit("socket.connect", (sock, ("192.0.2.1", 5432)))
+            counts.audit("socket.sendto", (sock, ("10.0.0.1", 53)))
+            counts.audit("socket.getaddrinfo", ("internal.test", 443))
+        self.assertEqual((counts.lookups, counts.external_attempts), (1, 2))
 
-    def test_audit_installed_in_interpreter(self):
-        # Python's hook raises before DNS or connect. Avoid all OS calls to remote hosts.
-        with self.assertRaises(PermissionError):
-            sys.audit("socket.getaddrinfo", "unconfigured.invalid", 80, 0, 0, 0)
-        with socket.socket() as sock, self.assertRaises(PermissionError):
-            sys.audit("socket.connect", sock, ("203.0.113.10", 443))
+    def test_diagnostics_do_not_block(self):
+        counts = SocketCounts()
+        counts.install()
+        # A synthetic event only, no DNS packet or connection.
+        sys.audit("socket.getaddrinfo", "example.invalid", 80, 0, 0, 0)
+        self.assertEqual(counts.lookups, 1)
 
     def test_unreadable_ca(self):
         with tempfile.TemporaryDirectory() as d:
@@ -231,6 +220,14 @@ class NetworkPolicy(unittest.TestCase):
                     "ca_file",
                     "allow_http",
                     "disable_thinking",
+                    "max_tokens",
+                    "structured",
+                    "effort_none",
+                    "vllm",
+                    "exact_path",
+                    "wake",
+                    "replies",
+                    "speaker",
                 },
             )
             self.assertEqual(settings.load(path), cfg)
@@ -238,10 +235,49 @@ class NetworkPolicy(unittest.TestCase):
             self.assertFalse(path.exists())
             self.assertEqual(settings.load(path), Settings())
 
+    def test_utf8_bom_upgrade_and_preservation(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "settings.json"
+            p.write_text(
+                json.dumps(
+                    dict(url="https://llm.local/v1", model="served/Flash", language="he", disable_thinking=True)
+                ),
+                encoding="utf-8-sig",
+            )
+            cfg = settings.load(p)
+            self.assertEqual(cfg.model, "served/Flash")
+            self.assertEqual(cfg.language, "he")
+            self.assertEqual(cfg.thinking_mode, "deepseek")
+            self.assertEqual(cfg.max_tokens, 8192)
+            p.write_bytes(b"bad")
+            with self.assertRaisesRegex(UserError, "unchanged"):
+                settings.load(p)
+            self.assertEqual(p.read_bytes(), b"bad")
+
+    def test_strict_process_credential_destination_and_redaction(self):
+        cfg = Settings(url="https://llm.test/v1")
+        ep = parse(cfg).url
+        self.assertEqual(settings.bearer(cfg, (ep, "test-key")), "test-key")
+        for pair in [(ep + "/other", "test-key"), ("", "test-key"), (ep, ""), (ep, "test-key bad")]:
+            with self.assertRaises(UserError) as err:
+                settings.bearer(cfg, pair)
+            self.assertNotIn("test-key", str(err.exception))
+        self.assertEqual(settings.bearer(cfg, ("", "")), "")
+
+    def test_token_limits_and_ambiguous_options(self):
+        for x in (0, True, 1, 255, 32769, 8192.0):
+            with self.assertRaises(UserError):
+                Settings(max_tokens=x).checked()
+        with self.assertRaises(UserError):
+            Settings(vllm=True, effort_none=True).checked()
+        for x in (256, 512, 8192, 32000, 32768):
+            p = Gateway(Settings(max_tokens=x))
+            self.assertEqual(config_for(p).max_tokens, x)
+
     def test_bad_settings_fail_closed(self):
         with tempfile.TemporaryDirectory() as d:
             path = Path(d) / "preferences.json"
-            for s in ('{"key":"foo"}', '{"url":"https://192.0.2.1"}', '{"images":1}', "[]", "{broken"):
+            for s in ('{"key":"foo"}', '{"url":"https://user@192.0.2.1"}', '{"images":1}', "[]", "{broken"):
                 path.write_text(s)
                 with self.assertRaises(UserError):
                     settings.load(path)
@@ -312,8 +348,8 @@ class NetworkPolicy(unittest.TestCase):
         finish = threading.Event()
         stop = threading.Event()
         with patch("offline.voice.transcribe", return_value="Review first") as stt:
-            self.assertEqual(record(finish, stop, lambda s: None, "he", device=Device), "Review first")
-            self.assertEqual(stt.call_args.args[1:], (16000, "he"))
+            self.assertEqual(record(finish, stop, lambda s: None, "fr", device=Device), "Review first")
+            self.assertEqual(stt.call_args.args[1:], (16000, "fr"))
             stop.set()
             self.assertEqual(record(finish, stop, lambda s: None, device=Device), "")
             self.assertEqual(stt.call_count, 1)
@@ -388,7 +424,9 @@ class CompatibleServer(Loopback):
         self.server = await asyncio.start_server(self.handle, "127.0.0.1", 0, ssl=self.ssl_context)
         self.port = self.server.sockets[0].getsockname()[1]
         scheme = "https" if self.ssl_context else "http"
-        self.cfg = Settings(url=f"{scheme}://127.0.0.1:{self.port}/v1", model="case/Sensitive-1214")
+        self.cfg = Settings(
+            url=f"{scheme}://127.0.0.1:{self.port}/v1", model="case/Sensitive-1214", images=True
+        )
         return self
 
     def respond(self, path, headers, body):
@@ -416,6 +454,8 @@ class CompatibleServer(Loopback):
             text = match.group() if self.scenario != "bad-text" else "Cannot"
         else:
             text = self.scenario or 'done "Local"'
+        if "structured_outputs" in body:
+            text = f'say "{text}"'
         mime, data = reply(text, body["stream"])
         return 200, mime, data, {}
 
@@ -427,6 +467,28 @@ def fake_dns(*ips):
 
 
 class Transport(unittest.IsolatedAsyncioTestCase):
+    async def test_structured_match_on_real_probe_with_and_without_image(self):
+        from offline.gateway import command_pattern
+
+        async with CompatibleServer() as server:
+            cfg = replace(server.cfg, max_tokens=16384, disable_thinking=True, vllm=True, structured=True)
+            actual, _ = await check_connection(cfg, server.key)
+            self.assertEqual(actual, cfg)
+            self.assertEqual(len(server.requests), 2)
+            for i, (_, data) in enumerate(server.requests):
+                self.assertEqual(data["max_tokens"], 16384)
+                self.assertEqual(data["chat_template_kwargs"], {"enable_thinking": False})
+                self.assertEqual(data["structured_outputs"], {"regex": command_pattern(bool(i))})
+                self.assertNotIn("thinking", data)
+                self.assertNotIn("reasoning_effort", data)
+
+    async def test_auth_differentiates_absent_and_rejected(self):
+        async with CompatibleServer("error") as server:
+            for key, reason in [("", "No bearer key was sent"), (server.key, "rejected the supplied")]:
+                with self.assertRaisesRegex(UserError, reason) as caught:
+                    await check_connection(server.cfg, key)
+                self.assertNotIn(server.key, str(caught.exception))
+
     async def test_synthetic_color_and_text_checks(self):
         async with CompatibleServer() as server:
             actual, _ = await check_connection(server.cfg, server.key)
@@ -466,7 +528,7 @@ class Transport(unittest.IsolatedAsyncioTestCase):
                     self.assertNotIn(s.key, str(cm.exception))
                     self.assertEqual(len(s.requests), 2 if case == "image-auth-error" else 1)
                     self.assertTrue(all(path == "/v1/chat/completions" for path, _ in s.requests))
-                    self.assertFalse(POLICY.destinations)
+                    self.assertFalse(COUNTS.external_attempts)
 
     async def test_proxy_and_hosted_env_cannot_redirect(self):
         async with CompatibleServer() as s, CompatibleServer() as trap:
@@ -525,14 +587,14 @@ class Transport(unittest.IsolatedAsyncioTestCase):
             for ip in ("127.0.0.1", "10.0.0.3", "localhost", "[fd00::4]"):
                 self.assertTrue(await resolve(parse(Settings(url="https://" + ip))))
 
-    async def test_mixed_dns_is_refused_before_sending(self):
-        async with CompatibleServer() as s:
-            for ips in [(), ("203.0.113.3",), ("127.0.0.1", "203.0.113.8"), ("10.0.0.4", "fe80::1")]:
-                with patch.object(asyncio.get_running_loop(), "getaddrinfo", return_value=fake_dns(*ips)):
-                    with self.assertRaises(UserError):
-                        await check_connection(replace(s.cfg, url=f"https://lab.test:{s.port}/v1"))
-            self.assertEqual(s.requests, [])
-            self.assertIsNone(POLICY.host)
+    async def test_mixed_dns_accepted_without_any_connection(self):
+        ep = parse(Settings(url="https://lab.test"))
+        for ips in [("203.0.113.3",), ("127.0.0.1", "203.0.113.8"), ("10.0.0.4", "fe80::1")]:
+            with patch.object(asyncio.get_running_loop(), "getaddrinfo", return_value=fake_dns(*ips)):
+                self.assertEqual(await resolve(ep), ips)
+        with patch.object(asyncio.get_running_loop(), "getaddrinfo", return_value=[]):
+            with self.assertRaises(UserError):
+                await resolve(ep)
 
     async def test_pinned_private_name_retains_host(self):
         async with CompatibleServer() as s:
@@ -552,7 +614,7 @@ class Transport(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(s.hosts, [f"lab.test:{s.port}"])
             self.assertEqual(s.requests[0][0], "/team/ai/v1/chat/completions")
 
-    async def test_cancellation_revokes_guard(self):
+    async def test_cancellation_closes_transport(self):
         opened = asyncio.Event()
 
         async def block(r, w):
@@ -567,7 +629,7 @@ class Transport(unittest.IsolatedAsyncioTestCase):
             task.cancel()
             with self.assertRaises(asyncio.CancelledError):
                 await task
-            self.assertFalse(POLICY.destinations)
+            self.assertFalse(COUNTS.external_attempts)
 
     async def test_unreachable_local_server(self):
         listener = await asyncio.start_server(lambda r, w: w.close(), "127.0.0.1", 0)
@@ -576,7 +638,62 @@ class Transport(unittest.IsolatedAsyncioTestCase):
         await listener.wait_closed()
         with self.assertRaises(UserError):
             await check_connection(Settings(url=f"http://127.0.0.1:{port}"))
-        self.assertFalse(POLICY.destinations)
+        self.assertFalse(COUNTS.external_attempts)
+
+    @unittest.skipUnless(TLS, "pass --cert-dir with temporary certificates")
+    async def test_reuse_actual_tls_socket_dns_and_client_context(self):
+        context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+        context.load_cert_chain(TLS / "chain.pem", TLS / "tls.key")
+        connects = []
+        calls = []
+
+        async def handle(reader, writer):
+            connects.append(writer.get_extra_info("peername"))
+            try:
+                while len(calls) < 3:
+                    headers = await reader.readuntil(b"\r\n\r\n")
+                    length = int(re.search(rb"(?i)content-length:\s*(\d+)", headers)[1])
+                    body = json.loads(await reader.readexactly(length))
+                    calls.append(body)
+                    content, data = reply('done "ok"', body["stream"])
+                    writer.write(
+                        (
+                            f"HTTP/1.1 200 OK\r\nContent-Type: {content}\r\nContent-Length: {len(data)}\r\nSet-Cookie: test=old\r\n\r\n"
+                        ).encode("ascii")
+                        + data
+                    )
+                    await writer.drain()
+                    if b"cookie:" in headers.lower():
+                        connects.append("unexpected cookie")
+            except (asyncio.IncompleteReadError, ConnectionError):
+                pass
+            finally:
+                writer.close()
+
+        async with await asyncio.start_server(handle, "127.0.0.1", 0, ssl=context) as listener:
+            port = listener.sockets[0].getsockname()[1]
+            cfg = Settings(
+                url=f"https://llm.airgap.test:{port}/v1",
+                ca_file=str(TLS / "ca.pem"),
+                disable_thinking=True,
+                effort_none=True,
+            )
+            with (
+                patch.object(
+                    asyncio.get_running_loop(), "getaddrinfo", return_value=fake_dns("127.0.0.1")
+                ) as dns,
+                patch("offline.gateway.tls", wraps=tls) as tls_ctx,
+            ):
+                async with Gateway(cfg) as gw:
+                    for stream in (True, False, True):
+                        response = await gw.request({"stream": stream})
+                        self.assertEqual(response, 'done "ok"')
+                    client = gw._client
+                self.assertTrue(client.is_closed)
+                self.assertEqual(dns.call_count, 1)
+                self.assertEqual(tls_ctx.call_count, 1)
+                self.assertEqual(len(connects), 1)
+                self.assertEqual(len(calls), 3)
 
     @unittest.skipUnless(TLS, "pass --cert-dir with temporary certificates")
     async def test_tls_trusted_ca_name_and_sni(self):

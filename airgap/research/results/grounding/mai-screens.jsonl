@@ -1,0 +1,28 @@
+{"id": 0, "kind": "icon", "ok": true, "ms": 9368.655, "xy": [0.647, 0.074], "extra": ["[647,74]", 505]}
+{"id": 1, "kind": "icon", "ok": true, "ms": 12217.543, "xy": [0.647, 0.074], "extra": ["[647,74]", 505]}
+{"id": 2, "kind": "icon", "ok": true, "ms": 12916.776, "xy": [0.775, 0.074], "extra": ["[775,74]", 505]}
+{"id": 3, "kind": "icon", "ok": true, "ms": 13762.181, "xy": [0.962, 0.078], "extra": ["[962,78]", 506]}
+{"id": 4, "kind": "text", "ok": true, "ms": 11581.351, "xy": [0.714, 0.169], "extra": ["[714,169]", 506]}
+{"id": 5, "kind": "text", "ok": false, "ms": 10920.09, "xy": null, "extra": ["NONE", 506]}
+{"id": 6, "kind": "text", "ok": false, "ms": 14974.529, "xy": null, "extra": ["NONE", 505]}
+{"id": 7, "kind": "Hebrew", "ok": false, "ms": 9852.402, "xy": null, "extra": ["NONE", 505]}
+{"id": 8, "kind": "text", "ok": true, "ms": 9407.352, "xy": [0.91, 0.925], "extra": ["[910,925]", 505]}
+{"id": 9, "kind": "absent", "ok": true, "ms": 9528.268, "xy": null, "extra": ["NONE", 506]}
+{"id": 10, "kind": "icon", "ok": true, "ms": 28211.607, "xy": [0.649, 0.064], "extra": ["[649,64]", 1065]}
+{"id": 11, "kind": "icon", "ok": false, "ms": 38039.739, "xy": null, "extra": ["NONE", 1066]}
+{"id": 12, "kind": "icon", "ok": true, "ms": 41506.533, "xy": [0.899, 0.068], "extra": ["[899,68]", 1065]}
+{"id": 13, "kind": "text", "ok": true, "ms": 36144.448, "xy": [0.704, 0.162], "extra": ["[704,162]", 1066]}
+{"id": 14, "kind": "text", "ok": true, "ms": 28390.804, "xy": [0.065, 0.925], "extra": ["[65,925]", 1065]}
+{"id": 15, "kind": "text", "ok": true, "ms": 25895.563, "xy": [0.744, 0.926], "extra": ["[744,926]", 1066]}
+{"id": 16, "kind": "text", "ok": true, "ms": 38996.748, "xy": [0.879, 0.929], "extra": ["[879,929]", 1065]}
+{"id": 17, "kind": "Hebrew", "ok": false, "ms": 27512.768, "xy": null, "extra": ["NONE", 1065]}
+{"id": 18, "kind": "absent", "ok": true, "ms": 22798.391, "xy": null, "extra": ["NONE", 1066]}
+{"id": 19, "kind": "icon", "ok": true, "ms": 44963.019, "xy": [0.714, 0.069], "extra": ["[714,69]", 1508]}
+{"id": 20, "kind": "icon", "ok": true, "ms": 44750.024, "xy": [0.772, 0.071], "extra": ["[772,71]", 1507]}
+{"id": 21, "kind": "icon", "ok": true, "ms": 55819.877, "xy": [0.898, 0.067], "extra": ["[898,67]", 1507]}
+{"id": 22, "kind": "text", "ok": true, "ms": 44714.052, "xy": [0.714, 0.164], "extra": ["[714,164]", 1508]}
+{"id": 23, "kind": "text", "ok": false, "ms": 43576.778, "xy": null, "extra": ["NONE", 1508]}
+{"id": 24, "kind": "text", "ok": true, "ms": 51617.795, "xy": [0.588, 0.925], "extra": ["[588,925]", 1507]}
+{"id": 25, "kind": "Hebrew", "ok": false, "ms": 37993.52, "xy": null, "extra": ["NONE", 1507]}
+{"id": 26, "kind": "text", "ok": true, "ms": 44173.892, "xy": [0.752, 0.925], "extra": ["[752,925]", 1507]}
+{"id": 27, "kind": "absent", "ok": true, "ms": 37553.75, "xy": null, "extra": ["NONE", 1508]}

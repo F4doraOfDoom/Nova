@@ -1,0 +1,45 @@
+{"model": "stream", "batch": "workplace-push-155", "load_ms": 2648.518}
+{"id": 1, "group": "developer", "expected": ["type", "תפתח subagent חדש שעושה grilling"], "texts": ["תבטיח סאב אג'נט חדש שעושה גרילינג", "the fer sabagent hadaso segreli"], "decode_ms": [277.49, 440.163], "first_parse": null}
+{"id": 2, "group": "developer", "expected": ["type", "תעשה code review לשינויים שלי"], "texts": ["תעשה code review לשינויים שלי", "thus it could revie lashinuemsh"], "decode_ms": [271.074, 585.622], "first_parse": null}
+{"id": 3, "group": "developer", "expected": ["type", "תבדוק את ה build לפני ה merge"], "texts": ["תבדוק את הבילד לפני המרג'י", "if look at herbilf neml g"], "decode_ms": [522.901, 545.977], "first_parse": null}
+{"id": 4, "group": "developer", "expected": ["type", "תוסיף unit tests לקוד הזה"], "texts": ["תוסיף יוני טסט לקוד הזה", "to see if you need test slakoda"], "decode_ms": [242.074, 511.833], "first_parse": null}
+{"id": 5, "group": "developer", "expected": ["type", "תפתח pull request חדש"], "texts": ["תפתח פול ריקווסט חדש", "the stapu request hada"], "decode_ms": [282.317, 712.321], "first_parse": null}
+{"id": 6, "group": "developer", "expected": ["type", "תסכם את ה logs של ה API"], "texts": ["תסכם את הלוגס של האפי", "the sahi matelog shaleia"], "decode_ms": [648.851, 722.673], "first_parse": null}
+{"id": 7, "group": "developer", "expected": ["type", "תסביר את ה bug הזה"], "texts": ["תסביר את ה-Bag הזה", "the spirit hebagazet"], "decode_ms": [308.898, 404.075], "first_parse": null}
+{"id": 8, "group": "developer", "expected": ["type", "תבדוק למה ה pipeline נכשל"], "texts": ["תבדוק למה הפייפליין נכשל", "tiv doc lamahepycline nichschal"], "decode_ms": [202.466, 402.616], "first_parse": null}
+{"id": 9, "group": "developer", "expected": ["type", "תעשה refactor בלי לשנות את ה API"], "texts": ["תעשה ריפקטור בלי לשנות את האפי", "the sir e factor bila shanotte heapi"], "decode_ms": [162.746, 277.219], "first_parse": null}
+{"id": 10, "group": "developer", "expected": ["type", "תראה לי את ה diff"], "texts": ["תראה לי את הדיף", "till eliot had"], "decode_ms": [424.264, 381.598], "first_parse": null}
+{"id": 11, "group": "developer", "expected": ["type", "תכתוב טסטים ל backend"], "texts": ["כתוב תכתוב טסטים ל\"בק אנד", "katu div tov testim lamidbachend"], "decode_ms": [262.904, 539.534], "first_parse": ["type", "תכתוב טסטים ל\"בק אנד"]}
+{"id": 12, "group": "developer", "expected": ["type", "תכנן את ה migration הבא"], "texts": ["תכנן את המה איבריישן הבא", "ternan at her mibration of"], "decode_ms": [194.348, 396.294], "first_parse": null}
+{"id": 13, "group": "manager", "expected": ["type", "תכין לי סיכום של ה meeting"], "texts": ["תכין לי סיכום של המיטינג", "the hinlisicum shalhemit in"], "decode_ms": [426.992, 338.576], "first_parse": null}
+{"id": 14, "group": "manager", "expected": ["type", "תעדכן את ה roadmap לרבעון הבא"], "texts": ["תעדכן את הרודמפ לרבעון הבא", "ted kenneth herald mc clerivona"], "decode_ms": [190.016, 418.505], "first_parse": null}
+{"id": 15, "group": "manager", "expected": ["type", "תכין draft קצר להנהלה"], "texts": ["תכין דראפט קצר להנהלה", "the hindraft katzala and hala"], "decode_ms": [179.118, 237.865], "first_parse": null}
+{"id": 16, "group": "manager", "expected": ["type", "תוסיף את ה action items לסיכום"], "texts": ["תוסיף את האקשן אייטם לסיכום", "to see if it action item lesicum"], "decode_ms": [297.312, 532.939], "first_parse": null}
+{"id": 17, "group": "manager", "expected": ["type", "תראה לי את ה dashboard"], "texts": ["תראה לי את הדשבורד", "till eliot heard the schwald"], "decode_ms": [283.014, 273.271], "first_parse": null}
+{"id": 18, "group": "manager", "expected": ["type", "תעדכן את ה status בדוח"], "texts": ["תעדכן את הסטייטס בדוח", "tad kenneth his status bedwooh"], "decode_ms": [178.893, 289.718], "first_parse": null}
+{"id": 19, "group": "manager", "expected": ["type", "תסכם את ה feedback מהלקוח"], "texts": ["תסכם את הפידבק מהלקוח", "the sahim at her feedback malakoa"], "decode_ms": [272.953, 330.137], "first_parse": null}
+{"id": 20, "group": "manager", "expected": ["type", "יש לנו deadline ביום ראשון"], "texts": ["יש לנו דדליין ביום ראשון", "yesh lanu deadline bomari shon"], "decode_ms": [304.582, 184.046], "first_parse": null}
+{"id": 21, "group": "chrome", "expected": ["app", "chrome"], "texts": ["עבור חירום", "avoul hiron"], "decode_ms": [105.551, 92.988], "first_parse": null}
+{"id": 22, "group": "chrome", "expected": ["chrome", ""], "texts": ["פתח אחרון", "but the hum"], "decode_ms": [104.032, 340.545], "first_parse": null}
+{"id": 23, "group": "chrome", "expected": ["key", "new tab"], "texts": ["תפתח טאב חדש", "the fater tabhadash"], "decode_ms": [178.202, 466.687], "first_parse": ["key", "new tab"]}
+{"id": 24, "group": "chrome", "expected": ["key", "next tab"], "texts": ["עבור לתאב הבא", "a vuletta ava"], "decode_ms": [276.256, 223.558], "first_parse": null}
+{"id": 25, "group": "chrome", "expected": ["key", "previous tab"], "texts": ["תב קודם", "tab codem"], "decode_ms": [237.877, 81.891], "first_parse": null}
+{"id": 26, "group": "chrome", "expected": ["key", "tab 2"], "texts": ["טאב שתיים", "thubstaim"], "decode_ms": [76.927, 130.219], "first_parse": ["key", "tab 2"]}
+{"id": 27, "group": "chrome", "expected": ["key", "address bar"], "texts": ["שורת הכתובת", "shua tuktovit"], "decode_ms": [159.98, 196.064], "first_parse": ["key", "address bar"]}
+{"id": 28, "group": "chrome", "expected": ["key", "reopen tab"], "texts": ["שחזר את", "shi zerta"], "decode_ms": [258.233, 120.633], "first_parse": null}
+{"id": 29, "group": "chrome", "expected": ["key", "reload page"], "texts": ["רענן את הדף", "la netada"], "decode_ms": [119.842, 109.769], "first_parse": null}
+{"id": 30, "group": "chrome", "expected": ["key", "find"], "texts": ["חפש בדף", "cupis ed"], "decode_ms": [112.778, 172.651], "first_parse": ["key", "find"]}
+{"id": 31, "group": "chrome", "expected": ["key", "new tab"], "texts": ["תפתח טאב חדש", "the fater tabhadash"], "decode_ms": [113.006, 255.372], "first_parse": ["key", "new tab"]}
+{"id": 32, "group": "chrome", "expected": ["key", "next tab"], "texts": ["תעבור ל\"ד טאב הבא", "tho lamid thabab"], "decode_ms": [76.561, 102.26], "first_parse": null}
+{"id": 33, "group": "chrome", "expected": ["scroll", "down"], "texts": ["גלו למטה", "galolematta"], "decode_ms": [101.978, 125.453], "first_parse": ["scroll", "down"]}
+{"id": 34, "group": "chrome", "expected": ["scroll", "up"], "texts": ["גלו למעלה", "galomala"], "decode_ms": [170.594, 232.074], "first_parse": ["scroll", "up"]}
+{"id": 35, "group": "office", "expected": ["app", "word"], "texts": ["עבור לעבוד", "a vul a"], "decode_ms": [269.645, 170.823], "first_parse": null}
+{"id": 36, "group": "office", "expected": ["key", "bold"], "texts": ["הדגש טקסט", "had gext"], "decode_ms": [428.505, 368.619], "first_parse": null}
+{"id": 37, "group": "office", "expected": ["key", "save"], "texts": ["שמור", "shmo"], "decode_ms": [229.396, 262.026], "first_parse": ["key", "save"]}
+{"id": 38, "group": "office", "expected": ["key", "undo"], "texts": ["בטל פעולה", "butalpoula"], "decode_ms": [335.5, 155.836], "first_parse": ["key", "undo"]}
+{"id": 39, "group": "office", "expected": ["app", "excel"], "texts": ["עבור לאקסל", "a vul aksil"], "decode_ms": [124.332, 457.402], "first_parse": null}
+{"id": 40, "group": "office", "expected": ["key", "next sheet"], "texts": ["גיליון הבא", "giloneb"], "decode_ms": [413.541, 315.016], "first_parse": null}
+{"id": 41, "group": "office", "expected": ["key", "previous sheet"], "texts": ["גיליון קודם", "gilon couldem"], "decode_ms": [256.827, 203.487], "first_parse": null}
+{"id": 42, "group": "office", "expected": ["app", "powerpoint"], "texts": ["עבור מצגת", "avoul mitsaghat"], "decode_ms": [291.844, 402.802], "first_parse": null}
+{"id": 43, "group": "office", "expected": ["key", "start slides"], "texts": ["התחיל מצגת", "hatrl matsyget"], "decode_ms": [190.047, 352.25], "first_parse": null}
+{"id": 44, "group": "office", "expected": ["key", "next slide"], "texts": ["", ""], "decode_ms": [133.428, 152.13], "first_parse": null}

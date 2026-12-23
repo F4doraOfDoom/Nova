@@ -13,12 +13,14 @@ import ipaddress
 import json
 import os
 import re
+import runpy
 import shutil
 import subprocess
 import sys
 import tempfile
 import zipfile
 from collections import Counter
+from functools import cache
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -40,7 +42,7 @@ WINE_HELPERS = {
 }
 CONTROL = ("192.0.2.1", 42424)
 CLIENTS = {"freefallcontrols.exe", "freefall-windows.exe"}
-PROGRAMS = CLIENTS | {"freefall.exe", "python.exe", "pythonw.exe", "freefalltestpad.exe"}
+PROGRAMS = CLIENTS | {"nova.exe", "python.exe", "pythonw.exe", "freefalltestpad.exe"}
 
 
 def require(ok, message):
@@ -48,8 +50,102 @@ def require(ok, message):
         raise ValueError(message)
 
 
+@cache
+def validation_kit():
+    # Keep the same allowlist as the runner staged at the beginning of this process.
+    return runpy.run_path(str(APP / "tests" / "verify_release.py"))
+
+
+def release_counts(log):
+    marker = "NOVA_RELEASE "
+    require(log.count(marker) == 1, "Expected one complete release report")
+    counts, _ = json.JSONDecoder().raw_decode(log.split(marker, 1)[1])
+    suites = {"commands", "native-journey-guards"}
+    suites.update(report for _, _, report in validation_kit()["plan"](desktop=True) if report)
+    require(isinstance(counts, dict) and set(counts) == suites, "Unexpected or incomplete release suites")
+    expected = validation_kit()["EXPECTED"].copy()
+    if counts.get("everyday-desktop") == 21:
+        found = [
+            line
+            for line in log.splitlines()
+            if line.startswith("NOVA_BENCHMARK ") and '"everyday-desktop"' in line
+        ]
+        require(len(found) == 1, "Missing Wine activation evidence")
+        expected["everyday-desktop"] = validation_kit()["summary"](found[0], "everyday-desktop")
+    require(all(type(n) is int and n == expected[k] for k, n in counts.items()), "Missing benchmark checks")
+    return counts
+
+
+def separate_processes(log):
+    """Wine reuses small PIDs. Scope each trace event to a single executable lifetime.
+
+    A new image in an existing PID is ambiguous unless the loader for that
+    thread immediately initializes ntdll. Do not let a later process inherit
+    a previous process's socket bindings, known names or connection records.
+    """
+    prefix = re.compile(r"([0-9a-f]+):([0-9a-f]+):trace:")
+    generations = Counter()
+    pending = {}
+    lines = []
+    for line in log.splitlines(keepends=True):
+        event = prefix.search(line)
+        if event:
+            pid, tid = event.groups()
+            if pid in pending:
+                require(
+                    pending.pop(pid) == tid
+                    and ":loaddll:build_ntdll_module " in line
+                    and "ntdll.dll" in line.lower(),
+                    "Review unverified Wine PID reuse",
+                )
+            image = EXE.search(line)
+            if image and image[2].lower() != "ntoskrnl.exe":
+                if generations[pid]:
+                    pending[pid] = tid
+                generations[pid] += 1
+            # Make an unambiguous hexadecimal key compatible with the trace parsers.
+            key = f"{generations[pid]:08x}{pid}"
+            line = line[: event.start(1)] + key + line[event.end(1) :]
+        lines.append(line)
+    require(not pending, "Incomplete loader trace after Wine PID reuse")
+    return "".join(lines)
+
+
+def launcher_evidence(log):
+    rows = [
+        line.removeprefix("NOVA_BENCHMARK ") for line in log.splitlines() if line.startswith("NOVA_BENCHMARK ")
+    ]
+    require(len(rows) == 1, "Missing or duplicate saved-idle result")
+    record = json.loads(rows[0])
+    require(
+        record.get("suite") == "launcher"
+        and record.get("idle") is True
+        and record.get("flags") == []
+        and record.get("checks") == 5
+        and record.get("failures") == 0
+        and record.get("window_checks") == ["opened", "stable", "post-close", "exit", "gone"],
+        "Expected the saved configuration and 30-second launch check",
+    )
+
+
+def offline_evidence(log, met):
+    # Both runs contain a single --self-test. The launcher run is independent
+    # of the Python verification kit, so also check all its phase results here.
+    phase = log.split("NOVA_TIMING_EXIT self-test ", 1)[0]
+    validation_kit()["offline_summary"](phase)
+    verdict = "Speed target met." if met else "Speed target missed."
+    require(
+        any(
+            line.startswith("Offline check passed in ") and line.endswith(verdict + " Saved server not tested.")
+            for line in phase.splitlines()
+        ),
+        "Offline verdict disagrees with the repaint measurements",
+    )
+
+
 def inspect_trace(label, log):
     """Count attempted connects including failures. Never infer 'none' from a missing trace."""
+    log = separate_processes(log)
     # Wine can load ntoskrnl.exe as a module of its device service under
     # the same PID. Never let a secondary module replace the process owner.
     procs = {}
@@ -63,8 +159,8 @@ def inspect_trace(label, log):
     processes = set(procs.values())
     expected = {
         "negative-control": {"python.exe"},
-        "idle-saved": {"freefall.exe", "pythonw.exe", "python.exe"},
-        "self-test": CLIENTS | {"freefall.exe", "python.exe"},
+        "idle-saved": {"nova.exe", "pythonw.exe", "python.exe"},
+        "self-test": CLIENTS | {"nova.exe", "python.exe", "freefalltestpad.exe"},
         "suite": PROGRAMS,
         "model-simulator": {"python.exe"},
     }[label]
@@ -72,7 +168,12 @@ def inspect_trace(label, log):
     require(not processes - PROGRAMS - WINE_HELPERS, f"{label}: review unexpected executable in private log")
     require(":trace:winsock:" in log, f"{label}: no Winsock events")
     require(
-        not re.search(r"winsock:(?:WSAConnect\w*|WS2_WSAConnect\w*|ConnectEx|connectby\w+)\b", log, re.I),
+        not re.search(
+            r"winsock:(?:WSAConnect\w*|WS2_WSAConnect\w*|ConnectEx|connectby\w*|GetNameInfo\w*|"
+            r"WSALookupService\w*|GetAddrInfoW|GetAddrInfoA)\b",
+            log,
+            re.I,
+        ),
         f"{label}: unparsed socket API in private log",
     )
     rows = []
@@ -86,6 +187,7 @@ def inspect_trace(label, log):
             ipaddress.ip_address(ip).is_loopback or (label == "negative-control" and (ip, port) == CONTROL),
             f"{label}: connection outside loopback. Inspect the private log.",
         )
+        require(port not in (1, 2, 3), f"{label}: use of seeded configuration or proxy")
         rows.append((label, proc, api.removeprefix("WS2_"), ip, port))
 
     attempts = re.findall(r"winsock:(?:connect|WS2_ConnectEx) socket ", log)
@@ -101,62 +203,119 @@ def inspect_trace(label, log):
         )
     elif label == "idle-saved":
         require(not rows and "PASS   Native launcher" in log, "Unexpected startup traffic or GUI failure")
+        launcher_evidence(log)
     else:
         require(rows, f"{label}: expected loopback protocol traffic")
         if label in {"self-test", "suite"}:
             require(CLIENTS <= {row[1] for row in rows}, "Both native clients must appear in the trace")
+    speed_evidence = {}
+    if label in ("self-test", "suite"):
+        require("Saved server not tested." in log and "Offline check passed" in log, "Missing local check")
+        require("English and Hebrew wake words and scroll commands matched." in log, "Missing speech checks")
+        # Each top-level timing invocation publishes its raw paint records, report
+        # and independently observed exit status. An ordinary speed miss must never
+        # be mistaken for success or suppress the rest of the isolation evidence.
+        evidence = []
+        for line in log.splitlines():
+            if line.startswith('{"trial":') or line.startswith("NOVA_SPEED "):
+                evidence.append(line)
+            elif line.startswith("NOVA_TIMING_EXIT "):
+                kind, code = line.split()[1:]
+                require(kind not in speed_evidence, "Duplicate speed evidence")
+                speed_evidence[kind] = validation_kit()["speed_summary"]("\n".join(evidence), int(code))
+                evidence = []
+        expected_series = {"self-test", "desktop"} if label == "suite" else {"self-test"}
+        require(not evidence and set(speed_evidence) == expected_series, "Incomplete timing evidence")
+        offline_evidence(log, speed_evidence["self-test"]["met"])
     if label == "suite":
-        require("Passed the selected release checks" in log and "Offline check passed" in log, "Missing checks")
+        require("Selected functional checks complete." in log, "Missing checks")
+        require(log.count("NOVA_ENV ") == 1, "Missing runtime metadata")
     if label in {"suite", "model-simulator"}:
         require(not re.search(r"skipped=|^FAILED\b", log, re.M), "Skipped or failed tests")
         require(re.search(r"^OK\s*$", log, re.M), "Missing test outcome")
     # A Windows ConnectEx client can bind 0.0.0.0:0 before connecting.
     # Match each listening socket to its own PID and most recent bind.
     bindings = {}
-    listeners = 0
+    listeners = binds = closes = 0
     operations = re.finditer(
         OWNER + r"winsock:(bind socket|listen socket|closesocket) (0x[0-9a-f]+)([^\n]*)", log
     )
     for event in operations:
         pid, op, handle, detail = event.groups()
         key = pid, handle
+        require(pid in procs, f"{label}: socket operation without a process owner")
         if op == "bind socket":
+            binds += 1
             endpoint = DEST.search(detail)
             require(endpoint, f"{label}: unrecognized bind")
-            bindings[key] = ipaddress.ip_address(endpoint[1])
+            bound = ipaddress.ip_address(endpoint[1])
+            require(
+                bound.is_loopback or (bound.is_unspecified and endpoint[2] == "0"),
+                f"{label}: unexpected interface or fixed non-loopback port",
+            )
+            bindings[key] = bound
         elif op == "listen socket":
             require(key in bindings and bindings[key].is_loopback, f"{label}: verify listening interface")
             listeners += 1
         else:
+            closes += 1
             bindings.pop(key, None)
+    require(binds == log.count("winsock:bind socket "), f"{label}: unattributed bind")
+    require(closes == log.count("winsock:closesocket "), f"{label}: unattributed close")
     require(listeners == log.count("winsock:listen socket "), f"{label}: unattributed listener")
     if label == "idle-saved":
         require(listeners == 0, "Unexpected startup listener")
     else:
         require(listeners > 0, f"{label}: expected loopback server")
     # Connected sends have no new destination. Anything else requires investigation.
-    sends = re.findall(r"winsock:WS2_sendto socket ([^\n]*)", log)
-    require(all("addr_len 0," in s for s in sends), f"{label}: explicit sendto destination")
+    sends = re.findall(OWNER + r"winsock:WS2_sendto socket ([^\n]*)", log)
+    require(
+        len(sends) == log.count("winsock:WS2_sendto socket ") and all(pid in procs for pid, _ in sends),
+        f"{label}: unattributed send",
+    )
+    datagrams = [(pid, detail) for pid, detail in sends if "addr_len 0," not in detail]
+    if label == "negative-control":
+        require(
+            len(datagrams) == 1
+            and procs[datagrams[0][0]] == "python.exe"
+            and "addr_len 16," in datagrams[0][1]
+            and "PASS non-loopback UDP blocked with WinError 10013" in log,
+            "Missing blocked UDP control",
+        )
+    else:
+        require(not datagrams, f"{label}: explicit sendto destination")
     require(not re.search(r"winsock:(?:sendto|WSASendTo|WSASendMsg) ", log, re.I), "Review send event")
 
     # Wine sometimes resolves its own computer name when starting its helper services.
     # Restrict this exception to the observed wineboot hostname and loopback results.
     local_names = set(re.findall(OWNER + r'winsock:gethostname <- "([^"]+)"', log))
-    lookups = re.findall(
-        OWNER
-        + r"(?:dnsapi:DnsQuery\w*|winsock:(?:getaddrinfo node|gethostbyname|gethostbyaddr|GetAddrInfoEx\w*)) ([^\n]*)",
-        log,
-        re.I,
-    )
+    lookup = r"(?:dnsapi:DnsQuery\w*|winsock:(?:getaddrinfo node|gethostbyname|gethostbyaddr|GetAddrInfoEx\w*))"
+    lookups = re.findall(OWNER + lookup + r" ([^\n]*)", log, re.I)
+    require(len(lookups) == len(re.findall(lookup, log, re.I)), f"{label}: unattributed resolver call")
     own_name = False
+    rejected_lookup = 0
     for pid, detail in lookups:
+        require(pid in procs, f"{label}: resolver call without a process owner")
         name = re.search(r'"([^"]+)"', detail)
         if name and name[1] in {"127.0.0.1", "::1"}:
+            continue
+        if (
+            label == "negative-control"
+            and procs.get(pid) == "python.exe"
+            and name
+            and name[1] == "nova-probe.invalid"
+        ):
+            rejected_lookup += 1
             continue
         require(procs.get(pid) == BOOT and name and (pid, name[1]) in local_names, f"{label}: review DNS event")
         own_name = True
     results = re.findall(r"winsock:getaddrinfo => .*?address ([^, }]+)", log)
-    require(not lookups or results, f"{label}: unverified name lookup")
+    if label == "negative-control":
+        require(
+            rejected_lookup == 1 and "PASS numeric-only lookup rejected the reserved name" in log,
+            "Missing resolver control",
+        )
+    require(len(lookups) == rejected_lookup or results, f"{label}: unverified name lookup")
     require(all(ipaddress.ip_address(ip).is_loopback for ip in results), "Non-loopback resolver result")
     require(
         not re.search(
@@ -167,7 +326,7 @@ def inspect_trace(label, log):
         "Inspect WinINet or WinHTTP requests",
     )
     tests = sum(map(int, re.findall(r"Ran (\d+) tests? in ", log)))
-    minimum = {"suite": 61, "model-simulator": 4}.get(label, 0)
+    minimum = {"suite": 186, "model-simulator": 12}.get(label, 0)
     require(tests >= minimum, f"{label}: only {tests} tests ran, expected at least {minimum}")
     totals = {
         "scenario": label,
@@ -180,8 +339,16 @@ def inspect_trace(label, log):
         "wineboot_local_lookup_seen": own_name,
         "tests": tests,
     }
+    if speed_evidence:
+        totals["replay_speed"] = speed_evidence
+        totals["all_replays_under_100_ms"] = all(r["met"] for r in speed_evidence.values())
+    if label == "suite":
+        totals["environment"] = json.JSONDecoder().raw_decode(log.split("NOVA_ENV ", 1)[1])[0]
+        totals["benchmark_checks"] = release_counts(log)
     if label == "negative-control":
         totals["non_loopback_blocked_winerror"] = 10013
+        totals["udp_control_blocked_winerror"] = 10013
+        totals["numeric_only_resolver_control_detected"] = True
     return rows, totals
 
 
@@ -241,9 +408,15 @@ def main():
                     env=env,
                     stdout=file,
                     stderr=subprocess.STDOUT,
-                    timeout=900,
+                    timeout=5400 if label == "suite" else 600,
                 )
-            require(proc.returncode == 0, f"Failed {label} (exit {proc.returncode}). See private log {log}")
+            if label == "self-test":
+                with log.open("ab") as file:
+                    file.write(f"\nNOVA_TIMING_EXIT self-test {proc.returncode}\n".encode())
+            require(
+                proc.returncode == 0 or (label == "self-test" and proc.returncode == 3),
+                f"Failed {label} (exit {proc.returncode}). See private log {log}",
+            )
             if label != "setup":
                 rows, counts = inspect_trace(label, log.read_text(errors="replace"))
                 reports.append(counts)
@@ -255,13 +428,12 @@ def main():
         stage = prefix / "drive_c" / directory
         stage.mkdir()
         shutil.copyfile(HERE / "isolation_probe.py", stage / "isolation_probe.py")
-        for name in ("tests", "diagnostics"):
-            shutil.copytree(APP / name, stage / name, ignore=shutil.ignore_patterns("__pycache__"))
+        validation_kit()["stage_kit"](APP, stage)
         subprocess.run([sys.executable, str(APP / "tests/certificates.py"), str(stage / "tls")], check=True)
         with zipfile.ZipFile(opt.zip) as bundle:
             for name in bundle.namelist():
                 require(
-                    name.startswith("Freefall/")
+                    name.startswith("Nova/")
                     and ".." not in name.split("/")
                     and "\\" not in name
                     and ":" not in name,
@@ -269,16 +441,24 @@ def main():
                 )
             bundle.extractall(stage)
         win = "C:\\" + directory + "\\"
-        py = [win + r"Freefall\runtime\python.exe", "-I", "-B", "-u", "-X", "utf8"]
+        py = [win + r"Nova\runtime\python.exe", "-I", "-B", "-u", "-X", "utf8"]
         run("negative-control", *py, win + "isolation_probe.py", "--under-wine-sandbox")
         run("idle-saved", *py, win + r"tests\launcher.py", "--saved-idle")
-        run("self-test", win + r"Freefall\Freefall.exe", "--self-test")
-        run("suite", *py, win + r"tests\verify_release.py", "--cert-dir", win + "tls", "--desktop")
+        run("self-test", win + r"Nova\Nova.exe", "--self-test")
+        run(
+            "suite",
+            *py,
+            win + r"tests\verify_release.py",
+            "--cert-dir",
+            win + "tls",
+            "--desktop",
+            "--record-speed",
+        )
         run("model-simulator", *py, win + r"tests\model_probe.py")
         with (out / "manifest.log").open("wb") as log:
             subprocess.run(
                 ["/usr/bin/shasum", "-a", "256", "-c", "Info/files.sha256"],
-                cwd=stage / "Freefall",
+                cwd=stage / "Nova",
                 stdout=log,
                 check=True,
             )
@@ -294,9 +474,17 @@ def main():
         "test_environment": "Wine on macOS with loopback-only IP sandbox",
         "checks": reports,
         "post_test_manifest": "pass",
+        "field_validation": {
+            "windows_10": "not run",
+            "windows_11": "not run",
+            "live_model": "not run",
+            "microphone": "not run",
+        },
+        "all_replays_under_100_ms": all(r["all_replays_under_100_ms"] for r in reports if "replay_speed" in r),
     }
     (out / "summary.json").write_text(json.dumps(result, indent=2) + "\n")
-    print("PASS   Inspect summary.json and connections.csv. The negative control is a separate probe.")
+    print("Isolation trace complete. The TCP, UDP and resolver controls are separate from the app.")
+    print("100 ms replay target " + ("met." if result["all_replays_under_100_ms"] else "MISSED."))
 
 
 if __name__ == "__main__":

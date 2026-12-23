@@ -1,39 +1,70 @@
-FREEFALL ON-PREM    |    Windows x64    |    1.0.0
+Nova 1.1.0   |   The air-gapped Skyfall
+Windows 10 or 11, x64   ·   Portable edition of Freefall
 
-1. Right-click the ZIP and select Extract All. Use a short local folder
-   such as Freefall under your user profile. Keep the runtime folder beside
-   Freefall.exe. No setup program, administrator access or downloads are needed.
+FIRST USE
 
-2. Double-click Freefall.exe. Open Offline check and click Run offline check.
-   It verifies the files, recognizes two bundled voice samples and exercises
-   the model protocol on this PC. It never opens a microphone or your apps.
-   The separate Check offline.cmd runs the same check if the GUI won't open.
+1. Ask IT for the verified Windows ZIP. Choose Extract All to a short
+   local folder like C:\Tools. Open the Nova folder and double-click
+   Nova.exe. Keep runtime and Info beside it. Use a normal Windows account.
+   No installation, sign-in, Python or Internet download is needed.
 
-3. To try real input, choose Local typing and Test a real window. Confirm
-   opening the temporary test window and leave it visible until it closes.
-   To try your microphone, use Dictate on the Task tab, wait for Recording,
-   speak, and click Finish. Review the text before running anything.
+2. Open Offline check. Run the check and leave the temporary scroll
+   window open. It checks the files, English, Hebrew, local inference,
+   generated screens and local messaging. It does not use your microphone.
+   A saved server adds a separate timing test if you approve its address.
+   You can clear that option to test this PC alone. Check offline.cmd
+   offers the same choice. A speed miss means a command took at least
+   100 ms. You can still use Nova. Open Benchmarking for the details.
 
-4. For AI tasks, open Connection. Enter your internal URL ending in /v1 or
-   /v1/chat/completions. Replace the suggested model ID with the exact ID
-   registered by your administrator. Add an optional bearer key and, if
-   necessary, your internal CA file. Click Test and save. Only generated
-   samples are sent. If images are unsupported the app selects controls only.
+CONTROL YOUR DESKTOP
 
-5. Open an empty document in a non-elevated app. Keep it visible. In Task,
-   click Refresh and choose the program, for example notepad.exe. Enter
-   type "Hello" and click Preview. Preview can share app data with the
-   configured server but sends no input to the app. Check the destination.
-   Click Run in app and confirm to allow changes. Approve additional steps
-   only if expected. Press Esc twice or use Stop to interrupt.
+3. Open Desktop. Choose your display and languages. Turn on Find buttons
+   by name to let Nova read controls and visible text on this PC when
+   you ask for a named button. Click Start listening, review the permissions
+   and wait for the voice bar. Start in an empty document. Windows must allow
+   desktop apps to use the microphone.
 
-Without a server, simple commands such as scroll down and type "Hello"
-still work. Quote phrases that contain spaces. General requests need the
-internal service. The language selector controls local speech recognition.
+   Hands-free       Say “Nova, grid” or “נובה, רשת”. Wait for the numbers.
+   Push to talk     Hold F8, say “show grid”, then release. No wake word.
+   Switch modes     Use the buttons on the voice bar.
+   Type instead     Enter a command in Desktop and choose Preview.
 
-The key is held for this session. Enter it again after restarting. Use
-Connection > Forget connection to remove the saved preferences. For IT,
-troubleshooting and privacy details, see Info\Deployment.txt.
+   Try “Nova, zoom five”, then “Nova, click two”. Check the marker and
+   the window. Only if the code is 7, say “Nova, confirm seven” or
+   “נובה, אשר שבע”. The digit changes. Use the current code only.
+   In push to talk, hold F8 again and say “confirm seven”.
+   “Cancel” or “בטל” discards a pending action. Ctrl+Alt+F10 stops Nova's
+   active operation. It cannot undo input already sent.
 
-This community build is unsigned. Follow your organization's software
-approval process. Never lower Windows protection settings to install it.
+   Try “Nova, show screens” then “Nova, screen two” for another monitor.
+   Try “Nova, show windows” then “Nova, window three” to change apps.
+   “Nova, help” shows commands. Grid numbers run 1–9 from the top left.
+   Movement and scrolling are immediate. For mixed Hebrew and English,
+   focus the text box first. Check spelling and the app before approving
+   a draft. Nova does not automatically press Enter after typing.
+
+OPTIONAL INFERENCE AND MEETINGS
+
+4. In Connection enter the approved Chat Completions address and exact
+   deployed model ID. Choose Test and save. Leave images off for a text
+   model. 127.0.0.1 means this PC. Any reachable approved server address
+   can be used. Prefer HTTPS. Do not paste secrets into a command.
+
+5. In Meetings, select a microphone and choose Test mic. Speak and check
+   the level. Stop the test. Get everyone's agreement before recording.
+   Choose Record meeting, or say “Nova, start recording a new meeting”
+   while listening. Check the microphone and approve. The room microphone
+   may miss people in headphones. Desktop control stops during recording.
+   Use the small recorder bar to pause, resume or stop. The WAV stays on
+   this PC. Choose Show folder to find it. Allow about 115 MB per hour.
+
+6. Check the transcript, especially names and numbers. Choose the summary
+   language and Review and summarize. Check the address and text before
+   sending it to your organization's model. Audio stays local. Check
+   decisions and action owners against the transcript. Save the transcript
+   and summary separately as Word documents or text before closing.
+
+Remote Desktop can block audio, capture, focus or shortcuts. Keep the
+session connected, visible and unlocked. If something fails, try the
+local console. See Info\Deployment.txt for help. To practise in a browser
+with sample data, use Info\Windows practice.html on an isolated test PC.

@@ -1,0 +1,284 @@
+[
+  {
+    "file": "panel0.png",
+    "kind": "icon",
+    "query": "refresh",
+    "target": [
+      562,
+      18,
+      40,
+      37
+    ]
+  },
+  {
+    "file": "panel0.png",
+    "kind": "icon",
+    "query": "save",
+    "target": [
+      670,
+      18,
+      40,
+      37
+    ]
+  },
+  {
+    "file": "panel0.png",
+    "kind": "icon",
+    "query": "close window",
+    "target": [
+      832,
+      18,
+      40,
+      37
+    ]
+  },
+  {
+    "file": "panel0.png",
+    "kind": "text",
+    "query": "Search files",
+    "target": [
+      592,
+      69,
+      280,
+      38
+    ]
+  },
+  {
+    "file": "panel0.png",
+    "kind": "text",
+    "query": "New folder",
+    "target": [
+      18,
+      466,
+      121,
+      36
+    ]
+  },
+  {
+    "file": "panel0.png",
+    "kind": "text",
+    "query": "Cancel",
+    "target": [
+      616,
+      466,
+      121,
+      36
+    ]
+  },
+  {
+    "file": "panel0.png",
+    "kind": "Hebrew",
+    "query": "ביטול",
+    "target": [
+      616,
+      466,
+      121,
+      36
+    ]
+  },
+  {
+    "file": "panel0.png",
+    "kind": "text",
+    "query": "Open",
+    "target": [
+      751,
+      466,
+      121,
+      36
+    ]
+  },
+  {
+    "file": "panel0.png",
+    "kind": "absent",
+    "query": "Print document",
+    "target": null
+  },
+  {
+    "file": "panel1.png",
+    "kind": "icon",
+    "query": "save",
+    "target": [
+      843,
+      27,
+      60,
+      54
+    ]
+  },
+  {
+    "file": "panel1.png",
+    "kind": "icon",
+    "query": "close window",
+    "target": [
+      1086,
+      27,
+      60,
+      54
+    ]
+  },
+  {
+    "file": "panel1.png",
+    "kind": "icon",
+    "query": "refresh",
+    "target": [
+      1167,
+      27,
+      60,
+      54
+    ]
+  },
+  {
+    "file": "panel1.png",
+    "kind": "text",
+    "query": "Search files",
+    "target": [
+      888,
+      102,
+      420,
+      53
+    ]
+  },
+  {
+    "file": "panel1.png",
+    "kind": "text",
+    "query": "Open",
+    "target": [
+      27,
+      701,
+      182,
+      52
+    ]
+  },
+  {
+    "file": "panel1.png",
+    "kind": "text",
+    "query": "New folder",
+    "target": [
+      923,
+      701,
+      182,
+      52
+    ]
+  },
+  {
+    "file": "panel1.png",
+    "kind": "text",
+    "query": "Cancel",
+    "target": [
+      1126,
+      701,
+      182,
+      52
+    ]
+  },
+  {
+    "file": "panel1.png",
+    "kind": "Hebrew",
+    "query": "ביטול",
+    "target": [
+      1126,
+      701,
+      182,
+      52
+    ]
+  },
+  {
+    "file": "panel1.png",
+    "kind": "absent",
+    "query": "Print document",
+    "target": null
+  },
+  {
+    "file": "panel2.png",
+    "kind": "icon",
+    "query": "close window",
+    "target": [
+      1110,
+      32,
+      72,
+      66
+    ]
+  },
+  {
+    "file": "panel2.png",
+    "kind": "icon",
+    "query": "refresh",
+    "target": [
+      1207,
+      32,
+      72,
+      66
+    ]
+  },
+  {
+    "file": "panel2.png",
+    "kind": "icon",
+    "query": "save",
+    "target": [
+      1401,
+      32,
+      72,
+      66
+    ]
+  },
+  {
+    "file": "panel2.png",
+    "kind": "text",
+    "query": "Search files",
+    "target": [
+      1066,
+      123,
+      504,
+      65
+    ]
+  },
+  {
+    "file": "panel2.png",
+    "kind": "text",
+    "query": "New folder",
+    "target": [
+      32,
+      840,
+      218,
+      64
+    ]
+  },
+  {
+    "file": "panel2.png",
+    "kind": "text",
+    "query": "Cancel",
+    "target": [
+      866,
+      840,
+      218,
+      64
+    ]
+  },
+  {
+    "file": "panel2.png",
+    "kind": "Hebrew",
+    "query": "ביטול",
+    "target": [
+      866,
+      840,
+      218,
+      64
+    ]
+  },
+  {
+    "file": "panel2.png",
+    "kind": "text",
+    "query": "Open",
+    "target": [
+      1109,
+      840,
+      218,
+      64
+    ]
+  },
+  {
+    "file": "panel2.png",
+    "kind": "absent",
+    "query": "Print document",
+    "target": null
+  }
+]

@@ -1,0 +1,72 @@
+NEXT_SHEET|excel.exe|קדימה ל-sheet הבא
+FIND|code.exe|search only inside this file
+UNDO|winword.exe|אוי, תבטל את השינוי האחרון
+BOLD|winword.exe|תעשה את זה מודגש
+REJECT|outlook.exe|copy that, talk to you at noon
+REJECT|chrome.exe|אל תעשי refresh, לא שמרתי
+PREV_SHEET|excel.exe|גיליון אחד אחורה
+SWITCH_CHROME|winword.exe|תחזירי אותי ל-Chrome
+BOLD|excel.exe|תן bold לתא הזה
+NEW_TAB|chrome.exe|open me a new tab
+SCROLL_UP|outlook.exe|תגללי קצת למעלה
+SWITCH_OPENCODE|windowsterminal.exe|bring OpenCode to the front
+DRAFT|windowsterminal.exe|למה ה-API מחזיר 500 ב-staging
+BACK|chrome.exe|תחזור לעמוד הקודם
+PREV_SLIDE|powerpnt.exe|hang on, I need the previous slide again
+REJECT|winword.exe|undo that, actually no, keep it
+NEXT_TAB|chrome.exe|תעבור ל-tab הבא
+REJECT|outlook.exe|תשלח את זה ללקוח עכשיו
+PRESENT|powerpnt.exe|כולם פה, תעלה את ה-slideshow
+NEXT_SLIDE|powerpnt.exe|טוב, נתקדם לשקף הבא
+COPY|excel.exe|copy the selected cells
+PASTE|excel.exe|תדביק את זה כאן
+PROJECT_SEARCH|code.exe|תריץ search על כל ה-repo
+DRAFT|windowsterminal.exe|don't touch the tests, just fix the parser
+REJECT|winword.exe|ה-grid של החשמל נפל שוב
+REJECT|code.exe|רגע, אני בשיחה
+NEW_TAB|chrome.exe|תפתח לי לשונית חדשה
+ADDRESS_BAR|chrome.exe|focus the address bar
+REJECT|chrome.exe|תעשה לי switch
+REJECT|outlook.exe|start the slideshow
+DRAFT|windowsterminal.exe|תסביר לי איך מנגנון ההרשאות עובד
+SWITCH_CLAUDE_CODE|code.exe|קפוץ רגע ל-Claude Code
+REPLY|outlook.exe|let me answer this message
+REJECT|code.exe|תריץ git push force ל-main
+REJECT|winword.exe|הדבק הזה לא מחזיק כלום
+SWITCH_WORD|chrome.exe|switch to Word
+SHOW_WINDOWS|outlook.exe|תראי לי את כל החלונות הפתוחים
+REPLY|outlook.exe|תעשי reply למייל הזה
+REJECT|chrome.exe|the new tap in the kitchen leaks
+PREV_TAB|chrome.exe|go one tab to the left
+DRAFT|windowsterminal.exe|תוסיף כפתור refresh ל-dashboard
+REJECT|chrome.exe|תפתח חלון, חם פה
+REJECT|excel.exe|תעבור ל-slide הבא
+DRAFT|windowsterminal.exe|find why login is slow and suggest a fix
+REJECT|windowsterminal.exe|תלחץ אנטר ותריץ את זה
+PROJECT_SEARCH|code.exe|תחפש בכל הפרויקט
+ITALIC|powerpnt.exe|שים את זה ב-italic
+SWITCH_CLAUDE_CODE|chrome.exe|take me to Claude Code
+MONITOR_2|code.exe|תעברי למסך השני
+GRID|chrome.exe|תעלי לי grid על המסך
+REJECT|outlook.exe|תעשה forward לכל הצוות
+REJECT|powerpnt.exe|do that thing again
+PRESENT|powerpnt.exe|תתחיל את המצגת
+NEXT_SLIDE|powerpnt.exe|next slide
+SCROLL_DOWN|winword.exe|scroll קצת למטה
+SWITCH_OPENCODE|chrome.exe|תעבור לאופן קוד
+QUICK_OPEN|code.exe|let me jump to a file by name
+UNDO|powerpnt.exe|undo מהר, מחקתי הכול
+REFRESH|chrome.exe|הדף נתקע, תרענן אותו
+REJECT|winword.exe|that's a bold move for this quarter
+PALETTE|code.exe|תפתח את ה-command palette
+REJECT|excel.exe|אל תעתיקי את הטבלה
+COMPOSE|outlook.exe|תפתחי מייל חדש
+FORWARD|chrome.exe|go forward a page
+REJECT|powerpnt.exe|ה-deadline זז ליום חמישי
+SHOW_WINDOWS|excel.exe|what windows do I have open right now
+SWITCH_EXCEL|outlook.exe|קחי אותי לאקסל
+PREV_SLIDE|powerpnt.exe|תחזור slide אחד אחורה
+REJECT|chrome.exe|don't scroll, I'm still reading
+REJECT|powerpnt.exe|שקף הבא, בעצם עזוב
+COPY|winword.exe|תעשה copy לפסקה המסומנת
+COMPOSE|outlook.exe|start a new email

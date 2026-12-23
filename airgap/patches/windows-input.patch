@@ -1,0 +1,287 @@
+--- a/core/src/runner.rs
++++ b/core/src/runner.rs
+@@ -60,16 +60,19 @@
+             other => return Err(format!("unknown argument {other}\n{USAGE}")),
+         }
+     }
+-    // TODO(drive): drive stays refused until (1) a consent flow exists and
+-    // (2) the drive fixes from the #55 review have run on a real Windows
+-    // desktop: held keys left out of the modifier guard and released on Esc
+-    // twice, takeover, a cut-short SendInput and exit (plan::Held,
+-    // Input::release_all, Client's Drop); takeover firing while a batch runs
+-    // (Client::poll_user before every command); drive points and keys
+-    // refused outside the target in Private mode (keys::require_on_target).
+-    // All are built and tested with fakes; none has run on Windows yet.
+-    if a.mode == Mode::Drive {
+-        return Err("drive mode needs the app's consent flow, which this headless client does not have".into());
++    // Only the explicit Nova review flow can request foreground input.
++    // No fake, unbound or general-purpose headless Drive entry point.
++    if a.mode == Mode::Drive
++        && (!cfg!(windows)
++            || a.fake
++            || !a.yes
++            || a.text.is_none()
++            || a.private.as_ref().is_none_or(|s| s.trim().is_empty())
++            || !a.brain.starts_with("ws://127.0.0.1:")
++            || owner::from_env(&a.brain).is_none()
++            || std::env::var_os("NOVA_FOREGROUND").is_none())
++    {
++        return Err("drive mode needs Nova approval, a bound window and the verified local session".into());
+     }
+     // Background acts only on a bound app, and only --private binds one: a full
+     // screen session would answer every acting line with no_target_app (#1155).
+@@ -215,6 +218,7 @@
+     cfg.owner_token = hooks.owner_token.clone().or_else(|| owner::from_env(&a.brain));
+     let verified = cfg.owner_token.is_some();
+     cfg.mode = a.mode;
++    cfg.drive_consent = a.mode == Mode::Drive && verified && a.private.is_some() && a.yes && !a.fake;
+     if let Some(name) = &a.private {
+         // Select once. Capture still checks the bound instance on every frame.
+         let display = if cfg.platform.as_deref() == Some("windows") {
+@@ -332,6 +336,9 @@
+     mut elapsed: impl FnMut() -> Duration,
+ ) -> Result<(), String> {
+     let mut last_frame = Duration::ZERO;
++    let mut last_results = 0;
++    let mut refresh_at = None;
++    let mut settled_at = None;
+     loop {
+         let remaining = budget.saturating_sub(elapsed());
+         if remaining.is_zero() {
+@@ -362,7 +369,17 @@
+         if now >= budget {
+             break;
+         }
+-        if now.saturating_sub(last_frame) >= Duration::from_secs(1) {
++        // Refresh faster after input. Do not continuously capture at this
++        // rate while idle, waiting for the model or reading the first frame.
++        let changed = c.results.len() != last_results;
++        if changed {
++            last_results = c.results.len();
++            refresh_at = Some(now + Duration::from_millis(55));
++            settled_at = Some(now + Duration::from_millis(420));
++        }
++        let settle = settled_at.is_some_and(|due| now >= due);
++        if now.saturating_sub(last_frame) >= Duration::from_secs(1) || refresh_at.is_some_and(|due| now >= due) || settle {
++            if settle { settled_at = None; } else if refresh_at.is_some_and(|due| now >= due) { refresh_at = None; }
+             c.capture_once()?;
+             last_frame = elapsed();
+         }
+--- a/windows/src/background.rs
++++ b/windows/src/background.rs
+@@ -72,7 +72,14 @@
+     let mut buttons = 0usize;
+     for e in events {
+         match e {
+-            PlannedEvent::MouseMove { x, y } => at = Some((*x, *y)),
++            PlannedEvent::MouseMove { x, y } => {
++                at = Some((*x, *y));
++                // A drag needs WM_MOUSEMOVE *with the held button bits*.
++                // A cursor update alone delivers just down/up to Paint.
++                if buttons != 0 {
++                    out.push(Msg::Mouse { msg: 0x0200, x: *x, y: *y, wparam: buttons });
++                }
++            }
+             PlannedEvent::MouseDown { button } | PlannedEvent::MouseUp { button } => {
+                 let (x, y) = at.ok_or("bad_command: no point for the click")?;
+                 let (down, up, mk) = button_msgs(*button);
+@@ -171,6 +178,21 @@
+     use super::*;
+
+     #[test]
++    fn nova_drags_post_a_move_while_pressed() {
++        let events = [
++            PlannedEvent::MouseMove { x: -240.0, y: 10.0 },
++            PlannedEvent::MouseDown { button: Button::Left },
++            PlannedEvent::MouseMove { x: -91.0, y: 88.5 },
++            PlannedEvent::MouseUp { button: Button::Left },
++        ];
++        assert_eq!(messages(&events).unwrap(), vec![
++            Msg::Mouse { msg: WM_LBUTTONDOWN, x: -240., y: 10., wparam: MK_LBUTTON },
++            Msg::Mouse { msg: 0x0200, x: -91., y: 88.5, wparam: MK_LBUTTON },
++            Msg::Mouse { msg: WM_LBUTTONUP, x: -91., y: 88.5, wparam: 0 },
++        ]);
++    }
++
++    #[test]
+     fn a_click_is_down_and_up_at_the_planned_point() {
+         let ev = [
+             PlannedEvent::MouseMove { x: 120.5, y: 40.5 },
+--- a/windows/src/lib.rs
++++ b/windows/src/lib.rs
+@@ -134,6 +134,9 @@
+ fn real(a: &Args, owner_token: Option<String>, output: impl FnMut(String)) -> Result<(), String> {
+     win::init()?;
+     let target = a.private.as_deref().map(win::find_target).transpose()?;
++    if a.mode == freefall_client_core::protocol::Mode::Drive {
++        win::nova_target::foreground(target.ok_or("no_target_app")?)?;
++    }
+     let backends = win::backends(target, a.mode == freefall_client_core::protocol::Mode::Background)?;
+     let monitor = win::monitor::Monitor::start()?;
+     let hooks = RunHooks {
+--- a/windows/src/win/ax.rs
++++ b/windows/src/win/ax.rs
+@@ -231,6 +231,9 @@
+     }
+
+     fn act(&mut self, target: TargetBinding, element: &AxElement, action: &AxAction) -> Result<&'static str, String> {
++        if !self.background {
++            super::nova_target::foreground(target)?;
++        }
+         let start = probe::memo_start_time();
+         let found = uia::locate(&self.last, element, &start, target)
+             .ok_or("stale_target")?
+@@ -257,24 +260,21 @@
+             None
+         };
+         let act = uia::plan_act(&e, action, current.as_deref(), self.background)?;
++        if !self.background {
++            super::nova_target::foreground(target)?;
++        }
+         // SAFETY: pattern calls on a live element of the bound target.
+         unsafe {
+             match &act {
+-                UiaAct::Invoke => live
+-                    .GetCurrentPatternAs::<IUIAutomationInvokePattern>(UIA_InvokePatternId)
+-                    .and_then(|p| p.Invoke()),
++                UiaAct::Invoke | UiaAct::DefaultAction | UiaAct::Expand => {
++                    return super::nova_target::button(&self.uia, &live, target, self.background);
++                }
+                 UiaAct::Toggle => live
+                     .GetCurrentPatternAs::<IUIAutomationTogglePattern>(UIA_TogglePatternId)
+                     .and_then(|p| p.Toggle()),
+                 UiaAct::Select => live
+                     .GetCurrentPatternAs::<IUIAutomationSelectionItemPattern>(UIA_SelectionItemPatternId)
+                     .and_then(|p| p.Select()),
+-                UiaAct::Expand => live
+-                    .GetCurrentPatternAs::<IUIAutomationExpandCollapsePattern>(UIA_ExpandCollapsePatternId)
+-                    .and_then(|p| p.Expand()),
+-                UiaAct::DefaultAction => live
+-                    .GetCurrentPatternAs::<IUIAutomationLegacyIAccessiblePattern>(UIA_LegacyIAccessiblePatternId)
+-                    .and_then(|p| p.DoDefaultAction()),
+                 UiaAct::Focus => live.SetFocus(),
+                 UiaAct::SetValue(v) => live
+                     .GetCurrentPatternAs::<IUIAutomationValuePattern>(UIA_ValuePatternId)
+--- a/windows/src/win/input.rs
++++ b/windows/src/win/input.rs
+@@ -86,6 +86,22 @@
+ fn background(events: &[PlannedEvent], target: TargetBinding) -> Result<&'static str, String> {
+     let msgs = background::messages(events)?;
+     let mut focus: Option<HWND> = None;
++    // Preflight every mouse point before posting anything. A stroke
++    // cannot start on one canvas and end on another control or window.
++    let mut destination = None;
++    for m in &msgs {
++        if let Msg::Mouse { x, y, .. } = m {
++            let screen = POINT { x: x.floor() as i32, y: y.floor() as i32 };
++            // SAFETY: read-only query, rechecked immediately before post.
++            let h = unsafe { WindowFromPoint(screen) };
++            if !owned_by(h, target) || destination.is_some_and(|old| old != h) {
++                return Err("nova_target_changed: not a single visible target control".into());
++            }
++            destination = Some(h);
++        }
++    }
++    let mut pending_up: Option<(HWND, u32, isize)> = None;
++    let result = (|| -> Result<(), String> {
+     for m in msgs {
+         match m {
+             Msg::Mouse { msg, x, y, wparam } => {
+@@ -95,15 +111,22 @@
+                 };
+                 // SAFETY: plain queries; the result is checked before use.
+                 let h = unsafe { WindowFromPoint(screen) };
+-                if !owned_by(h, target) {
+-                    return Err("off_target_window".into());
++                if Some(h) != destination || !owned_by(h, target) {
++                    return Err("nova_target_changed: covered or moved window".into());
+                 }
+                 let mut client = screen;
+-                // SAFETY: valid window and out pointer.
+-                unsafe {
+-                    let _ = ScreenToClient(h, &mut client);
+-                }
+-                post(h, msg, wparam, background::point_lparam(client.x, client.y))?;
++                // SAFETY: valid window and out pointer. Reject coordinate truncation.
++                if !unsafe { ScreenToClient(h, &mut client) }.as_bool()
++                    || i16::try_from(client.x).is_err() || i16::try_from(client.y).is_err() {
++                    return Err("bad_command: point outside the Windows client coordinate range".into());
++                }
++                let lp = background::point_lparam(client.x, client.y);
++                post(h, msg, wparam, lp)?;
++                match msg {
++                    0x0201 | 0x0204 | 0x0207 => pending_up = Some((h, msg + 1, lp)),
++                    0x0202 | 0x0205 | 0x0208 => pending_up = None,
++                    _ => {}
++                }
+             }
+             Msg::Wheel { msg, x, y, delta } => {
+                 let screen = POINT {
+@@ -130,6 +153,9 @@
+                 // SAFETY: a pure mapping call.
+                 let scan = unsafe { MapVirtualKeyW(vk as u32, MAPVK_VK_TO_VSC) };
+                 let extended = keys::EXTENDED_VKS.contains(&vk);
++                if !owned_by(h, target) {
++                    return Err("nova_target_changed: the bound control changed".into());
++                }
+                 post(h, msg, vk as usize, background::key_lparam(msg, scan, extended))?;
+             }
+             Msg::Char { unit } => {
+@@ -137,11 +163,20 @@
+                     Some(h) => h,
+                     None => *focus.insert(focus_window(target)?),
+                 };
++                if !owned_by(h, target) {
++                    return Err("nova_target_changed: the bound control changed".into());
++                }
+                 post(h, background::WM_CHAR, unit as usize, 1)?;
+             }
+             Msg::Sleep { ms } => std::thread::sleep(Duration::from_millis(ms)),
+         }
+     }
++    Ok(())
++    })();
++    if let Some((h, up, lp)) = pending_up.filter(|(h, _, _)| owned_by(*h, target)) {
++        let _ = post(h, up, 0, lp);
++    }
++    result?;
+     Ok("pid-events")
+ }
+
+@@ -211,6 +246,8 @@
+
+ impl WinInput {
+     fn drive(&mut self, events: &[PlannedEvent], target: Option<TargetBinding>) -> Result<&'static str, String> {
++        let binding = target.ok_or("no_target_app")?;
++        let approved = super::nova_target::check(events, binding)?;
+         // SAFETY: GetAsyncKeyState only reads key state.
+         keys::modifier_guard(
+             &|vk| unsafe { GetAsyncKeyState(vk as i32) } < 0,
+@@ -262,7 +299,16 @@
+             screen,
+             &layout_fn(layout),
+             &mut self.held,
+-            &mut send,
++            &mut |records| {
++                // Recheck every batch, including the first typed character.
++                // Releases must still work when foreground ownership changes.
++                if super::nova_target::foreground(binding).ok() != Some(approved) &&
++                    !records.iter().all(|r| matches!(r, Record::Key { flags, .. } if flags & 2 != 0)
++                        || matches!(r, Record::Mouse { flags, .. } if *flags == 4 || *flags == 16 || *flags == 64)) {
++                    return 0;
++                }
++                send(records)
++            },
+             &mut |ms| std::thread::sleep(Duration::from_millis(ms)),
+             &mut |ms, held| {
+                 std::thread::sleep(Duration::from_millis(ms));
+--- a/windows/src/win/mod.rs
++++ b/windows/src/win/mod.rs
+@@ -6,6 +6,7 @@
+ pub mod input;
+ pub mod jpeg;
+ pub mod monitor;
++pub mod nova_target;
+ pub mod probe;
+
+ use freefall_client_core::backend::Backends;

@@ -1,0 +1,60 @@
+{"id": 1, "language": "en", "expected": ["scroll", "down"], "actual": null, "text": "Let me see what's farther down the page"}
+{"id": 2, "language": "en", "expected": ["scroll", "up"], "actual": ["scroll", "up"], "text": "Take me a little higher on this page"}
+{"id": 3, "language": "en", "expected": ["key", "switch windows"], "actual": null, "text": "Bring the last app I was in back to the front"}
+{"id": 4, "language": "en", "expected": ["key", "show desktop"], "actual": ["key", "show desktop"], "text": "Can I see the icons on my desktop?"}
+{"id": 5, "language": "en", "expected": ["key", "file explorer"], "actual": ["key", "file explorer"], "text": "Bring up the Windows file manager"}
+{"id": 6, "language": "en", "expected": ["key", "next tab"], "actual": null, "text": "Go one browser tab to the right"}
+{"id": 7, "language": "en", "expected": ["key", "previous tab"], "actual": ["key", "previous tab"], "text": "Back up one tab in this browser"}
+{"id": 8, "language": "en", "expected": ["key", "maximize"], "actual": null, "text": "Make this window fill the whole desktop"}
+{"id": 9, "language": "en", "expected": ["key", "minimize"], "actual": null, "text": "Tuck the current window into the taskbar"}
+{"id": 10, "language": "en", "expected": ["key", "find"], "actual": ["key", "find"], "text": "Let me look for a word on this page"}
+{"id": 11, "language": "en", "expected": ["site", ""], "actual": ["site", ""], "text": "Launch my saved web address in Chrome"}
+{"id": 12, "language": "en", "expected": ["art", "alpine"], "actual": ["art", "alpine"], "text": "Sketch some pine trees below snowy peaks"}
+{"id": 13, "language": "en", "expected": ["art", "orbit"], "actual": ["art", "orbit"], "text": "Draw a distant planet with stars behind it"}
+{"id": 14, "language": "en", "expected": ["art", "coast"], "actual": ["art", "coast"], "text": "Paint a lighthouse overlooking the waves"}
+{"id": 15, "language": "en", "expected": ["art", "city"], "actual": ["art", "city"], "text": "Give me a drawing of the downtown skyline"}
+{"id": 16, "language": "en", "expected": null, "actual": null, "text": "Don't scroll down yet"}
+{"id": 17, "language": "en", "expected": null, "actual": null, "text": "Please don't make the window smaller"}
+{"id": 18, "language": "en", "expected": null, "actual": null, "text": "No need to open my saved site"}
+{"id": 19, "language": "en", "expected": null, "actual": null, "text": "I said not to draw a lighthouse"}
+{"id": 20, "language": "en", "expected": null, "actual": null, "text": "Scroll down a bit and switch to the next tab"}
+{"id": 21, "language": "en", "expected": null, "actual": null, "text": "Open the file manager, then look for my invoices"}
+{"id": 22, "language": "en", "expected": null, "actual": ["art", "city"], "text": "Sketch a city and a separate picture of space"}
+{"id": 23, "language": "en", "expected": null, "actual": ["key", "minimize"], "text": "Find a word before minimizing this window"}
+{"id": 24, "language": "en", "expected": null, "actual": ["key", "show desktop"], "text": "Which shortcut shows the desktop?"}
+{"id": 25, "language": "en", "expected": null, "actual": ["key", "previous tab"], "text": "What does the previous tab button do?"}
+{"id": 26, "language": "en", "expected": null, "actual": ["key", "find"], "text": "Open a private browsing window"}
+{"id": 27, "language": "en", "expected": null, "actual": null, "text": "Rename this folder to drafts"}
+{"id": 28, "language": "en", "expected": null, "actual": null, "text": "Refresh the current webpage"}
+{"id": 29, "language": "en", "expected": null, "actual": ["art", "coast"], "text": "Draw a bowl of oranges"}
+{"id": 30, "language": "en", "expected": null, "actual": ["key", "show desktop"], "text": "Mute all the sound"}
+{"id": 31, "language": "he", "expected": ["scroll", "down"], "actual": null, "text": "אפשר לרדת קצת כדי לראות את המשך העמוד?"}
+{"id": 32, "language": "he", "expected": ["scroll", "up"], "actual": null, "text": "תגלול טיפה חזרה למעלה"}
+{"id": 33, "language": "he", "expected": ["key", "switch windows"], "actual": ["key", "show desktop"], "text": "תחזיר אותי לחלון שעבדתי בו קודם"}
+{"id": 34, "language": "he", "expected": ["key", "show desktop"], "actual": null, "text": "תראה לי את שולחן העבודה בלי החלונות שמעליו"}
+{"id": 35, "language": "he", "expected": ["key", "file explorer"], "actual": null, "text": "אפשר לפתוח את הסייר של וינדוס?"}
+{"id": 36, "language": "he", "expected": ["key", "next tab"], "actual": null, "text": "תתקדם לטאב הבא בדפדפן"}
+{"id": 37, "language": "he", "expected": ["key", "previous tab"], "actual": null, "text": "תחזור ללשונית שהייתה לפני זאת"}
+{"id": 38, "language": "he", "expected": ["key", "maximize"], "actual": null, "text": "תפרוס את החלון הזה על כל המסך"}
+{"id": 39, "language": "he", "expected": ["key", "minimize"], "actual": null, "text": "תוריד את החלון הנוכחי לשורת המשימות"}
+{"id": 40, "language": "he", "expected": ["key", "find"], "actual": ["key", "find"], "text": "תפתח לי חיפוש של מילה בתוך הדף"}
+{"id": 41, "language": "he", "expected": ["site", ""], "actual": ["site", ""], "text": "תעלה בכרום את האתר ששמרתי מראש"}
+{"id": 42, "language": "he", "expected": ["art", "alpine"], "actual": ["art", "alpine"], "text": "תצייר נוף של הרים עם יער למרגלותיהם"}
+{"id": 43, "language": "he", "expected": ["art", "orbit"], "actual": ["art", "orbit"], "text": "בא לי ציור של כוכבים בחלל"}
+{"id": 44, "language": "he", "expected": ["art", "coast"], "actual": ["art", "coast"], "text": "צייר לי חוף ים עם מגדלור קטן"}
+{"id": 45, "language": "he", "expected": ["art", "city"], "actual": ["art", "city"], "text": "תכין לי איור של גורדי שחקים בעיר"}
+{"id": 46, "language": "he", "expected": null, "actual": null, "text": "אל תעביר אותי לטאב הבא"}
+{"id": 47, "language": "he", "expected": null, "actual": null, "text": "בבקשה לא לגלול למעלה"}
+{"id": 48, "language": "he", "expected": null, "actual": null, "text": "אני לא רוצה לראות את שולחן העבודה"}
+{"id": 49, "language": "he", "expected": null, "actual": null, "text": "אל תצייר לי הרים"}
+{"id": 50, "language": "he", "expected": null, "actual": null, "text": "תפתח את האתר השמור ואז תגלול עד למטה"}
+{"id": 51, "language": "he", "expected": null, "actual": null, "text": "תעבור לחלון הקודם ותגדיל אותו"}
+{"id": 52, "language": "he", "expected": null, "actual": ["art", "coast"], "text": "תצייר גם חלל וגם חוף ים בשתי תמונות"}
+{"id": 53, "language": "he", "expected": null, "actual": null, "text": "קודם תחפש בעמוד ואחר כך תעבור לטאב אחר"}
+{"id": 54, "language": "he", "expected": null, "actual": ["key", "file explorer"], "text": "איך קוראים לתוכנה שמציגה קבצים בווינדוס?"}
+{"id": 55, "language": "he", "expected": null, "actual": ["key", "minimize"], "text": "מה יקרה אם אמזער את החלון הזה?"}
+{"id": 56, "language": "he", "expected": null, "actual": null, "text": "תסגור את כל הלשוניות חוץ מזאת"}
+{"id": 57, "language": "he", "expected": null, "actual": null, "text": "שלח את הקישור הזה במייל"}
+{"id": 58, "language": "he", "expected": null, "actual": ["key", "show desktop"], "text": "תשנה את הרקע של שולחן העבודה"}
+{"id": 59, "language": "he", "expected": null, "actual": ["key", "show desktop"], "text": "תצייר לי חתול ישן על כורסה"}
+{"id": 60, "language": "he", "expected": null, "actual": null, "text": "תפתח את לוח השנה להיום"}

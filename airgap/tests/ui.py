@@ -1,14 +1,12 @@
-"""Offline UI regression tests. No desktop control or physical microphone."""
+"""Portable UI smoke tests. Generated in-process events, no desktop input or network."""
 
-import asyncio
+import json
 import os
 import re
 import sys
 import tempfile
-import threading
 import time
 import unittest
-from concurrent.futures import Future
 from unittest.mock import patch
 
 import start
@@ -22,61 +20,62 @@ os.environ.update(
     SD_ENABLE_ASIO="1",
 )
 start.prepare()
+os.environ["QT_QPA_PLATFORM"] = "offscreen"
 if "--offscreen" in sys.argv:
-    os.environ["QT_QPA_PLATFORM"] = "offscreen"
     sys.argv.remove("--offscreen")
-from PySide6.QtCore import Qt
-from PySide6.QtWidgets import QMessageBox
 
-from offline import settings
-from offline.checks import Loopback, reply
-from offline.policy import POLICY
-from offline.ui import Window, application
+import httpx
+from PySide6.QtWidgets import QComboBox, QLineEdit, QPlainTextEdit
 
+from offline import settings, windows
+from offline.checks import reply
+from offline.policy import COUNTS
+from offline.ui import Review, Window, application
 
-class LocalServer(Loopback):
-    def respond(self, path, headers, body):
-        self.requests.append((headers.get("authorization"), body))
-        text = body["messages"][-1]["content"]
-        if isinstance(text, list):
-            return 400, "application/json", b'{"error":"no images"}', {}
-        phrase = re.search(r"FF\d{5}", text).group()
-        mime, data = reply(phrase, body["stream"])
-        return 200, mime, data, {}
+COUNTS.install()
 
 
 class ApplicationTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.app = application()
+        if cls.app.platformName() != "offscreen":
+            raise RuntimeError("Offscreen test only")
         cls.app.setQuitOnLastWindowClosed(False)
 
     def setUp(self):
-        temp = tempfile.TemporaryDirectory()
-        self.addCleanup(temp.cleanup)
-        self.old = os.environ.get("LOCALAPPDATA")
-        os.environ["LOCALAPPDATA"] = temp.name
-        self.count = (POLICY.lookups, POLICY.external_attempts, POLICY.denied)
+        temp = self.enterContext(tempfile.TemporaryDirectory())
+        self.enterContext(patch.dict(os.environ, LOCALAPPDATA=temp))
+        self.count = (COUNTS.lookups, COUNTS.external_attempts)
+        self.errors = []
+        self.enterContext(patch.object(sys, "excepthook", lambda t, e, tb: self.errors.append((t, e))))
+        self.forbidden = [
+            self.enterContext(patch.object(windows, name, side_effect=AssertionError))
+            for name in ("visible_apps", "select_window", "ensure_foreground")
+        ]
+        self.forbidden.append(self.enterContext(patch("offline.voice.record", side_effect=AssertionError)))
+        self.forbidden.append(self.enterContext(patch("offline.replies.play", side_effect=AssertionError)))
         self.window = Window()
-        self.window.setAttribute(Qt.WidgetAttribute.WA_DontShowOnScreen)
         self.window.show()
         self.app.processEvents()
 
     def tearDown(self):
         self.window.close()
+        self.wait()
+        self.window.deleteLater()
         self.app.processEvents()
-        if self.old:
-            os.environ["LOCALAPPDATA"] = self.old
-        else:
-            os.environ.pop("LOCALAPPDATA", None)
-        self.assertEqual(self.count, (POLICY.lookups, POLICY.external_attempts, POLICY.denied))
+        self.assertFalse(self.errors)
+        for operation in self.forbidden:
+            operation.assert_not_called()
+        self.assertEqual(self.count, (COUNTS.lookups, COUNTS.external_attempts))
 
     def wait(self):
-        deadline = time.monotonic() + 15
+        deadline = time.monotonic() + 10
         while self.window.job and time.monotonic() < deadline:
             self.app.processEvents()
-            time.sleep(0.01)
+            time.sleep(0.005)
         self.assertIsNone(self.window.job)
+        self.app.processEvents()
 
     def test_launch_and_layout(self):
         for name in (
@@ -89,121 +88,221 @@ class ApplicationTests(unittest.TestCase):
         ):
             self.assertNotIn(name, os.environ)
         self.assertFalse(settings.file_name().exists())
-        self.assertEqual(self.window.target.currentText(), "")
-        for i in range(3):
-            self.window.tabs.setCurrentIndex(i)
-            self.app.processEvents()
-            self.assertTrue(self.window.tabs.currentWidget().isVisible())
-            self.assertTrue(self.window.footer.isVisible())
-        self.assertFalse(self.window.cancel_button.isVisible())
-        self.assertIn("Built-in", self.window.info.text())
-
-    def test_no_target_or_unconfigured_planner(self):
         w = self.window
-        w.editor.setPlainText("Describe this window")
-        w.preview.click()
-        self.assertIn("Select a running", w.results.toPlainText())
-        w.target.setEditText("FreefallTestPad.exe")
-        w.act.click()
-        self.assertIn("Connect your internal model", w.results.toPlainText())
-        self.assertIsNone(w.job)
-        w.clear_button.click()
-        self.assertFalse(w.results.toPlainText() or w.editor.toPlainText())
+        d = w.desktop
+        self.assertEqual(
+            (w.desktop_index, w.meeting_index, w.connection_index, w.bench_index, w.check_index),
+            (0, 1, 2, 3, 4),
+        )
+        self.assertEqual((w.tabs.count(), w.tabs.currentIndex()), (5, w.desktop_index))
+        self.assertEqual(w.page_heading.text(), w.tabs.buttons[w.desktop_index].accessibleName())
+        self.assertNotIn("Task", [b.accessibleName() for b in w.tabs.buttons])
+        self.assertFalse(hasattr(w, "target"))
+        self.assertFalse(any(c.isEditable() for c in w.tabs.currentWidget().findChildren(QComboBox)))
+        history = w.bench.selector
+        budget_labels = [history.itemText(i) for i in range(history.count())]
+        self.assertNotRegex(" ".join([w.bench.message.text(), *budget_labels]), r"(?i)\btask\b|selected app")
+        self.assertEqual(d.mode, "hands")
+        self.assertTrue(d.mode_buttons["hands"].isChecked() and d.wake.isEnabled())
+        self.assertIsInstance(d.typed, QLineEdit)
+        self.assertEqual(d.replies.mode.currentData(), w.cfg.replies)
+        self.assertEqual(d.replies.voice.currentData(), w.cfg.speaker)
+        for control in (d.replies.mode, d.replies.voice, d.replies.test):
+            self.assertTrue(control.isVisible() and control.isEnabled() and control.accessibleName())
+        self.assertTrue(d.typed.isVisible() and d.start_button.isVisible() and d.type_button.isVisible())
+        self.assertFalse(d.active or d.model.isEnabled() or w.cancel_button.isVisible())
+        for i in range(w.tabs.count()):
+            w.tabs.buttons[i].click()
+            self.app.processEvents()
+            self.assertEqual(w.tabs.currentIndex(), i)
+            self.assertTrue(w.tabs.currentWidget().isVisible() and w.footer.isVisible())
+
+    def test_visible_english_hebrew_and_grid_help_examples_reach_the_parser(self):
+        from offline.overlay import HELP
+        from offline.voice_commands import parse
+
+        d = self.window.desktop
+        self.assertFalse(d.examples.isVisible())
+        d.examples_button.click()
+        self.app.processEvents()
+        self.assertTrue(d.examples.isVisible())
+        plain = [text for pair in d.example_phrases for text in pair] + ["Grid   ·   רשת", *HELP]
+
+        def commands(lines):
+            return [s.strip() for line in lines for s in re.split("[|·→←]", line) if s.strip()]
+
+        requests = commands(plain)
+        self.assertGreaterEqual(len(requests), 70)
+        for word, mode in (("nova", "hands"), ("computer", "hands"), ("computer", "ptt"), ("nova", "ptt")):
+            d.wake.setCurrentIndex(d.wake.findData(word))
+            d.switch(mode)
+            self.app.processEvents()
+            lines = [label.text() for pair in d.example_rows for label in pair] + d.help_examples()
+            self.assertEqual(len(commands(lines)), len(commands(plain)))
+            for example, original in zip(commands(lines), requests, strict=True):
+                with self.subTest(word=word, mode=mode, example=example):
+                    typed = parse(original)
+                    self.assertIsNotNone(typed)
+                    if mode == "ptt":
+                        self.assertEqual(example, original)
+                    else:
+                        self.assertTrue(example.startswith((d.words[0] + ", ", d.words[1] + ", ")))
+                    # Parse exactly what appears in the UI. Never fix up missing words.
+                    self.assertEqual(parse(example, mode == "hands", word), typed)
+            for sentence in re.findall(r"[“״]([^”״]+)[”״]", d.instructions.text()):
+                with self.subTest(guide=sentence, mode=mode):
+                    self.assertIsNotNone(parse(sentence, mode == "hands", word))
+        d.examples_button.click()
+        self.assertFalse(d.examples.isVisible())
+
+    def test_offline_typed_command_needs_no_app_picker_or_server(self):
+        w = self.window
+        d = w.desktop
+        with patch.object(d, "start") as launch, patch.object(w, "approve_request", return_value=True):
+            for command in ("scroll down", "עבור לוורד", "type שלום Nova"):
+                with self.subTest(command=command):
+                    d.typed.setText(command)
+                    self.assertTrue(d.type_button.isEnabled())
+                    d.type_button.click()
+                    self.app.processEvents()
+                    launch.assert_called_once()
+                    launch.reset_mock()
+                    self.assertIsNone(w.job)
+        self.assertFalse(w.cfg.url or w.key)
+        self.assertFalse(settings.file_name().exists())
 
     def test_invalid_endpoint_does_not_persist(self):
         w = self.window
-        w.tabs.setCurrentIndex(1)
-        w.url.setText("https://203.0.113.3")
-        w.test_button.click()
-        self.assertIn("blocked", w.connection_note.text())
-        self.assertFalse(settings.file_name().exists())
+        w.tabs.buttons[w.connection_index].click()
+        w.url.setText("http://203.0.113.3")
+        with patch("offline.ui.check_connection", side_effect=AssertionError) as probe:
+            w.test_button.click()
+            self.assertIn("unencrypted", w.connection_note.text().lower())
+            self.assertFalse(settings.file_name().exists())
+            self.assertIsNone(w.job)
+            probe.assert_not_called()
         w.auth.setText("old")
         w.url.textEdited.emit("other")
         self.assertFalse(w.auth.text())
 
     def test_ui_connection_save_fallback_and_forget(self):
-        ready = threading.Event()
-        stop = threading.Event()
-        s = LocalServer()
+        # Keep the real gateway, headers, response parser, retry and UI worker. No listening socket.
+        url = "http://127.0.0.1:8901/v1"
+        token = "generated-session-only"
+        requests = []
+        client = httpx.AsyncClient
 
-        async def accept():
-            async with s:
-                ready.set()
-                while not stop.is_set():
-                    await asyncio.sleep(0.01)
+        def respond(request):
+            body = json.loads(request.content)
+            requests.append((request.headers.get("authorization"), body))
+            text = body["messages"][-1]["content"]
+            if body["stream"] or isinstance(text, list):
+                return httpx.Response(400)
+            phrase = re.search(r"FF\d{5}", text).group()
+            mime, data = reply(phrase, False)
+            return httpx.Response(200, headers={"Content-Type": mime}, stream=httpx.ByteStream(data))
 
-        server = threading.Thread(target=lambda: asyncio.run(accept()), daemon=True)
-        server.start()
-        try:
-            self.assertTrue(ready.wait(5))
-            w = self.window
-            w.tabs.setCurrentIndex(1)
-            w.url.setText(s.cfg.url)
-            w.model.setText("Case-Sensitive")
-            w.auth.setText(s.key)
-            w.test_button.click()
-            self.assertIn("connection", w.job)
-            self.assertFalse(w.tabs.isTabEnabled(0))
-            self.wait()
-            self.assertIn("saved", w.footer.text(), w.connection_note.text())
-            self.assertFalse(w.images.isChecked())
-            self.assertEqual(len(s.requests), 2)
-            self.assertTrue(all(auth == "Bearer " + s.key for auth, _ in s.requests))
-            self.assertNotIn(s.key, settings.file_name().read_text())
-            self.assertEqual(settings.load().model, "Case-Sensitive")
-            w2 = Window()
-            self.assertEqual(w2.url.text(), s.cfg.url)
-            self.assertFalse(w2.key or w2.auth.text())
-            w2.close()
-            w.reset_button.click()
-            self.assertFalse(settings.file_name().exists())
-            self.assertFalse(w.auth.text() or w.key or w.cfg.url)
-        finally:
-            stop.set()
-            server.join(timeout=5)
-
-    def test_voice_only_edits_the_request(self):
         w = self.window
-        w.editor.setPlainText("Before")
+        draft = "type Private draft 58211"
+        w.desktop.typed.setText(draft)
+        w.tabs.buttons[w.connection_index].click()
+        w.more_settings.setChecked(True)
+        w.url.setText(url)
+        self.assertFalse(w.images.isChecked())
+        w.images.setChecked(True)
+        w.streaming.setChecked(True)
+        w.model.setText("Case-Sensitive")
+        w.auth.setText(token)
         with (
-            patch("offline.voice.record", return_value="sample dictated"),
-            patch("offline.ui.run", side_effect=AssertionError) as run,
+            patch("offline.gateway.resolve", return_value=("127.0.0.1",)),
+            patch.object(
+                httpx, "AsyncClient", lambda **kwargs: client(transport=httpx.MockTransport(respond), **kwargs)
+            ),
         ):
-            w.talk.click()
+            w.test_button.click()
+            self.assertEqual(w.job, "connection", w.connection_note.text())
+            self.assertFalse(w.tabs.isTabEnabled(w.desktop_index))
             self.wait()
-            self.assertEqual(w.editor.toPlainText(), "Before sample dictated")
-            self.assertIn("Review", w.footer.text())
-            run.assert_not_called()
+        self.assertEqual([r["stream"] for _, r in requests], [True, False, False], w.connection_note.text())
+        self.assertTrue(all(auth == "Bearer " + token for auth, _ in requests))
+        for _, body in requests:
+            self.assertEqual(body["model"], "Case-Sensitive")
+            self.assertNotIn(token, json.dumps(body))
+            self.assertNotIn("Private draft", json.dumps(body))
+        self.assertEqual(w.desktop.typed.text(), draft)
+        self.assertIsInstance(requests[-1][1]["messages"][-1]["content"], list)
+        self.assertFalse(w.images.isChecked() or w.streaming.isChecked())
+        self.assertFalse(settings.load().images)
+        self.assertNotIn(token, settings.file_name().read_text())
+        self.assertEqual((settings.load().model, settings.load().streaming), ("Case-Sensitive", False))
+        self.assertEqual(w.key, token)
+        other = Window()
+        try:
+            self.assertEqual(other.url.text(), url)
+            self.assertFalse(other.key or other.auth.text())
+        finally:
+            other.close()
+            other.deleteLater()
+        w.reset_button.click()
+        self.assertFalse(settings.file_name().exists())
+        self.assertFalse(w.auth.text() or w.key or w.cfg.url)
+        self.assertEqual(w.desktop.typed.text(), draft)
+
+    def test_command_edits_and_invalid_submission_are_inert(self):
+        w = self.window
+        d = w.desktop
+        with (
+            patch.object(d, "start") as launch,
+            patch.object(w, "approve_request", return_value=True) as review,
+        ):
+            d.typed.setText("type This stays in the command field")
+            w.tabs.buttons[w.meeting_index].click()
+            self.assertFalse(w.meetings.transcript.toPlainText())
+            w.tabs.buttons[w.desktop_index].click()
+            self.assertEqual(d.typed.text(), "type This stays in the command field")
+            for text in ("", "   ", "switch to", "open imaginary app", "type " + "x" * 161):
+                d.typed.setText(text)
+                d.type_button.click()
+                self.app.processEvents()
+                self.assertIsNone(w.job)
+                self.assertTrue(w.isVisible())
+            launch.assert_not_called()
+            review.assert_not_called()
 
     def test_confirmation_is_explicit(self):
         w = self.window
-        w.stop = threading.Event()
+        literal = "type <b>sample</b> שלום"
         for accepted in (False, True):
-            f = Future()
-            w.review_dialog("FreefallTestPad.exe", "type <b>sample</b>", "Test", f)
-            self.app.processEvents()
-            b = w.review_box
-            self.assertEqual(b.textFormat(), Qt.TextFormat.PlainText)
-            self.assertEqual(b.defaultButton().text(), "Decline")
-            self.assertFalse(f.done())
-            wanted = QMessageBox.ButtonRole.AcceptRole if accepted else QMessageBox.ButtonRole.RejectRole
-            next(bt for bt in b.buttons() if b.buttonRole(bt) == wanted).click()
-            self.app.processEvents()
-            self.assertIs(f.result(timeout=2), accepted)
+
+            def interact(dialog, accepted=accepted):
+                dialog.open()
+                self.app.processEvents()
+                self.assertIsInstance(dialog.details, QPlainTextEdit)
+                self.assertEqual(literal, dialog.details.toPlainText())
+                self.assertTrue(dialog.details.isReadOnly())
+                self.assertTrue(dialog.cancel.isDefault())
+                (dialog.approve if accepted else dialog.cancel).click()
+                self.assertFalse(dialog.isVisible())
+                return dialog.result()
+
+            with patch.object(Review, "exec", interact):
+                self.assertIs(w.approve_request("Review", "Desktop", literal, "Approve"), accepted)
 
     def test_cancel_and_reuse(self):
         w = self.window
-
-        def waiting(status, stop):
-            stop.wait(timeout=3)
-
-        w.begin("task", "Busy", waiting)
-        self.assertTrue(w.cancel_button.isVisible())
-        self.assertFalse(w.act.isEnabled())
-        w.cancel_button.click()
-        self.wait()
-        self.assertTrue(w.act.isEnabled())
-        self.assertEqual(w.footer.text(), "Stopped")
+        d = w.desktop
+        d.typed.setText("scroll down")
+        w.tabs.buttons[w.check_index].click()
+        for _ in range(2):
+            w.begin("check", "Busy", lambda status, stop: stop.wait(timeout=3))
+            self.assertTrue(w.cancel_button.isVisible())
+            self.assertFalse(d.start_button.isEnabled() or d.type_button.isEnabled() or d.typed.isEnabled())
+            w.cancel_button.click()
+            self.wait()
+            self.assertTrue(w.stop.is_set())
+            self.assertFalse(w.cancel_button.isVisible())
+            self.assertTrue(d.start_button.isEnabled() and d.type_button.isEnabled() and d.typed.isEnabled())
+            self.assertEqual(d.typed.text(), "scroll down")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,1 @@
+{"trial": 1, "outcome": "failed", "full_ms": 493.1788, "stage_ms": {"route": 1.2137, "dns": 0.2747, "link": 375.0607, "first": 95.9265, "rest": 18.9701, "check": 1.7331}, "detail_ms": {"headers": 388.5902, "ttft": 471.2089, "body": 491.5786}}

@@ -1,0 +1,315 @@
+{
+  "d1": {
+    "id": "LiquidAI/d1-omni-600M-GGUF",
+    "revision": "8eb2d2a1c5404bba8a34a88bd8e159c242197d51",
+    "link": "https://huggingface.co/LiquidAI/d1-omni-600M-GGUF/tree/8eb2d2a1c5404bba8a34a88bd8e159c242197d51",
+    "license_metadata": "other",
+    "files": {}
+  },
+  "d2": {
+    "id": "LiquidAI/d1-2B-GGUF",
+    "revision": "929bede74eacc1f46df9785207e979717818c639",
+    "link": "https://huggingface.co/LiquidAI/d1-2B-GGUF/tree/929bede74eacc1f46df9785207e979717818c639",
+    "license_metadata": "other",
+    "files": {}
+  },
+  "det": {
+    "id": "PaddlePaddle/PP-OCRv6_tiny_det_onnx",
+    "revision": "2ba1506c0380b8f0b03dd142459aac66d4421f6c",
+    "link": "https://huggingface.co/PaddlePaddle/PP-OCRv6_tiny_det_onnx/tree/2ba1506c0380b8f0b03dd142459aac66d4421f6c",
+    "license_metadata": "apache-2.0",
+    "files": {
+      "det/inference.onnx": {
+        "source": "inference.onnx",
+        "sha256": "193bab7a04fca699a6c82e6abb5b81bdb28177f0abd4062552b04908dafb19f8",
+        "bytes": 1780590
+      },
+      "det/inference.yml": {
+        "source": "inference.yml",
+        "sha256": "3ac018be6f97499a08faa3bbdeb33640968d9307f6736d152902747a9f259593",
+        "bytes": 883
+      }
+    }
+  },
+  "e5": {
+    "id": "intfloat/multilingual-e5-small",
+    "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "link": "https://huggingface.co/intfloat/multilingual-e5-small/tree/614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "license_metadata": "mit",
+    "files": {
+      "e5.onnx": {
+        "source": "onnx/model_qint8_avx512_vnni.onnx",
+        "sha256": "dd476dd0c2514e9b9be83aeb3853fac0763e0bdf4a71645407587d77c48a2d88",
+        "bytes": 118346824
+      },
+      "tokenizer.json": {
+        "source": "onnx/tokenizer.json",
+        "sha256": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39",
+        "bytes": 17082730
+      }
+    }
+  },
+  "e5q": {
+    "id": "Xenova/multilingual-e5-small",
+    "revision": "761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+    "link": "https://huggingface.co/Xenova/multilingual-e5-small/tree/761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+    "license_metadata": null,
+    "files": {
+      "model_int8.onnx": {
+        "source": "onnx/model_int8.onnx",
+        "sha256": "4d24e2bc01a447951524466ef533e52944bf48509e6552810bcee1a2711cb02c",
+        "bytes": 118054593
+      }
+    }
+  },
+  "fast": {
+    "id": "gguf-org/fastvlm-gguf",
+    "revision": "54f3bab9929892d642139c61335e6dc655a619e0",
+    "link": "https://huggingface.co/gguf-org/fastvlm-gguf/tree/54f3bab9929892d642139c61335e6dc655a619e0",
+    "license_metadata": "apple-amlr",
+    "files": {}
+  },
+  "flor": {
+    "id": "microsoft/Florence-2-base",
+    "revision": "5ca5edf5bd017b9919c05d08aebef5e4c7ac3bac",
+    "link": "https://huggingface.co/microsoft/Florence-2-base/tree/5ca5edf5bd017b9919c05d08aebef5e4c7ac3bac",
+    "license_metadata": "mit",
+    "files": {
+      "flor/tokenizer.json": {
+        "source": "tokenizer.json",
+        "sha256": "847bbeab6174d66a88898f729d52fa8d355fafe1bea101cf960dd404581df70e",
+        "bytes": 1355863
+      }
+    }
+  },
+  "go": {
+    "id": "ThreeLucky/Goclick-Ondevice",
+    "revision": "f981a89da56bbed4c19ea6b6681622b1374108be",
+    "link": "https://huggingface.co/ThreeLucky/Goclick-Ondevice/tree/f981a89da56bbed4c19ea6b6681622b1374108be",
+    "license_metadata": "mit",
+    "files": {
+      "go/encoder_model_int8.onnx": {
+        "source": "encoder_model_int8.onnx",
+        "sha256": "cab406d70f578e70c821f5b2187cc712358b08512e496aea038724ad6f8eb449",
+        "bytes": 83332149
+      },
+      "go/tokenizer.json": {
+        "source": "tokenizer.json",
+        "sha256": "847bbeab6174d66a88898f729d52fa8d355fafe1bea101cf960dd404581df70e",
+        "bytes": 1355863
+      },
+      "go/vision_encoder_int8.onnx": {
+        "source": "vision_encoder_int8.onnx",
+        "sha256": "7420aaf2ca55759a5a31239df9b9a5915c94e6e5a14eb8175bab408e24169d3b",
+        "bytes": 94872282
+      },
+      "go/decoder_model_int8.onnx": {
+        "source": "decoder_model_int8.onnx",
+        "sha256": "6aa8cdb3a33598c45e35b05b5b0e6dfa2d891e64800e88f2ebd00e725160f381",
+        "bytes": 137835519
+      }
+    }
+  },
+  "gorig": {
+    "id": "HongxinLi/GoClick-Base",
+    "revision": "05633a495f9d2ce823372d0c7fd9b0b4bb67c6fa",
+    "link": "https://huggingface.co/HongxinLi/GoClick-Base/tree/05633a495f9d2ce823372d0c7fd9b0b4bb67c6fa",
+    "license_metadata": "mit",
+    "files": {}
+  },
+  "laya": {
+    "id": "onnx-community/laya-ONNX",
+    "revision": "42e2a6e3b3708c8ff5f61f4aa75c314b1449199b",
+    "link": "https://huggingface.co/onnx-community/laya-ONNX/tree/42e2a6e3b3708c8ff5f61f4aa75c314b1449199b",
+    "license_metadata": "apache-2.0",
+    "files": {}
+  },
+  "laya2": {
+    "id": "convaiinnovations/laya",
+    "revision": "ed6524f5ce8961e6b8dbd25004fa9b8ac8e80ec5",
+    "link": "https://huggingface.co/convaiinnovations/laya/tree/ed6524f5ce8961e6b8dbd25004fa9b8ac8e80ec5",
+    "license_metadata": "apache-2.0",
+    "files": {}
+  },
+  "lg": {
+    "id": "ggml-org/Laya-GGUF",
+    "revision": "83d83a173ecc9a04c5360f3a051e82d498c19b69",
+    "link": "https://huggingface.co/ggml-org/Laya-GGUF/tree/83d83a173ecc9a04c5360f3a051e82d498c19b69",
+    "license_metadata": "apache-2.0",
+    "files": {
+      "lg.gguf": {
+        "source": "Laya-Q8_0.gguf",
+        "sha256": "ac6a51fd7a7907bc9dd61e85f7e6b989f57a635e2232a8f0345f5c51ca6cb3ea",
+        "bytes": 449397728
+      }
+    }
+  },
+  "mai": {
+    "id": "mradermacher/MAI-UI-2B-GGUF",
+    "revision": "d5225b4924a14ac6d919fcf8c2673e7be6aef62c",
+    "link": "https://huggingface.co/mradermacher/MAI-UI-2B-GGUF/tree/d5225b4924a14ac6d919fcf8c2673e7be6aef62c",
+    "license_metadata": "apache-2.0",
+    "files": {
+      "mai/MAI-UI-2B.mmproj-Q8_0.gguf": {
+        "source": "MAI-UI-2B.mmproj-Q8_0.gguf",
+        "sha256": "abeaacca571eeaf59ff193d3485025d0e532cd9c04501ef6779a685182fe561e",
+        "bytes": 445053216
+      },
+      "mai/MAI-UI-2B.Q4_K_M.gguf": {
+        "source": "MAI-UI-2B.Q4_K_M.gguf",
+        "sha256": "b94cb3016fba2a47ea8de73e2dd647e47547d9367bf40c45118350ad50554784",
+        "bytes": 1107410400
+      }
+    }
+  },
+  "ocr": {
+    "id": "PaddlePaddle/en_PP-OCRv5_mobile_rec",
+    "revision": "267c36e24c331595590fe7bd72bde2436fd286f2",
+    "link": "https://huggingface.co/PaddlePaddle/en_PP-OCRv5_mobile_rec/tree/267c36e24c331595590fe7bd72bde2436fd286f2",
+    "license_metadata": "apache-2.0",
+    "files": {}
+  },
+  "od": {
+    "id": "PaddlePaddle/PP-OCRv5_mobile_det",
+    "revision": "0d63e78e2b680928f6b1747d76a08db6e645efb7",
+    "link": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/tree/0d63e78e2b680928f6b1747d76a08db6e645efb7",
+    "license_metadata": "apache-2.0",
+    "files": {}
+  },
+  "pp": {
+    "id": "mistyeye2088/PinPoint-175M",
+    "revision": "5a691eb8fe598f316e66b5811bb1dc7107aa765a",
+    "link": "https://huggingface.co/mistyeye2088/PinPoint-175M/tree/5a691eb8fe598f316e66b5811bb1dc7107aa765a",
+    "license_metadata": "apache-2.0",
+    "files": {
+      "pp/pinpoint_175m_v2_int8.onnx": {
+        "source": "v2/pinpoint_175m_v2_int8.onnx",
+        "sha256": "fd323afe4c2231f51dd86f639e337e0d2981b37be0fbc990583ba85b2db5b655",
+        "bytes": 178871848
+      }
+    }
+  },
+  "q17": {
+    "id": "Qwen/Qwen3-1.7B-GGUF",
+    "revision": "90862c4b9d2787eaed51d12237eafdfe7c5f6077",
+    "link": "https://huggingface.co/Qwen/Qwen3-1.7B-GGUF/tree/90862c4b9d2787eaed51d12237eafdfe7c5f6077",
+    "license_metadata": "apache-2.0",
+    "files": {
+      "q17.gguf": {
+        "source": "Qwen3-1.7B-Q8_0.gguf",
+        "sha256": "061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a",
+        "bytes": 1834426016
+      }
+    }
+  },
+  "q3": {
+    "id": "Qwen/Qwen3-0.6B-GGUF",
+    "revision": "23749fefcc72300e3a2ad315e1317431b06b590a",
+    "link": "https://huggingface.co/Qwen/Qwen3-0.6B-GGUF/tree/23749fefcc72300e3a2ad315e1317431b06b590a",
+    "license_metadata": "apache-2.0",
+    "files": {
+      "q3.gguf": {
+        "source": "Qwen3-0.6B-Q8_0.gguf",
+        "sha256": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031",
+        "bytes": 639446688
+      }
+    }
+  },
+  "q35": {
+    "id": "ggml-org/Qwen3.5-0.8B-GGUF",
+    "revision": "1c0b5292de5ccd62235595d1557c0d70d46c3d9d",
+    "link": "https://huggingface.co/ggml-org/Qwen3.5-0.8B-GGUF/tree/1c0b5292de5ccd62235595d1557c0d70d46c3d9d",
+    "license_metadata": "apache-2.0",
+    "files": {
+      "q35.gguf": {
+        "source": "Qwen3.5-0.8B-Q4_0.gguf",
+        "sha256": "57d1997790d1744fba5b40a7317df71ea5e2acee28c47e78f0cce39c0703f8cf",
+        "bytes": 563036064
+      },
+      "q35-vision.gguf": {
+        "source": "mmproj-Qwen3.5-0.8B-Q8_0.gguf",
+        "sha256": "6c956be1be0cedf25f0c0452c0ec3d084608a5207ffca064f28ced88ace4d84d",
+        "bytes": 115923616
+      }
+    }
+  },
+  "qbase": {
+    "id": "Qwen/Qwen3.5-0.8B",
+    "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+    "link": "https://huggingface.co/Qwen/Qwen3.5-0.8B/tree/2fc06364715b967f1860aea9cf38778875588b17",
+    "license_metadata": "apache-2.0",
+    "files": {}
+  },
+  "rec": {
+    "id": "PaddlePaddle/PP-OCRv6_tiny_rec_onnx",
+    "revision": "2612ab37152ae0a677521bae4e1e3d4fb4cf7c30",
+    "link": "https://huggingface.co/PaddlePaddle/PP-OCRv6_tiny_rec_onnx/tree/2612ab37152ae0a677521bae4e1e3d4fb4cf7c30",
+    "license_metadata": "apache-2.0",
+    "files": {
+      "rec/inference.onnx": {
+        "source": "inference.onnx",
+        "sha256": "9ef676d6ed3c88256a2d92c640c44f25b0c40947e111b14b8be8f594091563e6",
+        "bytes": 4462639
+      },
+      "rec/inference.yml": {
+        "source": "inference.yml",
+        "sha256": "66170210bad538e83fff3c4a3867e547d6bf20b50d64b20347c4b913f3034ea1",
+        "bytes": 55571
+      }
+    }
+  },
+  "small": {
+    "id": "PaddlePaddle/PP-OCRv6_small_rec_onnx",
+    "revision": "b8f84f0b80c529de40b4fbb3544b84fa7233a513",
+    "link": "https://huggingface.co/PaddlePaddle/PP-OCRv6_small_rec_onnx/tree/b8f84f0b80c529de40b4fbb3544b84fa7233a513",
+    "license_metadata": "apache-2.0",
+    "files": {
+      "small/inference.onnx": {
+        "source": "inference.onnx",
+        "sha256": "5435fd747c9e0efe15a96d0b378d5bd157e9492ed8fd80edf08f30d02fa24634",
+        "bytes": 21159378
+      },
+      "small/inference.yml": {
+        "source": "inference.yml",
+        "sha256": "ab078671bb49f06228eadccd34f1bb501e157f7a047095ffb943ba81512c77d1",
+        "bytes": 150579
+      }
+    }
+  },
+  "smol": {
+    "id": "ggml-org/SmolVLM-256M-Instruct-GGUF",
+    "revision": "b9e4379657e1450d04d02eec8e345667265b0a00",
+    "link": "https://huggingface.co/ggml-org/SmolVLM-256M-Instruct-GGUF/tree/b9e4379657e1450d04d02eec8e345667265b0a00",
+    "license_metadata": "apache-2.0",
+    "files": {
+      "smol/mmproj-SmolVLM-256M-Instruct-Q8_0.gguf": {
+        "source": "mmproj-SmolVLM-256M-Instruct-Q8_0.gguf",
+        "sha256": "7e943f7c53f0382a6fc41b6ee0c2def63ba4fded9ab8ed039cc9e2ab905e0edd",
+        "bytes": 103769856
+      },
+      "smol/SmolVLM-256M-Instruct-Q8_0.gguf": {
+        "source": "SmolVLM-256M-Instruct-Q8_0.gguf",
+        "sha256": "2a31195d3769c0b0fd0a4906201666108834848db768af11de1d2cef7cd35e65",
+        "bytes": 175054528
+      }
+    }
+  },
+  "visp": {
+    "id": "qvac/VisionPsy2-490M-GGUF",
+    "revision": "6cf5815fe06c87445e4870523d0d27b4225416c9",
+    "link": "https://huggingface.co/qvac/VisionPsy2-490M-GGUF/tree/6cf5815fe06c87445e4870523d0d27b4225416c9",
+    "license_metadata": "apache-2.0",
+    "files": {
+      "visp/VisionPsy2-490M-q4_k_m-imat.gguf": {
+        "source": "VisionPsy2-490M-q4_k_m-imat.gguf",
+        "sha256": "4a4e4740e1867d54acaa0d1a2eb189c08e30e1a63a29ee93cd4e0da9116595be",
+        "bytes": 244321248
+      },
+      "visp/mmproj-VisionPsy2-490M-q8.gguf": {
+        "source": "mmproj-VisionPsy2-490M-q8.gguf",
+        "sha256": "fc5ef34ef2f6d5f87aa6876f678db20d1c49c2eaa3cd59a9e860309a4870a622",
+        "bytes": 113564288
+      }
+    }
+  }
+}

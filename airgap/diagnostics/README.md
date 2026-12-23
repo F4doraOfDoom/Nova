@@ -1,45 +1,38 @@
-# Check your on-prem model without sharing a screen
+# Check your on-prem model
 
-Use this **optional** test after the normal **Connection → Test and save** step. Freefall works without this diagnostic. All Python dependencies come from the extracted Windows ZIP.
+This optional diagnostic sends generated English and Hebrew prompts to the connection saved in Nova. It never executes replies, records audio, reads live app controls or captures your screen. Your inference service may log requests.
 
 ## Start in Windows
 
-1. Take the whole `diagnostics` folder from `airgap/diagnostics` in the [fork](https://github.com/F4doraOfDoom/freefall-airgap). Transfer it through the same approved process as the ZIP. Keep it beside the extracted `Freefall` folder. Do not place extra scripts inside the application folder.
+1. Copy the complete `diagnostics` folder from the same [fork](https://github.com/F4doraOfDoom/Nova) release beside the extracted `Nova` folder. Keep both folders intact.
+2. In Nova, use **Connection → Test and save** with the approved endpoint, model ID and any internal CA. Use HTTPS for credentials.
+3. Double-click **Check model.cmd**. Verify the destination, model and request count. Press Enter to cancel or type `TEST` to continue. Enter an optional key only at the hidden prompt. A site launcher can supply `NOVA_BEARER` with `NOVA_ENDPOINT` matching the saved URL.
 
-```text
-C:\Test\
-    Freefall\
-        Freefall.exe
-        runtime\
-    diagnostics\
-        Check model.cmd
-        check_model.py
-        README.md
-```
+## Choose a profile
 
-2. Open Freefall as the same Windows user who will run the check. Enter the private Chat Completions URL, exact local model ID and any required internal CA. Save a successful connection. If **App images** is turned off, the diagnostic sends only text. Close Freefall if you wish.
-3. Double-click **Check model.cmd**. Review the displayed destination and model. To cancel, press Enter. To continue, type `TEST` and press Enter. Enter a session bearer key at the hidden prompt only if needed. Use a trusted HTTPS endpoint, especially with a key. Never put secrets on the command line.
-4. Expect three numbered-control checks and, if enabled, three image checks. Each prints elapsed time and a result. Review the answers before using a real app. The test never executes a model response.
-
-The test uses the saved connection, the same server restrictions and TLS checks, Freefall's prompt builder, transport and command parser. It sends a generated list of buttons with randomized numbers. In image mode it also sends an inline JPEG with a blue square in a randomized position. It does not open your apps, capture your screen, read live controls, record audio, store the key or change your settings. Your inference service may log requests. It requires the internal service and any internal DNS used by its name.
-
-## Read the results
-
-| Result | Next step |
+| Options | Generated requests |
 | --- | --- |
-| All selected examples matched | Try Preview on an empty, non-sensitive document. Check the proposed destination and controls before using Run in app. |
-| Numbered controls matched but image targeting failed | Inspect the multimodal serving configuration, image template and coordinate handling. Try controls only while investigating. |
-| Image targeting was skipped | Image support is unverified. Check whether Test and save switched to controls only or images were intentionally disabled. |
-| Wrong target or unexpected format | Verify the exact deployed weights, model alias, chat template, response format and thinking settings. Repeat with more rounds. |
-| The reply hit the output limit | If your server supports it, enable the request to disable thinking in Connection, save and retry. The package budgets 2,048 output tokens per turn. |
-| HTTP, authentication or TLS error | Check the endpoint path, model ID, CA, clock, permissions and session key. If the gateway rejects streaming, turn off streaming in Connection and retest. Keep TLS verification enabled. |
+| Default | Three numbered-control tasks per language. With **Send app images** enabled, three additional JPEG tasks per language. Each task takes one or two requests, for 6–12 text requests or 12–24 requests with images enabled. |
+| `--controls-only` | Skip image tasks even when enabled. |
+| `--rounds 1` through `--rounds 5` | Set preview rounds per language and task type. Defaults to three. |
+| `--intents-only` | Send only 56 fixed text classification requests. |
+| `--with-intents` | Add those 56 requests once to the selected previews. |
 
-A passing round requires a valid Freefall command for the correct numbered button or a single left click inside the square after coordinate conversion. A final `done` is allowed. Extra actions, incorrect clicks and missing proposals fail. This is a small compatibility check. It does not benchmark real applications, multi-step reliability, latency under load, microphone access or Windows capture permissions. Verify each intended application separately.
-
-To test only text or change the round count, open PowerShell in the parent folder and run
+For example, run either command from the parent folder in PowerShell.
 
 ```powershell
-& '.\Freefall\runtime\python.exe' -I -B -u -X utf8 '.\diagnostics\check_model.py' --controls-only --rounds 5
+& '.\diagnostics\Check model.cmd' --intents-only
+& '.\diagnostics\Check model.cmd' --controls-only --rounds 1 --with-intents
 ```
 
-Exit code 0 means all selected examples passed. Code 1 indicates a failed check. Code 2 indicates cancellation or invalid arguments. The diagnostic has no background service. Delete the `diagnostics` folder to remove it.
+## Read the result
+
+A preview requires one press on the requested randomized fruit control or one left click near the center of the blue square. A nonempty `done` summary must follow in the same reply or on the next turn with the simulated action confirmed. A repeated action fails.
+
+The image task places an 80 × 80 blue square in an 800 × 480 JPEG. Nova converts the model’s normalized coordinates to image pixels. Each axis must be within **8 pixels of center**, inclusive. A 9-pixel error on either axis fails the trial even when the click lands inside the square. A single failed trial fails the check.
+
+The connection test checks whether the model can read a sequence of colors when images are enabled. This diagnostic also checks aim. Neither establishes accuracy on small controls or scaled displays.
+
+The classifier checks all 24 desktop commands per language. Four additional prompts per language cover negation, ambiguity, multiple actions and an unsupported request. Only `0` counts as refusal. Each reply must contain one number.
+
+Exit code 0 means every selected check passed. Code 1 indicates failure. Code 2 indicates cancellation or invalid options. A transport or format error can stop the run early. Check the model ID, chat template and image settings on failure. Passing these generated checks leaves real Windows behavior and microphone performance unverified.

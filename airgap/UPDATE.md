@@ -1,6 +1,6 @@
-# Update and release Freefall On-Prem
+# Update and release Nova
 
-**Goal** — Deliver a portable Windows 10/11 x64 ZIP that starts disconnected, dictates locally, limits actions to a selected app and uses only the configured private OpenAI-compatible Chat Completions service for planning. The desktop never runs the build scripts. A connected staging machine collects build inputs. Assembly and the first acceptance tests can then run with external IP traffic denied.
+**Goal** — Deliver a portable Windows 10/11 x64 ZIP that starts disconnected, dictates locally, controls the whole desktop with a per-action target check and uses only the configured OpenAI-compatible Chat Completions service for optional planning and meeting summaries. The desktop never runs the build scripts. A connected staging machine collects build inputs. Assembly and the first acceptance tests can then run with external IP traffic denied.
 
 Use [the maintainer README](README.md) for architecture and exact toolchain setup, [the 1.0.0 report](TESTING.md) for historical results, and [the deployment guide](docs/Deployment.txt) for desktop instructions. The original root README, install commands and `v*` release workflow describe the upstream distribution.
 
@@ -14,9 +14,11 @@ Use [the maintainer README](README.md) for architecture and exact toolchain setu
 Run the Bash examples one block at a time in the same shell. Inspect each result before continuing. Replace example versions and paths. Use a fresh working directory. If starting from scratch, first run
 
 ```bash
-git clone https://github.com/F4doraOfDoom/freefall-airgap.git
-cd freefall-airgap
+git clone https://github.com/F4doraOfDoom/Nova.git
+cd Nova
 ```
+
+For preview builds keep the three-part product version and set the exact release tag in `inventory.py`, the download and checksum links in both READMEs and `docs/Third-party.txt`. Use GitHub’s pre-release checkbox or the CLI flag `--prerelease` for an RC. Never reuse an existing tag. For upstream README changes, keep the Nova user guide and compare upstream documentation separately. Refresh the relative links in `.github/README.md` when copying from the repository root.
 
 ## 1. Choose the upstream revision
 
@@ -32,12 +34,12 @@ git log --oneline origin/main..upstream/main
 git tag --list 'airgap-*' --sort=-version:refname
 ```
 
-The push destination is `F4doraOfDoom/freefall-airgap`. The read-only upstream for this workflow is `walidboulanouar/freefall`. Read the previous release's `Info/Version.txt` or `airgap/stage.py`. Review the upstream changes, release notes, dependency locks and CI results. The version numbers below are examples. Select an unused on-prem version and a native release that matches the chosen source.
+The push destination is `F4doraOfDoom/Nova`. The read-only upstream for this workflow is `walidboulanouar/freefall`. Read the previous release's `Info/Version.txt` or `airgap/stage.py`. Review the upstream changes, release notes, dependency locks and CI results. The version numbers below are examples. Select an unused on-prem version and a native release that matches the chosen source.
 
 ```bash
-SLUG=F4doraOfDoom/freefall-airgap
-VERSION=1.0.1
-TAG="airgap-$VERSION"
+SLUG=F4doraOfDoom/Nova
+VERSION=1.1.0
+TAG="airgap-$VERSION-rc.1"
 NATIVE=v0.3.0
 BASE=$(git rev-parse 'upstream/main^{commit}')
 git ls-remote origin "refs/tags/$TAG"
@@ -134,7 +136,7 @@ ruff check airgap
 ruff format --check airgap
 git diff --check
 OUT="$PWD/airgap/.work/out"
-ZIP="Freefall-Airgap-$VERSION-Windows-x64.zip"
+ZIP="Nova-$VERSION-Windows-x64.zip"
 (cd "$OUT" && shasum -a 256 -c SHA256SUMS.txt)
 SHA=$(shasum -a 256 "$OUT/$ZIP" | awk '{print $1}')
 ```
@@ -160,9 +162,9 @@ Use a new output directory for each run. The harness blocks non-loopback IP traf
 | --- | --- |
 | `negative-control` | The **separate probe** reaches loopback, records the test destination `192.0.2.1:42424` and gets WinError 10013. A timeout or missing trace cannot prove enforcement. |
 | `idle-saved` | With a saved test server the native GUI stays open for 30 seconds without an app lookup or connection. |
-| `self-test` | The actual `Freefall.exe --self-test` exits 0, the runtime and both clients appear in the trace, and all connections and listeners use loopback. |
-| `suite` | At least the baseline 61 test cases including TLS, both speech paths, tampering, protocol authentication, application binding, preview, refusal and approved typing. No skips. Verify the launcher and manifest. |
-| `model-simulator` | Four additional tests exercise the diagnostic with correct and incorrect responses, streaming, JSON and cancellation. This uses a simulator. |
+| `self-test` | The actual `Nova.exe --self-test` exits 0 for a speed pass or 3 for a recorded speed miss, the runtime and both clients appear in the trace, and all connections and listeners use loopback. |
+| `suite` | Every test in the current tests/verify_release.py plan including TLS, both speech paths, tampering, protocol authentication, application binding, preview, refusal and approved typing. No skips. Verify the launcher and manifest. |
+| `model-simulator` | Twelve additional tests exercise the diagnostic with correct and incorrect responses, streaming, JSON and cancellation. This uses a simulator. |
 
 Investigate any outside destination, app name resolution, unrecognized process or missing signal. A wildcard source bind on port 0 before ConnectEx is distinct from a listening socket. The trace pairs `listen` with its process and bind. Windows emulation can resolve its own machine name at bootstrap. The checker accepts a matching Wine bootstrap lookup only with loopback results. Host DNS services, late or unexercised code paths and the actual Windows desktop need separate validation. Keep raw logs private. Retain reviewed `summary.json` and `connections.csv` under `airgap/evidence/<version>/` with the archive digest and testing context.
 
@@ -170,10 +172,10 @@ Investigate any outside destination, app name resolution, unrecognized process o
 
 Use an approved, signed-in Windows 10/11 x64 test PC or VM. Keep production apps and documents closed. Start with the network disconnected except for loopback. Use a new standard-user profile. Verify the ZIP's SHA-256 against the approved builder digest before and after transfer. Right-click **Extract All**. Transfer the matching `airgap/tests` and `airgap/diagnostics` directories separately for QA. They must remain siblings outside the program. Generate temporary TLS test files on the builder with `python airgap/tests/certificates.py airgap/.work/tls` and transfer them only to the test machine. Do not install the test CA.
 
-Use the following layout for the commands below. The normal desktop needs only `Freefall`. The disposable TLS certificates expire after two days. Generate fresh fixtures for a delayed acceptance test.
+Use the following layout for the commands below. The normal desktop needs only `Nova`. The disposable TLS certificates expire after two days. Generate fresh fixtures for a delayed acceptance test.
 
 ```text
-C:\Test\Freefall\Freefall.exe
+C:\Test\Nova\Nova.exe
 C:\Test\tests\verify_release.py
 C:\Test\diagnostics\Check model.cmd
 C:\Test\tls\ca.pem, ca.cer, chain.pem, tls.key
@@ -181,14 +183,14 @@ C:\Test\tls\ca.pem, ca.cer, chain.pem, tls.key
 
 ```powershell
 Set-Location C:\Test
-$py = '.\Freefall\runtime\python.exe'
+$py = '.\Nova\runtime\python.exe'
 & $py -I -B -u -X utf8 .\tests\verify_release.py --windows --cert-dir .\tls
 if ($LASTEXITCODE -ne 0) { throw 'Windows verification failed' }
 & $py -I -B -u -X utf8 .\tests\model_probe.py
 if ($LASTEXITCODE -ne 0) { throw 'Diagnostic tests failed' }
 ```
 
-The application paths in this example include no spaces. Also extract a second time to a path containing a space and non-ASCII characters, and repeat startup and the offline check. `--windows` adds real UI Automation and Windows Graphics Capture to the disposable input tests. Check each mode in **Offline check → Test a real window** and verify exactly `OfflineOK` appears and the editor closes. Try **Dictate → Finish** with a physical microphone. Confirm the transcript remains editable and no action runs. Then try Preview, one approved step, one declined step and Stop in a blank test app. Confirm the package opens without a system Python or external model cache. Check **Check offline.cmd** separately. Delete disposable keys after the run.
+The application paths in this example include no spaces. Also extract a second time to a path containing a space and non-ASCII characters, and repeat startup and the offline check. `--windows` adds real UI Automation and Windows Graphics Capture to the disposable input tests. Use **Offline check → Test in Nova’s sample window** and verify the text in the test editor. Test the microphone in **Desktop** and **Meetings**. Verify a hands-free command, an F8 command, a typed preview, a correct approval, a stale approval, a cancellation and an emergency stop. Use [native journeys](tests/NATIVE-JOURNEYS.md) and [bilingual latency](tests/BILINGUAL-LATENCY.md). Confirm the package opens without a system Python or external model cache. Check **Check offline.cmd** separately. Delete disposable keys after the run.
 
 **Verify outbound attempts at the Windows boundary.** Use your organization's existing process-aware egress and DNS logs for the test window. With Windows Filtering Platform auditing enabled, inspect Security events [5156 for allowed connections](https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-5156) and [5157 for blocked attempts](https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-5157). If [Sysmon](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon) is already configured, events 3 and 22 add process network and DNS context. Missing events with auditing disabled give no evidence. Confirm logging coverage with IT. Correlate app paths, process IDs, time and destinations across `Freefall.exe`, embedded `python.exe` and `pythonw.exe`, `FreefallControls.exe`, `freefall-windows.exe` and `FreefallTestPad.exe`. Include the controlled application and model server in the site's own review.
 
@@ -239,15 +241,15 @@ git ls-remote origin "refs/tags/$TAG"
 
 The last command should still return nothing. Confirm the full SHA and the fork owner. Prepare `airgap/.work/release-notes.md` with the Windows filename, SHA-256, extraction steps, test scope, limitations, model configuration, software approval status and links to the tagged docs. Publish only the exact tested artifacts. Do not overwrite a previous release.
 
-**GitHub UI.** Open the fork's [Releases](https://github.com/F4doraOfDoom/freefall-airgap/releases), choose Draft a new release, create the unused `airgap-X.Y.Z` tag on the tested commit and enter notes. Use **Attach binaries** to upload the Windows ZIP, Qt source ZIP, SBOM and checksum list. Wait for four complete file entries. Check the title, target, visibility and preview before publishing. GitHub adds its own two source downloads.
+**GitHub UI.** Open the fork's [Releases](https://github.com/F4doraOfDoom/Nova/releases), choose Draft a new release, create the unused `airgap-X.Y.Z` tag on the tested commit and enter notes. Use **Attach binaries** to upload the Windows ZIP, Qt source ZIP, SBOM and checksum list. Wait for four complete file entries. Check the title, target, visibility and preview before publishing. GitHub adds its own two source downloads.
 
 **GitHub CLI alternative.** With an authenticated CLI for the fork, [create the draft](https://cli.github.com/manual/gh_release_create), review it, and [publish](https://cli.github.com/manual/gh_release_edit) when ready.
 
 ```bash
-QT="Freefall-Airgap-$VERSION-Qt-Sources.zip"
-BOM="Freefall-Airgap-$VERSION-SBOM.cdx.json"
-gh release create "$TAG" --repo "$SLUG" --target "$COMMIT" --draft \
-  --title "Freefall On-Prem $VERSION for Windows x64" --notes-file airgap/.work/release-notes.md \
+QT="Nova-$VERSION-Qt-Sources.zip"
+BOM="Nova-$VERSION-SBOM.cdx.json"
+gh release create "$TAG" --prerelease --repo "$SLUG" --target "$COMMIT" --draft \
+  --title "Nova $VERSION for Windows x64" --notes-file airgap/.work/release-notes.md \
   "$OUT/$ZIP" "$OUT/$QT" "$OUT/$BOM" "$OUT/SHA256SUMS.txt"
 gh release view "$TAG" --repo "$SLUG"
 # After checking the draft
@@ -277,7 +279,7 @@ Record the published URL, tag, commit and test results. If the download differs 
 
 ```bash
 TOOLS=$(git rev-parse HEAD)
-KIT="$PWD/airgap/.work/Freefall-Site-Checks-$VERSION.zip"
+KIT="$PWD/airgap/.work/Nova-Site-Checks-$VERSION.zip"
 mkdir -p airgap/.work
 STAMP=$(git show -s --format=%cI "$TOOLS")
 TZ=UTC git archive --format=zip --mtime="$STAMP" --output="$KIT" "${TOOLS}:airgap" SITE-CHECKS.txt diagnostics maintenance/Read-FreefallNetwork.ps1
@@ -285,6 +287,6 @@ unzip -t "$KIT"
 shasum -a 256 "$KIT"
 ```
 
-Extract the kit and Windows ZIP into the same parent directory. The kit does not add files under `Freefall/`. The full developer suite and disposable TLS fixtures in step 6 remain separate.
+Extract the kit and Windows ZIP into the same parent directory. The kit does not add files under `Nova/`. The full developer suite and disposable TLS fixtures in step 6 remain separate.
 
 For an upgrade, close the prior copy, extract to a new folder, and run the same disconnected and internal checks. Keep the old folder and release. For rollback, close the new copy and reopen the old one. Both versions may share `%LOCALAPPDATA%\Freefall On-Prem\settings.json`. Recheck the destination before running tasks and re-enter the session key if needed. No installer, background updater or automatic GitHub access is required.

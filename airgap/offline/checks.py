@@ -1,4 +1,4 @@
-"""Repeatable check of the actual extracted files, using only loopback and simulated windows."""
+"""Repeatable check of the actual extracted files, using loopback, simulated tasks and an isolated test window."""
 
 from __future__ import annotations
 
@@ -10,15 +10,17 @@ import re
 import secrets
 import threading
 import time
-from dataclasses import replace
+from dataclasses import dataclass, replace
 from pathlib import PurePosixPath
 
 from freefall.providers.base import ProviderError
 
 from . import ROOT, RUNTIME, VERSION, UserError
+from .action_test import Speed, battery
 from .gateway import Gateway
-from .policy import POLICY, Settings, parse
+from .policy import COUNTS, Settings, parse
 from .session import Task, run
+from .timings import GOAL_MS, STAGES, amount, fits, ms
 from .voice import audio_backend_check, sample
 
 
@@ -31,6 +33,7 @@ def check_files(stop, root=ROOT):
     manifest = root / "Info" / "files.sha256"
     count = 0
     names = set()
+    folded = set()
     try:
         for line in manifest.read_text(encoding="utf-8").splitlines():
             if stop.is_set():
@@ -42,11 +45,14 @@ def check_files(stop, root=ROOT):
                 or ".." in path.parts
                 or "\\" in rel
                 or ":" in rel
-                or rel in names
+                or not path.name
+                or path.as_posix() != rel
+                or rel.casefold() in folded
                 or not re.fullmatch("[0-9a-f]{64}", checksum)
             ):
                 raise ValueError
             names.add(rel)
+            folded.add(rel.casefold())
             p = root / path
             if not p.is_file() or p.is_symlink():
                 raise UserError(f"Missing file {rel}. Extract the complete ZIP into a new folder.")
@@ -57,23 +63,55 @@ def check_files(stop, root=ROOT):
         need(
             {
                 "runtime/python.exe",
+                "runtime/benchmark_cases/everyday.jsonl",
+                "runtime/benchmark_cases/home.jsonl",
+                "runtime/benchmark_cases/workday.jsonl",
+                "runtime/benchmark_cases/opus.jsonl",
+                "Info/Windows practice.html",
                 "runtime/start.py",
                 "runtime/freefall-windows.exe",
-                "Freefall.exe",
+                "Nova.exe",
+                "runtime/FreefallControls.exe",
+                "runtime/FreefallTestPad.exe",
+                "runtime/brain/commands.bin",
+                "runtime/brain/e5.onnx",
+                "runtime/brain/tokenizer.json",
+                "runtime/brain/detect.onnx",
+                "runtime/brain/read.onnx",
+                "runtime/brain/read-he.onnx",
+                "runtime/brain/alphabet-he.txt",
+                "runtime/brain/alphabet.txt",
+                "runtime/scroll.wav",
+                "runtime/click.wav",
+                "runtime/samples/minutes-en.wav",
+                "runtime/samples/minutes-he.wav",
+                "runtime/samples/minutes-mixed.wav",
+                "runtime/samples/scroll-en.wav",
+                "runtime/samples/scroll-he-2.wav",
+                "runtime/samples/scroll-he.wav",
+                "runtime/models/stream/he/encoder.int8.onnx",
+                "runtime/models/stream/en/encoder.int8.onnx",
                 "runtime/models/whisper-small-quantized/encoder_model_quantized.onnx",
             }
             <= names,
             "The file list is incomplete. Extract the full ZIP.",
         )
-        # Extra program files can override DLL imports. Ignore ordinary Explorer-created metadata.
-        for p in root.rglob("*"):
-            if (
-                p.is_file()
-                and p.relative_to(root).as_posix() not in names
-                and p.suffix.lower()
-                in {".dll", ".pyd", ".exe", ".pth", ".zip", ".py", ".pyc", ".pyw", ".ini", ".bat", ".cmd"}
-            ):
-                raise UserError("Unexpected program file in the installation. Extract into an empty folder.")
+        # Also catch data left over from a previous release. A file manifest
+        # detects accidental changes, not replacement of the manifest itself.
+        for directory, folders, files in root.walk():
+            if stop.is_set():
+                raise UserError("Check cancelled.")
+            for leaf in folders + files:
+                item = directory / leaf
+                if item.is_symlink() or item.is_junction():
+                    raise UserError("Unexpected link in the installation. Use a clean local folder.")
+            for leaf in files:
+                rel = (directory / leaf).relative_to(root).as_posix()
+                if rel in names or rel == "Info/files.sha256" or leaf.casefold() in {"thumbs.db", ".ds_store"}:
+                    continue
+                raise UserError(
+                    f"Unexpected program file {rel}. Extract Nova into an empty folder and keep your old copy separate."
+                )
     except (ValueError, OSError, UnicodeError):
         raise UserError(
             "The package or checksum list is unreadable. Extract the entire ZIP into a new folder."
@@ -114,7 +152,9 @@ class Loopback:
     async def __aenter__(self):
         self.server = await asyncio.start_server(self.handle, "127.0.0.1", 0)
         self.cfg = Settings(
-            url=f"http://127.0.0.1:{self.server.sockets[0].getsockname()[1]}/v1", model="offline-simulator"
+            url=f"http://127.0.0.1:{self.server.sockets[0].getsockname()[1]}/v1",
+            model="offline-simulator",
+            images=True,
         )
         return self
 
@@ -169,8 +209,11 @@ async def check_protocol(status, stop, transcript):
         r.verified
         and r.finished
         and r.frames
-        and r.acknowledgements
-        and r.commands[0].startswith("scroll ")
+        and r.preview
+        and not (r.cancelled or r.denied or r.errors or r.pending or r.input_sent)
+        and r.acknowledgements == 1
+        # One downward scroll on the fake client's fixed 1280 × 800 fixture.
+        and r.commands == ["scroll 640 400 0 360"]
         and r.calls == 0,
         "The built-in command did not complete.",
     )
@@ -182,7 +225,13 @@ async def check_protocol(status, stop, transcript):
             r = await run(cfg, server.key, Task(question, "notepad", simulated=True), stop=stop)
             need(not r.cancelled, "Check cancelled.")
             need(
-                r.finished and r.verified and r.calls == 1 and r.frames and not r.errors and not r.denied,
+                r.finished
+                and r.verified
+                and r.calls == 1
+                and r.frames
+                and r.preview
+                and not (r.denied or r.errors or r.pending or r.input_sent)
+                and r.acknowledgements == 2,
                 "The simulated task did not complete.",
             )
             payload = server.requests[-1]
@@ -198,7 +247,7 @@ async def check_protocol(status, stop, transcript):
             )
             if vision:
                 need(
-                    r.acknowledgements == 2 and r.commands == ["click 640 400 left", 'done "Preview ready"'],
+                    r.commands == ["click 640 400 left", 'done "Preview ready"'],
                     "The client did not acknowledge the simulated click.",
                 )
                 status("PASS   Typed task, sample frame, streamed reply and simulated click.")
@@ -225,24 +274,99 @@ async def check_protocol(status, stop, transcript):
         status("PASS   Redirect and invalid authorization refused.")
 
 
-def offline_check(status=print, stop=None):
+@dataclass(frozen=True)
+class OfflineReport:
+    elapsed: float
+    speed: Speed
+    with_model: Speed | None = None
+
+    def timings(self):
+        """Tabular values for the clipboard. No filesystem, request or credential data."""
+        headers = [
+            "version",
+            "profile",
+            "run",
+            "outcome",
+            "elapsed_ms",
+            "target_ms",
+            "under_target",
+            *(k + "_ms" for k in STAGES),
+            "model_request_ms",
+            "load_ms",
+            "during_speech_ms",
+            "e5_full_ms",
+            "e5_overlap_ms",
+            "sample_language",
+        ]
+        lines = ["\t".join(headers)]
+        for speed in (self.speed, self.with_model):
+            if speed is None:
+                continue
+            series = list(enumerate(speed.rows, 1))
+            if speed.warmup is not None:
+                series.insert(0, (0, speed.warmup))
+            for index, r in series:
+                stages = dict(r.stages)
+                details = dict(r.extra)
+                row = [
+                    VERSION,
+                    r.profile,
+                    index,
+                    r.outcome,
+                    f"{r.full:.6f}",
+                    GOAL_MS if r.scorable else "",
+                    int(fits(r.full, GOAL_MS, total=True)) if r.scorable else "",
+                    *(round(stages[k], 6) if k in stages else "" for k in STAGES),
+                    *(
+                        details.get(k, "")
+                        for k in ("body", "warm", "overlap", "inference_total", "inference_overlap")
+                    ),
+                    r.sample,
+                ]
+                lines.append("\t".join(map(str, row)))
+        return "\n".join(lines)
+
+    def __str__(self):
+        result = f"Offline check passed in {self.elapsed:.1f} seconds. No microphone or screen capture used. "
+        result += (
+            self.speed.label + ". " + ("Speed target met." if self.speed.passed else "Speed target missed.")
+        )
+        if self.with_model is None:
+            return result + " Saved server not tested."
+        return result + (
+            " Saved server met target." if self.with_model.passed else " Saved server missed target."
+        )
+
+
+def offline_check(status=print, stop=None, post=lambda row: None, *, server=None):
     stop = stop or threading.Event()
     t = time.monotonic()
-    POLICY.install()
+    COUNTS.install()
 
     def counters():
-        return (POLICY.lookups, POLICY.external_attempts, POLICY.denied)
+        return (COUNTS.lookups, COUNTS.external_attempts)
 
     before = counters()
-    status(f"Freefall On-Prem {VERSION}   ·   Checking the local package…")
+    status(f"Nova {VERSION}   ·   Checking the local package…")
     count = check_files(stop)
     status(f"PASS   {count:,} files verified by SHA-256.")
     need(os.name == "nt", "Use the Windows edition for the full offline check.")
+    from .acceptance import run as evaluate_commands
+    from .replies import clip
+    from .spoken_text import PROMPTS
+
+    for lang in ("en", "he"):
+        for key in PROMPTS:
+            clip(key, lang)
+    status(f"PASS   {len(PROMPTS) * 2} offline voice clips read. Nothing was played.")
+    report = evaluate_commands(stop)
+    need(not report.failures, "Unexpected command result. " + report.describe())
+    status("PASS   " + report.describe())
     for bad in (
-        "https://192.0.2.1",
+        "ftp://example.test",
         "http://10.0.0.4",
-        "https://169.254.169.254",
-        "https://[2001:db8::7]",
+        "https://not a host",
+        "https://[2001:db8::7]:0",
         "https://demo@localhost",
     ):
         try:
@@ -250,24 +374,85 @@ def offline_check(status=print, stop=None):
         except UserError:
             continue
         raise UserError("Network validation failed.")
-    status("PASS   Unsafe server addresses refused before connection.")
+    status("PASS   URL format and HTTP consent validated.")
     audio_backend_check()
     status("Checking the two bundled voice samples on this CPU…")
     for name, words in (("scroll", "scroll down"), ("click", "click the search button")):
         if stop.is_set():
             raise UserError("Check cancelled.")
+        started = time.perf_counter()
         text = sample(name)
+        status(
+            f"Whisper dictation   ·   {name} sample   ·   {amount(ms(time.perf_counter() - started))} including setup"
+        )
         need(words in text.lower(), "The local speech check did not recognize a bundled sample.")
         if name == "scroll":
             transcript = text
     status("PASS   Microphone library loaded and both local Whisper samples recognized.")
-    asyncio.run(check_protocol(status, stop, transcript))
-    need(
-        before == counters() and not POLICY.destinations and POLICY.host is None,
-        "Unexpected Python network activity during simulation.",
+    from freefall.audio.sources import read_wav
+
+    from .listener import Decoder, choose
+    from .stream_asr import models
+    from .voice_commands import Command
+
+    status("Warming English and Hebrew desktop speech…")
+    started = time.perf_counter()
+    en, he = models("")
+    status(f"Desktop speech ready   ·   {amount(ms(time.perf_counter() - started))} including warm-up")
+    need(he.lang == "he" and en.lang == "en", "Missing streaming voice model.")
+    for model, sample_id in ((en, "scroll-en"), (he, "scroll-he"), (he, "scroll-he-2")):
+        audio, hz = read_wav(RUNTIME / "samples" / (sample_id + ".wav"))
+        decoder = Decoder([model], None)
+        decoder.add(bytes(hz // 2) + audio, hz)
+        need(
+            choose(decoder.finish(260), True)[0] == Command("scroll", "down"),
+            f"The {model.lang.upper()} wake word or scroll command was not recognized.",
+        )
+    status("PASS   English and Hebrew wake words and scroll commands matched.")
+    from .meeting_audio import from_wav
+
+    for filename, language, expected in (
+        ("minutes-en", "en", ("review", "thursday")),
+        ("minutes-he", "he", ("ישיבה", "שני", "בבוקר")),
+        ("minutes-mixed", "he", ("דנה", "api", "חמישי")),
+    ):
+        if stop.is_set():
+            raise UserError("Check cancelled.")
+        lines = []
+        result = from_wav(
+            RUNTIME / "samples" / (filename + ".wav"),
+            stop,
+            lambda k, v, lines=lines: lines.append(v) if k == "line" else None,
+            language,
+        )
+        need(
+            result.segments == 1 and not result.gaps and all(t in " ".join(lines).casefold() for t in expected),
+            f"The bundled {filename} meeting sample did not match. Check the voice models.",
+        )
+    status(
+        "PASS   Key words recognized in English, Hebrew and mixed meeting samples. No microphone or server used."
     )
-    status("PASS   No DNS lookups or external socket attempts observed by the Python guard.")
-    return f"Offline check passed in {time.monotonic() - t:.1f} seconds. No real screen, microphone or server used."
+    asyncio.run(check_protocol(status, stop, transcript))
+    need(before == counters(), "Unexpected Python network activity during simulation.")
+    from .sight import sample_check
+
+    status("Reading a generated button on this PC. No desktop capture.")
+    sample_check(status)
+    status("Measuring 20 local scrolls with E5 inference. No connection to your server.")
+    speed = battery(stop, post, status)
+    need(
+        before == counters(),
+        "Unexpected Python network activity during the speed test.",
+    )
+    status("PASS   No Python DNS lookups or external socket attempts during the local phase.")
+    with_model = None
+    if server is not None:
+        status("Starting the separate server phase. Measuring audio → configured model → scroll repaint.")
+        try:
+            with_model = battery(stop, post, status, server=server)
+        except UserError as exc:
+            raise UserError(f"Local checks completed. No end-to-end model score. {exc}") from None
+    return OfflineReport(time.monotonic() - t, speed, with_model)
 
 
 def desktop_check(status, stop, mode="direct"):
@@ -323,7 +508,14 @@ def desktop_check(status, stop, mode="direct"):
 
         r = asyncio.run(test_window())
         need(
-            r.verified and r.finished and r.frames and r.acknowledgements and r.calls == 0 and not r.cancelled,
+            r.verified
+            and r.finished
+            and r.frames
+            and r.input_sent
+            and not (r.preview or r.pending or r.cancelled or r.denied or r.errors)
+            and r.commands == ['type "OfflineOK"']
+            and r.acknowledgements == 1
+            and r.calls == 0,
             "Windows did not acknowledge the test command.",
         )
         try:
