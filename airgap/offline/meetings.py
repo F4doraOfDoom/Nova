@@ -60,6 +60,7 @@ class Badge(QWidget):
         box.addWidget(self.hint)
         self.hint.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.hint.setVisible(bool(voice_wake))
+        self.voice_failed = False
         self.stop_hint = ""
         if voice_wake:
             from .voice_commands import WAKE_NAMES
@@ -679,15 +680,28 @@ class Meetings:
                 self.badge.clock.setStyleSheet("color:#ffbf66;font-weight:600;")
             QApplication.alert(self.window, 5000)
             return
+        if event == "spoken_noise":
+            epoch, noisy = value
+            if (
+                self.badge
+                and not self.badge.voice_failed
+                and not self.controls.stopped.is_set()
+                and self.controls.snapshot() == (epoch, False)
+            ):
+                self.badge.hint.setText(
+                    "Continuous sound. Use Pause or Stop." if noisy else self.badge.stop_hint
+                )
+            return
         if event == "spoken_unavailable":
             if self.badge:
+                self.badge.voice_failed = True
                 self.badge.stop_hint = "Voice off. Use Pause or Stop."
                 if not self.controls.snapshot()[1]:
                     self.badge.hint.setText(self.badge.stop_hint)
             self.message("Voice controls are unavailable. Use Pause or Stop on the recording bar.", error=True)
             return
         if event in ("spoken_stop", "spoken_pause"):
-            if not self.badge or not self.controls or self.controls.stopped.is_set():
+            if not self.badge or self.badge.voice_failed or not self.controls or self.controls.stopped.is_set():
                 return
             epoch, paused = self.controls.snapshot()
             if value is not None:
@@ -749,10 +763,23 @@ class Meetings:
         elif event == "draining":
             self.mic.show_stopped("Microphone off   ·   Finishing transcript…")
             self.dismiss()
-            self.window.footer.setText("Finishing local transcript…")
+            if value:
+                self.interrupted = self.partial = bool(self.duration or self.transcript.toPlainText())
+                self.message(value, error=True)
+                self.window.footer.setText("Recording interrupted   ·   Finishing local transcript…")
+                self.alert_recording_failure()
+            else:
+                self.window.footer.setText("Finishing local transcript…")
             self.window.cancel_button.setText("Stop transcription")
             self.window.cancel_button.setEnabled(True)
             self.sync()
+
+    def alert_recording_failure(self):
+        if not self.window.pending_close:
+            if self.window.isMinimized():
+                self.window.showNormal()
+            self.window.raise_()
+            QApplication.alert(self.window, 8000)
 
     def ask(self):
         w = self.window
@@ -866,7 +893,9 @@ class Meetings:
                 self.sync()
                 return
         if name in ("meeting_record", "meeting_import"):
-            if name == "meeting_record" and error and not stopped:
+            if name == "meeting_record" and error:
+                # Cancelling the ASR backlog must never hide a capture or disk failure.
+                stopped = False
                 self.interrupted = bool(self.duration or self.transcript.toPlainText())
                 if not self.interrupted:
                     self.saved = None
@@ -884,11 +913,8 @@ class Meetings:
             self.mic.show_stopped()
             if name == "meeting_record" and value == microphones.CLOSING and not microphones.still_closing():
                 value = "The driver closed. Check any partial recording before retrying."
-            if error and name == "meeting_record" and not self.window.pending_close:
-                if self.window.isMinimized():
-                    self.window.showNormal()
-                self.window.raise_()
-                QApplication.alert(self.window, 8000)
+            if error and name == "meeting_record" and self.notice.text() != value:
+                self.alert_recording_failure()
             self.message(
                 "Stopped. Any captured audio stays on this PC." if stopped else str(value), error=error
             )

@@ -1,0 +1,26 @@
+{
+  "en_cancel": {
+    "file": "en_cancel_live.wav",
+    "sha256": "fcd89dcee38cc6673e91bdb96f4a092241b91f6c4ace555ebe37a8262b1e9904",
+    "source_sha256": "8acb38d6d42b167c4477b5869cf97c8cd4a14ea9265826f8d81edda42a3e496b",
+    "trim_ms": 75
+  },
+  "en_stop": {
+    "file": "en_stop_live.wav",
+    "sha256": "50f0718be457068a9160d3676c58289ad5cca7f4c17ec2c2278f7b8d5c473558",
+    "source_sha256": "5a76e110c8429fa89981df131d9532b8dce23bb770f678ac48f8a469e5cba807",
+    "trim_ms": 60
+  },
+  "he_cancel": {
+    "file": "he_cancel_live.wav",
+    "sha256": "d343dbfbd0c151baac1ca0aab38b53061791dab52fb2b44c2a5fbae2ea177619",
+    "source_sha256": "d29bea0cba2a7533afc3807cd757c0f7ab6d90de8fdeb49314c2569471274d8c",
+    "trim_ms": 410
+  },
+  "he_stop": {
+    "file": "he_stop_live.wav",
+    "sha256": "12de4d0442f876be5d889ed8cbbd69b64455fda809928589c5ec58e6ee686cc8",
+    "source_sha256": "bd74e3f86dc47b8e0615c906e93c0776187143d0cf710b04016daf1d8a4148f7",
+    "trim_ms": 410
+  }
+}

@@ -98,9 +98,9 @@ FOCUS = (21, 22, (75, 105))
 OTHER = (23, 24, (75, 105))
 
 
-def phrase(segment, at):
+def phrase(segment, at, *, tail=20):
     result = None
-    for i, pcm in enumerate([VOICE] * 6 + [QUIET] * 7):
+    for i, pcm in enumerate([VOICE] * 6 + [QUIET] * tail):
         end = at + (i + 1) / 50
         candidate = segment.feed(Frame(pcm, end, end))
         if candidate:
@@ -115,7 +115,10 @@ class Speech(unittest.TestCase):
         segment = Segmenter([model], 16000, None, None)
         t = time.perf_counter() - 1
         self.assertIsNone(phrase(segment, t))
-        heard = phrase(segment, t + 0.6)
+        for i in range(4):
+            end = t + 0.54 + i * 0.02
+            self.assertIsNone(segment.feed(Frame(QUIET, end, end)))
+        heard = phrase(segment, t + 0.6, tail=39)
         self.assertEqual(heard.command, Command("confirm", "7"))
         self.assertLess(heard.began, t + 0.1)
 
@@ -344,6 +347,7 @@ class Flows(unittest.TestCase):
         self.start()
         self.d.bar.status.setUpdatesEnabled(False)
         h = self.deliver("key", "enter", wait_for_result=False)
+        self.assertEqual(self.d.bar.mic.text(), "Mic paused · resuming…")
         self.d.dock()
         self.d.bar.status.setUpdatesEnabled(True)
         pump()
@@ -368,6 +372,45 @@ class Flows(unittest.TestCase):
         if self.d.pending:
             self.assertIn("confirm " + self.d.pending.digit, self.d.bar.status.text())
 
+    def test_approval_waits_for_current_capture_without_freezing_expiry(self):
+        self.start()
+        d = self.d
+        self.deliver("key", "enter")
+        s = d.active
+        # A custom listener does not publish microphone readiness.
+        d.indicator()
+        self.assertEqual(d.bar.mic.text(), "Waiting for approval")
+        s.ready_generation = s.setting[1]
+        d.invalidate_audio()
+        s.listen_after = time.perf_counter() - 0.01
+        d.pending.expires = time.perf_counter() + 1.9
+        d.watch()
+        self.assertEqual(d.bar.mic.text(), "Mic paused · resuming…")
+        self.assertEqual(d.pending.remaining, 2)
+        s.ready_generation = s.setting[1]
+        d.watch()
+        self.assertEqual(d.bar.mic.text(), "Waiting for approval")
+        s.ready_generation = None
+        d.pending.expires = time.perf_counter() - 0.01
+        d.watch()
+        self.assertIsNone(d.pending)
+        self.assertIn("Approval expired", d.bar.status.text())
+        self.assertEqual(d.bar.mic.text(), "Mic paused · resuming…")
+        self.assertFalse(self.target.sent)
+
+    def test_expiry_refreshes_indicator_in_same_message(self):
+        self.start()
+        d = self.d
+        self.deliver("key", "enter")
+        d.indicator()
+        self.assertEqual(d.bar.mic.text(), "Waiting for approval")
+        d.pending.expires = time.perf_counter() - 0.01
+        d.watch()
+        # No pump or second timer tick between the expiry and these reads.
+        self.assertIn("Approval expired", d.bar.status.text())
+        self.assertEqual(d.bar.mic.text(), "● Listening")
+        self.assertFalse(d.pending or self.target.sent)
+
     def test_confirmation_started_before_prompt_after_pause(self):
         self.start()
         self.deliver("key", "enter")
@@ -375,7 +418,8 @@ class Flows(unittest.TestCase):
         model = SyntheticModel("Nova confirm", "Nova confirm " + pending.digit)
         segment = Segmenter([model], 16000, None, self.w.bench.feed, stamp=self.target.stamp)
         self.assertIsNone(phrase(segment, pending.meter.at - 0.5))
-        h = phrase(segment, pending.meter.at + 0.05)
+        h = phrase(segment, pending.meter.at + 0.02, tail=39)
+        self.assertEqual(h.command, Command("confirm", pending.digit))
         self.d.receive(self.d.active, "heard", h)
         wait(lambda: not h.meter.active)
         self.assertFalse(self.target.sent, "Approval began before the prompt was visible")
@@ -470,9 +514,9 @@ class Flows(unittest.TestCase):
             pump()
             self.assertEqual(board.current()[0].outcome, outcome)
             self.assertFalse(m.result().action)
-            self.assertNotIn("Under 100", board.headline.text())
-            self.assertNotIn("under 100", board.stats.text())
-            self.assertNotIn("Under 100", board.table.item(board.table.rowCount() - 1, 3).text())
+            self.assertNotIn("Under 500", board.headline.text())
+            self.assertNotIn("under 500", board.stats.text())
+            self.assertNotIn("Under 500", board.table.item(board.table.rowCount() - 1, 3).text())
 
     def test_approval_long_unbroken_dictation_and_target_are_readable(self):
         self.start(2)
@@ -709,13 +753,13 @@ class Flows(unittest.TestCase):
         for i in range(1, 21):
             p = Timeline("hands_prompt", "paint", at=0)
             p.finish("proposal", 0.01)
-            m = Timeline("hands", "check", at=0.09)
+            m = Timeline("hands", "check", at=0.49)
             m.connect(p.result())
-            m.finish("switch", 0.09 + i / 1000)
+            m.finish("switch", 0.49 + i / 1000)
             runs.append(m.result())
         text = statistics_for(runs, runs[-1])
-        self.assertIn("9/20 under 100 ms", text)
-        self.assertIn("P95 109.0 ms", text)
+        self.assertIn("9/20 under 500 ms", text)
+        self.assertIn("P95 509.0 ms", text)
 
 
 if __name__ == "__main__":

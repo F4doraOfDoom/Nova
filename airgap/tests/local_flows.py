@@ -210,10 +210,30 @@ class DesktopFlows(unittest.TestCase):
             wait(lambda: not meter.active)
         return heard
 
-    def test_label_access_is_opt_in_and_consent_defaults_to_refusal(self):
+    def test_empty_first_scan_retries_once_without_opening_an_input(self):
+        from offline import microphones
+
+        panel = self.w.meetings.mic
+        found = microphones.Microphone(7, "Studio", 0, 16000, True, "Studio USB")
+        with (
+            patch.object(microphones, "enumerate_inputs", side_effect=[[], [found], []]) as lookup,
+            patch.object(microphones, "preview") as listen,
+        ):
+            threading.Thread(target=panel.prepare_scan(startup=True), daemon=True).start()
+            wait(lambda: panel.scan is None)
+            self.assertEqual(lookup.call_count, 2)
+            self.assertEqual(panel.selected, found)
+            self.assertTrue(panel.available)
+            panel.refresh_list()
+            wait(lambda: panel.scan is None)
+            self.assertEqual(lookup.call_count, 3)
+            self.assertFalse(panel.available)
+            listen.assert_not_called()
+
+    def test_label_access_disclosure_and_consent_defaults_to_refusal(self):
         self.page(self.w.desktop_index)
         d = self.d
-        self.assertFalse(d.sight.isChecked())
+        self.assertTrue(d.sight.isChecked())
         from offline.microphones import Microphone
 
         panel = self.w.meetings.mic
@@ -239,7 +259,8 @@ class DesktopFlows(unittest.TestCase):
         self.assertEqual(len(prompts), 2)
         self.assertNotEqual(*prompts)
         self.assertTrue(all("Studio USB" in prompt for prompt in prompts))
-        self.assertIn("window", prompts[1].lower())
+        self.assertIn("visible pixels inside the active window", prompts[0].lower())
+        self.assertNotIn("visible pixels", prompts[1].lower())
         self.assertFalse(self.w.job)
         self.lookup.assert_not_called()
 
@@ -248,7 +269,7 @@ class DesktopFlows(unittest.TestCase):
         self.lookup.side_effect = lambda cmd, origin: self.fake.plan(cmd, origin, point=(360, 270))
         command = self.hear("נובה, לחץ על כפתור פתיחה")
         p = self.d.pending
-        self.assertEqual(p.plan.command, Command("label", "פתיחה"))
+        self.assertEqual(p.plan.command, Command("label", "פתיחה", role="button"))
         self.assertEqual(command.meter.outcome, "proposal")
         self.assertIn("פתיחה", self.d.bar.status.text())
         self.assertIn("אשר " + p.digit, self.d.bar.status.text())

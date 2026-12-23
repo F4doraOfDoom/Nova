@@ -249,8 +249,65 @@ class Grammar(unittest.TestCase):
                 for mode in ("asleep", "asleep_computer"):
                     self.assertEqual(decide(phrase, image, mode), ("reject", ""))
 
+    def test_complete_spoken_requests(self):
+        for phrase, image, expected in (
+            ("jump directly to the fourth browser tab", "msedge.exe", "tab 4"),
+            ("תקפצי ל-tab השמיני", "firefox.exe", "tab 8"),
+            ("switch to the rightmost tab", "chrome.exe", "tab 9"),
+            ("אפשר לפתוח לי new tab", "chrome.exe", "new tab"),
+            ("תפתחו new window ב-google chrome", "chrome.exe", "new browser window"),
+            ("open another tab in Google Chrome", "chrome.exe", "new tab"),
+            ("move to the next worksheet", "excel.exe", "next sheet"),
+            ("jump back a slide", "powerpnt.exe", "previous slide"),
+            ("start the slideshow from this slide", "powerpnt.exe", "present from here"),
+            ("תפתחי לי מסמך ריק", "winword.exe", "new document"),
+            ("create a blank excel workbook", "excel.exe", "new workbook"),
+            ("select the URL bar", "firefox.exe", "address bar"),
+            ("תחזירי את ה-zoom ל-100%", "chrome.exe", "reset zoom"),
+            ("אפשר לראות את ה-bookmarks שלי", "msedge.exe", "bookmarks"),
+            ("show properties of the selected folder", "explorer.exe", "file properties"),
+            ("תעשי rename לתיקייה שסימנתי", "explorer.exe", "rename"),
+            ("let me change the selected folder’s name", "explorer.exe", "rename"),
+            ("move focus back to the previous input on this form", "chrome.exe", "back tab"),
+            ("put focus in the next box", "firefox.exe", "tab"),
+            ("jump to a file by name", "code.exe", "file picker"),
+            ("תעשי חיפוש על כל ה-project", "code.exe", "project search"),
+            ("scroll up one page in this document", "acrord32.exe", "page up"),
+            ("cancel this dialog box", "notepad.exe", "escape"),
+            ("tap the left arrow key once", "notepad.exe", "left"),
+            ("תקישי על מקש רווח", "notepad.exe", "space"),
+            ("highlight all the text in this document", "winword.exe", "select all"),
+            ("קחי אותי לסוף המסמך הזה", "winword.exe", "end of text"),
+            ("תשמרו את השינויים", "winword.exe", "save"),
+            ("undo my last change", "notepad.exe", "undo"),
+            ("save this with a different name", "notepad.exe", "save as"),
+        ):
+            with self.subTest(phrase=phrase):
+                for mode in ("push", "hands", "computer", "hands_mixed", "computer_mixed"):
+                    self.assertEqual(decide(phrase, image, mode), ("key", expected))
+                for mode in ("asleep", "asleep_computer"):
+                    self.assertEqual(decide(phrase, image, mode), ("reject", ""))
+
     def test_keep_scope_and_refuse_conflicting_speech(self):
         for text, image in (
+            ("open another tab in Google Chrome", "msedge.exe"),
+            ("תפתחו new window ב-google chrome", "firefox.exe"),
+            ("jump to the ninth browser tab", "chrome.exe"),
+            ("תקפצי ל-tab התשיעי", "chrome.exe"),
+            ("jump to the sixth or seventh tab", "chrome.exe"),
+            ("tap left", "chrome.exe"),
+            ("tap the left arrow key twice", "notepad.exe"),
+            ("tap enter once and send", "outlook.exe"),
+            ("תני לחיצה על אנטר ואז על טאב", "winword.exe"),
+            ("תחזירי את ה-zoom ל-125%", "chrome.exe"),
+            ("תעשי rename לתיקייה אחרת", "explorer.exe"),
+            ("move focus back to the next field", "chrome.exe"),
+            ("open the previous document", "winword.exe"),
+            ("open a document", "winword.exe"),
+            ("start the presentation from slide three", "powerpnt.exe"),
+            ("תפתחי לי מסמך ריק", "notepad.exe"),
+            ("undo my last change", "cmd.exe"),
+            ("save this with a different name", "winword.exe"),
             ("back one tab and open my email", "chrome.exe"),
             ("go two tabs to the right", "chrome.exe"),
             ("קדימה ללשונית הקודמת", "chrome.exe"),

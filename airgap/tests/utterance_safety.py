@@ -10,7 +10,7 @@ start.prepare()
 from offline.acceptance import decide
 from offline.listener import choose
 from offline.mixed import draft_command
-from offline.voice_commands import Command
+from offline.voice_commands import Command, withdrawal
 
 
 def resolve(texts, hands=True, word="nova"):
@@ -19,6 +19,102 @@ def resolve(texts, hands=True, word="nova"):
 
 
 class UtteranceSafety(unittest.TestCase):
+    def test_approval_corrections_expire_review(self):
+        for hands, word, wake in ((True, "nova", "Nova "), (True, "computer", "מחשב "), (False, "nova", "")):
+            approval = wake + "confirm seven"
+            for response in (
+                "scratch that",
+                "should I say seven",
+                "האם ללחוץ",
+                "abort",
+                "I refuse",
+                "hold off",
+                "שלילי",
+                "לא מאשר",
+                "ממש לא",
+                "stop for a second",
+                "no way",
+                "I object",
+                "I changed my mind",
+                "sorry wrong number",
+                "I meant five",
+                "six please",
+                "actually 6",
+                "wait a second",
+                "confirm seven?",
+                "confirm seven seven",
+                "התכוונתי שש",
+                "בעצם שש",
+                "שש בבקשה",
+                "טעות בקוד",
+                "שנייה",
+                "התחרטתי",
+                "לא זה",
+                "תעצור רגע",
+                "אשר שבע?",
+                "מאשר 7 7",
+            ):
+                for other in {response, wake + response}:
+                    with self.subTest(word=word, hands=hands, other=other):
+                        self.assertTrue(withdrawal((other,), word))
+                        self.assertIsNone(resolve((other,), hands, word))
+                        self.assertIsNone(resolve((approval, other), hands, word))
+                        self.assertIsNone(resolve((other, approval), hands, word))
+            for alternate in ("", wake + "אשר שבע", wake + "קונפורם שבע"):
+                self.assertEqual(resolve((approval, alternate), hands, word), Command("confirm", "7"))
+            self.assertEqual(
+                resolve((wake + 'type "scratch that"',), hands, word), Command("type", "scratch that")
+            )
+
+    def test_numbered_lists_require_one_cardinal(self):
+        for n, names in enumerate(
+            (
+                "one|אחד|אחת",
+                "two|שניים|שתיים",
+                "three|שלושה|שלוש",
+                "four|ארבעה|ארבע",
+                "five|חמישה|חמש",
+                "six|שישה|שש",
+                "seven|שבעה|שבע",
+                "eight|שמונה",
+                "nine|תשעה|תשע",
+                "ten|עשרה|עשר",
+                "eleven|אחד עשר|אחת עשרה",
+                "twelve|שנים עשר|שתים עשרה|שניים עשר|שתיים עשרה",
+                "thirteen|שלושה עשר|שלוש עשרה",
+                "fourteen|ארבעה עשר|ארבע עשרה",
+                "fifteen|חמישה עשר|חמש עשרה",
+                "sixteen|שישה עשר|שש עשרה",
+                "seventeen|שבעה עשר|שבע עשרה",
+                "eighteen|שמונה עשר|שמונה עשרה",
+                "nineteen|תשעה עשר|תשע עשרה",
+                "twenty|עשרים",
+            ),
+            1,
+        ):
+            for number in [str(n), *names.split("|")]:
+                for prefix, kind in (
+                    ("switch to window", "window"),
+                    ("חלון", "window"),
+                    ("monitor", "screen"),
+                    ("מסך מספר", "screen"),
+                    ("תראי את הרשת על מסך", "screen"),
+                ):
+                    with self.subTest(prefix=prefix, number=number):
+                        self.assertEqual(
+                            resolve((f"Nova {prefix} {number}",)),
+                            Command(kind, str(n), show_grid="רשת" in prefix),
+                        )
+        for number in ("one two", "1 2", "אחת שתיים", "1.2", "0", "21", "twenty one", "עשרים ואחת"):
+            for prefix in ("window", "screen", "show grid on screen"):
+                with self.subTest(prefix=prefix, number=number):
+                    self.assertIsNone(resolve((f"Nova {prefix} {number}",)))
+        for path in ("one two", "1 2", "אחת שתיים", "12"):
+            self.assertEqual(resolve(("Nova click " + path,)), Command("click", "12"))
+        for cardinal in ("twelve", "אחת עשרה", "שנים עשר", "עשרים"):
+            self.assertIsNone(resolve(("Nova click " + cardinal,)))
+            self.assertIsNone(resolve(("Nova confirm " + cardinal,)))
+
     def test_questions_veto_alternate_actions_and_prose(self):
         for question, other in (
             ("should i leave the meeting", "אני חייב את המילה"),
@@ -82,7 +178,8 @@ class UtteranceSafety(unittest.TestCase):
             ("כתוב ניו סשן", "type", "ניו סשן"),
         ):
             with self.subTest(text=text):
-                self.assertEqual(resolve(("נובה " + text,)), Command(kind, label))
+                role = "button" if "כפתור" in text or "button" in text else ""
+                self.assertEqual(resolve(("נובה " + text,)), Command(kind, label, role=role))
         self.assertIsNone(resolve(("nova click button share", "נובה לחץ על כפתור ניו סשן")))
         self.assertIsNone(resolve(("nova do not click", "נובה לחץ על כפתור ניו סשן")))
 

@@ -19,8 +19,8 @@ from dataclasses import dataclass
 from . import RUNTIME, UserError
 from .gateway import Gateway
 from .intent import cancelled_call, prime, propose
-from .listener import replay, replay_pool
-from .timings import GOAL_MS, STAGES, Result, Timeline, amount, fits, statistics_for
+from .listener import BLOCK_MS, HANDS_END_MS, replay, replay_pool
+from .timings import GOAL_MS, STAGES, STRETCH_MS, Result, Timeline, amount, fits, statistics_for
 from .voice_commands import Command
 
 QUERY = 0x8000 + 73
@@ -168,7 +168,10 @@ class Speed:
                 )
             )
             or any(
-                r.profile not in ("scroll_test", "model_scroll", "e5_scroll")
+                r.profile not in ("standard_scroll", "scroll_test", "model_scroll", "e5_scroll")
+                # The 1 ms energy reference can trail the VAD's final 20 ms frame.
+                # Validate the standard endpoint independently of the response goal.
+                or (r.profile == "standard_scroll" and dict(r.stages).get("end", 0) < HANDS_END_MS - BLOCK_MS)
                 or r.profile != self.rows[0].profile
                 or r.outcome != "painted"
                 or not r.scorable
@@ -198,9 +201,10 @@ class Speed:
     @property
     def label(self):
         return {
-            "model_scroll": "With model",
-            "scroll_test": "Direct",
-            "e5_scroll": "Local E5",
+            "model_scroll": "Fast scroll · With model",
+            "standard_scroll": "Standard hands-free · Direct",
+            "scroll_test": "Fast scroll · Direct",
+            "e5_scroll": "Fast scroll · Local E5",
         }[self.rows[0].profile]
 
     @property
@@ -221,7 +225,8 @@ class Speed:
 
     @property
     def summary(self):
-        return self.describe(r.full for r in self.rows)
+        n = len(self.rows)
+        return f"{n}/{n} verified scrolls   ·   " + self.describe(r.full for r in self.rows)
 
     @staticmethod
     def describe(times):
@@ -231,7 +236,12 @@ class Speed:
         detail = f"{below}/{n} under {GOAL_MS} ms   ·   Best {amount(values[0], GOAL_MS, total=True)}   ·   Median {amount(statistics.median(values), GOAL_MS, total=True)}"
         if n >= TRIALS:
             detail += f"   ·   P95 {amount(values[math.ceil(0.95 * n) - 1], GOAL_MS, total=True)}"
-        return detail + f"   ·   Slowest {amount(values[-1], GOAL_MS, total=True)}"
+        stretch = sum(fits(v, STRETCH_MS, total=True) for v in values)
+        return (
+            detail
+            + f"   ·   Slowest {amount(values[-1], GOAL_MS, total=True)}"
+            + f"   ·   {stretch}/{n} at stretch goal < {STRETCH_MS} ms"
+        )
 
     def print_report(self, status):
         status(
@@ -267,7 +277,8 @@ class Speed:
         for lang, values in self.by_language.items():
             status(f"{lang}   ·   {self.describe(values)}")
         status(
-            "Fixed phrase to test window repaint in quiet audio. Excludes microphone, monitor refresh and remote session."
+            "Fixed commands only. Each verified scroll required the expected recognition and test-window "
+            "repaint. Timing starts at the end of speech. Excludes microphone, monitor refresh and remote session."
         )
         status(("SPEED MET   " if self.passed else "SPEED MISSED   ") + self.label + "   ·   " + self.summary)
 
@@ -291,7 +302,9 @@ def model_session(server, stop, post, status, engine="e5"):
             if stop.is_set() or model.propose("scroll up") != Command("scroll", "up"):
                 raise UserError("The local model missed the scroll-up warm-up. No input sent.")
             meter.finish("response")
-            status(f"Local model warm-up   ·   {amount(meter.result().full)}   ·   Recorded separately")
+            status(
+                f"Local model warm-up   ·   {amount(meter.result().full)}   ·   Recorded separately · Unscored"
+            )
             yield None, model, meter.result()
         except BaseException:
             meter.finish("stopped" if stop.is_set() else "failed")
@@ -306,7 +319,7 @@ def model_session(server, stop, post, status, engine="e5"):
         try:
             status("Timing a separate model warm-up using a generated scroll-up request…")
             first = runner.run(prime(gateway, stop, post))
-            status(f"Model warm-up   ·   {amount(first.full)}   ·   Recorded separately")
+            status(f"Model warm-up   ·   {amount(first.full)}   ·   Recorded separately · Unscored")
             yield runner, gateway, first
         finally:
             runner.run(gateway.__aexit__())
@@ -341,9 +354,11 @@ def verified_scroll(pad, index, stop, meter, session, *, hebrew=False):
         raise
 
 
-def battery(stop, post, status, *, count=TRIALS, server=None, language="", engine="e5"):
+def battery(stop, post, status, *, count=TRIALS, server=None, language="", engine="e5", fast_scroll=True):
     if stop.is_set():
         raise UserError("Cancelled.")
+    if not fast_scroll and (engine != "direct" or server is not None):
+        raise UserError("Standard scroll replay requires the direct local path.")
     runs = []
     if language not in ("", "he", "en"):
         raise UserError("Choose Hebrew, English or automatic language.")
@@ -370,6 +385,7 @@ def battery(stop, post, status, *, count=TRIALS, server=None, language="", engin
                 source=RUNTIME / "samples" / (sample + ".wav"),
                 wake=True,
                 profile="e5_scroll" if session and session[0] is None else None,
+                fast_scroll=fast_scroll,
                 local_model=session[1] if session and session[0] is None else None,
                 sample="HE" if hebrew else "EN",
             )
@@ -389,7 +405,7 @@ def battery(stop, post, status, *, count=TRIALS, server=None, language="", engin
 
 def measure(stop, post, status, *, count=5):
     result = battery(stop, post, status, count=count)
-    return f"Audio → E5 → scroll paint   ·   {result.summary}\nBundled English and Hebrew recordings. Excludes microphone, display scan-out and RDP transport."
+    return f"Fast scroll · Audio → E5 → scroll paint   ·   {result.summary}\nBundled English and Hebrew recordings. Excludes microphone, display scan-out and RDP transport."
 
 
 def live(stop, post, status, language, word, *, device=None, count=1, server=None, microphone=None):
@@ -412,7 +428,7 @@ def live(stop, post, status, language, word, *, device=None, count=1, server=Non
 
     limit = Limit()
     control = SimpleNamespace(
-        setting=("hands", 0), word=word, stop=limit, count_all=True, microphone=microphone
+        setting=("hands", 0), word=word, stop=limit, count_all=True, microphone=microphone, fast_scroll=True
     )
     # No hooks or private desktop context. Only the sample receives a message.
     local = SimpleNamespace(stamp=lambda: None, held=lambda _: False)
@@ -475,7 +491,7 @@ def live(stop, post, status, language, word, *, device=None, count=1, server=Non
         raise UserError(
             issue or f"Test timed out after {len(results)} of {count} scrolls. Check the microphone and retry."
         )
-    label = "Mic → model → scroll paint" if server else "Mic → E5 → scroll paint"
+    label = "Fast scroll · Mic → model → scroll paint" if server else "Fast scroll · Mic → E5 → scroll paint"
     if count > 1 or len(finished) > 1:
         return f"{label}   ·   {statistics_for(finished, results[-1])}\nExcludes monitor refresh and RDP transport."
     result = results[-1]

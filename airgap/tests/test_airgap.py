@@ -156,6 +156,39 @@ class NetworkPolicy(unittest.TestCase):
         sys.audit("socket.getaddrinfo", "example.invalid", 80, 0, 0, 0)
         self.assertEqual(counts.lookups, 1)
 
+    def test_reverse_resolver_diagnostics(self):
+        counts = SocketCounts()
+        counts.audit("socket.getaddrinfo", (b"127.0.0.1", 80))
+        counts.audit("socket.getaddrinfo", ("::1", 80))
+        self.assertEqual(counts.lookups, 0)
+        counts.audit("socket.gethostbyaddr", ("192.0.2.1",))
+        counts.audit("socket.getnameinfo", (("2001:db8::1", 80, 0, 0),))
+        counts.audit("socket.getaddrinfo", (b"nova-probe.invalid", 80))
+        self.assertEqual(counts.lookups, 3)
+
+    def test_proactor_diagnostics(self):
+        class Proactor:
+            def connect(self, conn, address):
+                return conn, address
+
+            def sendto(self, conn, buf, flags=0, addr=None):
+                raise PermissionError((conn, buf, flags, addr))
+
+        first, second = SocketCounts(), SocketCounts()
+        first._observe_proactor(Proactor)
+        first._observe_proactor(Proactor)
+        second._observe_proactor(Proactor)
+        loop = Proactor()
+        with socket.socket() as tcp, socket.socket(type=socket.SOCK_DGRAM) as udp:
+            target = ("192.0.2.1", 42424)
+            loop.connect(tcp, ("::ffff:127.0.0.1", 80))
+            self.assertEqual(loop.connect(tcp, address=target), (tcp, target))
+            self.assertEqual(loop.connect(udp, target), (udp, target))
+            with self.assertRaises(PermissionError) as error:
+                loop.sendto(udp, b"0", 1, addr=target)
+            self.assertEqual(error.exception.args[0], (udp, b"0", 1, target))
+        self.assertEqual((first.external_attempts, second.external_attempts), (3, 3))
+
     def test_unreadable_ca(self):
         with tempfile.TemporaryDirectory() as d:
             p = Path(d) / "bad.pem"

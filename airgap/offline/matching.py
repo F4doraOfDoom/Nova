@@ -370,7 +370,13 @@ class Matcher:
 
 
 def signature():
-    return hashlib.sha256((MODEL_SHA + TOKEN_SHA + repr(CATALOG)).encode()).digest()
+    # v1 vector files bind the command kind, value and every phrase.
+    # Keep that wire format independent of dataclass repr and its newer fields.
+    if any(cmd != Command(cmd.kind, cmd.value) for cmd, _ in CATALOG):
+        raise ValueError("A new command field needs a reviewed vector index format.")
+    rows = (f"(Command(kind={cmd.kind!r}, value={cmd.value!r}), {phrases!r})" for cmd, phrases in CATALOG)
+    data = "(" + ", ".join(rows) + ")"
+    return hashlib.sha256((MODEL_SHA + TOKEN_SHA + data).encode()).digest()
 
 
 def router():

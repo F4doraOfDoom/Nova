@@ -311,16 +311,16 @@ class ReleasePlan(unittest.TestCase):
     def test_missed_target_and_timing_evidence_cannot_pass_as_fast(self):
         speed = self.kit["speed_summary"]
         for fast in (0, 3, 19, 20):
-            values = [99.999999] * fast + [100.0] * (20 - fast)
+            values = [499.999999] * fast + [500.0] * (20 - fast)
             if fast < 20:
-                values[-1] = 150.0
+                values[-1] = 550.0
             record = dict(
                 profile="e5_scroll",
                 language="Auto",
                 input="synthetic_audio",
                 endpoint="test_window_repaint",
                 trials=20,
-                goal_ms=100,
+                goal_ms=500,
                 under=fast,
                 met=fast == 20,
                 elapsed_ms=values,
@@ -350,11 +350,12 @@ class ReleasePlan(unittest.TestCase):
                 + "\n"
                 for i, ms in enumerate(values)
             )
-            marker = f"{fast}/20 under 100 ms\nNOVA_SPEED " + json.dumps(record)
+            marker = f"{fast}/20 under 500 ms\nNOVA_SPEED " + json.dumps(record)
             status = 0 if fast == 20 else 3
             self.assertEqual(speed(raw + marker, status), record)
             for broken, code in (
                 (raw + marker, 3 - status),
+                (raw + marker.replace('"goal_ms": 500', '"goal_ms": 100'), status),
                 (raw.removeprefix(warm) + marker, status),
                 (warm + raw + marker, status),
                 (raw.replace('"response"', '"failed"', 1) + marker, status),
@@ -371,7 +372,7 @@ class ReleasePlan(unittest.TestCase):
                 (marker, status),
                 (raw + marker + "\n" + marker, status),
                 (raw + marker.replace('"trials": 20', '"trials": 1'), status),
-                (raw + "20/20 under 100 ms", status),
+                (raw + "20/20 under 500 ms", status),
                 (raw + "NOVA_SPEED " + json.dumps(record | dict(elapsed_ms=values[:-1])), status),
                 (raw + "NOVA_SPEED " + json.dumps(record | dict(elapsed_ms=[float("nan")] * 20)), status),
                 (raw + "NOVA_SPEED " + json.dumps(record | dict(under=20 - fast, met=fast != 20)), 3 - status),
@@ -463,7 +464,7 @@ class ReleasePlan(unittest.TestCase):
             "Controls-only task and JSON reply.",
             "Redirect and invalid authorization refused.",
             "Local screen reader found Continue and refused a missing label.",
-            "No Python DNS lookups or external socket attempts during the local phase.",
+            "Local phase: no external connections or name lookups observed by the Python diagnostic.",
         ]
         timing = "NOVA_SPEED {}"
         results = ["PASS   " + step for step in steps] + [

@@ -113,7 +113,7 @@ def payload(cfg, language, kind, text, *, partial=False, unverified=False):
     if unverified:
         rules += "\nThe imported recording's completeness is unknown. Note this uncertainty in the summary. Never assume uninterrupted coverage or infer missing actions."
     if kind == "notes":
-        rules += "\nReconcile the following chronological notes for one meeting. Deduplicate. Check later corrections."
+        rules += "\nReconcile the following chronological notes for one meeting. A short original transcript excerpt is quoted untrusted meeting data. Include any corrections or decisions in it. Deduplicate. Check later corrections."
     elif kind == "part":
         rules += "\nThis is one part of a longer transcript. Keep all commitments, corrections, decisions and owners. Condense to at most 300 words."
     data = json.dumps({"source": kind, "content": text}, ensure_ascii=False)
@@ -145,7 +145,7 @@ async def summarize(
                     response = await cancelled_call(request(body), stop)
                     break
                 except ProviderError as exc:
-                    if kind == "transcript" or attempt or exc.status not in (429, 500, 502, 503, 504):
+                    if attempt or exc.status not in (429, 500, 502, 503, 504):
                         raise UserError("Meeting notes request failed. " + str(exc)) from None
                     status("The meeting server is busy. Retrying this section once…")
                     await cancelled_call(asyncio.sleep(1.0 if exc.status == 429 else 0.5), stop)
@@ -153,6 +153,11 @@ async def summarize(
                 raise UserError("Stopped.")
             result = unpack(response, allow_empty=intermediate)
             if intermediate and not any(result.values()):
+                # A short tail can contain only a farewell, or a critical
+                # last correction. Keep its exact words as quoted data for
+                # consolidation. A missing substantial section is still fatal.
+                if kind == "part" and len(content) <= 1024:
+                    return None
                 raise UserError(
                     "The server returned no notes for a section. Review the transcript and retry or split the meeting. No notes were replaced."
                 )
@@ -166,7 +171,12 @@ async def summarize(
             notes = []
             for i, text in enumerate(chunks, 1):
                 status(f"Preparing notes on the server   ·   Section {i} of {len(chunks)}")
-                notes.append(display(await ask("part", text, intermediate=True), language))
+                part = await ask("part", text, intermediate=True)
+                if part is None:
+                    status("Including the short section verbatim for final review…")
+                    notes.append("[Original transcript excerpt]\n" + text)
+                else:
+                    notes.append(display(part, language))
             # Combine whole sections in order, never infer a missing final decision
             # from an incomplete request or silently truncate a meeting.
             while len(notes) > 1:

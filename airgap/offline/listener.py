@@ -28,11 +28,18 @@ FAST_END_MS = 60
 # Keep a safety margin for a correction beginning just after 60 ms. The
 # decision needs audio evidence through this point, not a late CPU clock.
 QUIET_MS = 72
-# Only terminal, low-impact commands qualify. Keep the full endpoint for
-# approvals, free text, shortcuts and sequences that may have more digits.
-FAST_KINDS = frozenset({"scroll", "grid", "help", "screens", "windows", "stop", "cancel"})
+# Short commands can be prefixes ("right click", "show grid on screen two").
+# Only interruptions and explicitly accelerated scrolls bypass the full endpoint.
+HANDS_END_MS = 380
+# “Confirm … wait” is a withdrawal. Only spoken approvals require this
+# additional stretch of uninterrupted, measured quiet after recognition.
+CONFIRM_GUARD_MS = 380
+INTERRUPTS = frozenset({"stop", "cancel"})
+FAST_KINDS = INTERRUPTS | {"scroll"}
 PAD_MS = 100
 MAX_SECS = 10
+DEFAULT_FLOOR = -45
+QUIET_FLOOR = -54
 
 
 @dataclass(frozen=True)
@@ -64,6 +71,7 @@ class Decoder:
     def __init__(self, streaming, pool):
         self.streams = [model.stream() for model in streaming]
         self.pool = pool
+        self.gain = 1.0
 
     def each(self, fn):
         # Avoid worker switches on chunks too short for any encoder work.
@@ -76,6 +84,13 @@ class Decoder:
         import numpy as np
 
         x = np.frombuffer(resample(pcm, rate, RATE), "<i2").astype(np.float32) / 32768
+        # Quiet speech in a quiet room. A fixed gain avoids pumping
+        # between syllables. Reduce it permanently if the speaker gets louder.
+        if self.gain > 1 and len(x):
+            peak = float(np.max(np.abs(x)))
+            if peak * self.gain > 0.9:
+                self.gain = max(1.0, 0.9 / peak)
+            x *= self.gain
         # The English model needs leading context, also on an immediate F8 press.
         if start and len(x) < 5440:
             x = np.pad(x, (5440 - len(x), 0))
@@ -137,7 +152,7 @@ def choose(texts, hands, word="nova"):
             hands,
             word,
             competing=bool(meaningful),
-            approval=any(c.kind == "confirm" for c, _ in meaningful),
+            approval=next((c.value for c, _ in meaningful if c.kind == "confirm"), ""),
         ):
             return None, awake, ""
     if not meaningful and awake:
@@ -195,12 +210,16 @@ class Segmenter:
         sample_wake=False,
         local_model=None,
         suggest=False,
+        fast_scroll=True,
+        quiet_mic=False,
     ):
         self.hands = mode == "hands" or (mode == "sample" and sample_wake)
         self.word = word
+        self.quiet_mic = quiet_mic and mode == "hands"
         self.streaming, self.rate, self.pool = streaming, rate, pool
-        self.post, self.mode, self.stamp = post, mode, stamp
-        self.hangover = hangover
+        self.post, self.mode, self.stamp = post or (lambda _: None), mode, stamp
+        self.hangover = max(hangover, HANDS_END_MS) if self.hands else hangover
+        self.fast_kinds = FAST_KINDS if fast_scroll else INTERRUPTS
         self.warm = warm
         self.lookahead = lookahead
         self.drafts = drafts
@@ -212,6 +231,9 @@ class Segmenter:
         self.reset()
 
     def reset(self):
+        self.confirmation = None
+        self.capture_edge = None
+        self.capture_break = None
         noise = self.vad.noise_db if hasattr(self, "vad") else -60.0
         if self.future:
             self.future.cancel()
@@ -220,6 +242,8 @@ class Segmenter:
         self.silence = 0
         self.fast_delay = FAST_END_MS
         self.burst_offset = 0
+        self.quiet_run = 0
+        self.quiet_until = None
         self.peak = -120
         self.levels = deque(maxlen=4)
         self.decay_ms = None
@@ -229,14 +253,10 @@ class Segmenter:
             noise_db=min(-30.0, max(-70.0, noise)),
             rate=self.rate,
             start_ms=60,
-            hangover_ms=12000
-            if self.mode == "ptt"
-            else max(self.hangover, 380)
-            if self.hands and (self.drafts or self.lookahead)
-            else self.hangover,
-            min_db=-45,
+            hangover_ms=12000 if self.mode == "ptt" else self.hangover,
+            min_db=DEFAULT_FLOOR,
             margin_db=10,
-            noise_escape_ms=0 if self.mode == "ptt" else 280,
+            noise_escape_ms=0 if self.mode == "ptt" else max(280, self.hangover),
             max_utterance_s=MAX_SECS + 0.4,
         )
         self.decoder = None
@@ -253,6 +273,70 @@ class Segmenter:
         self.previous_texts = ()
 
     def feed(self, block):
+        if self.mode == "hands":
+            last = self.capture_edge
+            # The permission utterance may start with an incomplete wake
+            # phrase. A missing block anywhere after its onset is a veto.
+            if (
+                block.interrupt_only
+                or len(block.pcm) != 2 * (self.rate * BLOCK_MS // 1000)
+                or not math.isfinite(block.end)
+                or (
+                    last is not None
+                    and (block.generation != last[1] or not 0 < block.end - last[0] < 1.75 * BLOCK_MS / 1000)
+                )
+            ):
+                self.capture_break = block.end if math.isfinite(block.end) else float("inf")
+            self.capture_edge = (block.end, block.generation)
+        if self.confirmation is not None:
+            heard, floor, quiet_start, remaining = self.confirmation
+            self.confirmation = None
+            # Do not let a capture gap, an interrupted session or a clock jump
+            # stand in for actual quiet microphone samples.
+            if (
+                block.generation != heard.generation
+                or self.capture_break is not None
+                or rms_dbfs(block.pcm) > floor
+                or (
+                    remaining == BLOCK_MS
+                    and block.end - quiet_start < (self.hangover + CONFIRM_GUARD_MS - 6) / 1000
+                )
+            ):
+                self.capture_break = None
+                heard.command, heard.text, heard.rejected = None, "", True
+                heard.meter.post = self.post
+                return heard
+            remaining -= BLOCK_MS
+            if remaining > 0:
+                self.confirmation = heard, floor, quiet_start, remaining
+                return None
+            heard.meter.enter("route", block.arrived)
+            heard.meter.post = self.post
+            return heard
+
+        # _advance resets the gate after a complete phrase. Retain the
+        # threshold for this utterance, including its quiet-room setting.
+        previous_gate, last_voiced = self.vad, self.last
+        edge, gap = self.capture_edge, self.capture_break
+        result = self._advance(block)
+        if self.prefix is not None:
+            self.capture_edge, self.capture_break = edge, gap
+        if self.mode == "hands" and result and result.command and result.command.kind == "confirm":
+            if last_voiced is None or result.began is None or (gap is not None and gap >= result.began):
+                result.command, result.text, result.rejected = None, "", True
+                return result
+            self.capture_edge = edge
+            self.capture_break = None
+            floor = max(previous_gate.min_db, previous_gate.noise_db + 6)
+            # A reset discards this speculative result. Publish nothing to the
+            # benchmark UI until a full approval or withdrawal is available.
+            result.meter.post = lambda _: None
+            result.meter.enter("end")
+            self.confirmation = result, floor, last_voiced.end, CONFIRM_GUARD_MS
+            return None
+        return result
+
+    def _advance(self, block):
         self.dequeued = time.perf_counter()
         held = self.mode == "ptt"
         if self.prefix and block.end > self.expires:
@@ -273,12 +357,27 @@ class Segmenter:
             self.reset()
             raise UserError("The command exceeded ten seconds. Please repeat a shorter command.")
         level = rms_dbfs(block.pcm)
+        # Require 160 ms of quiet just before speech. Expire on the capture
+        # clock. Hold the selected floor through the utterance so the onset,
+        # fast-interrupt probes and end timestamp agree. Keep the SNR margin.
+        if self.quiet_mic and self.decoder is None:
+            self.quiet_run = self.quiet_run + BLOCK_MS if level <= -65 else 0
+            if self.quiet_run >= 160:
+                self.quiet_until = block.end + 0.5
+            armed = self.quiet_until is not None and block.end <= self.quiet_until
+            self.vad.min_db = QUIET_FLOOR if armed else DEFAULT_FLOOR
         self.ambient.append(level)
         # A steady fan can already be above the absolute gate at startup.
         # Learn it only from a stable, low-level run and keep the floor across turns.
-        if len(self.ambient) == self.ambient.maxlen and self.hands:
+        # Once speech has started, let the steady-noise endpoint finish its
+        # measurement. Relearning the floor mid-run would erase the speech clock.
+        if (
+            len(self.ambient) == self.ambient.maxlen
+            and self.hands
+            and not (self.before_noise is not None and self.vad._steady_samples)
+        ):
             lo, hi = min(self.ambient), max(self.ambient)
-            if -46 < hi < -30 and hi - lo < 3.8 and self.vad.noise_db + 8 < hi:
+            if self.vad.min_db - 1 < hi < -30 and hi - lo < 3.8 and self.vad.noise_db + 8 < hi:
                 self.vad.noise_db = hi
                 if self.decoder and self.since and block.end - self.since <= 0.36:
                     self.reset()
@@ -355,6 +454,8 @@ class Segmenter:
             self.since = self.prefix_began if self.joined else (self.since or block.end - 0.06)
             self.decoder = self.prefix or Decoder(self.streaming, self.pool)
             self.prefix = None
+            if not self.joined and self.vad.min_db == QUIET_FLOOR and self.peak < -36:
+                self.decoder.gain = 8.0
             self.decoder.add(self.vad.utterance(), self.rate, start=not self.joined)
         elif self.decoder:
             if events and events[-1].kind == "end":
@@ -365,7 +466,7 @@ class Segmenter:
                 # Retry once with that syllable, while still waiting for quiet.
                 if self.decay_ms is not None and self.silence and self.future.done():
                     predicted, _, _ = choose(self.future.result(), self.hands, self.word)
-                    if not predicted or predicted.kind not in FAST_KINDS:
+                    if not predicted or predicted.kind not in self.fast_kinds:
                         self.retry_fade()
                 ready = self.silence >= self.fast_delay and self.quiet_enough(block)
                 if ready and self.early_at is None:
@@ -385,27 +486,10 @@ class Segmenter:
                     candidate, _, _ = choose(texts, self.hands, self.word)
                     # A fading tail can only accelerate a fully parsed, reversible
                     # command. Never anticipate a confirmation or an edit.
-                    if candidate and candidate.kind in FAST_KINDS:
+                    if candidate and candidate.kind in self.fast_kinds:
                         return self.complete(block, early=True)
                     if self.decay_ms is not None:
                         self.retry_fade()
-                    elif (
-                        candidate
-                        and candidate.kind
-                        not in {
-                            "type",
-                            "ask",
-                            "suggest",
-                            "label",
-                            "locate",
-                            "link",
-                            "current_page",
-                            "record",
-                            "confirm",
-                        }
-                        and self.silence >= self.hangover
-                    ):
-                        return self.complete(block)
                     elif not candidate and not self.drafts:
                         self.drop_guess()
                 return None
@@ -430,7 +514,9 @@ class Segmenter:
         audible = self.last_burst or self.last
         if audible is None:
             return False
-        after = len(audible.pcm) / (2 * self.rate) - replay_reference(audible.pcm, self.rate)
+        after = len(audible.pcm) / (2 * self.rate) - replay_reference(
+            audible.pcm, self.rate, floor=self.vad.min_db
+        )
         partial = len(block.pcm) / (2 * self.rate) if block.partial else 0
         count = (self.silence - self.burst_offset) / 1000 + partial
         return min(count, block.end - audible.end) + after >= QUIET_MS / 1000 - 1e-8
@@ -462,10 +548,12 @@ class Segmenter:
         residual = self.levels[-2 if self.silence < self.fast_delay else -3]
         if residual <= max(self.vad.noise_db + 6, self.vad.min_db - 20):
             return None
-        if rms_dbfs(block.pcm) > min(-51, residual - 3) or audible_bin(block.pcm, self.rate, -45):
+        if rms_dbfs(block.pcm) > min(self.vad.min_db - 6, residual - 3) or audible_bin(
+            block.pcm, self.rate, self.vad.min_db
+        ):
             return None
         candidate, _, _ = choose(self.future.result(), self.hands, self.word)
-        if not candidate or candidate.kind not in FAST_KINDS:
+        if not candidate or candidate.kind not in self.fast_kinds:
             return None
         self.early_at = block, dequeued
         return self.complete(block, early=True)
@@ -520,7 +608,9 @@ class Segmenter:
         if mode != "sample":
             audible = self.last_burst or last
             reference = (
-                audible.end - len(audible.pcm) / (2 * self.rate) + replay_reference(audible.pcm, self.rate)
+                audible.end
+                - len(audible.pcm) / (2 * self.rate)
+                + replay_reference(audible.pcm, self.rate, floor=self.vad.min_db)
             )
         meter = Timeline(mode, "end" if mode == "sample" else "buffer", at=reference, language=language)
         if self.warm is not None:
@@ -549,9 +639,9 @@ class Segmenter:
             ):
                 # A busy decoder may have missed the previous 20 ms poll. A valid
                 # terminal prediction is still usable. Never decode the same
-                # tail twice solely because the CPU needed more than 120 ms.
+                # tail twice solely because the CPU ran past the short endpoint.
                 final, _, _ = choose(self.future.result(), self.hands, self.word)
-                if not final or final.kind not in FAST_KINDS:
+                if not final or final.kind not in self.fast_kinds:
                     self.drop_guess()
             if tail and not self.future:
                 self.decoder.add(block.pcm, self.rate)
@@ -602,6 +692,8 @@ class Segmenter:
                 # Active hypothesis only. New sound, a retry or a generation
                 # change discards all work attached to a previous hypothesis.
                 meter.prediction, self.prediction = self.prediction, None
+            if mode == "hands" and command and command.kind == "scroll" and "scroll" in self.fast_kinds:
+                meter.profile = "hands_fast"
             if command or awake:
                 meter.post = self.post
                 self.warm = None
@@ -624,6 +716,7 @@ class Segmenter:
                 ),
             )
         except Exception:
+            prefix = None
             meter.finish("failed")
             raise
         finally:
@@ -637,8 +730,8 @@ class Segmenter:
                 self.expires = block.end + 1.5
 
 
-def replay_reference(pcm, rate):
-    """End of the last 1 ms bin above −45 dBFS, in seconds from PCM start.
+def replay_reference(pcm, rate, *, floor=DEFAULT_FLOOR):
+    """End of the last 1 ms bin above floor (default −45 dBFS), in seconds from PCM start.
 
     Measure before padding or chunking. This is an energy proxy, not a
     phonetic boundary. Include partial bins and non-integral samples per ms.
@@ -647,7 +740,7 @@ def replay_reference(pcm, rate):
     for i in reversed(range(math.ceil(samples * 1000 / rate))):
         lo = i * rate // 1000
         hi = min(samples, (i + 1) * rate // 1000)
-        if rms_dbfs(pcm[2 * lo : 2 * hi]) > -45:
+        if rms_dbfs(pcm[2 * lo : 2 * hi]) > floor:
             return hi / rate
     raise UserError("No audible phrase in test data.")
 
@@ -693,8 +786,15 @@ def replay(
     profile=None,
     sample="",
     local_model=None,
+    fast_scroll=True,
 ):
     """Pace one speech file. Vary frame alignment within a series, never the speech."""
+    if action and not fast_scroll:
+        if not wake or inference or profile not in (None, "standard_scroll"):
+            raise UserError("Standard replay needs a direct hands-free scroll.")
+        profile = "standard_scroll"
+    elif profile == "standard_scroll":
+        raise UserError("Standard replay cannot use Fast scroll.")
     t = time.perf_counter()
     status(
         "Preparing English and Hebrew…"
@@ -727,6 +827,7 @@ def replay(
             warm=warm,
             lookahead=ahead,
             sample_wake=wake,
+            fast_scroll=fast_scroll,
             drafts=wake,
             local_model=local_model,
         )
@@ -997,6 +1098,9 @@ def listen(control, language, notify, post, win, *, device=None):
             if control.stop.is_set():
                 return
             last_callback[0] = time.perf_counter()
+            # Model warm-up does not mean ordinary microphone audio is usable.
+            # Publish the capture generation only once its normal path runs.
+            control.ready_generation = None
             notify("ready", warm)
             segment = monitor = None
             generation = None
@@ -1016,6 +1120,7 @@ def listen(control, language, notify, post, win, *, device=None):
                     # Lost audio can hide an unknown number of attempts.
                     raise UserError("Microphone audio dropped. No complete speed score. Restart the test.")
                 lost.clear()
+                control.ready_generation = None
                 monitor = None
                 if segment:
                     segment.reset()
@@ -1067,6 +1172,8 @@ def listen(control, language, notify, post, win, *, device=None):
                         terms=getattr(control, "terms", ()),
                         local_model=getattr(control, "local_model", None),
                         suggest=getattr(control, "suggest", False),
+                        fast_scroll=getattr(control, "fast_scroll", True),
+                        quiet_mic=getattr(control, "quiet_mic", False),
                     )
                     warm = None
                     generation = current
@@ -1093,10 +1200,17 @@ def listen(control, language, notify, post, win, *, device=None):
                 ):
                     monitor = None
                 if block.interrupt_only or monitor:
+                    control.ready_generation = None
                     if monitor is None:
                         segment.reset()
                         monitor = Segmenter(
-                            streaming, rate, pool, lambda _: None, word=control.word, lookahead=ahead
+                            streaming,
+                            rate,
+                            pool,
+                            lambda _: None,
+                            word=control.word,
+                            lookahead=ahead,
+                            quiet_mic=getattr(control, "quiet_mic", False),
                         )
                     try:
                         interrupted = monitor.feed(block)
@@ -1117,6 +1231,10 @@ def listen(control, language, notify, post, win, *, device=None):
                         mode == "ptt" and segment.held and not block.pressed and not segment.decoder
                     )
                     result = segment.probe(block) if block.partial else segment.feed(block)
+                    if not block.partial:
+                        # A released F8 still gives us a full capture period,
+                        # even though the press gate omits its PCM payload.
+                        control.ready_generation = current
                     if released_quiet:
                         notify("warning", "I couldn’t hear you. Hold F8 while speaking, then release it.")
                 except UserError as exc:
@@ -1124,6 +1242,7 @@ def listen(control, language, notify, post, win, *, device=None):
                         raise UserError(
                             "Speech decoding interrupted. No complete speed score. Restart the test."
                         ) from exc
+                    control.ready_generation = None
                     notify("warning", str(exc))
                     closed_until = time.perf_counter() + 0.35
                     release = mode == "ptt"

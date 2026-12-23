@@ -60,6 +60,16 @@ class Driver:
         self.active = False
         self.close_gate = threading.Event()
         self.close_gate.set()
+        self.decode_gate = threading.Event()
+        self.decode_gate.set()
+        self.decoding = threading.Event()
+
+    def decode(self, *_):
+        if not self.decode_gate.is_set():
+            self.decoding.set()
+            if not self.decode_gate.wait(10):
+                errors.append(AssertionError("decoder gate timed out"))
+        return "demo"
 
     def query_hostapis(self):
         return [dict(name="Windows WASAPI", default_input_device=self.default)]
@@ -388,12 +398,34 @@ def run(app, root, driver):
     check(m.warning.isVisible() and not m.badge, "interruption remains visible after release")
     QTimer.singleShot(0, accept)
     m.new.click()
+    # Fail a read while the last speech segment is still awaiting recognition.
+    # The alert must arrive before the decoder finishes, even if the user cancels it.
+    driver.decode_gate.clear()
+    try:
+        record()
+        wait(lambda: m.talking and driver.active, "recording before interrupted read")
+        driver.feed(8192, 5)
+        driver.frames.append(b"short")
+        wait(lambda: driver.decoding.is_set() and not m.badge, "interrupted read while transcribing")
+        check(w.job == "meeting_record" and not driver.active, "only the decoder is still active")
+        check(m.partial and m.interrupted and m.warning.isVisible(), "early interruption warning")
+        check(m.notice.text() == microphones.INTERRUPTED, "immediate microphone failure detail")
+        check("Recording interrupted" in w.footer.text(), "immediate failure in footer")
+        w.cancel_button.click()
+        check(w.stop.is_set(), "cancel only the pending transcript")
+    finally:
+        driver.decode_gate.set()
+    wait(lambda: not w.job, "finish partial recording")
+    check(m.notice.text() == microphones.INTERRUPTED and m.interrupted, "cancel retains read failure")
+    with wave.open(str(m.saved), "rb") as wav:
+        check(wav.readframes(wav.getnframes()) == waveform(8192, 8000), "partial recording preserved")
+    m.new.click()
     p.test.click()
     wait(lambda: driver.active, "preview before close")
     w.close()
     wait(lambda: not w.job and not w.isVisible(), "window shutdown")
     check(not driver.active and driver.closes == len(driver.opens) and not p.meter.value(), "shutdown cleanup")
-    check(len(list(root.rglob("*.wav"))) == 2, "two authorized recordings only")
+    check(len(list(root.rglob("*.wav"))) == 3, "three authorized recordings only")
     w.deleteLater()
     pump()
 
@@ -417,7 +449,7 @@ def main():
         stack.enter_context(patch("offline.windows.visible_apps", return_value=[]))
         stack.enter_context(patch("offline.meetings.read_terms", return_value=()))
         capture = audio.capture
-        stack.enter_context(patch.object(audio, "capture", lambda *a: capture(*a, decode=lambda *_: "demo")))
+        stack.enter_context(patch.object(audio, "capture", lambda *a: capture(*a, decode=driver.decode)))
         app = application()
         if app.platformName() != "offscreen":
             raise RuntimeError("Offscreen test required")

@@ -48,6 +48,8 @@ class Session:
     def __init__(self, setting, word="nova"):
         self.word = word
         self.drafts = False
+        self.fast_scroll = False
+        self.quiet_mic = False
         self.suggest = True
         self.review_veto = True
         self.terms = ()
@@ -93,7 +95,8 @@ def describe(command):
         return f"Open in Chrome   ·   \u2068{command.value}\u2069"
     if command.kind in ("label", "locate"):
         verb = "Click" if command.kind == "label" else "Point to"
-        return f"{verb} “\u2068{command.value}\u2069”"
+        suffix = f" {command.role}" if command.role else ""
+        return f"{verb} “\u2068{command.value}\u2069”{suffix}"
     if command.kind == "type":
         return f"Type “\u2068{command.value}\u2069”"
     if command.kind in ("click", "right", "double"):
@@ -143,6 +146,7 @@ class Desktop(QObject):
     recording_mic = None
     recording_language = None
     queued_mode = None
+    follow_window = False
 
     def __init__(self, window, layout, label, button, row):
         from .mic_ui import DesktopMicrophone
@@ -223,6 +227,7 @@ class Desktop(QObject):
         self.replies = Replies(self, layout, label, row, button)
         layout.addWidget(self.drafts)
         self.sight = Tick("Find buttons by name using local screen reading")
+        self.sight.setChecked(True)
         self.sight.setToolTip(
             "Reads Windows controls and, when needed, the visible part of your active window. Images stay on this PC."
         )
@@ -246,7 +251,7 @@ class Desktop(QObject):
             ("Open Calculator   ·   Launch Notepad", "תפתח מחשבון   ·   תפתח פנקס רשימות"),
             ("Open display settings", "תפתחי את הגדרות התצוגה"),
             ("Make this page bigger", "תגדילי את הכתב בעמוד"),
-            ("Show grid on screen two", "תראי לי את הרשת על מסך שתיים"),
+            ("Click New Chat", "תלחצי על שיחה חדשה"),
             ("Open File Explorer   ·   New folder", "פתח סייר קבצים   ·   תיקייה חדשה"),
             ("Switch to Excel   ·   Next sheet", "עבור לאקסל   ·   גיליון הבא"),
             (
@@ -254,9 +259,9 @@ class Desktop(QObject):
                 "עבור לקלוד   ·   כתוב תעשה code review לשינויים",
             ),
             ("Switch to OpenCode   ·   Show windows", "עבור לאופן קוד   ·   הצג חלונות"),
-            ("Grid  →  Zoom five  →  Click two", "רשת  ←  הגדל חמש  ←  לחץ שתיים"),
-            ("Show screens  →  Screen two", "הצג מסכים  ←  מסך שתיים"),
-            ("Show windows  →  Window three", "הצג חלונות  ←  חלון שלוש"),
+            ("Click Save   ·   Click Cancel", "תלחצי על שמור   ·   תלחצי על ביטול"),
+            ("Show screens   ·   Move bar", "הצג מסכים   ·   הזז סרגל"),
+            ("Switch to Chrome   ·   Switch to Word", "עבור לכרום   ·   עבור לוורד"),
             ("Find button Open  →  Click button Open", "מצא כפתור פתיחה  ←  לחץ על כפתור פתיחה"),
             ("New tab   ·   Next tab   ·   Address bar", "לשונית חדשה   ·   לשונית הבאה   ·   שורת הכתובת"),
             ("Open this page in Chrome", "פתח את הדף הזה בכרום"),
@@ -294,12 +299,22 @@ class Desktop(QObject):
         self.instant_tabs.setToolTip(
             "Also selects the address bar. Closing, reloading or restoring a tab still requires approval. Model suggestions always need approval."
         )
+        self.fast_scroll = Tick("Fast scroll · act after a short pause")
+        self.fast_scroll.setToolTip(
+            "For short hands-free scroll commands. A pause of 72 ms can trigger the scroll before you correct it. Leave off for conversation."
+        )
+        self.quiet_mic = Tick("Boost a quiet microphone in hands-free mode")
+        self.quiet_mic.setToolTip(
+            "Try this if Nova misses soft speech in a quiet room. Leave it off if normal speech works. Check each name and word before approving."
+        )
+        options.addWidget(self.quiet_mic)
+        options.addWidget(self.fast_scroll)
         options.addWidget(self.instant)
         options.addWidget(self.instant_tabs)
         options.addWidget(self.model)
         options.addWidget(
             label(
-                "Grid, movement and scrolling are immediate. Clicks need approval. Stop with Ctrl+Alt+F10.",
+                "Say the name of a visible button. Check the highlighted target before approving. Ctrl+Alt+F10 stops Nova.",
                 "small",
                 True,
             )
@@ -319,7 +334,7 @@ class Desktop(QObject):
             "Optional. Stored as plain text in your Windows profile. Chrome can use the network.", "small", True
         )
         options.addWidget(self.site_note)
-        for check in (self.instant, self.instant_tabs, self.model):
+        for check in (self.instant, self.instant_tabs, self.fast_scroll, self.quiet_mic, self.model):
             check.toggled.connect(self.summarize_options)
         self.summarize_options()
         self.state = label("Microphone off", "label", True)
@@ -344,9 +359,13 @@ class Desktop(QObject):
             quick.append("window switches")
         if self.instant_tabs.isChecked():
             quick.append("new tabs, tab switches and the address bar")
-        line = "Scrolling and pointer movement are immediate. Clicks always ask."
+        line = "Scrolling and pointer movement skip approval. Clicks always ask."
         if quick:
             line = "No approval for scrolling, movement, " + " and ".join(quick) + "."
+        if self.fast_scroll.isChecked():
+            line += " Fast scroll can act before a correction."
+        if self.quiet_mic.isChecked():
+            line += " Quiet microphone boost is on for hands-free use."
         if self.model.isChecked():
             line += " “Ask” sends text to your server."
         self.options_summary.setText(line)
@@ -446,7 +465,7 @@ class Desktop(QObject):
         )
 
     def help_examples(self):
-        return [self.example(part.strip()) for line in ("Grid   ·   רשת", *HELP) for part in line.split("|")]
+        return [self.example(part.strip()) for line in HELP for part in line.split("|")]
 
     def instructions_text(self):
         en, he = self.words
@@ -459,10 +478,10 @@ class Desktop(QObject):
             for line, widget in zip(pair, widgets, strict=True):
                 widget.setText(self.example(line))
         text = (
-            f"Say “{en}, show grid”. If the code is 7, say “{en}, confirm seven”.\n"
-            f"\u2067אמרו ״{he}, רשת״. אם הקוד הוא 7, אמרו ״{he}, אשר שבע״.\u2069"
+            f"Say “{en}, click Save”. Check the marker. For code 7, say “{en}, confirm seven”.\n"
+            f"\u2067אמרו ״{he}, תלחצי על שמור״. בדקו את הסימון. אם הקוד הוא 7, אמרו ״{he}, אשר שבע״.\u2069"
             if self.mode == "hands"
-            else "Hold F8, say “show grid” and release. For code 7, hold F8 again and say “confirm seven”.\n\u2067לחצו על F8, אמרו ״רשת״ ושחררו. אם הקוד הוא 7, לחצו שוב ואמרו ״אשר שבע״.\u2069"
+            else "Hold F8, say “click Save” and release. Check the marker. For code 7, hold F8 and say “confirm seven”.\n\u2067לחצו על F8, אמרו ״תלחצי על שמור״ ושחררו. אם הקוד הוא 7, לחצו שוב ואמרו ״אשר שבע״.\u2069"
         )
         self.instructions.setText(text)
 
@@ -476,6 +495,8 @@ class Desktop(QObject):
             self.monitor_box,
             self.sight,
             self.instant_tabs,
+            self.fast_scroll,
+            self.quiet_mic,
             self.drafts,
             self.site,
             self.save_site,
@@ -516,7 +537,7 @@ class Desktop(QObject):
         text = self.typed.text().strip()
         cmd = command(text, word=self.wake.currentData())
         if not cmd or cmd.kind in ("confirm", "cancel", "stop"):
-            self.state.setText("Try “show grid”, “switch to Word” or “type Hello”.")
+            self.state.setText("Try “click Save”, “switch to Word” or “type Hello”.")
             return
         if cmd.kind == "ask":
             w = self.window
@@ -627,7 +648,13 @@ class Desktop(QObject):
         if self.sight.isChecked():
             share += " For button requests, Nova reads Windows control names and may analyze visible pixels inside the active window on this PC."
         share += " “Suggest” runs locally. Approved website commands open Chrome, which can use the network."
-        immediate = "Direct window switches also run immediately. " if self.instant.isChecked() else ""
+        if self.quiet_mic.isChecked():
+            share += " Nova can pick up softer voices in hands-free mode. Check each word before approving."
+        immediate = ""
+        if self.fast_scroll.isChecked():
+            immediate += "Fast scroll can act before a correction, even after a pause of 72 ms. "
+        if self.instant.isChecked():
+            immediate += "Direct window switches also run immediately. "
         if self.instant_tabs.isChecked():
             immediate += (
                 "New tab, switching tabs and selecting the address bar also run immediately in a browser. "
@@ -644,7 +671,7 @@ class Desktop(QObject):
             f"Microphone   {selected.label}\n\n"
             + mic
             + "The microphone stays open while active. You can switch modes on the voice bar.\n\n"
-            "This controls your whole unlocked desktop. Movement and scrolling run immediately. "
+            "This controls your whole unlocked desktop. Movement and scrolling skip approval. "
             + immediate
             + "Check each approval before speaking its digit. Keep private or sensitive windows closed. "
             "Press Ctrl+Alt+F10 to stop.\n\n" + share,
@@ -663,11 +690,14 @@ class Desktop(QObject):
         self.win = win
         self.typed_only = listener is None
         self.destination = self.queued_mode = None
+        self.follow_window = False
         session = Session((self.mode, 0), self.wake.currentData())
         session.microphone = w.meetings.mic.selected if listener else None
         session.speaking_enabled = listener is listen
         session.interrupt_playback = listener is listen
         session.drafts = not self.typed_only and self.drafts.isChecked()
+        session.fast_scroll = self.fast_scroll.isChecked()
+        session.quiet_mic = self.quiet_mic.isChecked()
         if session.drafts:
             from .vocabulary import read_terms
 
@@ -965,7 +995,16 @@ class Desktop(QObject):
         label = "● Listening" if self.mode == "hands" else ("● Recording" if pressed else "Hold F8")
         if self.replies.stop is not None:
             label = "Speaking · Stop only" if self.mode == "hands" else "Speaking · mic paused"
-        elif time.perf_counter() < getattr(self.active, "listen_after", 0):
+        elif (
+            time.perf_counter() < getattr(self.active, "listen_after", 0)
+            # The initial proposal message precedes the spoken prompt. Never
+            # flash "Waiting for approval" before that message has painted.
+            or (self.pending and self.pending.meter.active)
+            or (
+                hasattr(self.active, "ready_generation")
+                and self.active.ready_generation != self.active.setting[1]
+            )
+        ):
             label = "Mic paused · resuming…"
         elif pressed and getattr(self.active, "needs_release", False):
             label = "Release F8, then press again"
@@ -987,6 +1026,8 @@ class Desktop(QObject):
             return
         if not self.ready:
             return
+        # Only playback and its fixed echo guard pause the countdown. Speech
+        # in the interrupt monitor cannot extend an approval indefinitely.
         paused = self.replies.stop is not None or time.perf_counter() < getattr(self.active, "listen_after", 0)
         if not self.typed_only:
             self.indicator()
@@ -1012,9 +1053,9 @@ class Desktop(QObject):
         if self.typed_only:
             return "Choose Panel for another command, or Stop to finish."
         if self.mode == "ptt":
-            return "Hold F8 and say “show grid” or “רשת”.  ·  Ctrl+Alt+F10 stops."
+            return "Hold F8 and say “help” or “עזרה”.  ·  Ctrl+Alt+F10 stops."
         en, he = self.words
-        return f"Say “{en}, grid” or “{he}, רשת”.  ·  Ctrl+Alt+F10 stops."
+        return f"Say “{en}, help” or “{he}, עזרה”.  ·  Ctrl+Alt+F10 stops."
 
     def message(self, text, painted=None):
         self.bar.reject.setVisible(bool(self.pending or self.asking or self.checking or self.executing))
@@ -1034,6 +1075,8 @@ class Desktop(QObject):
             button.setVisible(not approving and not self.typed_only)
         if self.typed_only:
             self.typed_changed()
+        elif self.active and self.ready:
+            self.indicator()
         self.bar.show_message(self.screen, text, painted)
 
     def paint(self, painted=None):
@@ -1082,7 +1125,18 @@ class Desktop(QObject):
                 self.last_action = None
                 self.bar.reject.hide()
             else:
-                if not issue and heard.meter.outcome == "switch" and hasattr(self.win, "monitor_point"):
+                # Windows can accept a shortcut before it moves the window.
+                # Resolve its display again when the user asks for the overlay.
+                self.follow_window = not issue and self.last_action in (
+                    Command("key", "switch windows"),
+                    Command("key", "move window left"),
+                    Command("key", "move window right"),
+                )
+                if (
+                    not issue
+                    and (heard.meter.outcome == "switch" or self.follow_window)
+                    and hasattr(self.win, "monitor_point")
+                ):
                     point = self.win.monitor_point(self.win.front())
                     if point is not None:
                         try:
@@ -1395,7 +1449,8 @@ class Desktop(QObject):
         elif cmd.kind in ("help", "windows"):
             self.grid = None
             self.history = []
-            self.windows = self.win.list_windows() if cmd.kind == "windows" else []
+            available = self.win.list_windows() if cmd.kind == "windows" else []
+            self.windows = available[:20]
             if cmd.kind == "windows" and not self.windows:
                 raise UserError("No switchable windows found.")
             self.items = (
@@ -1406,13 +1461,19 @@ class Desktop(QObject):
             text = (
                 f"Use “{self.example('hide')}” or “{self.example('הסתר')}” to dismiss."
                 if cmd.kind == "help"
-                else f"Choose a window by number, for example “{self.example('window two')}”."
+                else ("Showing 20 of " + str(len(available)) + ". " if len(available) > 20 else "")
+                + f"Choose a window by number, for example “{self.example('window two')}”."
             )
             painted = True
         else:
             self.items = []
             self.windows = []
             if cmd.kind in ("grid", "screen", "next_screen", "previous_screen", "hide"):
+                if cmd.kind == "grid" and self.follow_window and hasattr(self.win, "monitor_point"):
+                    point = self.win.monitor_point(self.win.front())
+                    if point is not None:
+                        self.display_point(point)
+                self.follow_window = False
                 if cmd.kind in ("screen", "next_screen", "previous_screen"):
                     screens = displays()
                     index = (
@@ -1426,12 +1487,18 @@ class Desktop(QObject):
                     self.screen = screens[index]
                     self.monitor_box.setCurrentIndex(index)
                 self.area = self.win.screen_rect(self.screen)
-                self.grid = None if cmd.kind == "hide" else self.area
+                # Choosing a monitor moves the voice bar. Numbered cells
+                # are opt-in and only follow a display switch if already on.
+                show = cmd.kind == "grid" or cmd.show_grid or self.grid is not None
+                self.grid = self.area if show and cmd.kind != "hide" else None
                 self.history = []
             elif cmd.kind == "back":
-                self.grid = self.history.pop() if self.history else self.area
+                if self.grid is not None:
+                    self.grid = self.history.pop() if self.history else self.area
             elif cmd.kind == "zoom":
-                current = self.grid or self.area
+                if self.grid is None:
+                    raise UserError(f"Say the button name, for example “{self.example('click Save')}”.")
+                current = self.grid
                 parts = []
                 for d in cmd.value:
                     parts.append(current)
@@ -1446,7 +1513,9 @@ class Desktop(QObject):
             text = (
                 f"Display {displays().index(self.screen) + 1}   ·   Zoom, move or click by number. Use “{self.example('move bar')}” to reveal a target."
                 if painted
-                else "Grid hidden."
+                else "Overlay hidden."
+                if cmd.kind in ("hide", "back")
+                else f"Voice bar on display {displays().index(self.screen) + 1}. Buttons are found in the active window."
             )
         self.feedback(heard.meter, text, overlay=painted)
         if cmd.kind == "grid":
@@ -1466,7 +1535,7 @@ class Desktop(QObject):
 
     def prepare(self, heard, cmd, *, from_model=False):
         if layout_stamp() != self.topology or self.win.screen_rect(self.screen) != self.area:
-            raise UserError(f"The display layout changed. Use “{self.example('show grid')}” to reset it.")
+            raise UserError("The display layout changed. Restart listening to refresh your displays.")
         if cmd.kind in (*destinations.DESTINATIONS, *media.KINDS) and from_model:
             raise UserError("Request this action directly.")
         if cmd.kind == "current_page" and (from_model or cmd.value):
@@ -1513,11 +1582,12 @@ class Desktop(QObject):
                 if len(matches) > 1:
                     self.grid = None
                     self.history = []
-                    self.windows = matches
-                    self.items = [f"{n}    {caption(title)}" for n, (_, title) in enumerate(matches, 1)]
+                    self.windows = matches[:20]
+                    self.items = [f"{n}    {caption(title)}" for n, (_, title) in enumerate(self.windows, 1)]
                     self.feedback(
                         heard.meter,
-                        f"Choose a {name} window   ·   {self.example('window two')}   ·   {self.example('חלון שתיים')}",
+                        (f"Showing 20 of {len(matches)}. " if len(matches) > 20 else "")
+                        + f"Choose a {name} window   ·   {self.example('window two')}   ·   {self.example('חלון שתיים')}",
                         overlay=True,
                     )
                     return
@@ -1531,7 +1601,7 @@ class Desktop(QObject):
                 raise UserError(f"Window changed. Try “{self.example('show windows')}” again.")
         if cmd.kind in ("move", "click", "double", "right", "scroll"):
             if cmd.value and cmd.kind != "scroll" and self.grid is None:
-                raise UserError(f"Use “{self.example('show grid')}” first, then choose a numbered cell.")
+                raise UserError(f"Say the button name, for example “{self.example('click Save')}”.")
             point = (
                 self.grid.part(cmd.value).center() if cmd.value and cmd.kind != "scroll" else heard.origin[2]
             )
@@ -1539,16 +1609,18 @@ class Desktop(QObject):
                 # “Click here” always means the pointer. Show the correct
                 # display name and crosshair even if another grid was selected.
                 if cmd.kind == "scroll":
-                    raise UserError(
-                        f"The pointer is on another display. Use “{self.example('move five')}” before scrolling."
-                    )
-                self.display_point(point)
+                    if self.grid is not None:
+                        raise UserError(
+                            f"The pointer is on another display. Say “{self.example('hide')}” to dismiss the overlay first."
+                        )
+                    # A stale pointer may still cover the previous window. Only
+                    # change the selected display once win.plan verifies ownership.
+                else:
+                    self.display_point(point)
         visual = cmd.kind in ("label", "locate")
         if visual:
             if not self.local_sight:
-                raise UserError(
-                    f"Enable “Find buttons by name” on Desktop, or try “{self.example('show grid')}”."
-                )
+                raise UserError("Enable “Find buttons by name” on Desktop to click a visible label.")
             self.grid, self.history, self.items, self.windows = None, [], [], []
             self.overlay.hide()
             heard.meter.profile += "_label"
@@ -1586,7 +1658,7 @@ class Desktop(QObject):
                             str(exc)
                             if isinstance(exc, UserError)
                             else (
-                                "Cannot find this label. Try the grid."
+                                "Which button? Say its full visible name, for example “click Save As”."
                                 if visual
                                 else "Click inside the browser page and try again."
                                 if page
@@ -1599,9 +1671,15 @@ class Desktop(QObject):
 
             threading.Thread(target=verify_field, daemon=True).start()
             return
-        if point is not None:
+        # Hit testing must see the target window, even when our own bar
+        # currently covers it. A cross-display scroll still needs proof
+        # of pointer ownership before we move any overlay to that screen.
+        if point is not None and self.area.contains(point):
             self.bar.keep_clear(self.screen, self.area, point)
         plan = self.win.plan(cmd, heard.origin, point, chosen)
+        if point is not None and cmd.kind == "scroll" and not self.area.contains(point):
+            self.display_point(point)
+            self.bar.keep_clear(self.screen, self.area, point)
         immediate = (
             cmd.kind in ("move", "scroll")
             or (self.quick_tabs and cmd.kind == "key" and cmd.value in QUICK_TABS)

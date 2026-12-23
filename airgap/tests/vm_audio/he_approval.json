@@ -1,0 +1,77 @@
+{
+  "he_confirm_3": {
+    "text": "נובה מאשר שלוש",
+    "sha256": "ecc90062ed4dd0c7672ce9151baf3a664e764bd6a52ba634f0ceb64475e17529",
+    "expected": [
+      "confirm",
+      "3"
+    ],
+    "heard": [
+      [
+        "confirm",
+        "3"
+      ]
+    ],
+    "matches": true
+  },
+  "he_confirm_5": {
+    "text": "נובה מאשר חמש",
+    "sha256": "929aa5a047e257d26e1991da9798c85001b3dcccab7a70f469a662f69f71d688",
+    "expected": [
+      "confirm",
+      "5"
+    ],
+    "heard": [
+      [
+        "confirm",
+        "5"
+      ]
+    ],
+    "matches": true
+  },
+  "he_confirm_6": {
+    "text": "נובה מאשר שש",
+    "sha256": "3acd79ab0b2dfec20ec7a1cf7e9ec137d102fc21e49bb021f029a0e0da41ae87",
+    "expected": [
+      "confirm",
+      "6"
+    ],
+    "heard": [
+      [
+        "confirm",
+        "6"
+      ]
+    ],
+    "matches": true
+  },
+  "he_confirm_7": {
+    "text": "נובה מאשר שבע",
+    "sha256": "f77e73a9257eaa1ac25e8bae4e2c24dc1b289e6b5d295ad3e93aea861a4c38f5",
+    "expected": [
+      "confirm",
+      "7"
+    ],
+    "heard": [
+      [
+        "confirm",
+        "7"
+      ]
+    ],
+    "matches": true
+  },
+  "he_confirm_9": {
+    "text": "נובה מאשר תשע",
+    "sha256": "0a3eb880c65c967799ffa00e96f4ca4d97a792ca51ec3e653125384e16b2cb50",
+    "expected": [
+      "confirm",
+      "9"
+    ],
+    "heard": [
+      [
+        "confirm",
+        "9"
+      ]
+    ],
+    "matches": true
+  }
+}

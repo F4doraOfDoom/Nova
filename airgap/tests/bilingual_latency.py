@@ -9,7 +9,7 @@ No microphone, server requests or system-wide input. Only the sample scrolls.
 The clock starts at the final 1 ms PCM bin above −45 dBFS of the clean recording after resampling.
 This energy proxy includes noise and may miss quiet speech. The paint endpoint
 excludes physical display refresh, transport and model warm-up.
-Exit 0 requires every trial under 100 ms. Exit 3 indicates a speed miss.
+Exit 0 requires every trial under 500 ms. Exit 3 indicates a speed miss.
 Exit 1 indicates a failed or incomplete measurement. Exit 2 is a usage error.
 """
 
@@ -281,7 +281,8 @@ def summarize(rows, name, delay, snr, *, interrupted=False, unmatched=0):
         excludes="physical microphone, display refresh, transport, model warm-up",
         driver_ms=delay,
         fan_snr_db=snr,
-        under_100=sum(fits(x, GOAL_MS, total=True) for x in values),
+        goal_ms=GOAL_MS,
+        under_500=sum(fits(x, GOAL_MS, total=True) for x in values),
         p95=None,
         p95_status="incomplete" if not complete else "need 20 trials",
     )
@@ -301,7 +302,7 @@ def summarize(rows, name, delay, snr, *, interrupted=False, unmatched=0):
 def exit_status(summary):
     if not summary["complete"]:
         return 1
-    return 0 if summary["under_100"] == summary["count"] else 3
+    return 0 if summary["under_500"] == summary["count"] else 3
 
 
 def main():

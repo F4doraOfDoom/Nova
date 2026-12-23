@@ -1,0 +1,382 @@
+{
+  "en_scroll_down": {
+    "text": "Nova, scroll down",
+    "sha256": "a57f7784059d672365019d324443e3dac772d83f8d796c031ac04c83857c1531",
+    "expected": [
+      "scroll",
+      "down"
+    ],
+    "heard": [
+      [
+        "scroll",
+        "down"
+      ]
+    ],
+    "matches": true
+  },
+  "en_click_save": {
+    "text": "Nova click Save",
+    "sha256": "56de5dd362b01b3dcf9fde00ff4e46e659aac1690b1e146b4d0927be48928acf",
+    "expected": [
+      "label",
+      "save"
+    ],
+    "heard": [
+      [
+        "label",
+        "save"
+      ]
+    ],
+    "matches": true
+  },
+  "en_click_new_chat": {
+    "text": "Nova click New Chat.",
+    "sha256": "3beeff1a7dd7c6e50d22b852ee01513725336cd0142b9fbf92abcf8ecdf8cc1f",
+    "expected": [
+      "label",
+      "new chat"
+    ],
+    "heard": [
+      [
+        "label",
+        "new chat"
+      ]
+    ],
+    "matches": true
+  },
+  "en_type_hello": {
+    "text": "Nova, please type hello.",
+    "sha256": "031c1ae66b941c3c74f41677a3756fe18d59eb5cbba252462a1b02e8c9601b2f",
+    "expected": [
+      "type",
+      "hello"
+    ],
+    "heard": [
+      [
+        "type",
+        "hello"
+      ]
+    ],
+    "matches": true
+  },
+  "en_type_hello_short": {
+    "text": "Nova type hello",
+    "sha256": "a5c5584137578c66c89895c9ddaa801947610b99aed19db04ece02b9f61ad500",
+    "expected": [
+      "type",
+      "hello"
+    ],
+    "heard": [
+      [
+        "type",
+        "hullo"
+      ]
+    ],
+    "matches": false
+  },
+  "en_tab": {
+    "text": "Nova, press Tab.",
+    "sha256": "69194f4efc0d0f8a3166a56ef92900faab2e798056ab6f3a45a2f172ebfe1830",
+    "expected": [
+      "key",
+      "tab"
+    ],
+    "heard": [
+      [
+        "key",
+        "tab"
+      ]
+    ],
+    "matches": true
+  },
+  "en_confirm_3": {
+    "text": "Nova confirm, three.",
+    "sha256": "737a15a8375438ccf60f24266f459ddb59922e7c7b630c1fde2148363e5ee655",
+    "expected": [
+      "confirm",
+      "3"
+    ],
+    "heard": [
+      [
+        "confirm",
+        "3"
+      ]
+    ],
+    "matches": true
+  },
+  "en_confirm_5": {
+    "text": "Nova confirm, five.",
+    "sha256": "29c5a8a5d348cf6e10805f25f1508acdecc903c967fe5af6ca79c73654a17f7e",
+    "expected": [
+      "confirm",
+      "5"
+    ],
+    "heard": [
+      [
+        "confirm",
+        "5"
+      ]
+    ],
+    "matches": true
+  },
+  "en_confirm_6": {
+    "text": "Nova confirm, six.",
+    "sha256": "01b1d6f8607519bb3efc7e19f40024012f2625b676ae63f7fa5ac4fb5dab10bb",
+    "expected": [
+      "confirm",
+      "6"
+    ],
+    "heard": [
+      [
+        "confirm",
+        "6"
+      ]
+    ],
+    "matches": true
+  },
+  "en_confirm_7": {
+    "text": "Nova confirm, seven.",
+    "sha256": "369bfebc8275f79e70a705bc4e76a386b8d4f00137b296299efa75fcd50d7e8e",
+    "expected": [
+      "confirm",
+      "7"
+    ],
+    "heard": [
+      [
+        "confirm",
+        "7"
+      ]
+    ],
+    "matches": true
+  },
+  "en_confirm_9": {
+    "text": "Nova confirm, nine.",
+    "sha256": "102d52a18d299be0e76018690b3f133946770649da7fadffd1094f4def6d83ce",
+    "expected": [
+      "confirm",
+      "9"
+    ],
+    "heard": [
+      [
+        "confirm",
+        "9"
+      ]
+    ],
+    "matches": true
+  },
+  "en_cancel": {
+    "text": "Nova cancel",
+    "sha256": "8acb38d6d42b167c4477b5869cf97c8cd4a14ea9265826f8d81edda42a3e496b",
+    "expected": [
+      "cancel",
+      ""
+    ],
+    "heard": [
+      [
+        "cancel",
+        ""
+      ]
+    ],
+    "matches": true
+  },
+  "en_stop": {
+    "text": "Nova stop",
+    "sha256": "5a76e110c8429fa89981df131d9532b8dce23bb770f678ac48f8a469e5cba807",
+    "expected": [
+      "stop",
+      ""
+    ],
+    "heard": [
+      [
+        "stop",
+        ""
+      ]
+    ],
+    "matches": true
+  },
+  "en_no_wake": {
+    "text": "Click Save",
+    "sha256": "3aed2d848f69c84b6114d223d5e4ff79d5765d6a0a60b54749cf116e4a12d332",
+    "expected": [
+      "reject",
+      ""
+    ],
+    "heard": [],
+    "matches": true
+  },
+  "en_reject": {
+    "text": "Nova, absolutely not",
+    "sha256": "b044c868092e4058a2ace29db8a49aa5a623884c7433f2212251e21f99e82055",
+    "expected": [
+      "cancel",
+      ""
+    ],
+    "heard": [
+      [
+        "cancel",
+        ""
+      ]
+    ],
+    "matches": true
+  },
+  "en_escape": {
+    "text": "Nova press escape",
+    "sha256": "a7679c462cde0c3bf9d78ec9f5504c436e69d41ab69da76e57ed3cf34e0228cd",
+    "expected": [
+      "key",
+      "escape"
+    ],
+    "heard": [
+      [
+        "key",
+        "escape"
+      ]
+    ],
+    "matches": true
+  },
+  "en_enter": {
+    "text": "Nova press enter",
+    "sha256": "bdd322b77a8326ece4187f3b2febff3e859106116dd8d6fbf2ef81f7463996ce",
+    "expected": [
+      "key",
+      "enter"
+    ],
+    "heard": [
+      [
+        "key",
+        "enter"
+      ]
+    ],
+    "matches": true
+  },
+  "en_next_tab": {
+    "text": "Nova next tab",
+    "sha256": "58f4301a497ec9dc74bc1a495da8848ec84e2b2a83e770756d42b62ae6f68cf9",
+    "expected": [
+      "key",
+      "next tab"
+    ],
+    "heard": [],
+    "matches": false
+  },
+  "he_scroll_up": {
+    "text": "נובה תגלול למעלה",
+    "sha256": "123b29ead4c383e1b2cf7d385afb82035f1062432b0333df85eeaf5e4256579e",
+    "expected": [
+      "scroll",
+      "up"
+    ],
+    "heard": [
+      [
+        "scroll",
+        "up"
+      ]
+    ],
+    "matches": true
+  },
+  "he_click_save": {
+    "text": "נובה תלחץ על שמור",
+    "sha256": "6bc0193cd457baf13e754c6f424c38855b86492bc43ea17d3b6d9a1eec0bded4",
+    "expected": [
+      "label",
+      "שמור"
+    ],
+    "heard": [
+      [
+        "label",
+        "שמור"
+      ]
+    ],
+    "matches": true
+  },
+  "he_click_new_chat": {
+    "text": "נובה תלחץ על שיחה חדשה",
+    "sha256": "5de08ee857037da7ac00be44fefd291839f4774039b1380e393bd2d15eae27fa",
+    "expected": [
+      "label",
+      "שיחה חדשה"
+    ],
+    "heard": [
+      [
+        "label",
+        "שיחה חדשה"
+      ]
+    ],
+    "matches": true
+  },
+  "he_type_hello": {
+    "text": "נובה תכתוב שלום",
+    "sha256": "200c93bc863f7ce30f504f0210f9a53889cbacbdff5cfaf1034170fdb222023e",
+    "expected": [
+      "type",
+      "שלום"
+    ],
+    "heard": [
+      [
+        "type",
+        "שלום"
+      ]
+    ],
+    "matches": true
+  },
+  "he_cancel": {
+    "text": "נובה תבטל",
+    "sha256": "d29bea0cba2a7533afc3807cd757c0f7ab6d90de8fdeb49314c2569471274d8c",
+    "expected": [
+      "cancel",
+      ""
+    ],
+    "heard": [
+      [
+        "cancel",
+        ""
+      ]
+    ],
+    "matches": true
+  },
+  "he_stop": {
+    "text": "נובה תעצור",
+    "sha256": "bd74e3f86dc47b8e0615c906e93c0776187143d0cf710b04016daf1d8a4148f7",
+    "expected": [
+      "stop",
+      ""
+    ],
+    "heard": [
+      [
+        "stop",
+        ""
+      ]
+    ],
+    "matches": true
+  },
+  "mixed_tab": {
+    "text": "נובה תלחץ על Tab",
+    "sha256": "1b7f3bb89740c93ec57d43ccd470722e58d71d5986c25b3b04a86b82fe57ab36",
+    "expected": [
+      "key",
+      "tab"
+    ],
+    "heard": [
+      [
+        "key",
+        "tab"
+      ]
+    ],
+    "matches": true
+  },
+  "mixed_click_save": {
+    "text": "נובה תלחץ על Save",
+    "sha256": "83005477112efb774d68b83e0e0404fd01d2aa7a3b766473314727628828b01c",
+    "expected": [
+      "label",
+      "save"
+    ],
+    "heard": [
+      [
+        "label",
+        "סייב"
+      ]
+    ],
+    "matches": false
+  }
+}

@@ -28,6 +28,7 @@ from .timings import (
     GOAL_MS,
     PROFILES,
     STAGES,
+    STRETCH_MS,
     Timeline,
     amount,
     fits,
@@ -48,6 +49,7 @@ class Board(QWidget):
         super().__init__()
         self.window = window
         self.runs = OrderedDict()
+        self.connection = 1
         self.pending = None
         self.rendered = None
         self.posted.connect(self.receive, Qt.ConnectionType.QueuedConnection)
@@ -91,6 +93,7 @@ class Board(QWidget):
         self.selector.addItem("Latest measurement", 0)
         for code in (
             "hands",
+            "hands_fast",
             "ptt",
             "hands_ask",
             "hands_label",
@@ -100,6 +103,7 @@ class Board(QWidget):
             "typed_local",
             "typed_ask",
             "sample",
+            "standard_scroll",
             "scroll_test",
             "live_test",
             "e5_scroll",
@@ -192,8 +196,15 @@ class Board(QWidget):
         self.action_button.setEnabled(idle)
         self.mic_button.setEnabled(idle)
 
+    def connection_changed(self):
+        self.connection += 1
+        self.message.setText(
+            f"Connection {self.connection} is current. Previous measurements remain in history."
+        )
+
     def feed(self, result):
-        self.posted.emit(result)
+        # Tag before queuing. A save can precede delivery of an older result.
+        self.posted.emit(result.for_connection(self.connection))
 
     def receive(self, result):
         is_new = result.number not in self.runs
@@ -281,20 +292,26 @@ class Board(QWidget):
                 detail.insert(0, ("Local", amount(max(0, r.total - network))))
                 detail.insert(1, ("Model + network", amount(network)))
         if r and r.origin:
-            detail.insert(0, (f"Proposal #{r.origin}", amount(r.previous)))
+            detail.insert(0, (f"To prompt #{r.origin}", amount(r.previous, GOAL_MS, total=True)))
             detail.insert(1, ("Wait for confirmation", amount(r.wait)))
+            detail.insert(2, ("After confirmation", amount(r.total, GOAL_MS, total=True)))
+            if r.profile.startswith("hands"):
+                detail.insert(3, ("Withdrawal safeguard", "760 ms quiet · exceeds target"))
         self.notes.setText("   ·   ".join(f"{name} {value}" for name, value in detail))
         self.notes.setVisible(bool(detail))
         if r and r.active:
             title = f"{STAGES[r.active][0]}   ·   {amount(r.total)} elapsed"
-            color = INK if r.full < GOAL_MS else RED
+            color = INK if r.warmup or r.full < GOAL_MS else RED
+        elif r and r.ok and r.warmup:
+            title = f"Warm-up   ·   {amount(r.full)}   ·   Unscored"
+            color = INK
         elif r and r.estimated and r.ok:
             title = f"About {amount(r.full)}   ·   Mic delay estimated   ·   Unscored"
             color = INK
         elif r and r.ok:
             passed = fits(r.full, GOAL_MS, total=True)
             value = amount(r.full, GOAL_MS, total=True)
-            if r.action:
+            if r.observed:
                 label = (
                     f"Under {GOAL_MS} ms"
                     if passed
@@ -303,6 +320,8 @@ class Board(QWidget):
                     else "At limit"
                 )
                 title = f"{value}   ·   {label}"
+                if r.outcome == "proposal":
+                    title = f"{value} to approval prompt   ·   {label}"
             else:
                 name = {
                     "proposal": "Prompt only",
@@ -315,9 +334,9 @@ class Board(QWidget):
                     "replay": "Audio replay",
                 }.get(r.outcome, "Feedback")
                 title = f"{value}   ·   {name}   ·   Screen change unverified"
-            if r.outcome == "proposal":
-                title = f"{value} to approval prompt   ·   No input sent"
-            color = INK if not r.action else GREEN if passed else RED
+            if r.origin:
+                title = "Full total   ·   " + title
+            color = INK if not r.scorable else GREEN if passed else RED
         elif r:
             title = ENDPOINTS[r.outcome] + "   ·   " + amount(r.total)
             color = MUTED if r.outcome == "stopped" else RED
@@ -335,29 +354,41 @@ class Board(QWidget):
             detail = ENDPOINTS[r.outcome]
             if r.outcome == "painted" and r.sample:
                 detail = "Fixed test phrase · No mic or display refresh"
-            elif r.origin:
-                detail += ". Full total includes confirmation."
-            elif r.outcome in ("client", "sent"):
+            elif r.outcome in ("client", "sent", "launch"):
                 detail += ". Target repaint time is unknown."
             elif r.outcome == "proposal":
-                detail += ". No action yet."
-            elif r.outcome == "response":
+                detail = "Approval prompt painted. No input sent." if r.observed else "Prompt paint unverified."
+            elif r.outcome == "feedback" and not r.observed:
+                detail = "Feedback paint unverified."
+            elif r.outcome == "response" and r.profile != "warm_e5":
                 detail += ". Server only."
             elif r.outcome == "replay":
                 detail += ". Microphone and Windows input excluded."
-            self.caption.setText(
-                f"#{r.number}   {r.title}   ·   {detail}   ·   Goal < {GOAL_MS} ms ({BUDGET_MS} + {GOAL_MS - BUDGET_MS} reserve)"
-            )
+            if r.origin:
+                detail += " Full total includes confirmation."
+            target = f"Goal < {GOAL_MS} ms ({BUDGET_MS} + {GOAL_MS - BUDGET_MS} reserve)"
+            if r.warmup:
+                target = "Warm-up excluded from scoring"
+            self.caption.setText(f"#{r.number}   {r.title}   ·   {detail}   ·   {target}")
         else:
             self.caption.setText(
                 PROFILES[profile][0]
-                + f"   ·   {BUDGET_MS} ms allocated + {GOAL_MS - BUDGET_MS} ms reserve. Unused stages stay blank."
+                + f"   ·   {BUDGET_MS} ms allocated + {GOAL_MS - BUDGET_MS} ms reserve. Stretch goal < {STRETCH_MS} ms."
             )
-        extra = 2 if r and r.origin else 0
+        extra = 3 if r and r.origin else 0
         self.table.setRowCount(len(rows) + 1 + extra)
         if extra:
+            prompt = self.runs.get(r.origin)
             self.line(
-                0, "Original request", None, r.previous, False, "Time from speech end to the approval prompt."
+                0,
+                "To prompt",
+                BUDGET_MS,
+                r.previous,
+                False,
+                "Request end to painted approval prompt.",
+                total=True,
+                provisional=not (prompt and prompt.outcome == "proposal" and prompt.observed),
+                estimated=r.estimated,
             )
             self.line(
                 1,
@@ -365,7 +396,19 @@ class Board(QWidget):
                 None,
                 r.wait,
                 False,
-                "Time to the end of spoken confirmation, included in the total.",
+                "Prompt paint to the end of confirmation, including the human decision.",
+            )
+            self.line(
+                2,
+                "After confirmation",
+                BUDGET_MS,
+                r.total,
+                bool(r.active),
+                "Confirmation end to the recorded endpoint. Includes every stage below.",
+                total=True,
+                failed=not r.ok and not r.active,
+                provisional=r.ok and not r.observed,
+                estimated=r.estimated,
             )
         for pos, (code, limit, value) in enumerate(rows):
             active = bool(r and code == r.active)
@@ -376,7 +419,7 @@ class Board(QWidget):
                 value,
                 active,
                 STAGES[code][1],
-                estimated=bool(r and r.estimated and code in ("buffer", "end")),
+                estimated=bool(r and (r.warmup or (r.estimated and code in ("buffer", "end")))),
             )
         self.line(
             len(rows) + extra,
@@ -384,11 +427,11 @@ class Board(QWidget):
             BUDGET_MS,
             r.full if r else None,
             bool(r and r.active),
-            f"{BUDGET_MS} ms of stage targets. Only observed actions under {GOAL_MS} ms qualify.",
+            f"Only acknowledged feedback or verified target changes under {GOAL_MS} ms qualify.",
             total=True,
             failed=bool(r and not r.ok and not r.active),
-            provisional=bool(r and r.ok and not r.action),
-            estimated=bool(r and r.estimated),
+            provisional=bool(r and r.ok and not r.observed),
+            estimated=bool(r and (r.estimated or r.warmup)),
         )
 
     def line(
@@ -467,15 +510,20 @@ class Board(QWidget):
         r, _ = self.current()
         if not r or r.active:
             return
+        self.show_run()
+        endpoint = ENDPOINTS[r.outcome]
+        if r.outcome in ("proposal", "feedback") and not r.observed:
+            endpoint = "Paint unverified"
         lines = [
-            r.title + " | " + ENDPOINTS[r.outcome],
+            r.title + " | " + endpoint,
             self.headline.text(),
             self.caption.text(),
             "Stage\tBudget\tActual\tResult",
         ]
         for row in range(self.table.rowCount()):
             lines.append("\t".join(self.table.item(row, c).text() for c in range(4)))
-        lines.extend([self.notes.text(), self.stats.text()])
+        lines.append(self.notes.text())
+        lines.append(self.stats.text())
         QApplication.clipboard().setText("\n".join(lines))
         self.message.setText(
             "Copied timings only. No prompt, transcript, app name, address or credential included."
@@ -516,7 +564,7 @@ class Board(QWidget):
             + d.language.currentText()
             + ". "
             f"Wait for Listening, then say “{en}, scroll down” or “{he}, גלול למטה”.\n\n"
-            "Only the test window can scroll. E5 runs locally. No server is used. "
+            "This uses Fast scroll in the test window. E5 runs locally. No server is used. "
             "The timer ends when Windows confirms a repaint. For repeated tests, pause between commands and wait for the next prompt. Press Stop to finish early.",
             "Start test",
             repeat,
@@ -541,16 +589,17 @@ class Board(QWidget):
         selection = Combo()
         selection.setAccessibleName("Local benchmark")
         for name, code in (
-            ("E5 · Automatic language · 20 runs", "e5"),
-            ("E5 · Hebrew speech only · 20 runs", "hebrew"),
-            ("E5 · English speech only · 20 runs", "english"),
-            ("Direct · No language model · 20 runs", "direct"),
+            ("Standard · Direct · 20 runs", "standard"),
+            ("Fast scroll · Direct · 20 runs", "direct"),
+            ("Fast scroll · E5 · Automatic language · 20 runs", "e5"),
+            ("Fast scroll · E5 · Hebrew speech only · 20 runs", "hebrew"),
+            ("Fast scroll · E5 · English speech only · 20 runs", "english"),
         ):
             selection.addItem(name, code)
         if not self.window.approve_request(
             "Test scroll",
             "Compare local speech paths",
-            "Nova replays one scroll command 20 times in quiet audio. Automatic uses one English and two Hebrew clips with both recognizers. Choose one language to isolate it. Direct skips E5.\n\nThe timer includes any local inference and ends when the test window repaints. No microphone, server or other apps are used.",
+            "Standard hands-free waits 380 ms for corrections. Optional Fast scroll can finish after 72 ms. Compare the Direct tests against the 500 ms goal. Both replay 20 English and Hebrew commands with both recognizers. E5 adds local inference.\n\nThe timer includes any local inference and ends when the test window repaints. No microphone, server or other apps are used.",
             "Start test",
             selection,
         ):
@@ -562,7 +611,8 @@ class Board(QWidget):
                 stop,
                 self.feed,
                 status,
-                engine="direct" if mode == "direct" else "e5",
+                engine="direct" if mode in ("standard", "direct") else "e5",
+                fast_scroll=mode != "standard",
                 language={"english": "en", "hebrew": "he"}.get(mode, ""),
             )
             return series.label + "   ·   " + series.summary
@@ -602,7 +652,7 @@ class Board(QWidget):
             "Test model",
             "Choose a model test",
             f"Server   {parse(cfg).url}\nModel   {cfg.model}\n\n"
-            "The reply check sends up to four fixed text requests covering scrolling, show desktop and a refusal. Each is timed separately. Scroll tests send a warm-up, then one fixed text command per scroll. "
+            "The reply check sends up to four fixed text requests covering scrolling, show desktop and a refusal. Each is timed separately. Scroll tests use Fast scroll and send a warm-up, then one fixed text command per scroll. "
             "Only Nova’s test window can scroll. No user transcript, audio or screenshots are sent.\n\n"
             + (
                 f"Microphone   {microphone.label}\nMicrophone options listen for up to 15 seconds per scroll using {d.language.currentText()}. Wait for Listening and say “{en}, scroll down” or “{he}, גלול למטה”."
@@ -624,7 +674,7 @@ class Board(QWidget):
             def test(status, stop):
                 if mode == "audio":
                     r = battery(stop, self.feed, status, server=(cfg, key))
-                    return "Audio → model → repaint   ·   " + r.summary
+                    return r.label + "   ·   " + r.summary
                 return live(
                     stop,
                     self.feed,

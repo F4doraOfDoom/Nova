@@ -117,7 +117,7 @@ class ApplicationTests(unittest.TestCase):
             self.assertEqual(w.tabs.currentIndex(), i)
             self.assertTrue(w.tabs.currentWidget().isVisible() and w.footer.isVisible())
 
-    def test_visible_english_hebrew_and_grid_help_examples_reach_the_parser(self):
+    def test_visible_bilingual_name_based_help_examples_reach_the_parser(self):
         from offline.overlay import HELP
         from offline.voice_commands import parse
 
@@ -126,7 +126,11 @@ class ApplicationTests(unittest.TestCase):
         d.examples_button.click()
         self.app.processEvents()
         self.assertTrue(d.examples.isVisible())
-        plain = [text for pair in d.example_phrases for text in pair] + ["Grid   ·   רשת", *HELP]
+        plain = [text for pair in d.example_phrases for text in pair] + HELP
+        self.assertTrue(d.sight.isChecked())
+        self.assertFalse(d.fast_scroll.isChecked())
+        self.assertIn("Click New Chat", plain)
+        self.assertNotRegex(" ".join([d.hint(), d.instructions.text(), *plain]), r"(?i)\b(grid|רשת)\b")
 
         def commands(lines):
             return [s.strip() for line in lines for s in re.split("[|·→←]", line) if s.strip()]

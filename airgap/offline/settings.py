@@ -91,12 +91,9 @@ def bearer(cfg, credential):
     if not credential or not any(credential):
         return ""
     endpoint, key = credential
-    # Accept the same configured API base or its resolved URL. Never infer a
-    # new destination for exact paths, or compare only the origin.
-    paired = bool(cfg.url and key and endpoint and parse(cfg).url == endpoint)
-    if not paired and cfg.url and key and endpoint and not cfg.exact_path:
-        supplied = parse(replace(cfg, url=endpoint, exact_path=True))
-        paired = supplied.url.rstrip("/") == parse(cfg).url.removesuffix("/chat/completions")
+    # Apply the saved path policy to both addresses, including the default
+    # /v1 base. Exact URLs retain every slash and never gain an API suffix.
+    paired = cfg.url and key and endpoint and parse(cfg) == parse(replace(cfg, url=endpoint))
     if not paired:
         raise UserError(
             "NOVA_ENDPOINT must match the saved API base or full request URL. The process key was not loaded."

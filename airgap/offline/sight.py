@@ -19,7 +19,7 @@ HE_REC = "f4018b7f6d1a87cd09ef7184286898186036c06dd9c90edb3971dda0f0aba4f9"
 HE_CHARS = "1bdb9e6baaf155ba0661c1a0687bd84ad2bb140a912e0a7c8e5c10eb496b4766"
 LOCK = threading.Lock()
 _READER = None
-MISSING = "No unique matching label. Move overlapping windows, enlarge the app or use the numbered grid."
+MISSING = "No unique match. Which button? Say the full label in the active window, or zoom in and try again."
 # Translate only common controls, never infer a different action from a similar spelling.
 NAMES = {
     "אישור": "ok",
@@ -34,6 +34,7 @@ NAMES = {
     "שמור": "save",
     "שמירה": "save",
     "שמירה בשם": "save as",
+    "שמור בשם": "save as",
     "הבא": "next",
     "חזרה": "back",
     "הקודם": "previous",
@@ -46,7 +47,45 @@ NAMES = {
     "צור תיקייה": "new folder",
     "תיקייה חדשה": "new folder",
     "ייצוא": "export",
+    "שיחה חדשה": "new chat",
+    "צ׳אט חדש": "new chat",
+    "צ'אט חדש": "new chat",
+    "הודעה חדשה": "new message",
+    "צרף": "attach",
+    "הצטרף": "join",
+    "המשך": "continue",
+    "הגשה": "submit",
+    "שיתוף": "share",
+    "שתף": "share",
+    "הורדה": "download",
+    "תצוגה": "view",
+    "עריכה": "edit",
+    "צור": "create",
+    "העדפות": "preferences",
 }
+
+# One conservative, explicit reverse label per command. Seeing both in
+# one window remains ambiguous, irrespective of the spoken language.
+NAMES.update(
+    {
+        "save": "שמור",
+        "save as": "שמור בשם",
+        "cancel": "ביטול",
+        "open": "פתח",
+        "ok": "אישור",
+        "new chat": "שיחה חדשה",
+        "search": "חיפוש",
+        "next": "הבא",
+        "previous": "הקודם",
+        "close": "סגור",
+        "settings": "הגדרות",
+        "edit": "עריכה",
+        "copy": "העתק",
+        "paste": "הדבק",
+        "help": "עזרה",
+        "join": "הצטרף",
+    }
+)
 
 
 def normalize(text):
@@ -60,7 +99,7 @@ def normalize(text):
 
 def labels(text):
     s = normalize(text)
-    if not re.fullmatch(r"[a-z0-9א-ת][a-z0-9א-ת ._()'\"-]{0,47}", s):
+    if not re.fullmatch(r"[a-z0-9א-ת][a-z0-9א-ת ._()'\"&-]{0,47}", s):
         raise UserError("Say one visible label, such as “find button open”.")
     return (s, NAMES[s]) if s in NAMES else (s,)
 
@@ -415,7 +454,7 @@ class Reader:
             if right - left >= 5 and bottom - t >= 5:
                 boxes.append(Region(left, t, right, bottom))
             if len(boxes) > 96:
-                raise UserError("Too many labels. Narrow the window or use the grid.")
+                raise UserError("Too many labels. Zoom in on the button or say its full name.")
         return boxes
 
     def read(self, im, boxes):
@@ -511,7 +550,7 @@ class Reader:
         else:
             if any(re.search("[a-z0-9]", k) for k in keys) or self.hebrew is None:
                 collect(self.read(im, boxes), 0.86)
-            if self.hebrew is not None and re.search("[א-ת]", text):
+            if self.hebrew is not None and any(re.search("[א-ת]", k) for k in keys):
                 collect(self._read(im, boxes, self.hebrew, self.letters_he), 0.82)
         if len(matches) != 1 or not all(matches.values()):
             raise UserError(MISSING)
@@ -561,7 +600,7 @@ def sample_check(status):
         if str(e) != MISSING:
             raise
     else:
-        raise UserError("Screen reading selected a missing label. Use the grid.")
+        raise UserError("Screen reading selected a missing label. Run Offline check before using button names.")
     status(
         f"PASS   Local screen reader found Continue and refused a missing label. Load {(loaded - began) * 1000:.1f} ms, first lookup {(done - loaded) * 1000:.1f} ms."
     )

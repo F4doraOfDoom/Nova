@@ -101,6 +101,88 @@ class FakeWindows(unittest.TestCase):
             v.execute(p, self.stop)
         self.send.assert_not_called()
 
+    def test_focus_changes_during_last_password_query(self):
+        p = v.Plan(Command("type", "abc"), ORIGIN, TARGET, None, "Draft", b"fixture")
+
+        def inspect(hwnd):
+            if self.field_id.called:
+                self.stamp.return_value = (777, 778, ORIGIN[2])
+            return False
+
+        self.password.side_effect = inspect
+        with self.assertRaisesRegex(UserError, "target changed"):
+            v.execute(p, self.stop)
+        self.send.assert_not_called()
+
+    def test_focus_changes_during_mouse_mapping_query(self):
+        p = v.Plan(Command("click", "5"), ORIGIN, TARGET, POINT, "Draft")
+
+        def mapping(index):
+            self.stamp.return_value = (777, 778, POINT)
+            return 0
+
+        def move(*args):
+            self.stamp.return_value = (*ORIGIN[:2], POINT)
+            return True
+
+        self.move_mouse.side_effect = move
+        self.metrics.side_effect = mapping
+        with self.assertRaisesRegex(UserError, "target changed"):
+            v.execute(p, self.stop)
+        self.send.assert_not_called()
+
+    def test_typing_pins_the_full_title_including_dirty_transitions(self):
+        common = "Shared prefix " * 30
+        clean = common + "A"
+        for app, marker in (("notepad.exe", "*"), ("notepad++.exe", "*"), ("code.exe", "● ")):
+            dirty = marker + clean
+            for second, third, count in (
+                (clean, clean, 3),
+                (dirty, dirty, 3),
+                (dirty, clean, 2),
+                (dirty, marker + dirty, 2),
+                (common + "B", clean, 1),
+                (marker + common + "B", clean, 1),
+            ):
+                with self.subTest(app=app, count=count, second=second, third=third):
+                    self.posted.clear()
+                    titles = clean, second, third
+                    self.title.side_effect = lambda _, seq=titles: seq[len(self.posted) // 2]
+                    p = v.Plan(Command("type", "abc"), ORIGIN, TARGET, None, clean, b"fixture", application=app)
+                    if count == 3:
+                        v.execute(p, self.stop)
+                    else:
+                        with self.assertRaisesRegex(UserError, "target changed"):
+                            v.execute(p, self.stop)
+                    self.assertEqual(len(self.posted), 2 * count)
+        self.posted.clear()
+        self.title.side_effect = lambda _: "*" + clean if self.posted else clean
+        p = v.Plan(Command("type", "abc"), ORIGIN, TARGET, None, clean, b"fixture", application="chrome.exe")
+        with self.assertRaisesRegex(UserError, "target changed"):
+            v.execute(p, self.stop)
+        self.assertEqual(len(self.posted), 2)
+
+    def test_window_scan_never_treats_partial_results_as_complete(self):
+        def scan(visit, flags):
+            return all(visit(h, flags) for h in range(1, 22))
+
+        self.identify.side_effect = lambda h: v.Identity(h, 22, 33)
+        self.title.side_effect = lambda item: "Editor" if item.hwnd in (2, 21) else "Other"
+        with (
+            patch.object(v, "enum_proc", lambda visit: visit),
+            patch.object(v, "enum", side_effect=scan) as enum,
+            patch.object(v, "get_style", return_value=0),
+            patch.object(v, "label", return_value="visible"),
+        ):
+            self.assertEqual([i.hwnd for i, name in v.list_windows() if name == "Editor"], [2, 21])
+            self.title.side_effect = UserError("Window vanished")
+            with self.assertRaisesRegex(UserError, "finish checking"):
+                v.list_windows()
+            enum.side_effect = None
+            enum.return_value = False
+            with self.assertRaises(UserError):
+                v.list_windows()
+
     def test_typing_stops_in_flight(self):
         p = v.Plan(Command("type", "abcdefgh"), ORIGIN, TARGET, None, "Draft", b"fixture")
 

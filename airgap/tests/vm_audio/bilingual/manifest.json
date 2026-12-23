@@ -1,0 +1,262 @@
+{
+  "bilingual_01": {
+    "text": "נובה, תגללי למטה.",
+    "sha256": "6c9cd2fff15f12f461ab79f06f9b2f1ce115f597955c7df4c0acf50f8144a460",
+    "expected": [
+      "scroll",
+      "down"
+    ],
+    "heard": [
+      [
+        "scroll",
+        "down"
+      ]
+    ],
+    "matches": true
+  },
+  "bilingual_02": {
+    "text": "נובה, תלחצי על New Chat.",
+    "sha256": "fe021035ef0508f7ccb9a21bafe349a00c22d7a7b461f02ff541cc9dc40b8562",
+    "expected": [
+      "label",
+      "new chat"
+    ],
+    "heard": [],
+    "matches": false
+  },
+  "bilingual_03": {
+    "text": "נובה, תפתח subagent חדש שעושה grilling.",
+    "sha256": "39bd43f312cb16a2df934c2f9acedebba31c863ccd1b5a356d4eb4ed65611356",
+    "expected": [
+      "draft",
+      "תפתח subagent חדש שעושה grilling"
+    ],
+    "heard": [],
+    "matches": false
+  },
+  "bilingual_04": {
+    "text": "נובה, תעברי לכרום.",
+    "sha256": "62a0a33a4c4629db1062e632aac35052aa1a63b996623df63e49515e8da12ced",
+    "expected": [
+      "app",
+      "chrome"
+    ],
+    "heard": [],
+    "matches": false
+  },
+  "bilingual_05": {
+    "text": "נובה, תכתבי שלום.",
+    "sha256": "61a97817285551a2408c37db860230d6feb0c34c37c30968342937a42f54c538",
+    "expected": [
+      "type",
+      "שלום"
+    ],
+    "heard": [
+      [
+        "type",
+        "שלום"
+      ]
+    ],
+    "matches": true
+  },
+  "bilingual_06": {
+    "text": "נובה, תפתחי לי טאב חדש.",
+    "sha256": "5ffec717a2d74a4d3f12b8a456eb9282af5c2d6a3d6b1cff32b2000e6cfd4165",
+    "expected": [
+      "key",
+      "new tab"
+    ],
+    "heard": [
+      [
+        "key",
+        "new tab"
+      ]
+    ],
+    "matches": true
+  },
+  "bilingual_07": {
+    "text": "נובה, תלחצי על שמור.",
+    "sha256": "80d6a8ee74076f0cf271be3d06ba2bd8d4832837ee4c347ca5fe0cda75c9bd79",
+    "expected": [
+      "label",
+      "שמור"
+    ],
+    "heard": [
+      [
+        "label",
+        "שמו"
+      ]
+    ],
+    "matches": false
+  },
+  "bilingual_08": {
+    "text": "נובה, תחזרי לטאב הקודם.",
+    "sha256": "1314960737c9fb3251a82c63ded20f2b65bf2944552b9535733dc45b5e958bda",
+    "expected": [
+      "key",
+      "previous tab"
+    ],
+    "heard": [],
+    "matches": false
+  },
+  "bilingual_09": {
+    "text": "נובה, תתחילי להקליט פגישה.",
+    "sha256": "8fbc667cd390f71e7031e887250e0a875b821d1f4b96e6dccd1bd72e22170e0d",
+    "expected": [
+      "record",
+      ""
+    ],
+    "heard": [
+      [
+        "record",
+        ""
+      ]
+    ],
+    "matches": true
+  },
+  "bilingual_10": {
+    "text": "נובה, תבטלי.",
+    "sha256": "2737db1927aabc9bbde549f275c298cd332c472cd5272bd23bde791e0339fd7c",
+    "expected": [
+      "cancel",
+      ""
+    ],
+    "heard": [
+      [
+        "cancel",
+        ""
+      ]
+    ],
+    "matches": true
+  },
+  "bilingual_11": {
+    "text": "נובה, אשר שלוש.",
+    "sha256": "f91da5f56ece1843fd8bfbd57292af6bf1d675c80d8cbf19c04a8fb8a8cc3896",
+    "expected": [
+      "confirm",
+      "3"
+    ],
+    "heard": [
+      [
+        "confirm",
+        "3"
+      ]
+    ],
+    "matches": true
+  },
+  "bilingual_12": {
+    "text": "נובה, אשר חמש.",
+    "sha256": "1451198643133c61d24d70cf867445d87a69ed0162c03838277cbc3d63eb2f9c",
+    "expected": [
+      "confirm",
+      "5"
+    ],
+    "heard": [
+      [
+        "confirm",
+        "5"
+      ]
+    ],
+    "matches": true
+  },
+  "bilingual_13": {
+    "text": "נובה, אשר שש.",
+    "sha256": "3c3f7c0e7b8519ac9d7fa769efe53670f846d58430b45c19fa2439788cd9ef3c",
+    "expected": [
+      "confirm",
+      "6"
+    ],
+    "heard": [
+      [
+        "confirm",
+        "6"
+      ]
+    ],
+    "matches": true
+  },
+  "bilingual_14": {
+    "text": "נובה, אשר שבע.",
+    "sha256": "df1ebb1d81e97e3eeaa3bb2902fa69b5f2dca1aea566763198164ed6f921528a",
+    "expected": [
+      "confirm",
+      "7"
+    ],
+    "heard": [
+      [
+        "confirm",
+        "7"
+      ]
+    ],
+    "matches": true
+  },
+  "bilingual_15": {
+    "text": "נובה, אשר תשע.",
+    "sha256": "db2194bc6441241117677bb8b0ac389f45e348b7f93a3b08c0f1bdf4a343d4db",
+    "expected": [
+      "confirm",
+      "9"
+    ],
+    "heard": [
+      [
+        "confirm",
+        "9"
+      ]
+    ],
+    "matches": true
+  },
+  "bilingual_16": {
+    "text": "נובה, אשר שבע, רגע, התחרטתי.",
+    "sha256": "255c337b7f84ea535a96d250dc8377868c7383622fa89f9a60d29390a921e15c",
+    "expected": [
+      "reject",
+      ""
+    ],
+    "heard": [],
+    "matches": true
+  },
+  "bilingual_17": {
+    "text": "נובה, אל תלחצי על Send.",
+    "sha256": "cf95d5e12ea469ab17c5985eed25b572a6e8bd1a82a6d9b70a07e07446c4985e",
+    "expected": [
+      "reject",
+      ""
+    ],
+    "heard": [],
+    "matches": true
+  },
+  "bilingual_18": {
+    "text": "הוא אמר שצריך ללחוץ על שמור.",
+    "sha256": "63cf760e0834c4bc5a3bc945a6dce1cfacbbedceca94f2276dd705fbed8abd8a",
+    "expected": [
+      "reject",
+      ""
+    ],
+    "heard": [],
+    "matches": true
+  },
+  "bilingual_19": {
+    "text": "גלול למטה.",
+    "sha256": "6f50093fd166f8a87257ac67184184424ee31dd21277d9fabda838ca06c8e2cc",
+    "expected": [
+      "reject",
+      ""
+    ],
+    "heard": [],
+    "matches": true
+  },
+  "bilingual_20": {
+    "text": "נובה, עצור.",
+    "sha256": "be9bf05a4042948bbba5dc6c058fa8f2a06d03a4969fcc823bf5249a28639c6c",
+    "expected": [
+      "stop",
+      ""
+    ],
+    "heard": [
+      [
+        "stop",
+        ""
+      ]
+    ],
+    "matches": true
+  }
+}

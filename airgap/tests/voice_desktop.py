@@ -579,6 +579,8 @@ class Controller(unittest.TestCase):
         for n, screen in enumerate(displays(), 1):
             for cell in "123456789":
                 self.hear("screen", str(n))
+                if d.grid is None:
+                    self.hear("grid")
                 self.hear("click", cell)
                 p = d.pending
                 self.assertIsNotNone(p)
@@ -602,6 +604,8 @@ class Controller(unittest.TestCase):
         self.start(index=1)
         d = self.d
         self.hear("screen", "2")
+        self.assertIsNone(d.grid)
+        self.hear("grid")
         self.hear("zoom", "2")
         x, y = d.grid.part("2").center()
         target = QPoint(-1600 + round((x + 1600) / 1.25), -128 + round((y + 128) / 1.25))
@@ -643,8 +647,13 @@ class Controller(unittest.TestCase):
             self.assertTrue(marker.isVisible())
             self.assertIn("Screen " + str(n), marker.items[0])
             self.assertEqual(marker.geometry(), displays()[n - 1].geometry())
-        self.assertEqual(self.hear("screen", "2").outcome, "overlay")
+        self.assertEqual(self.hear("screen", "2").outcome, "feedback")
         self.assertFalse(d.markers)
+        self.assertIsNone(d.grid)
+        self.assertFalse(d.overlay.isVisible())
+        self.assertTrue(displays()[1].geometry().contains(d.bar.geometry().center()))
+        self.assertNotIn("grid", d.bar.status.text().casefold())
+        self.hear("grid")
         self.assertEqual(d.grid, Box(-1600, -128, 1600, 900))
         self.assertEqual(d.overlay.geometry(), displays()[1].geometry())
         self.assertTrue(displays()[1].geometry().contains(d.bar.geometry().center()))
@@ -665,6 +674,8 @@ class Controller(unittest.TestCase):
         self.assertEqual(m.outcome, "sent")
         self.assertGreater(m.result().full, m.result().total)
         self.hear("next_screen")
+        self.assertIsNone(d.grid)
+        self.hear("grid")
         self.assertEqual(d.grid, Box(0, -1350, 2160, 1350))
         self.assertEqual(self.hear("move", "3").outcome, "pointer")
         wait(lambda: d.executing is None)
@@ -687,6 +698,30 @@ class Controller(unittest.TestCase):
         self.d.bar.reject.click()
         self.assertIsNone(self.d.pending)
         self.assertFalse(self.sys.executed)
+
+    def test_cross_display_scroll_and_deferred_window_move(self):
+        self.start(0)
+        self.assertTrue(self.d.local_sight)
+        self.assertFalse(self.d.active.fast_scroll)
+        self.assertFalse(self.d.active.quiet_mic)
+        self.assertFalse(self.d.quiet_mic.isEnabled())
+        self.sys.focus = (100, 101, (-390, 62))
+        self.assertEqual(self.hear("scroll", "down").outcome, "sent")
+        wait(lambda: self.d.executing is None)
+        self.assertEqual(self.sys.executed[-1].point, (-390, 62))
+        self.assertEqual(self.d.screen, displays()[1])
+        self.sys.front = lambda: 100
+        self.sys.monitor_point = lambda h: (-390, 62)
+        self.hear("key", "move window right")
+        self.hear("confirm", self.d.pending.digit)
+        wait(lambda: self.d.executing is None)
+        # Windows finishes the move after accepting the shortcut.
+        self.sys.monitor_point = lambda h: (60, -480)
+        self.hear("grid")
+        self.assertEqual(self.d.screen, displays()[2])
+        self.hear("screen", "1")
+        self.hear("grid")
+        self.assertEqual(self.d.screen, displays()[0])
 
     def test_safety_no_grid_stale_confirmation_expiry_and_changed_focus(self):
         self.start()

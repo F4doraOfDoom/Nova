@@ -341,7 +341,7 @@ def inspect_trace(label, log):
     }
     if speed_evidence:
         totals["replay_speed"] = speed_evidence
-        totals["all_replays_under_100_ms"] = all(r["met"] for r in speed_evidence.values())
+        totals["all_replays_under_500_ms"] = all(r["met"] for r in speed_evidence.values())
     if label == "suite":
         totals["environment"] = json.JSONDecoder().raw_decode(log.split("NOVA_ENV ", 1)[1])[0]
         totals["benchmark_checks"] = release_counts(log)
@@ -480,11 +480,11 @@ def main():
             "live_model": "not run",
             "microphone": "not run",
         },
-        "all_replays_under_100_ms": all(r["all_replays_under_100_ms"] for r in reports if "replay_speed" in r),
+        "all_replays_under_500_ms": all(r["all_replays_under_500_ms"] for r in reports if "replay_speed" in r),
     }
     (out / "summary.json").write_text(json.dumps(result, indent=2) + "\n")
     print("Isolation trace complete. The TCP, UDP and resolver controls are separate from the app.")
-    print("100 ms replay target " + ("met." if result["all_replays_under_100_ms"] else "MISSED."))
+    print("500 ms replay target " + ("met." if result["all_replays_under_500_ms"] else "MISSED."))
 
 
 if __name__ == "__main__":

@@ -10,6 +10,7 @@ import socket
 import ssl
 import sys
 from dataclasses import asdict, dataclass
+from functools import wraps
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -184,7 +185,11 @@ def parse(cfg: Settings):
 
 
 class SocketCounts:
-    """Passive counters for an explicit diagnostic. Never intercept or refuse a connection."""
+    """Selected Python socket API calls, including attempts that fail before I/O.
+
+    These are not packet counts. Direct native calls (including direct use of
+    _overlapped) and other processes require independent OS tracing.
+    """
 
     def __init__(self):
         self.installed = False
@@ -194,12 +199,47 @@ class SocketCounts:
     def install(self):
         if not self.installed:
             sys.addaudithook(self.audit)
+            if sys.platform == "win32":
+                from asyncio.windows_events import IocpProactor
+
+                self._observe_proactor(IocpProactor)
             self.installed = True
+
+    def _observe_proactor(self, proactor):
+        # CPython 3.13 uses ConnectEx, WSAConnect and WSASendTo directly,
+        # bypassing socket audit events. Only install during diagnostics.
+        observers = getattr(proactor, "_nova_socket_counts", None)
+        if observers is not None:
+            if self not in observers:
+                observers.append(self)
+            return
+        observers = [self]
+        connect, sendto = proactor.connect, proactor.sendto
+
+        @wraps(connect)
+        def observed_connect(self, conn, address):
+            for counter in observers:
+                counter.audit("socket.connect", (conn, address))
+            return connect(self, conn, address)
+
+        @wraps(sendto)
+        def observed_sendto(self, conn, buf, flags=0, addr=None):
+            for counter in observers:
+                counter.audit("socket.sendto", (conn, addr))
+            return sendto(self, conn, buf, flags, addr)
+
+        proactor.connect = observed_connect
+        proactor.sendto = observed_sendto
+        proactor._nova_socket_counts = observers
 
     def audit(self, event, args):
         if not event.startswith("socket.") or not args:
             return
-        if event in ("socket.getaddrinfo", "socket.gethostbyname", "socket.gethostbyaddr"):
+        if event in ("socket.gethostbyaddr", "socket.getnameinfo"):
+            # Reverse lookups normally start with a numeric address. CPython
+            # omits getnameinfo flags, so include even numeric-only calls.
+            self.lookups += 1
+        elif event in ("socket.getaddrinfo", "socket.gethostbyname"):
             host = args[0]
             if isinstance(host, bytes):
                 host = host.decode("ascii", "replace")

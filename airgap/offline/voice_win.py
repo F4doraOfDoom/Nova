@@ -8,7 +8,7 @@ import threading
 import time
 from contextlib import contextmanager
 from ctypes import wintypes as w
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import lru_cache
 
 from . import RUNTIME, UserError, destinations, media
@@ -212,13 +212,19 @@ def list_windows():
 
     @enum_proc
     def visit(hwnd, _):
-        if visible(hwnd) and label(hwnd) and not (get_style(hwnd, -20) & 0x80):
-            item = identify(hwnd)
-            if item:
-                result.append((item, title(item)))
-        return len(result) < 20
+        # Never let ctypes swallow an exception and return a partial list.
+        try:
+            if visible(hwnd) and label(hwnd) and not (get_style(hwnd, -20) & 0x80):
+                item = identify(hwnd)
+                if item:
+                    result.append((item, title(item)))
+        except Exception:
+            return False
+        return True
 
-    enum(visit, 0)
+    # Apply presentation limits only after resolving ambiguous app names.
+    if not enum(visit, 0):
+        raise UserError("Could not finish checking open windows. Repeat the request.")
     return result
 
 
@@ -624,6 +630,11 @@ def check_interference(cancel):
         raise UserError("Stopped. Release the keys and mouse buttons before retrying.")
 
 
+# Only these editors may add a leading unsaved marker after the first
+# character. Pin the marked title too, even if the same UIA edit is reused.
+DIRTY_MARKERS = {"notepad.exe": "*", "notepad++.exe": "*", "code.exe": "● ", "code - insiders.exe": "● "}
+
+
 def guard(p, cancel, moved=False, writing=False):
     check_interference(cancel)
     expected = (p.origin[0], p.origin[1], p.point if moved else p.origin[2])
@@ -633,9 +644,14 @@ def guard(p, cancel, moved=False, writing=False):
         or not visible(p.target.hwnd)
         or identify(p.target.hwnd) != p.target
         or (getattr(p, "foreground", None) is not None and identify(p.origin[0]) != p.foreground)
-        or (not writing and title(p.target) != p.display)
     ):
         raise UserError("The target changed. Check the screen and repeat the request.")
+    current = title(p.target)
+    if current != p.display:
+        marker = DIRTY_MARKERS.get(p.application) if writing else None
+        if not marker or p.display.startswith(marker) or current != marker + p.display:
+            raise UserError("The target changed. Check the screen and repeat the request.")
+        p = replace(p, display=current)
     if p.point is not None and window_at(p.point) != p.target.hwnd:
         raise UserError("The window under that point changed. Try again.")
     if p.command.kind == "scroll" and not scroll_matches(p.origin[0], p.target.hwnd):
@@ -646,13 +662,19 @@ def guard(p, cancel, moved=False, writing=False):
         raise UserError("The target changed. Check the screen and repeat the request.")
     check_interference(cancel)
     check_cancel(cancel)
+    return p
 
 
 def execute(p, cancel, accepted=lambda: None):
     guard(p, cancel)
     cmd = p.command
     if cmd.kind in ("label", "locate"):
-        if not p.evidence or p.evidence.text != cmd.value or p.evidence.box.center != p.point:
+        if (
+            not p.evidence
+            or p.evidence.text != cmd.value
+            or p.evidence.box.center != p.point
+            or getattr(p.evidence, "role", "") != cmd.role
+        ):
             raise UserError("Missing target confirmation.")
         p.evidence.verify()
         guard(p, cancel)
@@ -749,7 +771,7 @@ def execute(p, cancel, accepted=lambda: None):
             if cancel.wait(0.008):
                 raise UserError("Stopped.")
         if front() != p.target.hwnd:
-            raise UserError("Windows refused focus. Use the grid to click the taskbar.")
+            raise UserError("Windows refused focus. Bring the window forward and repeat the command.")
     elif cmd.kind == "type":
         if password(p.target.hwnd):
             raise UserError("Password field. Typing refused.")
@@ -758,9 +780,9 @@ def execute(p, cancel, accepted=lambda: None):
                 check_cancel(cancel)
                 if not p.field or field_id(p.target) != p.field:
                     raise UserError("The text field changed. Typing stopped.")
-                guard(p, cancel, writing=index > 0)
                 if password(p.target.hwnd):
                     raise UserError("Password field. Typing stopped.")
+                p = guard(p, cancel, writing=index > 0)
                 if _field.timeout:
                     _field.timeout.check()
                 check_cancel(cancel)
@@ -844,9 +866,8 @@ def execute(p, cancel, accepted=lambda: None):
         if p.command.kind == "label":
             # Hover can replace a control without changing its window or coordinates.
             p.evidence.verify()
-            guard(p, cancel, moved=True)
         d, b = (8, 16) if (cmd.kind == "right") != bool(metrics(23)) else (2, 4)
-        check_cancel(cancel)
+        guard(p, cancel, moved=True)
         batch([mouse(d), mouse(b)] * (2 if cmd.kind == "double" else 1), pairs=True)
     else:
         raise UserError("Unsupported command.")

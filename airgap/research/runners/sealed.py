@@ -41,6 +41,7 @@ else:
 
 ROOT = Path(__file__).resolve().parents[2]
 SETS = {
+    "fresh": ("fresh.jsonl", "7823a9f31acd065816fe7e247488a10ac2837f92b627da96fda72b5ed97867ef"),
     "general": ("general_holdout.jsonl", "8e9476b960d89c19f0b87d7eb2dff89116b722944ff50b68dec11afe154dca62"),
     "blind": ("mixed_blind.json", "dad418811fa5c8130b9a77a39f1805464dc3f76b3f7f2637979ca8acec351dad"),
 }
@@ -71,7 +72,7 @@ def load(name):
     require(hashlib.sha256(data).hexdigest() == digest, "Holdout digest mismatch")
     rows = parse(data) if name == "blind" else [parse(line) for line in data.splitlines()]
     require(isinstance(rows, list) and rows, "Expected a nonempty list of prompts")
-    if name == "general":
+    if name != "blind":
         require(
             Counter(r["language"] for r in rows) == {"en": 48, "he": 48, "mixed": 48}, "Language totals changed"
         )
@@ -85,13 +86,13 @@ def load(name):
                 "Invalid routing label",
             )
             require(r["kind"] != "reject" or not r["value"], "Nonempty reject value")
-        if name == "general" or r["draft"]:
+        if name != "blind" or r["draft"]:
             require(isinstance(r["context"], str), "Missing context")
     return rows
 
 
 def label(name, r, source):
-    if name == "general":
+    if name != "blind":
         return [r["kind"], r["value"]]
     # mixed_blind labels only a boolean. Legacy audio did not distinguish
     # implicit offers from explicit typing. Do not invent that distinction.
@@ -202,11 +203,11 @@ def verified_events(name, record, context):
             if segment["command"] is None:
                 continue
             kind, value = events([segment["command"]])[0]
-            if name == "general" and kind == "type" and segment["implicit"]:
+            if name != "blind" and kind == "type" and segment["implicit"]:
                 kind = "draft"
             traced.append([kind, value])
         require(traced == raw, "Speech trace disagrees with raw proposals")
-    filtered = list(allowed(raw, context)) if name == "general" else raw
+    filtered = list(allowed(raw, context)) if name != "blind" else raw
     require(heard == filtered, "Recorded events disagree with the context-filtered proposals")
     return raw, heard
 
@@ -218,9 +219,11 @@ def batches(name):
 def validate_pins(name, pins):
     require(
         isinstance(pins, dict)
-        and set(pins) in (batches(name), batches("general") | batches("blind"))
+        and batches(name) <= set(pins)
+        and set(pins) <= set().union(*(batches(dataset) for dataset in SETS))
+        and all(not batches(dataset).intersection(pins) or batches(dataset) <= set(pins) for dataset in SETS)
         and all(isinstance(v, str) and re.fullmatch("[0-9a-f]{64}", v) for v in pins.values()),
-        "Expected frozen batch-to-manifest SHA-256 pins for one dataset or both",
+        "Expected frozen batch-to-manifest SHA-256 pins for complete datasets",
     )
 
 
@@ -265,7 +268,7 @@ def replay_trace(name, record, pcm):
     with patch.object(utterances.listener, "Decoder", RecordedDecoder):
         try:
             raw = utterances.evaluate(
-                pcm, mode, models, None, True, trace, distinguish_drafts=name == "general"
+                pcm, mode, models, None, True, trace, distinguish_drafts=name != "blind", fast_scroll=record.get("endpoint", "fast_scroll") == "fast_scroll"
             )
         except utterances.listener.UserError as exc:
             require(record["error"] == str(exc), "Inconsistent replay error")
@@ -303,6 +306,7 @@ def archives(name, rows, paths, provenance, audio_root=AUDIO_ROOT, *, full_matri
         )
         for row in rows
     ]
+    profiles = set()
     for path in paths:
         data = path.read_bytes()
         digest = hashlib.sha256(data).hexdigest()
@@ -315,6 +319,12 @@ def archives(name, rows, paths, provenance, audio_root=AUDIO_ROOT, *, full_matri
             row = rows[i - 1]
             batch = r["batch"]
             require(re.fullmatch(name + r"-(single|dual|push)-[1-9][0-9]*", batch), "Wrong speech batch")
+            push = "-push-" in batch
+            endpoint = r.get("endpoint", "ptt" if push else "fast_scroll")
+            require(endpoint in (("ptt",) if push else ("standard", "fast_scroll")), "Invalid endpoint")
+            if not push:
+                profiles.add(endpoint)
+                require(len(profiles) == 1, "Mixed hands-free profiles")
             if full_matrix:
                 require(batch in batches(name), "Unexpected full-matrix batch")
                 require(r["mode"] == "both" and r["speculative"] is True, "Expected default dual decoding")
@@ -356,6 +366,7 @@ def archives(name, rows, paths, provenance, audio_root=AUDIO_ROOT, *, full_matri
                 heard,
                 batch=batch,
                 decoder_mode=r["mode"],
+                endpoint=endpoint,
                 audio=proof,
                 speculative=r["speculative"],
                 archive_sha256=digest,
@@ -458,7 +469,7 @@ def summarize(name, source, records, provenance):
         }
     else:
         summary["audit_scope"] = records[0]["audit_scope"]
-        summary["filter"] = "utterances.allowed" if name == "general" else "none"
+        summary["filter"] = "utterances.allowed" if name != "blind" else "none"
         summary["manifest_sha256"] = {r["batch"]: r["audio"]["manifest_sha256"] for r in records}
         summary["interpretation"] = (
             "Strict counts use filtered events. Raw counts precede filtering. "

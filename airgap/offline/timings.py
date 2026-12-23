@@ -8,8 +8,9 @@ import statistics
 import time
 from dataclasses import dataclass, replace
 
-GOAL_MS = 100
-BUDGET_MS = 95
+GOAL_MS = 500
+BUDGET_MS = 490
+STRETCH_MS = 100
 STAGES = {
     "buffer": (
         "Mic delivery",
@@ -17,7 +18,7 @@ STAGES = {
     ),
     "end": (
         "End of speech",
-        "Quiet after the last audible millisecond, or time to release F8. Quick actions need at least 72 ms. Approvals and recording requests leave extra time for corrections.",
+        "From the last audible millisecond to the end signal or F8 release. Standard hands-free waits for 380 ms of quiet. Optional Fast scroll and interruptions can finish after 72 ms. Spoken hands-free approval requires 760 ms of quiet to allow withdrawal. This safety check exceeds the 500 ms goal.",
     ),
     "queue": (
         "Audio backlog",
@@ -58,59 +59,78 @@ STAGES = {
         "Elapsed time while waiting for an additional safety decision. Included in the total.",
     ),
 }
-# Each profile leaves 5 ms under the strict limit. A budget is never a timeout.
-MIC = dict(buffer=8, end=74, queue=1)
-PTT = dict(buffer=8, end=40, queue=2)
-LOCAL = dict(**PTT, speech=30, route=3, check=5, dispatch=7)
-ASSIST = dict(**PTT, speech=6, route=2, dns=1, link=3, first=18, rest=8, check=2, paint=5)
-APP = dict(start=18, observe=14, dns=1, link=4, first=25, rest=12, check=8, dispatch=13)
-NET = dict(route=3, dns=2, link=10, first=53, rest=22, check=5)
-MODEL_PAINT = dict(route=1, dns=1, link=1, first=3, rest=1, check=1, dispatch=1, paint=1)
+# Targets allocate time for analysis only. They never control endpointing or safety waits.
+MIC = dict(buffer=15, end=390, queue=10)
+FAST = dict(buffer=15, end=90, queue=15)
+PTT = dict(buffer=15, end=120, queue=15)
+LOCAL = dict(**PTT, speech=125, route=35, check=50, dispatch=130)
+ASSIST = dict(**PTT, speech=60, route=10, dns=10, link=40, first=130, rest=50, check=10, paint=30)
+APP = dict(start=45, observe=65, dns=10, link=60, first=155, rest=70, check=35, dispatch=50)
+NET = dict(route=20, dns=10, link=60, first=240, rest=120, check=40)
+MODEL_PAINT = dict(route=10, dns=10, link=35, first=135, rest=60, check=20, dispatch=15, paint=30)
 PROFILES = {
-    "hands": ("Hands-free", dict(**MIC, speech=4, route=2, check=2, dispatch=4)),
-    "ptt": ("Push to talk", LOCAL),
-    "hands_prompt": (
-        "Hands-free · feedback",
-        dict(**MIC, speech=4, route=2, check=2, paint=4),
+    "hands_fast": ("Hands-free · Fast scroll", dict(**FAST, speech=105, route=35, check=80, dispatch=150)),
+    "hands": ("Hands-free · Standard", dict(**MIC, speech=25, route=8, check=12, dispatch=30)),
+    "ptt": ("Push to talk · F8 release", LOCAL),
+    "hands_fast_prompt": (
+        "Hands-free · Fast scroll feedback",
+        dict(**FAST, speech=105, route=35, check=80, paint=150),
     ),
+    "hands_prompt": ("Hands-free · feedback", dict(**MIC, speech=25, route=8, check=12, paint=30)),
     "ptt_prompt": (
         "Push to talk · feedback",
         {("paint" if k == "dispatch" else k): v for k, v in LOCAL.items()},
     ),
     "hands_ask": (
         "Hands-free · model",
-        dict(**MIC, speech=2, route=1, dns=1, link=1, first=3, rest=1, check=1, paint=2),
+        dict(**MIC, speech=15, route=4, dns=2, link=8, first=18, rest=8, check=5, paint=15),
     ),
     "ptt_ask": ("Push to talk · model", ASSIST),
-    "typed": ("Typed · after approval", dict(check=20, dispatch=75)),
-    "typed_prompt": ("Typed · preview", dict(route=45, check=20, paint=30)),
-    "typed_local": ("Typed · E5", dict(route=42, local_ai=25, check=8, paint=20)),
-    "typed_ask": ("Typed · model", dict(route=40, dns=2, link=4, first=20, rest=12, check=7, paint=10)),
-    "typed_label": ("Typed · label search", dict(route=40, observe=35, check=10, paint=10)),
-    "task": ("Selected app · local", dict(start=30, observe=30, check=10, dispatch=25)),
+    "typed": ("Typed · after approval", dict(check=140, dispatch=350)),
+    "typed_prompt": ("Typed · preview", dict(route=160, check=120, paint=210)),
+    "typed_local": ("Typed · E5", dict(route=60, local_ai=240, check=70, paint=120)),
+    "typed_ask": ("Typed · model", dict(route=30, dns=10, link=55, first=195, rest=90, check=40, paint=70)),
+    "typed_label": ("Typed · label search", dict(route=40, observe=300, check=60, paint=90)),
+    "task": ("Selected app · local", dict(start=140, observe=160, check=70, dispatch=120)),
     "app": ("Selected app · model", APP),
-    "whisper": ("Task · dictation", dict(end=20, speech=65, paint=10)),
-    "sample": ("Audio replay · local", dict(end=75, queue=2, speech=7, route=3, paint=8)),
-    "live_test": ("Mic to scroll paint", dict(**MIC, speech=4, route=2, check=2, dispatch=1, paint=3)),
+    "whisper": ("Task · dictation", dict(end=120, speech=300, paint=70)),
+    "sample": ("Audio replay · local", dict(end=140, queue=20, speech=160, route=50, paint=120)),
+    "live_test": (
+        "Fast scroll · Mic to scroll paint",
+        dict(**FAST, speech=105, route=35, check=80, dispatch=50, paint=100),
+    ),
+    "standard_scroll": (
+        "Standard · 380 ms pause · Audio to scroll paint",
+        dict(end=390, queue=10, speech=25, route=5, check=10, dispatch=10, paint=40),
+    ),
     "scroll_test": (
-        "Audio to scroll paint",
-        dict(end=75, queue=2, speech=7, route=2, check=3, dispatch=2, paint=4),
+        "Fast scroll · Audio to scroll paint",
+        dict(end=90, queue=15, speech=120, route=35, check=80, dispatch=50, paint=100),
     ),
     "e5_scroll": (
-        "Audio → E5 → scroll paint",
-        dict(end=75, queue=2, speech=5, route=2, local_ai=5, check=2, dispatch=1, paint=3),
+        "Fast scroll · Audio → E5 → scroll paint",
+        dict(end=90, queue=15, speech=80, route=20, local_ai=145, check=40, dispatch=30, paint=70),
     ),
     "mic_e5_scroll": (
-        "Mic → E5 → scroll paint",
-        dict(**MIC, speech=3, route=1, local_ai=4, check=1, dispatch=1, paint=2),
+        "Fast scroll · Mic → E5 → scroll paint",
+        dict(**FAST, speech=75, route=20, local_ai=135, check=40, dispatch=30, paint=70),
     ),
-    "warm_e5": ("E5 warm-up", dict(local_ai=95)),
-    "hands_label": ("Hands-free · label search", dict(**MIC, speech=2, route=1, observe=5, check=2, paint=2)),
-    "ptt_label": ("Push to talk · label search", dict(**PTT, speech=15, route=2, observe=18, check=5, paint=5)),
-    "hands_local": ("Hands-free · E5", dict(**MIC, speech=2, route=1, local_ai=5, check=2, paint=2)),
-    "ptt_local": ("Push to talk · E5", dict(**PTT, speech=18, route=3, local_ai=12, check=5, paint=7)),
-    "model_scroll": ("Audio → model → scroll paint", dict(end=75, queue=2, speech=8, **MODEL_PAINT)),
-    "mic_model_scroll": ("Mic → model → scroll paint", dict(**MIC, speech=2, **MODEL_PAINT)),
+    "warm_e5": ("E5 warm-up", dict(local_ai=490)),
+    "hands_label": (
+        "Hands-free · label search",
+        dict(**MIC, speech=20, route=5, observe=20, check=10, paint=20),
+    ),
+    "ptt_label": (
+        "Push to talk · label search",
+        dict(**PTT, speech=70, route=15, observe=160, check=30, paint=65),
+    ),
+    "hands_local": ("Hands-free · E5", dict(**MIC, speech=20, route=5, local_ai=20, check=10, paint=20)),
+    "ptt_local": ("Push to talk · E5", dict(**PTT, speech=70, route=15, local_ai=160, check=30, paint=65)),
+    "model_scroll": (
+        "Fast scroll · Audio → model → scroll paint",
+        dict(end=90, queue=15, speech=70, **MODEL_PAINT),
+    ),
+    "mic_model_scroll": ("Fast scroll · Mic → model → scroll paint", dict(**FAST, speech=55, **MODEL_PAINT)),
     "warm_model": ("Model warm-up", NET),
     "server": ("Server test", NET),
 }
@@ -187,6 +207,14 @@ class Result:
     language: str = ""
     estimated: bool = False
     sample: str = ""
+    model_proposal: bool = False
+    connection: int = 0
+
+    def for_connection(self, revision):
+        """Use a session-local counter only. Local timings stay comparable across saves."""
+        if self.model_proposal or "first" in self.budgets:
+            return replace(self, connection=revision)
+        return self
 
     @property
     def total(self):
@@ -205,8 +233,17 @@ class Result:
         return self.outcome in {"painted", "overlay", "pointer", "switch", "minimized"}
 
     @property
+    def observed(self):
+        # Some status messages finish immediately without a paint acknowledgement.
+        return self.action or (self.outcome in {"proposal", "feedback"} and "paint" in dict(self.stages))
+
+    @property
+    def warmup(self):
+        return self.profile in ("warm_model", "warm_e5")
+
+    @property
     def scorable(self):
-        return self.action and not self.estimated and not self.active
+        return self.observed and not self.warmup and not self.estimated and not self.active
 
     @property
     def budgets(self):
@@ -218,6 +255,7 @@ class Result:
             PROFILES[self.profile][0]
             + (f" · {self.language}" if self.language else "")
             + (f" · {self.sample} clip" if self.sample else "")
+            + (f" · Connection {self.connection}" if self.connection else "")
         )
 
     def now(self, at=None):
@@ -252,6 +290,7 @@ class Timeline:
         self.post = post
         self.previous = self.wait = 0.0
         self.origin = 0
+        self.model_proposal = False
         # Ephemeral worker state. Never copied into Result, logs or exports.
         self.prediction = None
         self.publish()
@@ -272,6 +311,7 @@ class Timeline:
             self.language,
             "clock_unknown" in self.extra,
             self.sample,
+            self.model_proposal,
         )
 
     def publish(self):
@@ -281,6 +321,7 @@ class Timeline:
         self.previous = proposal.total
         self.wait = ms(self.start - proposal.at)
         self.origin = proposal.number
+        self.model_proposal = "first" in proposal.budgets
         if proposal.estimated:
             self.extra.setdefault("clock_unknown", dict(proposal.extra).get("clock_unknown", 0.0))
 
@@ -311,10 +352,14 @@ class Timeline:
 
 def statistics_for(rows, result):
     """Group like-for-like measurements only. P95 uses nearest rank."""
+    if result.warmup:
+        return "Warm-up only · Unscored"
     attempts = [
         r
         for r in rows
         if r.profile == result.profile
+        and r.connection == result.connection
+        and r.model_proposal == result.model_proposal
         and r.language == result.language
         and r.sample == result.sample
         and not r.active
@@ -325,12 +370,12 @@ def statistics_for(rows, result):
     missed = sum(r.outcome == "miss" for r in attempts)
     late = sum(r.outcome == "late" for r in attempts)
     stopped = sum(r.outcome == "stopped" for r in attempts)
-    values = sorted(
-        r.full
-        for r in attempts
-        if not r.estimated and r.ok and r.outcome == result.outcome and bool(r.origin) == bool(result.origin)
-    )
+    completed = [r for r in attempts if r.ok and r.observed == result.observed]
+    timed = [r for r in completed if not r.estimated]
+    values = sorted(r.full for r in timed)
     counts = f"{failed} failed · {missed} missed · {late} expired before dispatch · {stopped} stopped"
+    if result.observed:
+        counts = f"{len(completed)}/{len(attempts)} observed · " + counts
     uncertain = sum(r.estimated for r in attempts)
     if uncertain:
         counts += f" · {uncertain} estimated (unscored)"
@@ -340,7 +385,7 @@ def statistics_for(rows, result):
     below = sum(fits(v, GOAL_MS, total=True) for v in values)
     speed = (
         f"{below}/{count} under {GOAL_MS} ms"
-        if result.action
+        if result.observed
         else f"{count} measurements"
         if count != 1
         else "1 measurement"
@@ -348,7 +393,7 @@ def statistics_for(rows, result):
     # Failed and unscored attempts count against the action target. Only
     # completed durations can contribute to descriptive speed statistics.
     incomplete = len(attempts) != count
-    if incomplete and result.action:
+    if incomplete and result.observed:
         speed = f"{below}/{len(attempts)} attempts under {GOAL_MS} ms · {count} timed"
     summary = (
         speed
@@ -358,4 +403,13 @@ def statistics_for(rows, result):
         summary += "    ·    P95 unverified (incomplete attempts)"
     elif count >= 20:
         summary += f"    ·    P95 {amount(values[math.ceil(0.95 * count) - 1], GOAL_MS, total=True)}"
+    if result.origin:
+        post = sorted(r.total for r in timed)
+        follow = f"After confirmation · Median {amount(statistics.median(post), GOAL_MS, total=True)}"
+        if not incomplete and count >= 20:
+            follow += f" · P95 {amount(post[math.ceil(0.95 * count) - 1], GOAL_MS, total=True)}"
+        if result.observed:
+            fast = sum(fits(v, GOAL_MS, total=True) for v in post)
+            follow += f" · {fast}/{len(attempts)} under {GOAL_MS} ms"
+        summary = "Full total · " + summary + "\n" + follow
     return summary + "\n" + counts

@@ -14,7 +14,7 @@ FIRST USE
    A saved server adds a separate timing test if you approve its address.
    You can clear that option to test this PC alone. Check offline.cmd
    offers the same choice. A speed miss means a command took at least
-   100 ms. You can still use Nova. Open Benchmarking for the details.
+   500 ms. You can still use Nova. Open Benchmarking for the details.
 
 CONTROL YOUR DESKTOP
 
@@ -24,13 +24,14 @@ CONTROL YOUR DESKTOP
    and wait for the voice bar. Start in an empty document. Windows must allow
    desktop apps to use the microphone.
 
-   Hands-free       Say “Nova, grid” or “נובה, רשת”. Wait for the numbers.
-   Push to talk     Hold F8, say “show grid”, then release. No wake word.
+   Hands-free       Say “Nova, scroll down” or “נובה, גלול למטה”.
+   Push to talk     Hold F8, say “scroll down”, then release. No wake word.
    Switch modes     Use the buttons on the voice bar.
    Type instead     Enter a command in Desktop and choose Preview.
 
-   Try “Nova, zoom five”, then “Nova, click two”. Check the marker and
-   the window. Only if the code is 7, say “Nova, confirm seven” or
+   In an empty test document, say “Nova, type hello”. Check the draft
+   and window. Wait until Nova finishes speaking. If the code is 7,
+   say “Nova, confirm seven” or
    “נובה, אשר שבע”. The digit changes. Use the current code only.
    In push to talk, hold F8 again and say “confirm seven”.
    “Cancel” or “בטל” discards a pending action. Ctrl+Alt+F10 stops Nova's
@@ -38,7 +39,7 @@ CONTROL YOUR DESKTOP
 
    Try “Nova, show screens” then “Nova, screen two” for another monitor.
    Try “Nova, show windows” then “Nova, window three” to change apps.
-   “Nova, help” shows commands. Grid numbers run 1–9 from the top left.
+   “Nova, help” shows commands. You can ask for a visible button by name.
    Movement and scrolling are immediate. For mixed Hebrew and English,
    focus the text box first. Check spelling and the app before approving
    a draft. Nova does not automatically press Enter after typing.

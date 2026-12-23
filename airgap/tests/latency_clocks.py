@@ -71,7 +71,7 @@ class Clocks(unittest.TestCase):
         """Clock the final voiced sample independently of callback and queue latency."""
         stats["trials"] += 1
         device = SimpleNamespace(query_devices=lambda **_: dict(default_samplerate=16000, max_input_channels=1))
-        state = SimpleNamespace(setting=("hands", 0), stop=threading.Event(), word="nova")
+        state = SimpleNamespace(setting=("hands", 0), stop=threading.Event(), word="nova", fast_scroll=True)
         gate = listener.PressWindow()
         gate.watch = lambda *_: nullcontext()
         received = []
@@ -126,6 +126,7 @@ class Clocks(unittest.TestCase):
     def test_mic_cannot_omit_the_remainder_of_the_last_device_block(self):
         for trailing in range(20):
             row, independent = self.capture(trailing=trailing)
+            self.assertEqual(row.profile, "hands_fast")
             self.assertAlmostEqual(row.start, independent, places=6)
             self.assertAlmostEqual(row.full, (self.now - independent) * 1000, places=4)
             self.assertAlmostEqual(sum(dict(row.stages).values()), row.full, places=5)
@@ -191,6 +192,25 @@ class Clocks(unittest.TestCase):
                 row = meter.result()
                 self.assertAlmostEqual(row.full, endpoint + 17 + 5 + 3 + 6)
                 self.assertAlmostEqual(sum(dict(row.stages).values()), row.full)
+
+            # The same sample with a wake word must follow the requested desktop endpoint.
+            def short_wait(delay):
+                self.now += delay + 0.003
+                return False
+
+            for fast, profile, delay in ((False, "standard_scroll", 380), (True, "scroll_test", 80)):
+                meter = listener.replay(
+                    SimpleNamespace(wait=short_wait),
+                    lambda _: None,
+                    lambda _: None,
+                    workers=workers,
+                    action=True,
+                    wake=True,
+                    fast_scroll=fast,
+                )
+                self.assertEqual(meter.profile, profile)
+                self.assertTrue(delay <= meter.stages["end"] < delay + 20)
+                self.assertAlmostEqual(meter.stages["queue"], 3)
         self.assertEqual(endpoints, set(range(80, 100)))
         stats["replay_phases"] = len(endpoints)
 
@@ -288,7 +308,7 @@ class Clocks(unittest.TestCase):
             self.assertIn(part, summary)
         self.assertIn("P95 unverified", summary)
         meter = timings.Timeline("mic_e5_scroll", "buffer", at=1, language="EN")
-        meter.finish("painted", 1.1)
+        meter.finish("painted", 1.5)
         rows.append(meter.result())
         summary = timings.statistics_for(rows, rows[0])
         self.assertIn("19/25", summary)
@@ -368,7 +388,7 @@ class Clocks(unittest.TestCase):
                 if unknown:
                     self.assertRegex(title, ESTIMATE)
                     self.assertNotIn(view.GREEN, style)
-                    self.assertNotIn("Under 100", title)
+                    self.assertNotIn("Under 500", title)
                     total = board.line.call_args
                     self.assertTrue(total.kwargs["total"])
                     with patch.multiple(view, QApplication=MagicMock(), QBrush=str, QColor=str):
@@ -378,6 +398,28 @@ class Clocks(unittest.TestCase):
                     self.assertNotEqual(cell.setForeground.call_args.args[0], view.GREEN)
                 else:
                     self.assertIn(view.GREEN, style)
+
+    def test_board_exposes_guard_and_distinguishes_dispatch(self):
+        view = benchmark_module()
+        prompt = timings.Timeline("hands_prompt", "paint", at=1)
+        prompt.finish("proposal", 1.42)
+        confirmation = timings.Timeline("hands", "end", at=2)
+        confirmation.connect(prompt.result())
+        confirmation.enter("dispatch", 2.76)
+        confirmation.finish("sent", 2.8)
+        board = MagicMock()
+        board.current.return_value = (confirmation.result(), "hands")
+        board.runs = {row.number: row for row in (prompt.result(), confirmation.result())}
+        view.Board.show_run(board)
+        title = board.headline.setText.call_args.args[0]
+        self.assertIn("Dispatch only", title)
+        self.assertNotIn("Under 500", title)
+        self.assertNotIn(view.GREEN, board.headline.setStyleSheet.call_args.args[0])
+        notes = board.notes.setText.call_args.args[0]
+        for item in ("420.0 ms", "580.0 ms", "After confirmation 800.0 ms", "760 ms quiet"):
+            self.assertIn(item, notes)
+        self.assertIn("1,800.0 ms", title)
+        self.assertTrue(board.line.call_args.kwargs["provisional"])
 
     def live(self, sequence, count):
         self.messages = []
@@ -452,7 +494,7 @@ class Clocks(unittest.TestCase):
     def test_live_timeout_cannot_claim_complete_series(self):
         with self.assertRaises(UserError):
             self.live(("ok",), 2)
-        self.assertNotIn("under 100", " ".join(self.messages).lower())
+        self.assertNotIn("under 500", " ".join(self.messages).lower())
 
     def test_live_single_unknown_is_explicitly_unscored(self):
         self.assertRegex(self.live(("estimated",), 1), ESTIMATE)

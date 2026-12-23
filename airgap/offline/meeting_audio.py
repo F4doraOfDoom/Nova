@@ -17,7 +17,7 @@ from freefall.audio.sources import resample
 from freefall.audio.vad import rms_dbfs
 
 from . import ROOT, UserError
-from .microphones import input_stream, level, meeting_session, resolve, still_closing
+from .microphones import input_stream, level, meeting_session, resolve
 from .settings import local_drive
 
 RATE = 16000
@@ -28,6 +28,7 @@ BYTES = BLOCK * 2
 MIN_BLOCK = BLOCK - 2
 LIMIT = (2**32 - 128) // (2 * MIN_BLOCK + 1) * (2 * MIN_BLOCK)
 RESUMED, LOST = 1, 2
+LOW_LEVEL = "[Unclear audio · Low level · בדקו את ההקלטה]"
 
 
 def timestamp(seconds):
@@ -162,6 +163,9 @@ class Boundaries:
         self.last = 0
         self.speaking = False
         self.gate = 0
+        self.low = deque(maxlen=5)
+        self.low_warned = False
+        self.silence = 0
 
     def split(self, *, pause=False):
         if self.speaking:
@@ -172,9 +176,32 @@ class Boundaries:
         self.speaking = False
         if pause:
             self.gate = self.cursor
+            self.low.clear()
+            self.low_warned = False
+            self.silence = 0
+
+    def check_level(self, db, size):
+        # Keep the speech gate unchanged. A distant voice and background noise
+        # can both occupy this band. Queue a zero-length review marker in audio
+        # order, never a request for the decoder to guess what was said.
+        self.silence = self.silence + size if db < -60 else 0
+        if self.silence >= 20 * BYTES:
+            self.low_warned = False
+        if self.speaking or db > -48 or self.low_warned:
+            self.low.clear()
+            return
+        # Five of eight 100 ms blocks. Coalesce until two seconds of silence
+        # or a recording boundary so a running fan cannot fill the transcript.
+        if db >= -60:
+            self.low.append(self.cursor)
+            if len(self.low) == self.low.maxlen and self.cursor - self.low[0] <= 7 * BYTES:
+                self.send((self.low[0], 0))
+                self.low_warned = True
 
     def add(self, pcm):
-        if rms_dbfs(pcm) > -48:
+        db = rms_dbfs(pcm)
+        self.check_level(db, len(pcm))
+        if db > -48:
             if not self.speaking:
                 self.start = max(self.gate, self.cursor - 2 * BYTES)
                 self.speaking = True
@@ -201,6 +228,22 @@ def speech(pcm, mode, terms):
     return render(" ".join(text.split()), terms) if mode != "en" else " ".join(text.split())
 
 
+def _decode_segment(read, at, length, mode, terms, decode):
+    """Both live capture and import count review markers as gaps."""
+    if length == 0:
+        return LOW_LEVEL, 1
+    try:
+        pcm = read(at, length)
+        if len(pcm) != length:
+            raise ValueError
+        text = " ".join(decode(pcm, mode, terms).split())
+        if not text:
+            raise ValueError
+        return text, 0
+    except Exception:
+        return "[Unclear audio · בדקו את ההקלטה]", 1
+
+
 def transcribe_segments(read, mode, terms, publish, cancel, decode):
     """One recognizer worker. The queue holds offsets only, never minutes of audio."""
     work = queue.Queue()
@@ -213,17 +256,8 @@ def transcribe_segments(read, mode, terms, publish, cancel, decode):
                 return
             at, length = item
             stamp = timestamp(at / (2 * RATE))
-            try:
-                pcm = read(at, length)
-                if len(pcm) != length:
-                    raise ValueError
-                text = decode(pcm, mode, terms)
-                if not text.strip():
-                    raise ValueError
-                text = " ".join(text.split())
-            except Exception:
-                totals[1] += 1
-                text = "[Unclear audio · בדקו את ההקלטה]"
+            text, gap = _decode_segment(read, at, length, mode, terms, decode)
+            totals[1] += gap
             if cancel.is_set():
                 return
             totals[0] += 1
@@ -359,16 +393,18 @@ def capture(path, controls, cancel, publish, mode="he", terms=(), *, device=None
                         "Recording interrupted. Check microphone access and inspect the saved portion."
                     )
                 finally:
+                    # After draining begins, Stop only cancels transcription.
+                    capture_interrupted = failure is not None or cancel.is_set()
                     controls.stop()
                     if detector:
                         detector.close()
                     cuts.split(pause=True)
                     work.put(None)
-                    publish("draining", still_closing())
+                    publish("draining", str(failure) if failure else None)
                     thread.join()
                     raw.flush()
             if flags:
-                _finish_wav(raw, frames, flags, failure is not None or cancel.is_set(), checksum)
+                _finish_wav(raw, frames, flags, capture_interrupted, checksum)
                 raw.flush()
                 os.fsync(raw.fileno())
         except (OSError, wave.Error) as exc:
@@ -379,7 +415,7 @@ def capture(path, controls, cancel, publish, mode="he", terms=(), *, device=None
         raise failure
     if not cuts.cursor:
         raise UserError("No audio captured. Choose a new name to try again.")
-    return Result(cuts.cursor / (2 * RATE), *totals, path, dropouts)
+    return Result(cuts.cursor / (2 * RATE), *totals, path, dropouts, capture_interrupted)
 
 
 def from_wav(path, cancel, publish, mode="he", terms=(), *, decode=speech):
@@ -404,21 +440,16 @@ def from_wav(path, cancel, publish, mode="he", terms=(), *, decode=speech):
             count = 0
             offset = 0
 
+            def read(at, n):
+                return bytes(blocks[at - offset : at - offset + n])
+
             def emit(item):
                 nonlocal count, skipped
                 at, n = item
                 if cancel.is_set():
                     return
-                try:
-                    pcm = bytes(blocks[at - offset : at - offset + n])
-                    if len(pcm) != n:
-                        raise ValueError
-                    text = " ".join(decode(pcm, mode, terms).split())
-                    if not text:
-                        raise ValueError
-                except Exception:
-                    text = "[Unclear audio · בדקו את ההקלטה]"
-                    skipped += 1
+                text, gap = _decode_segment(read, at, n, mode, terms, decode)
+                skipped += gap
                 if cancel.is_set():
                     return
                 count += 1

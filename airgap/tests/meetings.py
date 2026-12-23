@@ -90,7 +90,63 @@ def run_wav(path, mode="en", **kw):
     return result, [v for k, v in events if k == "line"]
 
 
+def quiet_speaker_tests(folder):
+    path = folder / "low-level.wav"
+    loud = struct.pack("<hh", 1036, -1036) * (audio.BLOCK // 2)  # -30 dBFS
+    quiet = struct.pack("<hh", 82, -82) * (audio.BLOCK // 2)  # -52 dBFS
+    silence = bytes(audio.BYTES)
+    mixed = loud * 10 + silence * 10 + quiet * 10 + silence * 10 + loud * 10
+    calls = []
+
+    def decode(pcm, *_):
+        calls.append(pcm)
+        return "clear"
+
+    with case("quiet_speaker"):
+        wavfile(path, mixed)
+        result, lines = run_wav(path, decode=decode)
+        require(result.seconds == 5 and result.segments == 3 and result.gaps == 1)
+        require(lines == ["[00:00:00] clear", "[00:00:02] " + audio.LOW_LEVEL, "[00:00:03] clear"])
+        require(calls == [loud * 10 + silence * 2, silence * 2 + loud * 10])
+        path.unlink()
+
+    with case("quiet_background"):
+        calls.clear()
+        wavfile(path, quiet * 4 + silence * 20 + (quiet * 20 + silence * 5) * 4)
+        result, lines = run_wav(path, decode=decode)
+        require(not calls and result.segments == result.gaps == 1)
+        require(lines == ["[00:00:02] " + audio.LOW_LEVEL])
+        path.unlink()
+
+    with case("quiet_capture"):
+
+        class Room(Mic):
+            def read(self, size):
+                start = self.step * size * 2
+                self.step += 1
+                if start >= len(mixed):
+                    self.control.stop()
+                    return silence, False
+                return mixed[start : start + 2 * size], False
+
+        ctrl, stop = audio.Controls(), Event()
+        mic = Room(16000, ctrl, stop, "normal")
+        live = []
+        calls.clear()
+        result = audio.capture(
+            path, ctrl, stop, lambda k, v: live.append(v) if k == "line" else None, device=mic, decode=decode
+        )
+        require(result.segments == 3 and result.gaps == 1 and not result.interrupted)
+        require(len(calls) == 2 and live[1] == "[00:00:02] " + audio.LOW_LEVEL)
+        reopened, lines = run_wav(path, decode=decode)
+        require(reopened == result and live == lines and len(calls) == 4)
+        with wave.open(str(path), "rb") as wav:
+            require(wav.readframes(wav.getnframes()) == mixed)
+        path.unlink()
+
+
 def wav_tests(folder):
+    quiet_speaker_tests(folder)
     path = folder / "מבחן WAV.WAV"
     for name, words in [("scroll", "scroll down"), ("click", "click the search button")]:
         with case("shipping_asr"):
@@ -280,6 +336,7 @@ def record(path, rate, action, mode):
             require(r.seconds == blocks / 10 and r.path == path and r.gaps == int(action == "bad_decode"))
             require(r.segments == int(action != "cancel") + int(paused) + int(action == "overflow"))
             require(r.dropouts == int(action == "overflow"))
+            require(r.interrupted == (action == "cancel"))
             require([v for k, v in events if k == "dropout"] == [1] * int(action == "overflow"))
     require(mic.opens == mic.closes == int(action != "open") + int(paused))
     require(
@@ -333,7 +390,28 @@ def record(path, rate, action, mode):
     path.unlink()
 
 
+def cancel_after_recording(path):
+    ctrl, stop = audio.Controls(), Event()
+    mic = Mic(16000, ctrl, stop, "normal")
+
+    def send(event, value):
+        if event == "draining":
+            require(ctrl.stopped.is_set() and mic.closes == 1)
+            stop.set()
+
+    result = audio.capture(path, ctrl, stop, send, device=mic, decode=lambda *_: "test")
+    require(stop.is_set() and not result.interrupted and result.seconds == 0.7)
+    with wave.open(str(path), "rb") as wav:
+        require(wav.readframes(wav.getnframes()) == VOICE * 1600 * 7)
+    reopened, lines = run_wav(path, "en", decode=lambda *_: "retry")
+    require(not reopened.interrupted and not reopened.unverified and not reopened.gaps)
+    require(lines == ["[00:00:00] retry"])
+    path.unlink()
+
+
 def mic_tests(folder):
+    with case("cancel_drain"):
+        cancel_after_recording(folder / "cancel-drain.wav")
     actions = "query missing prestop precancel open short overflow io unplug limit cancel pause rapid bad_decode normal".split()
     for i, (rate, mode, action) in enumerate(
         product((8000, 16000, 44100, 48000, 192000), ("en", "he", "whisper"), actions)
@@ -596,12 +674,30 @@ async def http_tests():
                 "tool",
             ),
         ):
+            retry = fault in (429, 500, 502, 503, 504)
             with case("http_rejected"):
-                server.reset(fault)
+                server.reset(fault, None)
                 cfg = replace(server.cfg, streaming=stream)
                 with rejected(server.key):
                     await server.call(cfg, TEXT, "he")
-                require(server.check(cfg, "he") == [("transcript", TEXT)])
+                require(server.check(cfg, "he") == [("transcript", TEXT)] * (2 if retry else 1))
+        for lang, stream in product(("he", "en"), (True, False)):
+            cfg = replace(server.cfg, streaming=stream)
+            with case("short_busy_then_success"):
+                server.reset(503, 1)
+                require(await server.call(cfg, TEXT, lang) == shown(2, lang))
+                require(server.check(cfg, lang) == [("transcript", TEXT)] * 2)
+            with case("short_empty_tail"):
+                # Empty JSON arrays may legitimately describe a brief closing.
+                # Carry its source through so a late correction cannot disappear.
+                first = "A" * 16000
+                tail = "\n[01:02:10] תודה, להתראות"
+                server.reset("empty", 2)
+                require(await server.call(cfg, first + tail, lang) == shown(3, lang))
+                calls = server.check(cfg, lang)
+                require(calls[:2] == [("part", first), ("part", tail)])
+                require(len(calls) == 3 and calls[2][0] == "notes")
+                require(shown(1, lang) in calls[2][1] and tail in calls[2][1])
         # Four full sections. First reduce 1–3, carry 4 forward, then reconcile with 4.
         transcript = "".join(str(i) + "א" * 15999 for i in range(4))
         for stream, lang in product((True, False), ("he", "en")):

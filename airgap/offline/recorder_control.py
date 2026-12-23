@@ -46,11 +46,15 @@ class RecorderControl:
         self.clock = clock
         self.work = queue.Queue(maxsize=2)
         self.closed = threading.Event()
+        self.noisy = False
         self.reset(-1)
         self.worker = threading.Thread(target=self.run, name="recorder-controls", daemon=True)
         self.worker.start()
 
     def reset(self, epoch, prefix=None):
+        if self.noisy:
+            self.noisy = False
+            self.publish("spoken_noise", (self.epoch, False))
         self.prefix = prefix
         self.gap = 3
         self.epoch = epoch
@@ -96,7 +100,8 @@ class RecorderControl:
             # A continuous open gate cannot recognize a safe command boundary.
             # Warn once per stretch without splitting a conversation into commands.
             if self.talk == 120 and not self.quiet:
-                self.publish("spoken_unavailable", None)
+                self.noisy = True
+                self.publish("spoken_noise", (epoch, True))
             return
 
         prefix = None

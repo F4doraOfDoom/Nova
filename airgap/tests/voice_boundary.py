@@ -81,14 +81,21 @@ class Boundary(unittest.TestCase):
         for module in listener, timings:
             self.enterContext(patch.object(module, "time", clock))
 
-    def hear(self, texts, *, pcm=None, drafts=False, word="nova", delay=0.013, ahead=None):
+    def hear(self, texts, *, pcm=None, drafts=False, word="nova", delay=0.013, ahead=None, fast_scroll=True):
         stats["turns"] += 1
         models = [Model(lang, text) for lang, text in zip(("en", "he"), texts, strict=False)]
         seg = listener.Segmenter(
-            models, 16000, Inline(), lambda _: None, drafts=drafts, word=word, lookahead=ahead or Inline()
+            models,
+            16000,
+            Inline(),
+            lambda _: None,
+            drafts=drafts,
+            word=word,
+            lookahead=ahead or Inline(),
+            fast_scroll=fast_scroll,
         )
         start_time = self.now
-        for i, data in enumerate(pcm or [VOICE] * 8 + [QUIET] * 21, 1):
+        for i, data in enumerate(pcm or [VOICE] * 8 + [QUIET] * 40, 1):
             end = start_time + i / 50
             self.now = end + delay
             heard = seg.feed(listener.Frame(data, end, self.now))
@@ -118,7 +125,9 @@ class Boundary(unittest.TestCase):
                         self.assertIsNone(heard.command)
                         self.assertTrue(heard.rejected)
             for tail in ("את שבע ושלוש", "7 7", "את הקוד", "את זה", "שבע חלונות"):
-                self.assertIsNone(self.hear([f"{wake} מאשר {tail}"], word=word).command)
+                heard = self.hear([f"{wake} מאשר {tail}"], word=word)
+                self.assertIsNone(heard.command)
+                self.assertTrue(heard.rejected)
 
     def test_conflict_cannot_be_decided_by_wake_script(self):
         for word, wakes in (("nova", ("nova", "נובה")), ("computer", ("computer", "מחשב"))):
@@ -167,7 +176,7 @@ class Boundary(unittest.TestCase):
             )
             outcomes = []
             for _ in turns:
-                for frame in [VOICE] * 8 + [QUIET] * 15:
+                for frame in [VOICE] * 8 + [QUIET] * 21:
                     self.now += 0.020
                     if h := seg.feed(listener.Frame(frame, self.now, self.now)):
                         outcomes.append(h)
@@ -177,7 +186,7 @@ class Boundary(unittest.TestCase):
     def test_quiet_syllable_after_speculation_is_included_in_approval(self):
         utterances = iter(["nova confirm five", "nova confirm nine"])
         weak = b"\x14\x00" * 320
-        result = self.hear([utterances.__next__], pcm=[VOICE] * 8 + [QUIET] * 2 + [weak] * 3 + [QUIET] * 20)
+        result = self.hear([utterances.__next__], pcm=[VOICE] * 8 + [QUIET] * 2 + [weak] * 3 + [QUIET] * 40)
         self.assertEqual(result.command, Command("confirm", "9"))
 
     def test_switched_language_and_wake(self):
@@ -207,24 +216,179 @@ class Boundary(unittest.TestCase):
             for completed in (False, True):
                 with self.subTest(previous=previous, completed=completed):
                     texts = iter([previous, final])
-                    pcm = [VOICE] * 9 + [QUIET] * gap + [VOICE] * 4 + [QUIET] * 8
+                    pcm = [VOICE] * 9 + [QUIET] * gap + [VOICE] * 4 + [QUIET] * 21
                     first = self.now
                     ahead = Inline() if completed else Delayed()
                     heard = self.hear([texts.__next__], pcm=pcm, ahead=ahead)
                     self.assertEqual(heard.command, expected)
                     self.assertAlmostEqual(heard.meter.start, first + (13 + gap) / 50)
 
+    def test_resumed_commands_discard_numeric_and_action_prefixes(self):
+        for gap, completed, (previous, final, expected) in product(
+            (100, 140, 200, 300),
+            (True, False),
+            (
+                ("nova click four", "nova click four two", Command("click", "42")),
+                ("nova window one", "nova window one two", None),
+                ("נובה חלון אחד", "נובה חלון אחד עשר", Command("window", "11")),
+                ("נובה מסך אחת", "נובה מסך אחת עשרה", Command("screen", "11")),
+                ("nova right", "nova right click five", Command("right", "5")),
+                ("nova tab", "nova tab three", Command("key", "tab 3")),
+                ("nova show grid", "nova show grid on screen two", Command("screen", "2", show_grid=True)),
+                ("nova confirm seven", "nova confirm seven no", None),
+                ("nova scroll down", "stop", Command("stop")),
+                ("נובה גלול למטה", "בטל", Command("cancel")),
+            ),
+        ):
+            with self.subTest(gap=gap, previous=previous, completed=completed):
+                first = self.now
+                # Unrecognized guesses can be decoded once more with the complete tail.
+                texts = iter([previous, final, final])
+                pcm = [VOICE] * 9 + [QUIET] * (gap // 20) + [VOICE] * 4 + [QUIET] * 21
+                heard = self.hear(
+                    [texts.__next__], pcm=pcm, ahead=Inline() if completed else Delayed(), fast_scroll=False
+                )
+                self.assertEqual(heard.command, expected)
+                self.assertAlmostEqual(heard.meter.start, first + 0.26 + gap / 1000)
+                self.assertAlmostEqual(heard.meter.stages["end"], 80 if final in ("stop", "בטל") else 380)
+                if "confirm" in previous:
+                    self.assertTrue(heard.rejected)
+
     def test_fading_confirmation_needs_entire_tail(self):
         # A descending vowel spawns a guess before speech ends. Its remaining
         # samples can still change a digit. Require the full decoder result.
         tail = [level.to_bytes(2, "little") * 320 for level in (6500, 5100, 3800, 2900, 1900)]
-        pcm = [VOICE] * 18 + tail + [QUIET] * 20
+        pcm = [VOICE] * 18 + tail + [QUIET] * 40
         texts = iter(["nova confirm six", "נובה אשר שבע"])
         first = self.now
         heard = self.hear([texts.__next__], pcm=pcm)
         self.assertEqual(heard.command, Command("confirm", "7"))
         self.assertAlmostEqual(heard.meter.start, first + 0.46)
-        self.assertAlmostEqual(heard.meter.stages["end"], 380)
+        self.assertAlmostEqual(heard.meter.stages["end"], 760)
+
+    def block(self, segment, pcm=QUIET, *, step=0.020, generation=3, **kwargs):
+        self.now += step
+        return segment.feed(listener.Frame(pcm, self.now, self.now, generation=generation, **kwargs))
+
+    def spoken(self, lang, text, *, mode="hands", fast_scroll=False, speculate=True):
+        stats["turns"] += 1
+        model = Model(lang, text)
+        segment = listener.Segmenter(
+            [model],
+            16000,
+            Inline(),
+            lambda _: None,
+            stamp=lambda: "original",
+            mode=mode,
+            drafts=True,
+            fast_scroll=fast_scroll,
+            lookahead=Inline() if speculate else None,
+        )
+        for _ in range(8):
+            self.assertIsNone(self.block(segment, VOICE))
+        return segment, model
+
+    def test_approval_waits_for_full_quiet_window_once(self):
+        for (lang, text), fast, speculate in product(
+            (("en", "Nova confirm seven"), ("he", "נובה אשר שבע")), (False, True), (False, True)
+        ):
+            with self.subTest(lang=lang, fast=fast, speculate=speculate):
+                segment, _ = self.spoken(lang, text, fast_scroll=fast, speculate=speculate)
+                last = self.now
+                # Accept ordinary callback jitter without shortening either
+                # the 380 ms endpoint or the 380 ms approval-only guard.
+                for i in range(37):
+                    step = 0.020 if not fast else (0.019, 0.021)[i % 2]
+                    self.assertIsNone(self.block(segment, step=step))
+                heard = self.block(segment, step=0.021 if fast else 0.020)
+                self.assertEqual(heard.command, Command("confirm", "7"))
+                self.assertEqual((heard.generation, heard.origin, heard.rejected), (3, "original", False))
+                self.assertAlmostEqual(heard.meter.start, last)
+                self.assertAlmostEqual(heard.meter.stages["end"], 760)
+                for _ in range(40):
+                    self.assertIsNone(self.block(segment))
+
+    def test_resumed_voice_vetoes_approval_through_last_guard_block(self):
+        for (lang, text, withdrawal), gap in product(
+            (("en", "Nova confirm seven", "wait, I changed my mind"), ("he", "נובה אשר שבע", "רגע, התחרטתי")),
+            (380, 400, 520, 600, 720, 740),
+        ):
+            with self.subTest(lang=lang, gap=gap):
+                segment, model = self.spoken(lang, text)
+                for _ in range(gap // 20):
+                    self.assertIsNone(self.block(segment))
+                # The first block of new speech must veto the pending approval,
+                # even before a second utterance has enough audio for the VAD.
+                model.text = withdrawal
+                veto = self.block(segment, VOICE)
+                self.assertEqual((veto.command, veto.text, veto.rejected), (None, "", True))
+                for frame in [VOICE] * 7 + [QUIET] * 40:
+                    heard = self.block(segment, frame)
+                    if heard:
+                        self.assertIsNone(heard.command)
+
+    def test_confirmation_cannot_survive_interruption_or_gap(self):
+        for change in (
+            {"generation": 4},
+            {"interrupt_only": True},
+            {"pcm": QUIET[:-2]},
+            {"pcm": QUIET + bytes(2)},
+            {"step": 0},
+            {"step": -0.020},
+            {"step": 0.040},
+            {"step": 0.20},
+            {"step": float("nan")},
+        ):
+            with self.subTest(change=tuple(change), step=change.get("step")):
+                # At this clock origin subtracting the two timestamps rounds
+                # a missing frame just below 40 ms. It must still fail closed.
+                self.now = 12.0
+                segment, _ = self.spoken("en", "Nova confirm seven")
+                for _ in range(37):
+                    self.assertIsNone(self.block(segment))
+                veto = self.block(segment, **change)
+                self.assertEqual((veto.command, veto.text, veto.rejected), (None, "", True))
+                self.now = 14.0
+                for _ in range(40):
+                    self.assertIsNone(self.block(segment))
+
+        segment, _ = self.spoken("he", "נובה אשר שבע")
+        for _ in range(37):
+            self.assertIsNone(self.block(segment))
+        segment.reset()
+        for _ in range(40):
+            self.assertIsNone(self.block(segment))
+
+    def test_capture_loss_at_every_quiet_block_vetoes_approval(self):
+        for gap in range(38):
+            with self.subTest(gap=gap):
+                segment, _ = self.spoken("en", "Nova confirm seven")
+                out = [self.block(segment, step=0.410 if n == gap else 0.020) for n in range(38)]
+                self.assertFalse([x for x in out if x and x.command])
+                self.assertEqual(len([x for x in out if x and x.rejected]), 1)
+
+    def test_compressed_adc_clock_cannot_shorten_approval(self):
+        for step in (0.001, 0.015):
+            segment, _ = self.spoken("he", "נובה אשר שבע")
+            for n in range(37):
+                self.assertIsNone(self.block(segment, step=step if n >= 19 else 0.020))
+            result = self.block(segment, step=step)
+            self.assertIsNone(result.command)
+            self.assertTrue(result.rejected)
+
+    def test_confirmation_guard_excludes_ptt_and_scroll(self):
+        for lang, text in (("en", "confirm five"), ("he", "אשר חמש")):
+            segment, _ = self.spoken(lang, text, mode="ptt")
+            heard = self.block(segment, pressed=False)
+            self.assertEqual(heard.command, Command("confirm", "5"))
+            self.assertAlmostEqual(heard.meter.stages["end"], 20)
+        for fast, expected in ((True, 80), (False, 380)):
+            segment, _ = self.spoken("en", "Nova scroll down", fast_scroll=fast)
+            for _ in range(expected // 20 - 1):
+                self.assertIsNone(self.block(segment))
+            heard = self.block(segment)
+            self.assertEqual(heard.command, Command("scroll", "down"))
+            self.assertAlmostEqual(heard.meter.stages["end"], expected)
 
     def test_wake_scrolled_homophone_is_bounded_to_the_recognizer(self):
         from offline.voice_commands import parse
@@ -280,15 +444,15 @@ class Boundary(unittest.TestCase):
 
     def test_fan_escape_keeps_speech_clock(self):
         first = self.now
-        heard = self.hear(["nova scroll down"], pcm=[VOICE] * 10 + [FAN] * 18)
+        heard = self.hear(["nova scroll down"], pcm=[VOICE] * 10 + [FAN] * 22)
         self.assertEqual(heard.command, Command("scroll", "down"))
         self.assertAlmostEqual(heard.meter.start, first + 0.20)
-        self.assertGreaterEqual(round(heard.meter.stages["end"]), 280)
+        self.assertGreaterEqual(round(heard.meter.stages["end"]), 380)
 
     def test_terminal_and_review_latency(self):
         for lag, (text, expected) in product(
             (0, 0.008, 0.071, 0.31),
-            (("נובה scroll down", 80), ("nova אשר שבע", 380), ("נובה type build מחר", 380)),
+            (("נובה scroll down", 80), ("nova אשר שבע", 760), ("נובה type build מחר", 380)),
         ):
             with self.subTest(lag=lag, text=text):
                 heard = self.hear([text], drafts=True, delay=lag)
@@ -301,18 +465,23 @@ class Boundary(unittest.TestCase):
         for mode, lag in product(("hands", "ptt"), (0.007, 0.13, 0.72)):
             with self.subTest(mode=mode, lag=lag):
                 self.capture(mode, lag)
+                self.capture(mode, lag, fast_scroll=False)
 
     def test_backlog_rejects_actions_but_allows_interrupts(self):
         for text, expected in (("נובה אשר שבע", None), ("stop", "stop"), ("בטל", "cancel")):
             with self.subTest(text=text):
                 self.capture("hands", 0.08, stall=True, text=text, expected=expected)
 
-    def capture(self, mode, lag, *, stall=False, text="נובה scroll down", expected="scroll"):
+    def capture(self, mode, lag, *, stall=False, text="נובה scroll down", expected="scroll", fast_scroll=True):
         stats["turns"] += 1
         gate = listener.PressWindow()
         gate.watch = lambda *_: nullcontext()
         control = SimpleNamespace(
-            setting=(mode, 0), capture=(mode, 0, self.now), word="nova", stop=threading.Event()
+            setting=(mode, 0),
+            capture=(mode, 0, self.now),
+            word="nova",
+            fast_scroll=fast_scroll,
+            stop=threading.Event(),
         )
         device = SimpleNamespace(query_devices=lambda **_: dict(default_samplerate=16000, max_input_channels=1))
         received = []
@@ -364,23 +533,33 @@ class Boundary(unittest.TestCase):
             for i in range(1, 9):
                 send(opened + 0.01 + i / 50, VOICE)
             gate.sample(2, False, opened + 0.17)
-            for i in range(9, 30 if text == "נובה אשר שבע" else 17):
+            for i in range(9, 30 if text == "נובה אשר שבע" or not fast_scroll else 17):
                 send(opened + 0.01 + i / 50, QUIET)
 
-            if stall:
+            if stall and text != "נובה אשר שבע":
                 self.now += 2.01
+
+        def stamp():
+            if text == "נובה אשר שבע":
+                # Queue the rest after the VAD opens, keeping the real 45-frame
+                # queue below capacity so this still exercises late delivery.
+                for i in range(30, 47):
+                    send(control.listen_after + 0.01 + i / 50, QUIET)
+                if stall:
+                    self.now += 2.01
+            return 42
 
         with (
             patch.object(listener, "ThreadPoolExecutor", side_effect=lambda **_: nullcontext(Inline())),
             patch.object(listener, "PressWindow", return_value=gate),
             patch.object(listener, "models", return_value=[Model("he", text)]),
         ):
-            listener.listen(
-                control, "", notify, lambda _: None, SimpleNamespace(stamp=lambda: 42), device=device
-            )
+            listener.listen(control, "", notify, lambda _: None, SimpleNamespace(stamp=stamp), device=device)
         if stall:
             self.assertEqual([r.command.kind for r in received], [expected] if expected else [])
             self.assertEqual(bool(warnings), expected is None)
+            if expected is None:
+                self.assertIn("Audio too far behind", warnings[0])
             return
         self.assertEqual(len(received), 1)
         result = received[0]
@@ -388,8 +567,9 @@ class Boundary(unittest.TestCase):
         self.assertEqual(result.generation, 2)
         self.assertAlmostEqual(result.began, control.listen_after + 0.01)
         self.assertAlmostEqual(result.meter.start, control.listen_after + 0.17)
-        end = 80 if mode == "hands" else 20
-        for stage, expected in (("buffer", lag * 1000), ("end", end), ("queue", 160 - end)):
+        end = (80 if fast_scroll else 380) if mode == "hands" else 20
+        queued = 160 if fast_scroll else 420
+        for stage, expected in (("buffer", lag * 1000), ("end", end), ("queue", queued - end)):
             self.assertAlmostEqual(result.meter.stages[stage], expected)
 
 

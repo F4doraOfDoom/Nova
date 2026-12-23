@@ -233,10 +233,10 @@ class MicrophonePanel(QObject):
             self.owner.state.setText("Choose a microphone." if self.unavailable else "Ready to record")
         self.owner.sync()
 
-    def refresh_list(self):
+    def refresh_list(self, *, startup=False):
         if self.scan is not None or self.owner.window.job or self.closing.isActive():
             return
-        threading.Thread(target=self.prepare_scan(), name="meeting-inputs", daemon=True).start()
+        threading.Thread(target=self.prepare_scan(startup=startup), name="meeting-inputs", daemon=True).start()
 
     def prepare_voice(self):
         """Resolve first use on the startup worker, before desktop audio takes its lease."""
@@ -250,7 +250,7 @@ class MicrophonePanel(QObject):
             return self.prepare_scan()
         return None
 
-    def prepare_scan(self):
+    def prepare_scan(self, *, startup=False):
         token = self.scan = object()
         self.reading.setText("Checking…")
         self.owner.sync()
@@ -258,12 +258,19 @@ class MicrophonePanel(QObject):
         def worker():
             devices = []
             error = ""
-            try:
-                devices = microphones.enumerate_inputs()
-            except UserError as exc:
-                error = str(exc)
-            except Exception:
-                error = microphones.UNAVAILABLE
+            for attempt in range(2 if startup else 1):
+                try:
+                    devices = microphones.enumerate_inputs()
+                    error = ""
+                except UserError as exc:
+                    error = str(exc)
+                except Exception:
+                    error = microphones.UNAVAILABLE
+                if not startup or attempt or devices or error in (microphones.BUSY, microphones.CLOSING):
+                    break
+                # A cold Windows audio service can briefly return an empty
+                # endpoint list. Retry discovery once, without opening a mic.
+                threading.Event().wait(0.65)
             try:
                 self.scanned.emit(token, devices, error)
             except RuntimeError:

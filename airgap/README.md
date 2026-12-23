@@ -1,6 +1,6 @@
 # Building Nova for Windows
 
-For desktop use, follow the [Nova README](../README.md) and [first-use guide](docs/START%20HERE.txt). The [release candidate](https://github.com/F4doraOfDoom/Nova/releases/tag/airgap-1.1.0-rc.1) is for testing. Check the [open issues](VALIDATION-1.1.md) before deployment.
+For desktop use, follow the [Nova README](../README.md) and [first-use guide](docs/START%20HERE.txt). The [release candidate](https://github.com/F4doraOfDoom/Nova/releases/tag/airgap-1.1.0-rc.2) is for testing. Check the [open issues](VALIDATION-RC2.md) before deployment.
 
 ## How the fork works
 

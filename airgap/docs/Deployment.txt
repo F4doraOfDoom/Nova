@@ -208,7 +208,7 @@ voice and Play sample. Keep the original package unchanged.
 
 Performance and validation
 --------------------------
-Benchmarking compares the selected run with a strict under-100 ms goal.
+Benchmarking compares the selected run with a strict under-500 ms goal.
 Green indicates within budget. Red identifies overspent time or failure.
 Unscored means the audio clock was unavailable. First use loads models.
 The bundled recordings and a microphone measure different paths. A

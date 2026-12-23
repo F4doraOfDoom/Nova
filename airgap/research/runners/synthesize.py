@@ -25,6 +25,7 @@ FROZEN = {
         450,
     ),
     "pairs": ("benchmarks/pairs.jsonl", "e292912472690266662d3304f3336eaf40e78b56ac00cfaf9caff11cbe9bc143", 30),
+    "fresh": ("tests/fresh.jsonl", "7823a9f31acd065816fe7e247488a10ac2837f92b627da96fda72b5ed97867ef",144),
     "general": (
         "tests/general_holdout.jsonl",
         "8e9476b960d89c19f0b87d7eb2dff89116b722944ff50b68dec11afe154dca62",

@@ -89,6 +89,8 @@ class Audio:
         publish("draining", None)
         if not self.release.wait(7):
             raise AssertionError("Transcript drain never finished")
+        if self.error:
+            raise UserError(self.error)
         return meeting_audio.Result(84, 1, 0, path)
 
     def load(self, path, cancel, publish, mode, terms):
@@ -416,8 +418,11 @@ class MeetingUI(unittest.TestCase):
         self.wait(self.audio.started.is_set)
         self.audio.publish("active", None)
         self.wait(lambda: m.talking)
-        self.audio.publish("spoken_unavailable", None)
-        self.wait(lambda: "Voice off" in m.badge.hint.text())
+        hint = m.badge.hint.text()
+        self.audio.publish("spoken_noise", (0, True))
+        self.wait(lambda: "Continuous sound" in m.badge.hint.text())
+        self.audio.publish("spoken_noise", (0, False))
+        self.wait(lambda: m.badge.hint.text() == hint)
         with patch("offline.meetings.perf_counter", return_value=10.0):
             for event in ("spoken_pause", "spoken_stop"):
                 self.audio.publish(event, (0, 7.99))
@@ -441,6 +446,21 @@ class MeetingUI(unittest.TestCase):
             self.wait(self.audio.controls.stopped.is_set)
         self.audio.release.set()
         self.idle()
+
+    def test_failed_voice_stays_off_after_noise(self):
+        m = self.m
+        self.assertTrue(m.start_from_voice(microphone=self.device))
+        self.wait(self.audio.started.is_set)
+        self.audio.publish("active", None)
+        self.wait(lambda: m.talking)
+        self.audio.publish("spoken_unavailable", None)
+        self.wait(lambda: "Voice off" in m.badge.hint.text())
+        self.audio.publish("spoken_noise", (0, False))
+        self.audio.publish("spoken_stop", (0, time.perf_counter()))
+        self.w.process_events()
+        self.assertIn("Voice off", m.badge.hint.text())
+        self.assertFalse(m.controls.stopped.is_set())
+        self.stop("badge")
 
     def test_quick_record_and_reset_title(self):
         m = self.m
@@ -753,6 +773,21 @@ class MeetingUI(unittest.TestCase):
         w.process_events()
         self.assertFalse(m.transcript.toPlainText())
         self.assertFalse(m.unsaved)
+
+    def test_cancel_drain_preserves_recording_failure(self):
+        audio = self.record()
+        self.m.badge.stop.click()
+        self.wait(lambda: self.m.badge is None)
+        self.w.cancel_button.click()
+        self.assertTrue(audio.cancel.is_set())
+        audio.error = "The WAV could not be finalized. Check the disk and keep any partial file."
+        audio.release.set()
+        self.idle()
+        self.assertEqual(self.m.notice.text(), audio.error)
+        self.assertEqual(self.w.footer.text(), "Meeting action incomplete")
+        self.assertTrue(self.m.partial and self.m.interrupted)
+        self.assertEqual(self.m.saved, PATH)
+        self.assertEqual(self.m.transcript.toPlainText(), TEXT)
 
     def test_file_selection_errors_then_retry(self):
         m = self.m

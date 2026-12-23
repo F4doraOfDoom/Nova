@@ -1,63 +1,82 @@
-# Nova
+![Nova. A voice waveform meets a four-point star above a mountain observatory.](airgap/docs/artwork/nova.svg)
 
-**Control a Windows desktop by voice in Hebrew, English or both.** Switch windows, move between displays, click a numbered grid and dictate into the focused field. Nova runs speech recognition and common commands locally. For executive summaries, connect your organization's DeepSeek service.
+<h1 align="center">Control Windows by voice in Hebrew and English</h1>
 
-[Download the Windows x64 preview](https://github.com/F4doraOfDoom/Nova/releases/download/airgap-1.1.0-rc.1/Nova-1.1.0-Windows-x64.zip) · [Checksums](https://github.com/F4doraOfDoom/Nova/releases/download/airgap-1.1.0-rc.1/SHA256SUMS.txt) · [Known issues and test results](airgap/VALIDATION-1.1.md)
+<p align="center">
+  <strong><a href="https://github.com/F4doraOfDoom/Nova/releases/download/airgap-1.1.0-rc.2/Nova-1.1.0-Windows-x64.zip">Download the Windows x64 ZIP</a></strong> &nbsp; · &nbsp;
+  <a href="https://github.com/F4doraOfDoom/Nova/releases/download/airgap-1.1.0-rc.2/SHA256SUMS.txt">Checksums</a> &nbsp; · &nbsp;
+  <a href="#your-first-command">Quick start</a> &nbsp; · &nbsp;
+  <a href="airgap/VALIDATION-RC2.md">Results and known issues</a>
+</p>
 
-> **1.1.0 release candidate 1** is an unsigned test build for Windows 10 and 11 x64. Start on an isolated test desktop with disposable documents. Native Windows, room audio and private inference validation remain open.
+Say **“Nova, click Save”** with a Save button in view. Nova highlights the match in the active window. Check the marker and say the confirmation code to click. On a Hebrew interface, try **“נובה, תלחצי על שמור”**.
 
-![Nova Desktop with hands-free and push-to-talk choices, microphone selection, display controls and spoken replies](airgap/assets/screenshots/desktop-voice.png)
+Nova can switch apps, move between displays and type into the field you’ve selected. Speech recognition, button lookup and everyday commands run on your PC. You can leave the server settings empty.
 
-## Try it in a blank document
+![Nova opening Desktop in a Windows 11 virtual machine](airgap/docs/artwork/nova-desktop.gif)
 
-1. Transfer the Windows ZIP and verify its SHA-256 against a trusted copy of the checksums. Choose **Extract All** to a short local folder. Open **Nova.exe** beside `runtime` and `Info`. No installer, system Python, Wine or online model download is required.
-2. Open **Offline check** and choose **Run offline check**. Leave the sample window open. Nova checks the files, bundled speech, local inference and scrolling without opening your microphone.
-3. In **Desktop**, choose a microphone, select **Test mic**, then stop the test. Choose **English + Hebrew**, select a display and click **Start listening**. Review the permission prompt and wait for the voice bar.
-4. Try a command below. You can also type a command in **Desktop** and choose **Preview**. For actions requiring approval, check the destination and the proposed text before you confirm.
+> **Windows 10 and 11 x64 · 1.1.0 RC2**
+> This unsigned preview can control the whole desktop. Start on an isolated test PC with disposable files. Full Windows coverage, room audio and private DeepSeek validation remain open. Use **Ctrl+Alt+F10** if voice Stop fails.
 
-| Action | English | עברית |
-| --- | --- | --- |
-| Show a numbered grid | Nova, show grid | נובה, רשת |
-| Zoom into the middle cell | Nova, zoom five | נובה, הגדל חמש |
-| Request a click | Nova, click two | נובה, לחץ שתיים |
-| Approve only when the current code is 7 | Nova, confirm seven | נובה, אשר שבע |
-| Switch displays | Nova, screen two | נובה, מסך שתיים |
-| Scroll | Nova, scroll down | נובה, גלול למטה |
-| Cancel a proposal | Cancel | בטל |
+## Your first command
+
+1. **Extract the ZIP.** Verify its SHA-256 against a trusted copy of the checksums. Choose **Extract All** to a short local path and open **Nova.exe**. Keep `runtime` and `Info` beside it. The runtime and speech models are included.
+2. **Check the PC.** In **Offline check**, select **Run offline check**. Leave the sample window open. This tests bundled audio and local inference without using your microphone. Deselect any saved server test for a local run.
+3. **Try your mic.** In **Desktop**, choose a microphone and select **Test mic**. Speak, check the level and stop the test. Choose **English + Hebrew**, your display and **Hands-free**. Select **Start listening**, review the permissions and wait for the voice bar.
+4. **Say “Nova, show windows”** or **“נובה, הצג חלונות”**. Look for your open apps. Say **“Cancel”** or **“בטל”** to dismiss the list.
+
+## Speak to the app in front of you
+
+| Try this | English | עברית |
+| --- | --- | ---: |
+| Switch to an open app | Nova, switch to Word | נובה, עבור לוורד |
+| Read further | Nova, scroll down | נובה, גלול למטה |
+| See connected displays | Nova, show screens | נובה, הצג מסכים |
+| Select a visible button | Nova, click Save | נובה, תלחצי על שמור |
+| Dictate into a blank document | Nova, dictate hello | נובה, כתוב שלום |
+| Discard a proposal | Cancel | בטל |
 | Stop listening | Stop | עצור |
 
-**Hands-free** uses the selected wake word. **Push to talk** uses F8. Hold it while speaking, omit the wake word and release it to finish. Switch modes on the voice bar. During spoken replies, hands-free mode listens only for Stop and Cancel. **Ctrl+Alt+F10** stops active control. It cannot undo input already sent.
+![Nova scrolling a practice document by voice in English and Hebrew](airgap/docs/artwork/nova-voice.gif)
 
-Scrolling and pointer movement can happen immediately. Clicks require confirmation. **Find buttons by name** checks Windows accessibility controls first, then uses local optical character recognition when appropriate. Check the marker. If a label is missing or ambiguous, use the grid.
+*Recorded in an offline Windows 11 test VM using synthetic speech on a development build. The guest ran at one sixteenth speed. The clip is accelerated and cannot demonstrate response time.*
 
-## Mixed-language work
+**Check the target before you approve.** Button lookup is on by default. Nova reads Windows control names and may look at visible text in the active window locally. If the match is ambiguous, say the full label, such as “Nova, click Save As”. If the marker is wrong, cancel. Only when the displayed code is **7**, say **“Nova, confirm seven”** or **“נובה, אשר שבע”**.
 
-With a chat input focused, try **“נובה, תפתח subagent חדש שעושה grilling”**. Nova can propose an editable draft. Check the English terms before approving. Sending it is a separate action. The receiving tool decides whether to create an agent. A text-only DeepSeek endpoint can recommend a supported action, but cannot see your desktop.
+**Prefer push to talk?** Switch on the voice bar. Hold <kbd>F8</kbd>, say “click Save” without the wake word and release. Hold it again to confirm. To try a typed command instead, use **Desktop → Preview**.
+
+**To stop active control**, press <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>F10</kbd>. Scrolling and pointer movement can happen immediately. Stopping cannot undo input already sent. During spoken replies, hands-free mode listens only for Stop and Cancel.
+
+### Mix languages in a draft
+
+Focus a blank chat field with **Review mixed Hebrew and English drafts** enabled. Try **“נובה, תפתח subagent חדש שעושה grilling”**. Check the English terms and the destination before approving the draft. Nova types the approved text without pressing Enter. You decide when to send it. The receiving app decides what to do with the request.
 
 ## Record a meeting
 
-Select **Meetings**, choose the room microphone and watch the input level during **Test mic**. Get everyone's agreement. Choose **Record meeting** or say **“Nova, start recording a new meeting”** and approve the microphone and language. Desktop control pauses for recording. Stop and save when finished.
+Get everyone’s agreement, then open **Meetings** and use **Test mic** to check the room microphone. Choose **Record meeting** or say **“Nova, start recording a new meeting”** and approve the microphone and language. Desktop control pauses while you record. Stop and save when finished.
 
-![Meeting review with a fictional bilingual transcript, local file and server destination](airgap/assets/screenshots/meetings.png)
+![Meetings with a fictional Hebrew and English transcript, a local WAV file and the destination for a summary](airgap/assets/screenshots/meetings.png)
 
-The microphone captures people it can hear. Headphones, remote participants and overlapping voices may be missed. Nova does not identify speakers. Review the transcript, then choose **Review and summarize** to approve sending text to your configured server. Audio stays on the PC. Verify names, amounts, dates, decisions and owners before exporting a Word or text document.
+A room microphone can miss remote participants, headphone audio and overlapping speech. Nova doesn’t identify speakers. Check the transcript and save a copy locally. For a summary, choose **Review and summarize** and verify the destination and text before sending. Audio stays on the PC. Check dates, amounts, decisions and owners before exporting to Word or text.
 
-## What needs a server?
+## What leaves the PC?
 
 | Feature | Where it runs |
 | --- | --- |
-| Voice, typed commands, grid, local button lookup, prerecorded replies and transcription | Windows PC |
-| **Suggest** | Bundled multilingual E5 model for matching a request to a supported action |
-| **Ask**, model testing and meeting summaries | Your configured OpenAI-compatible Chat Completions service |
-| Opening websites and using other apps | Those apps use their own network settings |
+| Speech, desktop commands, button lookup, spoken replies and transcription | Locally on Windows |
+| **Suggest** | The bundled multilingual E5 model matches requests to supported actions locally. |
+| **Ask**, server tests and summaries | Your configured Chat Completions service receives requests. Enabling voice **Ask** sends a warm-up request, then the words after “ask” or “שאל”. Summaries use the text you approve. |
+| Websites and other apps | Each app uses its own network settings. |
 
-In **Connection**, enter the approved base URL or full `/v1/chat/completions` URL and exact model ID. Prefer HTTPS. Select **Test and save**. Leave images off for text-only deployments. `127.0.0.1` means this PC. A different reachable host or IP is supported. Your network enforces the air gap. Nova has no public inference fallback.
+For an approved OpenAI-compatible service such as a private DeepSeek deployment, open **Connection**. Enter the base URL or full `/v1/chat/completions` URL and exact model ID. Prefer HTTPS. Choose **Test and save**. Leave images off for text-only models. Use `127.0.0.1` only for a service running on this PC. Nova has no public inference fallback. Your network enforces the air gap.
 
-## Measure responsiveness
+## How long does a command take?
 
-**Benchmarking** shows each stage's budget and actual time. Use **Replay audio** for a repeatable sample, **Test my voice** for the real microphone and **Test model** for the server. The goal is under 100 ms from the end of speech to the first visible action. It is not guaranteed. A local scroll replay excludes the physical microphone and monitor refresh. Slow commands, speech errors and model calls are covered in the [validation report](airgap/VALIDATION-1.1.md).
+Standard hands-free mode waits for **380 ms of silence** to allow corrections. With **Fast scroll** enabled, a short scroll command can trigger after a **72 ms pause**, even if you’re about to correct it. Total response time also includes recognition, command processing and the display update.
 
-## Deployment and development
+In **Benchmarking**, compare **Replay audio** with **Test my voice**. A replay skips the physical microphone and monitor refresh. Use **Test model** separately for server timing. See the [validation report](airgap/VALIDATION-RC2.md) for results and limitations.
+
+## Guides and development
 
 - [First-use guide](airgap/docs/START%20HERE.txt) · [Network, privacy, custom voices and troubleshooting](airgap/docs/Deployment.txt) · [Site checks](airgap/SITE-CHECKS.txt)
 - [Model trials and benchmarks](airgap/research/README.md) · [Bilingual timing method](airgap/tests/BILINGUAL-LATENCY.md) · [Windows verification](airgap/tests/NATIVE-JOURNEYS.md)

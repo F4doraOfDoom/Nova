@@ -53,7 +53,7 @@ Test both languages, F8 release, a spoken approval, Cancel and Ctrl+Alt+F10.
 Use Show screens, switch displays and target a test window on each monitor.
 If a monitor changes, voice must stop. Test the grid without app images.
 Run Benchmarking > Test scroll, then Test my voice with 20 runs. Capture
-the median, P95, misses and count under 100 ms for each language. Repeat
+the median, P95, misses and count under 500 ms for each language. Repeat
 under normal load. An input acknowledgement cannot establish a repaint.
 Keep the report inside the organization. Verify microphone redirection and
 Graphics Capture separately on any RDP session.

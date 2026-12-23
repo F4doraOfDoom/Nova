@@ -775,7 +775,7 @@ class PortableUI(unittest.TestCase):
                 rows.append(t.result())
             return OfflineReport(31, Speed(tuple(rows)))
 
-        for slow, color in [(100, RED), (88, GREEN)]:
+        for slow, color in [(500, RED), (488, GREEN)]:
             with patch("offline.checks.offline_check", test_check):
                 w.check_button.click()
                 wait_for(lambda: w.job is None)
@@ -783,7 +783,7 @@ class PortableUI(unittest.TestCase):
             self.assertIn(color, w.speed_status.styleSheet())
             self.assertTrue(w.speed_button.isVisible())
             self.assertEqual(len(w.check_report.speed.rows), 20)
-            self.assertEqual(w.check_report.speed.passed, slow < 100)
+            self.assertEqual(w.check_report.speed.passed, slow < 500)
             self.assertIn(w.check_report.speed.summary, w.speed_status.text())
             w.speed_button.click()
             pump()
@@ -791,6 +791,20 @@ class PortableUI(unittest.TestCase):
             self.assertEqual(w.bench.current()[0].full, slow)
             self.assertIn(color, w.bench.headline.styleSheet())
             self.page(w.check_index)
+        local = w.check_report.speed
+        partial = OfflineReport(32, local, server_failed=True)
+        with patch("offline.checks.offline_check", return_value=partial):
+            w.check_button.click()
+            wait_for(lambda: w.job is None)
+            pump()
+        self.assertIn(local.summary, w.speed_local.text())
+        self.assertIn("Server test failed", w.speed_status.text())
+        self.assertIn(RED, w.speed_status.styleSheet())
+        self.assertEqual(w.speed_number, local.slowest.number)
+        self.assertTrue(w.copy_times.isVisible())
+        with patch("offline.ui.QApplication") as qt:
+            w.copy_check_timings()
+            qt.clipboard.return_value.setText.assert_called_once_with(partial.timings())
         with patch("offline.checks.offline_check", side_effect=UserError("Interrupted")):
             w.check_button.click()
             wait_for(lambda: w.job is None)
@@ -798,6 +812,32 @@ class PortableUI(unittest.TestCase):
             self.assertFalse(w.speed_status.isVisible())
             self.assertIsNone(w.check_report)
             self.assertIn("Interrupted", w.checks.toPlainText())
+
+    def test_model_change_separates_history_and_keeps_copies_specific_to_one_run(self):
+        board = self.w.bench
+        measurements = []
+        for model, elapsed in (("private-A", 0.6), ("private-B", 0.04), ("private-B", 0.08)):
+            self.save(model)
+            meter = Timeline("server", "route", board.feed, at=0)
+            meter.finish("response", elapsed)
+            pump()
+            measurements.append(board.runs[meter.number])
+        old, first, last = measurements
+        self.assertNotEqual(old.connection, first.connection)
+        self.assertEqual(first.connection, last.connection)
+        self.page(self.w.bench_index)
+        board.latest()
+        self.assertIn("2 measurements", board.stats.text())
+        self.assertIn("Median 60.0", board.stats.text())
+        board.selector.setCurrentIndex(board.selector.findData(old.number))
+        self.assertIn("1 measurement", board.stats.text())
+        with patch("offline.benchmark.QApplication") as qt:
+            qt.instance.return_value = QCoreApplication.instance()
+            board.copy()
+            text = qt.clipboard.return_value.setText.call_args.args[0]
+        self.assertIn("600.0", text)
+        for unwanted in (URL, TOKEN, "private-A", "private-B", "Median", "measurements"):
+            self.assertNotIn(unwanted, text)
 
     def test_benchmark_history_under_pressure_and_keyboard_exit(self):
         w = self.w

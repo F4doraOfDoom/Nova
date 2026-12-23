@@ -623,8 +623,17 @@ class Window(QMainWindow):
         inform(self.connection_note, "Restored the current settings.")
         self.footer.setText("Current connection restored")
 
+    def connection_changed(self):
+        self.bench.connection_changed()
+        if self.check_report and (self.check_report.with_model or self.check_report.server_failed):
+            self.reset_speed()
+            self.checks.setPlainText(
+                "Connection changed. Run the check again to compare local and server speed."
+            )
+
     def forget(self):
         # Clear session credentials and the input's undo stack before any disk I/O.
+        had_key = bool(self.key)
         self.key = ""
         self.auth.setText("")
         keep = Settings(
@@ -637,11 +646,14 @@ class Window(QMainWindow):
                 settings.save(keep)
             self.can_save_preferences = True
             self.footer.setText("Connection removed")
+            self.connection_changed()
             self.cfg = keep
             self.populate()
             self.sync()
             inform(self.connection_note, "Connection removed. Your voice preferences are unchanged.")
         except UserError as exc:
+            if had_key:
+                self.connection_changed()
             self.footer.setText("Session key cleared. Connection is still saved.")
             inform(self.connection_note, str(exc) + " The session key was cleared.", True)
 
@@ -704,7 +716,11 @@ class Window(QMainWindow):
     def copy_check_timings(self):
         if self.check_report is not None:
             QApplication.clipboard().setText(self.check_report.timings())
-            self.footer.setText("Copied all trial timings. Paste into a spreadsheet.")
+            self.footer.setText(
+                "Copied local timings only. Server test failed."
+                if self.check_report.server_failed
+                else "Copied all trial timings. Paste into a spreadsheet."
+            )
 
     def open_speed(self):
         index = self.bench.selector.findData(self.speed_number)
@@ -910,6 +926,8 @@ class Window(QMainWindow):
             cfg, key, message = value
             settings.save(cfg)
             self.can_save_preferences = True
+            if cfg != self.cfg or key != self.key:
+                self.connection_changed()
             self.cfg, self.key = cfg, key
             self.populate()
             self.sync()
@@ -943,6 +961,20 @@ class Window(QMainWindow):
                     )
                     box.show()
 
+                if value.server_failed:
+                    result(self.speed_local, value.speed)
+                    self.speed_status.setText(
+                        "Server test failed. No server score. Check Connection and retry."
+                    )
+                    self.speed_status.setStyleSheet(
+                        f"background:#40242a;color:{RED};font-weight:600;padding:7px 10px;border-radius:5px;"
+                    )
+                    self.speed_status.show()
+                    self.speed_button.show()
+                    self.footer.setText("Local checks passed   ·   Server test failed")
+                    self.bench.message.setText("Server test failed. Only the local series completed.")
+                    reveal(self.speed_status)
+                    return
                 if value.with_model:
                     result(self.speed_local, value.speed)
                 result(self.speed_status, speed)
@@ -1022,7 +1054,7 @@ def launch(credential=None):
     app = application()
     window = Window(credential)
     window.meetings.mic.attach()
-    window.meetings.mic.refresh_list()
+    window.meetings.mic.refresh_list(startup=True)
     window.tabs.setCurrentIndex(window.desktop_index)
     window.show()
     window.desktop.start_button.setFocus()

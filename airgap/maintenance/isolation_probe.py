@@ -6,6 +6,12 @@ import sys
 if sys.argv[1:] != ["--under-wine-sandbox"]:
     raise SystemExit("Use trace_wine.py to set up the test environment first.")
 
+from asyncio.windows_events import IocpProactor
+
+from offline.policy import COUNTS
+
+COUNTS.install()
+
 with socket.socket() as listener:
     listener.bind(("127.0.0.1", 0))
     listener.listen(1)
@@ -46,3 +52,43 @@ with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as udp:
         print("PASS non-loopback UDP blocked with WinError 10013")
     else:
         raise SystemExit("Outside UDP was permitted. Do not accept this isolation run.")
+
+
+if (COUNTS.lookups, COUNTS.external_attempts) != (1, 2):
+    raise SystemExit("Python counters missed or overcounted a resolver, TCP or UDP control.")
+print("PASS Python counters observed one nonnumeric resolver call and two external attempts")
+
+
+# Exercise the packaged asyncio methods without initiating another connection.
+# Stop before IOCP registration and before either native call.
+class StopBeforeIO(RuntimeError):
+    pass
+
+
+class MockRegistration:
+    def _register_with_iocp(self, conn):
+        raise StopBeforeIO
+
+
+class MockSocket:
+    family = socket.AF_INET
+
+    def __init__(self, kind):
+        self.type = kind
+
+
+tcp = MockSocket(socket.SOCK_STREAM)
+udp = MockSocket(socket.SOCK_DGRAM)
+target = ("192.0.2.1", 42424)
+for method, args in (
+    (IocpProactor.connect, (tcp, target)),
+    (IocpProactor.sendto, (udp, b"0", 0, target)),
+):
+    try:
+        method(MockRegistration(), *args)
+    except StopBeforeIO:
+        continue
+    raise SystemExit("Unexpected asyncio registration path.")
+if COUNTS.external_attempts != 4:
+    raise SystemExit("Missing Python asyncio diagnostic controls.")
+print("PASS mocked asyncio connect and sendto observed before IOCP registration")

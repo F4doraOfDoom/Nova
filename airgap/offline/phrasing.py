@@ -13,9 +13,7 @@ SLIDE = r"(?:שקף|שקופית|slide)"
 SHEET = r"(?:גי?ליון|sheet|worksheet)"
 NEXT = r"(?:ה?בא[ה]?|הבאה|next)"
 PREV = r"(?:ה?קוד(?:ם|מת)|previous)"
-GOTO = (
-    r"(?:(?:ת?עבור|ת?עבר[יו]|ת?דלג[יו]?|קפוץ|קפצ[יו]|עבור שוב|קח[יו]? אותי|תעביר[יו]? אותי) (?:רגע )?ל[- ]?)?"
-)
+GOTO = r"(?:(?:ת?עבור|ת?עבר[יו]|ת?דלג[יו]?|ת?קפוץ|ת?קפצ[יו]|עבור שוב|אפשר לעבור|קח[יו]? אותי|תעביר[יו]? אותי) (?:רגע )?ל[- ]?)?"
 BACK = r"(?:ת?חזור|ת?חזר[יו]|אחורה)"
 AHEAD = r"(?:[תה]תקד(?:ם|מ[יו])|נתקדם|קדימה)"
 OPEN = r"(?:ת?פתח[יו]?|צור|תיצור|תיצר[יו])"
@@ -27,12 +25,47 @@ RETURN_TO = rf"(?:{GOTO}|{BACK} (?:רגע )?ל[- ]?)"
 EN_REQUEST = r"(?:(?:can|could|would) you (?:please )?)?"
 
 
-def relative(item, forward):
+EN_GO = r"(?:go|switch|jump|move|skip|take me)(?: straight| directly)? to (?:the )?"
+HE_CREATE = rf"(?:{OPEN}|אפשר לפתוח|אפשר ליצור) (?:לי )?"
+EN_CREATE = rf"{EN_REQUEST}(?:open|create|start|make) (?:me )?(?:a |another )?"
+HE_TEXT = r"(?:ה)?(?:מסמך|קובץ|טקסט|[- ]?text)(?: הזה| הנוכחי)?"
+EN_TEXT = r"(?:the |this |the current )?(?:document|text|file)"
+
+
+def tab_positions():
+    # Ctrl+9 means last, so only generate ordinals through eight.
+    for number, (english, hebrew) in enumerate(
+        (
+            ("first|leftmost", "ראשו(?:ן|נה)"),
+            ("second", "שני(?:י?ה)?"),
+            ("third", "שלישי[ת]?"),
+            ("fourth", "רביעי[ת]?"),
+            ("fifth", "חמישי[ת]?"),
+            ("sixth", "שישי[ת]?"),
+            ("seventh", "שביעי[ת]?"),
+            ("eighth", "שמיני[ת]?"),
+            ("last|rightmost", "אחרו(?:ן|נה)"),
+        ),
+        1,
+    ):
+        yield (
+            f"tab {number}",
+            (
+                rf"(?:{EN_GO})?(?:{english}) (?:browser )?tab"
+                rf"|{RETURN_TO}(?:ה[- ]?)?{TAB} ה?(?:{hebrew})"
+            ),
+        )
+
+
+def relative(item, forward, english):
     # A directional prefix must agree with the destination. Never strip
     # arbitrary leading words, corrections, or a second instruction.
     verb, target, direction = (AHEAD, NEXT, "קדימה") if forward else (BACK, PREV, "אחורה")
+    position = "next" if forward else "previous"
+    step = "forward" if forward else "back"
     return (
-        rf"(?:{GOTO}|{verb} (?:רגע )?ל[- ]?)ה?{item} {target}"
+        rf"{EN_GO}{position} {english}|(?:go|move|jump|switch) {step} (?:a|one) {english}"
+        rf"|(?:{GOTO}|{verb} (?:רגע )?ל[- ]?)(?:ה[- ]?)?{item} {target}"
         rf"|(?:(?:{verb}|קח[יו]? אותי) )?{item} אח(?:ד|ת) {direction}"
     )
 
@@ -46,40 +79,40 @@ def formatting(style):
 
 
 PATTERNS = {
-    "new tab": rf"{OPEN} (?:לי )?(?:עוד )?{TAB}(?: חדש[ה]?)?|{EN_REQUEST}(?:open|create) (?:me )?(?:a new|another) (?:browser )?tab(?: for me)?",
-    "next tab": relative(TAB, True) + r"|(?:go|move|switch) one tab to the right",
-    "previous tab": relative(TAB, False)
+    "new tab": rf"{HE_CREATE}(?:(?:עוד )?{TAB}(?: חדש[ה]?)?|new tab)|{EN_CREATE}(?:new )?(?:browser )?tab(?: for me)?",
+    "next tab": relative(TAB, True, r"(?:browser )?tab") + r"|(?:go|move|switch) one tab to the right",
+    "previous tab": relative(TAB, False, r"(?:browser )?tab")
     + rf"|{RETURN_TO}ה?{TAB} (?:אח[דת] )?אחורה|(?:go|move|switch) one tab to the left",
-    "tab 1": rf"{RETURN_TO}ה?{TAB} (?:ה?ראשו(?:ן|נה)|ראשונה)|go to (?:the )?(?:first|leftmost) tab",
-    "tab 9": rf"{RETURN_TO}ה?{TAB} ה?אחרו(?:ן|נה)",
+    **dict(tab_positions()),
     "close tab": rf"(?:סגור|תסגור|תסגרי|סגרי) (?:לי )?(?:רק )?(?:את )?ה?{TAB}(?: ה(?:נוכחי[ת]?|זה|זאת))?",
-    "reopen tab": rf"(?:פתח שוב|תחזיר|החזר|שחזר|תשחזר|תשחזרי) (?:את )?ה?{TAB}(?: שסגרתי(?: בטעות)?| האחרו(?:ן|נה) שנסגר[ה]?)?",
-    "address bar": r"(?:תבחר|סמן|תסמן|בחר|פתח) (?:את )?(?:ה[- ]?url ב)?שורת (?:ה)?כתובת|focus (?:the )?(?:url|address) bar",
-    "reload page": rf"(?:ת?רענ(?:ן|ני|נו)|{DO} (?:את )?(?:ה[- ]?)?(?:refresh|רי?פרש))(?: (?:את )?(?:ה|ל)?(?:עמוד|דף|טאב)(?: הזה)?)?",
-    "find": rf"{FIND} (?:טקסט )?(?:רק )?ב(?:תוך )?ה?(?:עמוד|דף|מסמך|קובץ)(?: הזה)?|{EN_REQUEST}(?:search|find) (?:only )?(?:within|inside|in) (?:this|the current) (?:file|document|page|pdf)",
-    "reset zoom": r"(?:תאפס|אפס) (?:את )?ה?זום|(?:החזר|תחזיר) (?:את )?ה?זום(?: בדפדפן)? ל(?:מאה אחוז|100)",
+    "reopen tab": rf"(?:פתח שוב|תחזיר[יו]?|החזר|שחזר|תשחזר|תשחזרי) (?:לי )?(?:את )?(?:ה[- ]?)?{TAB}(?: שסגרתי(?: בטעות)?| האחרו(?:ן|נה) שנסגר[ה]?)?",
+    "address bar": r"(?:תבחר|סמן|תסמן|בחר|פתח) (?:את )?(?:ה[- ]?url ב)?שורת (?:ה)?כתובת|(?:focus|select|go to|jump to|put the cursor in) (?:the )?(?:url|address) bar|(?:let me |i want to )(?:enter|edit|change|type) (?:the |a |an )?(?:url|web address)|(?:תן|תני) לי (?:לכתוב|להקליד) ב(?:שורת הכתובת|[- ]?address bar)",
+    "reload page": rf"(?:refresh|reload) (?:this|the|the current) (?:page|tab|site)|give (?:this|the) (?:page|tab) a (?:refresh|reload)|(?:ת?רענ(?:ן|ני|נו)|{DO} (?:את )?(?:ה[- ]?)?(?:refresh|רי?פרש))(?: (?:את )?(?:ה|ל)?(?:עמוד|דף|טאב)(?: הזה)?)?",
+    "find": rf"{OPEN} (?:לי )?(?:את )?ה?חיפוש ב(?:תוך )?{HE_TEXT}|{FIND} (?:טקסט )?(?:רק )?ב(?:תוך )?ה?(?:עמוד|דף|מסמך|קובץ)(?: הזה)?|{EN_REQUEST}(?:search|find) (?:only )?(?:within|inside|in) (?:this|the current) (?:file|document|page|pdf)",
+    "reset zoom": r"ת?אפס[יו]? (?:את )?(?:ה[- ]?)?(?:זום|zoom)|(?:החזר|תחזיר[יו]?) (?:את )?(?:ה[- ]?)?(?:זום|zoom|תצוגה)(?: בדפדפן)? ל[- ]?(?:מאה אחוז|100(?: אחוז|%)?)|(?:reset|restore) (?:the )?(?:page |browser )?zoom(?: to (?:100%|100 percent|normal))?",
     "copy": rf"(?:תעתיק[יו]?|העתק|העתיק[יו]) (?:את )?{SELECTION}|{DO} copy ל{SELECTED}|copy (?:the )?(?:selection|selected (?:text|cells?|paragraphs?))",
     "paste": r"(?:הדבק|הדביק[יו]|תדביק[יו]?)(?: (?:את זה )?(?:פה|כאן))?(?: (?:את )?(?:מה שהעתקתי|(?:מה שיש ב|מה ש|התוכן מ)(?:ה)?[- ]?(?:לוח|clipboard|קליפבורד)))?",
-    "select all": r"(?:ת?(?:סמן|סמנ[יו]|בחר[יו]?)) (?:לי )?(?:את )?(?:כל הטקסט|הכו?ל|כל המסמך)",
+    "select all": r"(?:highlight|select) (?:everything|all(?: the)? text)(?: in (?:this|the) (?:document|file|window))?|(?:ת?(?:סמן|סמנ[יו]|בחר[יו]?)) (?:לי )?(?:את )?(?:כל ה(?:טקסט|[- ]?text)|הכו?ל|כל המסמך)(?: ב(?:מסמך|חלון|קובץ))?",
     "select to end of line": r"(?:תסמן|סמן|בחר) (?:מכאן )?עד (?:סוף|לסוף) השורה",
-    "start of text": r"(?:קח אותי|עבור|תעבור|קפוץ) לתחילת ה(?:קובץ|מסמך|טקסט)",
-    "end of text": r"(?:קח אותי|עבור|תעבור|קפוץ) לסוף ה(?:קובץ|מסמך|טקסט)",
-    "undo": r"(?:תחזיר[יו]?|החזר|ת?בטל[יו]?) (?:את )?(?:הפעולה|השינוי|הצעד) האחרו(?:ן|נה)(?: אחורה)?|בטל פעולה|ביטול פעולה|תעש[היו] (?:undo|אנדו)",
-    "redo": r"(?:תעש[היו]|בצע) (?:redo|רידו)|בצע שוב את הפעולה האחרונה",
+    "start of text": rf"{EN_GO}(?:start|beginning) of {EN_TEXT}|{GOTO}תחילת {HE_TEXT}",
+    "end of text": rf"{EN_GO}end of {EN_TEXT}|{GOTO}סוף {HE_TEXT}",
+    "undo": rf"(?:undo|take back|revert) (?:the |my )?last (?:edit|change|action)|{DO} (?:לי )?(?:undo|אנדו)(?: על (?:הפעולה|השינוי) האחרו(?:ן|נה))?|(?:תחזיר[יו]?|החזר|ת?בטל[יו]?) (?:את )?(?:הפעולה|השינוי|הצעד) האחרו(?:ן|נה)(?: אחורה)?|בטל פעולה|ביטול פעולה",
+    "redo": r"(?:תעש[היו]|בצע) (?:redo|רידו)|(?:בצע[יו]?|תבצע[יו]?) שוב (?:את )?הפעולה (?:האחרונה|שביטלתי)",
+    "save": r"(?:save (?:my |the )?changes|(?:ת?שמור|ת?שמר[יו]) (?:לי )?(?:את )?השינויים)",
     "bold": formatting(r"(?:bold|בולד|מודגש[ת]?|כתב מודגש)"),
     "italic": formatting(r"(?:italic|איטליק|נטוי[ה]?|כתב נטוי)"),
-    "new document": r"(?:(?:תפתח|פתח|צור|תיצור) (?:לי )?|עוד )?מסמך (?:חדש|ריק)(?: ב[- ]?(?:וורד|word))?",
-    "new workbook": r"(?:(?:תפתח|פתח|צור|תיצור) (?:לי )?)?(?:קובץ (?:excel|אקסל) (?:ריק|חדש)|חוברת (?:עבודה )?(?:חדשה|ריקה))",
-    "next sheet": relative(SHEET, True),
-    "previous sheet": relative(SHEET, False),
-    "next slide": relative(SLIDE, True) + rf"|(?:אפשר )?להתקדם ל[- ]?{SLIDE} {NEXT}",
-    "previous slide": relative(SLIDE, False) + rf"|{BACK} {SLIDE} אח(?:ד|ת)",
-    "start slides": r"(?:התחל|תתחיל[יו]?|הפעל|תפעיל[יו]?|הצג|תציג[יו]?) (?:את )?ה?מצגת(?: מההתחלה| מהשקף הראשון)?",
-    "present from here": rf"(?:(?:תתחיל[יו]?|התחל) להציג|הצג|תציג[יו]?) מ(?:ה[- ]?)?(?:{SLIDE}|סלייד) (?:הזה|הנוכחי)",
+    "new document": rf"{EN_CREATE}(?:new|blank) (?:word )?document|(?:{HE_CREATE}|עוד )?מסמך (?:חדש|ריק)(?: ב[- ]?(?:וורד|word))?",
+    "new workbook": rf"{EN_CREATE}(?:new|blank) (?:excel )?workbook|(?:{HE_CREATE})?(?:קובץ (?:excel|אקסל) (?:ריק|חדש)|חוברת (?:עבודה )?(?:חדשה|ריקה))",
+    "next sheet": relative(SHEET, True, r"(?:work)?sheet"),
+    "previous sheet": relative(SHEET, False, r"(?:work)?sheet"),
+    "next slide": relative(SLIDE, True, r"slide") + rf"|(?:אפשר )?להתקדם ל[- ]?{SLIDE} {NEXT}",
+    "previous slide": relative(SLIDE, False, r"slide") + rf"|{BACK} {SLIDE} אח(?:ד|ת)",
+    "start slides": r"(?:start|run|play) (?:the |this )?(?:slide ?show|presentation) from (?:the )?(?:beginning|first slide)|(?:התחל|תתחיל[יו]?|הפעל|תפעיל[יו]?|הצג|תציג[יו]?) (?:את )?ה?מצגת(?: מההתחלה| מהשקף הראשון)?",
+    "present from here": rf"(?:start|run|play) (?:the |this )?(?:slide ?show|presentation) from (?:here|(?:this|the current) slide)|(?:(?:תתחיל[יו]?|התחל) להציג|הצג|תציג[יו]?) מ(?:ה[- ]?)?(?:{SLIDE}|סלייד) (?:הזה|הנוכחי)",
     "new email": rf"{OPEN} (?:לי )?(?:חלון לכתיבת |טיוטה של )?(?:הודעת דואר|מייל|אימייל|email)(?: חדש[ה]?)?|{EN_REQUEST}(?:start|compose|create) (?:a )?new (?:e-?mail|message)",
     "reply": rf"(?:תשיב[יו]?|השב|ענה|תענ[היו]) ל(?:מייל|הודעה|אימייל)(?: הנוכחי[ת]?)?|(?:ת?פתח[יו]?|{DO}) (?:לי )?(?:reply|ריפליי|תשובה|השב)(?: ל(?:שולח|(?:מייל|הודעה)(?: הנוכחי[ת]?| הזה| הזאת)?))?|(?:let me )?(?:reply to|answer) (?:this|the current) (?:e-?mail|message)",
-    "file picker": r"(?:פתח|תפתח) (?:את )?(?:חיפוש הקבצים|בחירת קובץ|quick open)|(?:אפשר )?לבחור קובץ לפי (?:ה)?שם(?: שלו)?",
-    "project search": rf"{FIND} ב(?:כל )?(?:קבצי הפרויקט|הקבצים(?: של הפרויקט| בפרויקט)?|ה?פרויקט)",
+    "file picker": r"(?:let me )?(?:jump to|find|open) (?:a |the )?file by name|(?:פתח|תפתח) (?:את )?(?:חיפוש הקבצים|בחירת קובץ|quick open)|(?:אפשר )?לבחור קובץ לפי (?:ה)?שם(?: שלו)?",
+    "project search": rf"(?:תריצ[יו]?|תריץ|{DO}) (?:search|חיפוש) (?:על|ב) ?כל ה[- ]?(?:repo|project|פרויקט)|{FIND} ב(?:כל )?(?:קבצי הפרויקט|הקבצים(?: של הפרויקט| בפרויקט)?|ה?פרויקט)",
     "go to line": r"(?:תפתח|פתח) (?:את )?(?:התיבה של )?(?:מעבר לשורה|go to line)",
     "palette": r"(?:ת?פתח[יו]?|הצג|תציג[יו]?) (?:לי )?(?:את )?(?:ה[- ]?)?(?:command palette|לוח הפקודות|רשימת הפקודות)",
     "maximize": r"(?:תגדיל|הגדל|תפרוס|פרוס) (?:את )?ה?חלון(?: (?:על כל המסך|למסך מלא))?",

@@ -205,4 +205,5 @@ def render(text, custom=(), *, spoken=False):
         i = j + 1
     out.append(text[start:])
     s = "".join(out)
-    return s.rstrip().removesuffix(".") if spoken else s
+    # Keep the punctuation in code-switched text supplied by the speaker.
+    return s.rstrip().removesuffix(".") if spoken and not re.search("[a-zA-Z]", text) else s

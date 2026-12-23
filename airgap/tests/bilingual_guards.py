@@ -174,7 +174,7 @@ class Guards(unittest.TestCase):
             finish(report, i)
         result = summary(report)
         self.assertEqual(
-            (result["count"], result["scored"], result["missed"], result["under_100"]), (40, 39, 1, 39)
+            (result["count"], result["scored"], result["missed"], result["under_500"]), (40, 39, 1, 39)
         )
         self.assertEqual(report.rows[0]["outcome"], "missing")
         self.assertIsNone(result["p95"])
@@ -191,15 +191,15 @@ class Guards(unittest.TestCase):
             [r["outcome"] for r in report.rows[:4]], ["duplicate", "invalid-clock", "invalid-clock", "missing"]
         )
         self.assertEqual(report.unmatched, 1)
-        self.assertEqual(summary(report)["under_100"], 0)
+        self.assertEqual(summary(report)["under_500"], 0)
 
     def test_speed_threshold_and_nearest_rank(self):
         report = batch()
         for i in range(40):
-            finish(report, i, elapsed=0.08 + i * 0.001)
+            finish(report, i, elapsed=0.48 + i * 0.001)
         result = summary(report)
-        self.assertEqual(result["under_100"], 20)
-        self.assertEqual(result["p95"], 117)
+        self.assertEqual(result["under_500"], 20)
+        self.assertEqual(result["p95"], 517)
         self.assertEqual(b.exit_status(result), 3)
         self.assertEqual(b.exit_status(summary(report, interrupted=True)), 1)
 

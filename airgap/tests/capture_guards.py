@@ -48,6 +48,7 @@ class Receiver(unittest.TestCase):
 
     def listen(self, mode, produce, text="Nova confirm seven", *, mic=None, device=None):
         self.events = []
+        self.readiness = []
         self.heard = []
         self.timings = []
         self.device = device or SimpleNamespace(
@@ -84,6 +85,8 @@ class Receiver(unittest.TestCase):
 
         class Drain(queue.Queue):
             def get(q, **_):
+                # Snapshot before the first frame and after each consumed block.
+                self.readiness.append(self.session.ready_generation)
                 if q.empty():
                     self.session.stop.set()
                     raise queue.Empty()
@@ -111,7 +114,8 @@ class Receiver(unittest.TestCase):
         counts["callbacks"] += 1
 
     def phrase(self):
-        for pcm in [VOICE] * 10 + [SILENCE] * 22:
+        # One complete approval fits inside the simulated 45-frame queue.
+        for pcm in [VOICE] * 6 + [SILENCE] * 39:
             self.emit(pcm)
 
     def test_will_only_open_the_concrete_microphone_the_user_reviewed(self):
@@ -135,14 +139,20 @@ class Receiver(unittest.TestCase):
         self.assertFalse(self.events or self.heard)
 
     def test_short_callbacks_do_not_skip_an_onset_or_authorize_a_prediction(self):
-        def walk(phrase, release, *, burst=False, unknown=False, change=False):
+        def walk(phrase, release, *, burst=False, unknown=False, change=False, fast_scroll=True):
             seg = listener.Segmenter(
-                [OneDecoder(phrase)], 16000, Immediate(), lambda _: None, lookahead=Immediate(), drafts=True
+                [OneDecoder(phrase)],
+                16000,
+                Immediate(),
+                lambda _: None,
+                lookahead=Immediate(),
+                drafts=True,
+                fast_scroll=fast_scroll,
             )
             data = b"\x00\x20" * 16 * 407 + release * 16 * 33 + bytes(32 * 26)
             if burst:
                 data += b"\x00\x20" * 16
-            data += bytes(640 * 26)
+            data += bytes(640 * 44)
             for start_at in range(0, len(data) - 639, 640):
                 for size in (160, 320, 480, 640):
                     edge = (start_at + size) / 32000
@@ -163,7 +173,7 @@ class Receiver(unittest.TestCase):
         fade = bytes((117, 0))
         for phrase, low in (
             ("nova scroll down", 72),
-            ("nova confirm seven", 380),
+            ("nova confirm seven", 760),
             ("nova start recording", 380),
             ("nova type hello", 380),
         ):
@@ -174,6 +184,10 @@ class Receiver(unittest.TestCase):
                 self.assertEqual(delay, 73)
                 self.assertAlmostEqual(got.meter.start, 0.407)
                 self.assertEqual(got.command, Command("scroll", "down"))
+        for phrase in ("nova scroll down", "nova grid", "nova tab", "nova click four", "nova window one"):
+            got, delay = walk(phrase, fade, fast_scroll=False)
+            self.assertIsNotNone(got.command)
+            self.assertGreaterEqual(delay, 380)
         _, delay = walk("nova scroll down", bytes(2))
         self.assertEqual(delay, 93)
         for option in ("burst", "unknown", "change"):
@@ -305,6 +319,57 @@ class Receiver(unittest.TestCase):
 
         self.listen("hands", produce)
         self.assertFalse(self.heard)
+
+    def test_estimated_clock_readiness_includes_extended_echo_hold(self):
+        def produce():
+            self.session.listen_after = self.now + 0.01
+            for _ in range(40):
+                self.now += 0.020
+                self.callback(SILENCE, 320, SimpleNamespace(), False)
+                counts["callbacks"] += 1
+
+        # The first ordinary block starts at 780 ms, after 10 + 760 ms.
+        self.listen("hands", produce)
+        self.assertEqual(self.readiness, [None] * 40 + [0])
+        self.assertFalse(self.events)
+        # In PTT mode suppressed blocks never reach the normal queue. A full
+        # block after the hold suffices even while the user is not pressing F8.
+        self.listen("ptt", produce)
+        self.assertEqual(self.readiness, [None, 0])
+        self.assertFalse(self.events)
+
+    def test_readiness_waits_for_overlapping_speech_to_leave_monitor(self):
+        def produce():
+            self.session.listen_after = self.now + 0.05
+            self.session.setting = ("hands", 2)
+            self.session.capture = ("hands", 2, self.now)
+            for frame in [VOICE] * 6 + [SILENCE] * 20:
+                self.emit(frame)
+
+        self.listen("hands", produce, "Nova click Save")
+        self.assertFalse(self.heard)
+        self.assertIn("Speech overlapped", str(self.events))
+        # The monitor keeps the command through its 380 ms endpoint. Only
+        # the next block reaches the main decoder in the new generation.
+        self.assertEqual(self.readiness, [None] * 26 + [2])
+
+    def test_partial_or_dropped_audio_cannot_signal_readiness(self):
+        def partial():
+            self.now += 0.005
+            stamp = SimpleNamespace(currentTime=10, inputBufferAdcTime=9.995)
+            self.callback(SILENCE[:160], 80, stamp, False)
+            counts["callbacks"] += 1
+
+        self.listen("hands", partial)
+        self.assertEqual(self.readiness, [None, None])
+
+        def lost():
+            self.emit(SILENCE)
+            self.emit(SILENCE, overflow=True)
+
+        self.listen("hands", lost)
+        self.assertIn("Audio dropped", str(self.events))
+        self.assertEqual(self.readiness, [None, None])
 
     def test_paused_push_to_talk_does_not_read_any_command(self):
         def produce():

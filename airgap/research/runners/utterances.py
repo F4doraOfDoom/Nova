@@ -54,9 +54,17 @@ def trace_decodes(segment, trace):
         yield
 
 
-def evaluate(pcm, mode, models, pool, ahead, trace=None, *, distinguish_drafts=False):
+def evaluate(pcm, mode, models, pool, ahead, trace=None, *, distinguish_drafts=False, fast_scroll=True):
+    """Legacy archive callers used accelerated scroll. New CLI runs choose the endpoint explicitly."""
     seg = listener.Segmenter(
-        models, 16000, pool, lambda _: None, mode=mode, lookahead=Immediate() if ahead else None, drafts=True
+        models,
+        16000,
+        pool,
+        lambda _: None,
+        mode=mode,
+        lookahead=Immediate() if ahead else None,
+        drafts=True,
+        fast_scroll=fast_scroll and mode == "hands",
     )
     events = []
     data = bytes(640 * 15) + pcm + bytes(640 * 30)
@@ -144,6 +152,11 @@ def main():
     cli.add_argument("--hebrew", action="store_true")
     cli.add_argument("--full", action="store_true")
     cli.add_argument(
+        "--fast-scroll",
+        action="store_true",
+        help="Use the optional short scroll endpoint for hands-free trials.",
+    )
+    cli.add_argument(
         "--trace",
         action="store_true",
         help="Include synthetic ASR candidates by decoder language and segment outcomes",
@@ -151,6 +164,8 @@ def main():
     cli.add_argument("--limit", type=int, default=0)
     cli.add_argument("--audio-root", type=Path, default=AUDIO_ROOT)
     args = cli.parse_args()
+    if args.full and args.fast_scroll:
+        cli.error("--fast-scroll requires speculative recognition")
     if args.limit < 0 or any(
         not re.fullmatch(r"[a-zA-Z0-9_][a-zA-Z0-9_-]*-(single|dual|push)-[1-9][0-9]*", b) for b in args.batches
     ):
@@ -182,6 +197,7 @@ def main():
                         not args.full,
                         trace,
                         distinguish_drafts=name in COMMAND_SETS,
+                        fast_scroll=args.fast_scroll,
                     )
                 except listener.UserError as exc:
                     error = str(exc)
@@ -205,6 +221,11 @@ def main():
                             else "no speculation, accelerated replay",
                             group=group,
                             mode="he" if args.hebrew else "both",
+                            endpoint="ptt"
+                            if style == "push"
+                            else "fast_scroll"
+                            if args.fast_scroll
+                            else "standard",
                             speculative=not args.full,
                             expected=[kind, value],
                             raw=raw,

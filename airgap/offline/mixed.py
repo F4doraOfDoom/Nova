@@ -6,7 +6,7 @@ import re
 
 from .phrasing import extra_step
 from .vocabulary import render
-from .voice_commands import WAKES, WITHDRAW, Command, conflicting_digit, incomplete, parse
+from .voice_commands import WAKES, WITHDRAW, Command, dictation, incomplete, parse, withdrawal
 
 # Veto a proposed action if the second recognizer heard a refusal. Keep
 # explicit dictation literal. A request to type "do not send" is still text.
@@ -43,17 +43,19 @@ REVIEW_WORDS = re.compile(
 HESITATION = re.compile(r"^(?:wait|hold on|don['’]?t|רגע|חכה|חכי|המתן|שנייה|שניה)\b", re.I)
 
 
-def declines(texts, hands, word, *, competing=False, approval=False):
+def declines(texts, hands, word, *, competing=False, approval=""):
     for transcript in texts:
         wake = WAKES[word].match(transcript)
         line = transcript[wake.end() :] if wake else transcript
-        if approval and conflicting_digit(line):
-            return True
+        if approval and not parse(transcript, hands, word):
+            if withdrawal((transcript,), word, approval=approval) or "?" in transcript:
+                return True
         if hands and not wake:
             # The second recognizer may hear a refusal but miss the wake.
             # It cannot authorize an action, only veto the other decoder.
             if (
                 (approval and (NEGATIVE.search(transcript) or AMBIGUOUS.search(transcript)))
+                or (competing and QUESTION.match(transcript.strip()))
                 or (competing and WITHDRAW.fullmatch(transcript.strip(" .!?,:;׳״")))
                 or REFUSAL.search(transcript)
                 or (competing and (HESITATION.match(transcript.strip()) or REVIEW_WORDS.search(transcript)))
@@ -93,7 +95,7 @@ OPEN_REQUEST = re.compile(
 )
 OPEN_WORK = re.compile(r"\b(?:subagents?|agents?|pull request|pr|branches?|branch)\b", re.I)
 TECH_REQUEST = re.compile(
-    r"^(?:תפתחי?|תעשה|תעשי|תראה|תראי|תעדכ(?:ן|ני)|תבנה|תבני|תצור)\b.{0,48}?\b(?:"
+    r"^(?:נפתח|תפתחי?|תעשה|תעשי|תראה|תראי|תעדכ(?:ן|ני)|תבנה|תבני|תצור)\b.{0,48}?\b(?:"
     r"subagents?|agents?|pull request|pr|branches?|branch|unit tests?|test suite|commit|grilling|review|code review|refactor|"
     r"dashboard|roadmap|status|logs|api|diff|report|feedback|summary|prompt|deployment|ticket|issue|mock|prototype|"
     r"סיכום|טיוטה|דוח|דו״ח|בדיקות|ניתוח|סקירה|השוואה|תכנון|טסטים|תיעוד|תקציר)\b",
@@ -102,6 +104,16 @@ TECH_REQUEST = re.compile(
 UNSAFE_PREFIX = re.compile(
     r"\b(?:[וש]?(?:ת(?:סגור|סגר|לחץ|לחצ|בחר|שלח|מחק|דביק|אתחל|עביר|שמור|שתף|תחיל|קליט|אשר|עבור|עבר|כבה|כב|דלג|סמן|סמנ)[יו]?|מאשר(?:ת)?|קוד אישור)|(?:ש?תעש[היו] )?(?:קליק|לחיצה) (?:ימני|שמאלי|כפול)[הת]?|למחוק|להדביק|לאשר|לשלוח|לסגור|ה?סיסמ(?:ה|אות)|אישור|אופציות|ההוא|ההיא|במקום|להקליט|להפעיל|לחיצה|ללחוץ|לבחו?ר|להקליק|תיקיי?ה|תיקיות|rename|לשנות שם|לטאב|לשונית|שלח|מחק|להעביר)\b",
     re.I,
+)
+
+
+# Mixed work notes usually start with a noun phrase, a preposition or a
+# first-person past tense. Never promote a rejected command to an action.
+NOTE = re.compile(
+    r"^(?:[בלמ][-־][A-Za-z]|(?:[א-ת]{2,}תי|[א-ת]{2,}נו|ה[א-ת]{2,}|זה|זאת|אלה|אלו|אצלי|אצלנו|חסר[ה]?|אתם|אתן|אנחנו|מבחינתי|לפי|שווה|כדאי|כל|מה דעת[א-ת]+|כשאני|משום מה|מוזר)\b)"
+)
+UNFINISHED = re.compile(
+    r"\b(?:אממ+|תיכף|שניי?ה|רגע|לא בטוח[ה]?|מה רציתי|עזוב|התחרטתי|איבדתי|בעצם|אולי|נו)\b|\.{2,}|…"
 )
 
 
@@ -129,6 +141,9 @@ def draft(texts, hands, word, custom=()):
             or not re.match("[א-ת]", text)
             or not re.search(r"[א-ת]{2,}", text)
             or NOT_A_DRAFT.search(text)
+            or re.search(r"[, ]תפתח[יו]?\b", text)
+            and not OPEN_REQUEST.match(text)
+            or UNFINISHED.search(text)
             or extra_step(text)
             or re.search(r"(?:[a-z0-9-]+\.)+[a-z]{2,}\b|(?:ב[- ]?כרום|ב[- ]?chrome)\s*$", text, re.I)
             or re.search(r"(?:https?://|[\\/@`<>{}])", text, re.I)
@@ -136,7 +151,8 @@ def draft(texts, hands, word, custom=()):
             continue
         if value is None:
             value = render(text, custom, spoken=True)
-        if UNSAFE_PREFIX.search(text) or not (PROMPT.search(value) or TECH_REQUEST.search(value)):
+        note = len(text.split()) >= 4 and re.search("[a-zA-Z]{2}", text) and NOTE.search(text)
+        if UNSAFE_PREFIX.search(text) or not (PROMPT.search(value) or TECH_REQUEST.search(value) or note):
             continue
         if value and len(value) <= 160 and value.isprintable():
             eligible.append(value)
@@ -149,6 +165,8 @@ def draft_command(command, texts, hands, word, custom=()):
     if command is None:
         return draft(texts, hands, word, custom)
     if command.kind == "type":
+        if any((payload := dictation(t, word)) and payload == (command.value, True) for t in texts):
+            return command
         text = render(command.value, custom, spoken=True)
         return Command("type", text) if text and len(text) <= 160 and text.isprintable() else None
     return command

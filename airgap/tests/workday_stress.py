@@ -226,7 +226,8 @@ class Machine:
     def enum(self, visit, flags):
         for hwnd in self.windows:
             if not visit(hwnd, flags):
-                break
+                return False
+        return True
 
     def restore(self, hwnd, mode):
         self.events.append(("show", hwnd, mode))
@@ -277,9 +278,16 @@ class Machine:
             return SimpleNamespace(returncode=0, stdout=data)
         if argv[1] == "--nova-find-label" and int(argv[2]) == self.front:
             labels = kwargs["input"].decode().splitlines()
+            qualified = labels[0].startswith("@role:")
+            if qualified:
+                equal(labels.pop(0), "@role:button")
             hits = [box for name, box in self.controls if name in labels]
-            data = " ".join(map(str, hits[0])).encode() + b" 0000002a00000007" if len(hits) == 1 else b""
-            return SimpleNamespace(returncode=0 if data else 6 if hits else 5, stdout=data)
+            data = (
+                " ".join(map(str, hits[0])).encode() + b" 0000002a00000007" + b"00000000" * 16
+                if len(hits) == 1
+                else b""
+            )
+            return SimpleNamespace(returncode=0 if data else 6 if hits or qualified else 5, stdout=data)
         self.deny()
 
     def popen(self, argv, **kwargs):
@@ -881,6 +889,8 @@ def drafts(d, hwnd, damage, length):
                     w.password = True
                 elif damage == "cancel mid-text":
                     d.action_cancel.set()
+                elif damage == "document changed":
+                    w.title += " (another file)"
                 elif damage == "same-window field":
                     w.field = b"deadbeef"
 
@@ -980,7 +990,7 @@ def grid(d, display, zoom, cell, kind):
     m.front = m.rng.choice(tuple(APPS))
     m.swapped = m.rng.choice((False, True))
     m.cursor = center(PANELS[display % 3], "7")
-    d.say("מסך " + str(display), "overlay")
+    d.say("תראי את הרשת על מסך " + str(display), "overlay")
     equal(d.screen, PANELS[display - 1])
     d.say("scroll down", "failed", issue="another display")
     d.say("zoom " + zoom, "overlay")
@@ -995,7 +1005,7 @@ def grid(d, display, zoom, cell, kind):
     equal(f"Display {display}" in d.status, True)
     d.confirm("sent", ("move", *point), click_event(m, point, kind))
     equal((d.grid, d.history, m.cursor), (None, [], point))
-    d.say("click " + cell, "failed", issue="show grid")
+    d.say("click " + cell, "failed", issue="button name")
 
 
 def scroll_after_switch(d, source, destination, quick, up):
@@ -1003,15 +1013,22 @@ def scroll_after_switch(d, source, destination, quick, up):
     m = d.pc
     d.quick = quick
     m.monitors = {1: source, 2: destination}
-    d.say("screen " + str(source), "overlay")
+    d.say("show grid on screen " + str(source), "overlay")
     old = center(PANELS[source - 1], "2")
     d.say("move two", "pointer", ("move", *old))
     m.cover = m.front
     d.switch_to("switch to Word", 2)
     equal((m.cursor, d.grid, d.screen), (old, None, PANELS[destination - 1]))
     phrase = "גלול למעלה" if up else "scroll down"
-    d.say(phrase, "failed", issue="another display" if source != destination else "active window")
-    equal(m.cursor, old)
+    d.say(phrase, "failed", issue="active window")
+    equal((m.cursor, d.screen), (old, PANELS[destination - 1]))
+    # No grid is pinned. The user moves the foreground app to the cursor's
+    # display themselves. Follow it only after checking wheel ownership.
+    m.cover = 2
+    d.say(phrase, "sent", ("mouse", 2, old, ((0x0800, 360 if up else -360),)))
+    equal((m.cursor, d.screen), (old, PANELS[source - 1]))
+    d.say("screen " + str(destination), "feedback")
+    equal(d.grid, None)
     # Retarget to a child of Word, and change only its root while dispatch is queued.
     d.say("show grid", "overlay")
     new = center(PANELS[destination - 1], "5")
@@ -1028,7 +1045,8 @@ def scroll_after_switch(d, source, destination, quick, up):
 
 def pointer_jitter(d, display, dx, dy, allowed):
     m = d.pc
-    d.say("screen " + str(display), "overlay")
+    d.say("screen " + str(display), "feedback")
+    equal(d.grid, None)
     home = center(PANELS[display - 1], "5")
     away = (home[0] + dx, home[1] + dy)
     m.cursor = home
@@ -1051,7 +1069,7 @@ def controls(d, display, text, english, kind, condition):
     d.local_sight = condition != "disabled"
     p = center(PANELS[display - 1], str(m.rng.randint(1, 9)) + "5")
     x, y = p
-    cmd = Command(kind, text)
+    cmd = Command(kind, text, role="button")
     phrase = ("לחץ על כפתור " if kind == "label" else "find button ") + text
     box = (x - 20, y - 10, x + 20, y + 10)
     m.controls = [(english, box), (english + " as", (12, 24, 60, 62))]
@@ -1072,6 +1090,10 @@ def controls(d, display, text, english, kind, condition):
         m.controls = []
         local = sight.Region(box[0] + 1920, box[1] + 1440, box[2] + 1920, box[3] + 1440)
         m.ocr = [(english.upper(), 0.99, local)]
+        # An exact role cannot be established from pixels alone.
+        d.say(phrase, "failed", issue="unique")
+        phrase = ("לחץ על " if kind == "label" else "locate ") + text
+        cmd = Command(kind, text)
         if condition == "ocr duplicate":
             m.ocr.append((english, 0.97, sight.Region(4, 5, 60, 30)))
         if condition == "ocr low":
@@ -1139,10 +1161,13 @@ def clean_preferences(d):
     m.saved = ""
     d = Workday(m, "ptt", cfg.wake)
     d.active.drafts = True
-    equal((d.quick, d.quick_tabs, d.local_sight, d.assistant, d.active.terms), (False, False, False, None, ()))
+    d.local_sight = True
+    equal((d.quick, d.quick_tabs, d.local_sight, d.assistant, d.active.terms), (False, False, True, None, ()))
     d.say("open my website", "failed", issue="save a short address")
     d.say("ask for the next tab", "failed", issue="requests are off")
-    d.say("click button save", "failed", issue="Enable “Find buttons by name” on Desktop")
+    m.controls = [("save", (180, 90, 254, 120))]
+    d.preview("תלחצי על שמור", Command("label", "שמור"))
+    d.cancel()
     d.preview("new tab", Command("key", "new tab"))
     d.cancel()
     d.preview("switch to Word", Command("app", "word"), 2)
@@ -1196,11 +1221,33 @@ def same_process_windows(d, instant):
     equal(m.events, [("focus", 15)])
 
 
+def crowded_desktop(d, instant):
+    m = d.pc
+    m.front = 2
+    d.quick = instant
+    for hwnd in range(15, 21):
+        m.windows[hwnd] = Window("extra.exe", f"Other {hwnd}")
+    m.windows[21] = Window("Code.exe", "Other workspace")
+    d.say("show windows", "overlay")
+    equal([item.hwnd for item, _ in d.windows], list(range(1, 21)))
+    equal(len(d.items), 20)
+    d.say("switch to VS Code", "overlay")
+    equal([item.hwnd for item, _ in d.windows], [7, 21])
+    equal((m.front, m.events), (2, []))
+    d.switch_to("window two", 21, "window")
+    for hwnd in range(22, 41):
+        m.windows[hwnd] = Window("Code.exe", f"Workspace {hwnd}")
+    d.say("switch to VS Code", "overlay")
+    equal([item.hwnd for item, _ in d.windows], [7, *range(21, 40)])
+    equal(len(d.items), 20)
+    d.switch_to("window 20", 39, "window")
+
+
 def point_race(d, display, change):
     m = d.pc
     chrome_pair(m)
     panel = PANELS[display - 1]
-    d.say("screen " + str(display), "overlay")
+    d.say("show grid on screen " + str(display), "overlay")
     point = center(panel, "5")
     x, y = point
     # Frontmost rectangle wins. Two side-by-side Chrome windows share a PID and title.
@@ -1427,6 +1474,10 @@ def scenarios(rng):
     for damage in ("timeout", "field", b"", b"a1b2c3d4", b"not-hex!\n"):
         cases.append((stream_race, damage))
     yield from cases
+    for instant in (True, False):
+        yield crowded_desktop, instant
+    for hwnd in APPS:
+        yield drafts, hwnd, "document changed", 48
 
 
 def main():

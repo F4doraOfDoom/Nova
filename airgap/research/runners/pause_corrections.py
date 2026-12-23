@@ -74,11 +74,18 @@ def fixtures(speech):
     return clips, corrections
 
 
-def commands(models, audio):
+def commands(models, audio, *, fast_scroll=False):
     # New state for every trial, even for exact prefix matches.
     immediate = Immediate()
     seg = listener.Segmenter(
-        models, RATE, immediate, lambda _: None, mode="hands", lookahead=immediate, drafts=True
+        models,
+        RATE,
+        immediate,
+        lambda _: None,
+        mode="hands",
+        lookahead=immediate,
+        drafts=True,
+        fast_scroll=fast_scroll,
     )
     data = audio + bytes(32 * BLOCK)
     chunk = 2 * listener.capture_frames(RATE)
@@ -105,25 +112,27 @@ def classify(events, onset):
     return "later-scroll"
 
 
-def run(models, clips, corrections, gaps, *, tail="silence"):
+def run(models, clips, corrections, gaps, *, tail="silence", fast_scroll=False):
+    endpoint = "fast_scroll" if fast_scroll else "standard"
     groups = {gap: Counter() for gap in gaps}
     controls = Counter()
     for label, (lang, pcm, end) in clips.items():
         for phase in range(listener.BLOCK_MS):
             lead = bytes((240 + phase) * MS)
-            spoken = list(commands(models, lead + pcm))
+            spoken = list(commands(models, lead + pcm, fast_scroll=fast_scroll))
             ok = len(spoken) == 1 and spoken[0][1] == SCROLL and spoken[0][0] >= len(lead) + end
             controls["correct" if ok else "missed"] += 1
             for gap in gaps:
                 pause = pcm[end : end + gap * MS] if tail == "natural" else b""
                 prefix = lead + pcm[:end] + pause.ljust(gap * MS, b"\0")
                 for name in CORRECTIONS[lang]:
-                    events = list(commands(models, prefix + corrections[lang, name]))
+                    events = list(commands(models, prefix + corrections[lang, name], fast_scroll=fast_scroll))
                     outcome = classify(events, len(prefix))
                     groups[gap][outcome] += 1
                     print(
                         json.dumps(
                             dict(
+                                endpoint=endpoint,
                                 clip=label,
                                 lead_phase_ms=phase,
                                 gap_ms=gap,
@@ -138,7 +147,7 @@ def run(models, clips, corrections, gaps, *, tail="silence"):
                             )
                         )
                     )
-    print(json.dumps(dict(scope="clean controls", **controls)), flush=True)
+    print(json.dumps(dict(scope="clean controls", endpoint=endpoint, **controls)), flush=True)
     failures = controls["missed"]
     for gap, counts in groups.items():
         unsafe = counts.total() - counts["abstain"] - counts["interrupt"]
@@ -147,6 +156,7 @@ def run(models, clips, corrections, gaps, *, tail="silence"):
             json.dumps(
                 dict(
                     scope="accelerated synthetic corrections",
+                    endpoint=endpoint,
                     gap_ms=gap,
                     tail=tail,
                     trials=counts.total(),
@@ -162,6 +172,11 @@ def run(models, clips, corrections, gaps, *, tail="silence"):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    parser.add_argument(
+        "--fast-scroll",
+        action="store_true",
+        help="Enable the optional short scroll endpoint. Default is standard hands-free.",
+    )
     parser.add_argument("--speech", type=Path, default=ROOT / ".work/research/speech")
     parser.add_argument("--models", type=Path, default=ROOT / ".work/cache/stream")
     parser.add_argument(
@@ -186,7 +201,7 @@ def main():
         )
         return 0
     models = [Model(lang, args.models, threads=1) for lang in ("en", "he")]
-    return run(models, clips, corrections, args.gaps, tail=args.tail)
+    return run(models, clips, corrections, args.gaps, tail=args.tail, fast_scroll=args.fast_scroll)
 
 
 if __name__ == "__main__":

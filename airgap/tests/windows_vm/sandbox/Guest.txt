@@ -1,0 +1,43 @@
+$ErrorActionPreference = 'Stop';
+try {
+    $staged = 'C:\NovaInput\Nova.zip';
+    if ($env:USERNAME -ne 'WDAGUtilityAccount' -or !(Test-Path -LiteralPath $staged -PathType Leaf)) {
+        throw 'Expected the disposable Sandbox account and staged archive.'
+    };
+    Write-Host 'Checking the release inside Sandbox...';
+    $zip = Join-Path $env:USERPROFILE 'Nova.zip';
+    [IO.File]::Copy($staged, $zip, $false);
+    if ((Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -ne 'HASH_VALUE') {
+        throw 'Guest ZIP hash mismatch.'
+    };
+    $dest = Join-Path $env:USERPROFILE 'Check';
+    Add-Type -AssemblyName System.IO.Compression.FileSystem;
+    [IO.Compression.ZipFile]::ExtractToDirectory($zip, $dest);
+    $app = Join-Path $dest 'Nova\Nova.exe';
+    $runtime = Join-Path $dest 'Nova\runtime\pythonw.exe';
+    if (RUN_TEST) {
+        Write-Host 'Running Nova self-test...';
+        $test = Start-Process -FilePath $app -ArgumentList '--self-test' -PassThru;
+        if (!$test.WaitForExit(600000)) { throw 'Self-test timed out.' };
+        if ($test.ExitCode -eq 3) { throw 'Self-test missed its speed target (3).' };
+        if ($test.ExitCode -ne 0) { throw ('Self-test exit ' + $test.ExitCode) };
+        Write-Host 'PASS self-test';
+    };
+    Write-Host 'Starting Nova...';
+    $launcher = Start-Process -FilePath $app -PassThru;
+    $deadline = [DateTime]::UtcNow.AddSeconds(120);
+    $title = 'Nova ' + [char]0x2014 + ' The air-gapped Skyfall';
+    $seen = 0;
+    while ([DateTime]::UtcNow -lt $deadline -and !$launcher.HasExited) {
+        Start-Sleep -Milliseconds 500;
+        $gui = @(Get-Process -Name pythonw -ErrorAction SilentlyContinue | Where-Object {
+            $_.Path -eq $runtime -and $_.MainWindowHandle -ne 0 -and $_.MainWindowTitle -ceq $title -and $_.Responding
+        });
+        if ($gui.Count -eq 1) { $seen++ } else { $seen = 0 };
+        if ($seen -ge 4) { break }
+    };
+    if ($seen -lt 4 -or $launcher.HasExited) { throw 'No stable, responsive Nova main window.' };
+    Write-Host 'PASS Nova GUI startup' -ForegroundColor Green
+} catch {
+    Write-Host ('FAIL ' + $_.Exception.Message) -ForegroundColor Red
+}

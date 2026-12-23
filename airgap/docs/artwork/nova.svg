@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-labelledby="title desc">
+  <title id="title">Nova</title>
+  <desc id="desc">Waves of light converge on an orbiting four-point star above a mountain observatory.</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#030822"/><stop offset=".45" stop-color="#101650"/><stop offset=".75" stop-color="#394fd0"/><stop offset="1" stop-color="#c691ff"/>
+    </linearGradient>
+    <linearGradient id="wave">
+      <stop stop-color="#4057df" stop-opacity="0"/><stop offset=".33" stop-color="#5bdcff"/><stop offset=".58" stop-color="#e0fcff"/><stop offset=".79" stop-color="#dea1ff"/><stop offset="1" stop-color="#8652ff"/>
+    </linearGradient>
+    <radialGradient id="aura">
+      <stop stop-color="#fff"/><stop offset=".09" stop-color="#b2ecff"/><stop offset=".24" stop-color="#2a99ff" stop-opacity=".9"/><stop offset=".53" stop-color="#553af8" stop-opacity=".45"/><stop offset="1" stop-color="#5d27fb" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="rim">
+      <stop stop-color="#e1ffff"/><stop offset=".34" stop-color="#54dfff" stop-opacity=".9"/><stop offset="1" stop-color="#1464ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="range" x2="0" y2="1">
+      <stop stop-color="#232c87"/><stop offset="1" stop-color="#6877ea"/>
+    </linearGradient>
+    <linearGradient id="dome">
+      <stop stop-color="#87efff"/><stop offset=".15" stop-color="#4776dd"/><stop offset=".55" stop-color="#171862"/><stop offset="1" stop-color="#080b30"/>
+    </linearGradient>
+    <path id="star" d="M0-120C9-24 19-11 107 0 19 10 9 25 0 120-9 25-19 10-107 0-19-11-9-24 0-120Z"/>
+    <g id="dust" fill="#d8eaff">
+      <path d="M8 12h2v2H8zM78 40h1v1h-1zM156 6h1v1h-1zM107 56h2v2h-2zM88 2h1v1h-1zM120 19h1v1h-1zM33 64h1v1h-1zM48 35h2v2h-2zM174 47h1v1h-1zM149 69h1v1h-1z"/>
+      <circle cx="131" cy="33" r="1.6"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0H1280V360H0Z"/>
+  <ellipse fill="url(#rim)" cx="518" cy="310" rx="760" ry="119"/>
+  <ellipse fill="url(#aura)" cx="931" cy="146" rx="452" ry="307"/>
+  <ellipse fill="url(#aura)" cx="931" cy="146" rx="195" ry="195"/>
+  <g opacity=".72">
+    <use xlink:href="#dust" x="30" y="14"/><use xlink:href="#dust" x="245" y="-3"/><use xlink:href="#dust" x="404" y="26"/>
+    <use xlink:href="#dust" x="602" y="2"/><use xlink:href="#dust" x="791" y="19"/><use xlink:href="#dust" x="991" y="4"/>
+    <use xlink:href="#dust" x="1134" y="30"/><use xlink:href="#dust" x="510" y="95"/><use xlink:href="#dust" x="688" y="78"/>
+    <use xlink:href="#dust" x="1069" y="97"/><use xlink:href="#dust" x="316" y="212"/><use xlink:href="#dust" x="30" y="213"/>
+  </g>
+  <g fill="#fff">
+    <use xlink:href="#star" transform="translate(76 82) scale(.058)"/><use xlink:href="#star" transform="translate(390 46) scale(.07)"/>
+    <use xlink:href="#star" transform="translate(746 60) scale(.09)"/><use xlink:href="#star" transform="translate(1120 151) scale(.088)"/>
+    <use xlink:href="#star" transform="translate(651 224) scale(.054)"/><use xlink:href="#star" transform="translate(1230 36) scale(.067)"/>
+  </g>
+  <!-- The voice signal spreads into a pair of auroras. -->
+  <g fill="none" stroke="url(#wave)">
+    <path stroke-width="21" opacity=".12" d="M556 153C616 153 599 85 683 154S778 226 863 157Q923 106 1010 158T1175 105T1350 121"/>
+    <path stroke-width="11" opacity=".2" d="M556 153C616 153 605 97 683 154S778 214 863 157Q923 113 1010 158T1175 120T1350 121"/>
+    <path stroke-width="2.5" d="M556 153C616 153 605 97 683 154S778 214 863 157Q923 113 1010 158T1175 120T1350 121"/>
+    <path opacity=".6" d="M556 153C616 153 594 58 683 154S778 244 863 157Q923 93 1010 158T1175 90T1350 121"/>
+    <path opacity=".7" d="M556 153C616 153 605 139 683 154S778 169 863 157Q923 136 1010 158T1175 150T1350 121"/>
+    <path stroke-width="2" d="M556 153C609 153 620 221 683 154S778 48 863 139Q925 205 1010 149T1175 180T1350 125"/>
+    <path stroke-width="18" opacity=".12" d="M556 153C609 153 620 221 683 154S778 48 863 139Q925 205 1010 149T1175 180T1350 125"/>
+    <path opacity=".65" d="M556 153C609 153 620 198 683 154S778 88 863 139Q925 186 1010 149T1175 163T1350 125"/>
+  </g>
+  <g transform="translate(931 139) scale(.83)">
+    <ellipse rx="162" ry="35" transform="rotate(-23)" stroke="#c4faff" stroke-width="2" fill="none"/>
+    <use xlink:href="#star" fill="#fff"/>
+    <path fill="#76e9ff" d="M0-120C-9-24-19-11-107 0L-19-13Z"/>
+    <path fill="#dc97ff" d="M0 120C9 25 19 10 107 0L19 13Z"/>
+    <circle cx="130" cy="-76" r="4.5" fill="white"/>
+  </g>
+  <!-- Custom Nova lettering -->
+  <g fill="#fbfdff" transform="translate(94 79)">
+    <path d="M0 133V0H30L94 82V0H126V133H97L32 49V133Z"/>
+    <path fill-rule="evenodd" d="M194 30A53 53 0 1 1 194 136A53 53 0 1 1 194 30M194 58A25 25 0 1 0 194 108A25 25 0 1 0 194 58"/>
+    <path d="M247 33H281L304 97L327 33H360L319 133H288Z"/>
+    <path fill-rule="evenodd" d="M435 33H465V133H435V123C409 152 359 132 359 83S409 14 435 43ZM412 58A25 25 0 1 0 412 108A25 25 0 1 0 412 58"/>
+  </g>
+  <path fill="url(#range)" d="M0 231L58 259 90 250 108 259 138 244 189 275 239 271 302 288 361 273 395 277 464 251 486 264 527 243 575 274 642 287 711 254 737 265 766 249 798 260 854 229 904 253 930 247 995 273 1084 249 1141 276 1280 204V360H0Z"/>
+  <path fill="#93cbff" d="M407 273L464 251 486 264 464 258 450 267 453 261ZM482 268L527 243 575 274 530 254 513 264 517 257ZM798 260L854 229 904 253 864 240 873 250 852 236 833 254 835 246Z"/>
+  <path fill="#17215e" d="M0 256L111 284 141 277 173 292 207 286 312 319 393 296 420 303 466 288 531 308 610 282 679 299 764 282 802 289 875 274 960 295 1280 227V360H0Z"/>
+  <path fill="#090e39" d="M0 275L141 322 236 318 317 339 433 318 470 328 605 310 681 321 795 300 922 327 1280 279V360H0Z"/>
+  <g transform="translate(1094 262)">
+    <path fill="url(#dome)" d="M-51 3V-32A51 51 0 0 1 51-32V3Z"/>
+    <path fill="#040821" d="M-56-36H55V-30H-56ZM-36-37Q-34-74-3-83L11-82Q-13-68-12-37Z"/>
+    <path stroke="#080b2e" stroke-width="11" d="M-27-51L-70-84"/>
+    <path stroke="#090c2a" stroke-width="18" d="M-61-77L-72-86"/>
+    <path stroke="#86e7ff" stroke-width="3" d="M-46-19H-37M-32-19H-23M-18-19H-9"/>
+  </g>
+  <path fill="#030722" d="M0 313L103 337 198 334 305 354 406 344 537 355 707 343 774 325 821 328 920 298 964 292 1017 261 1050 257 1149 257 1234 230 1280 213V360H0Z"/>
+</svg>

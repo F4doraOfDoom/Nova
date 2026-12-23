@@ -63,8 +63,8 @@ class Navigation(unittest.TestCase):
 
     def test_wake_and_label(self):
         self.assertEqual(parse("Nova click Save", True), Command("label", "save"))
-        self.assertEqual(parse("נובה לחץ על כפתור אישור", True), Command("label", "אישור"))
-        self.assertEqual(parse("find the button Rename"), Command("locate", "rename"))
+        self.assertEqual(parse("נובה לחץ על כפתור אישור", True), Command("label", "אישור", role="button"))
+        self.assertEqual(parse("find the button Rename"), Command("locate", "rename", role="button"))
         self.assertEqual(parse("click on five"), Command("click", "5"))
         self.assertEqual(parse("הצע פעולה גלול למטה"), Command("suggest", "גלול למטה"))
         for phrase in (
@@ -435,7 +435,7 @@ class Locator(unittest.TestCase):
         self.canvas = Image.new("RGB", (300, 200), (32, 64, 96))
         self.canvas.putpixel((0, 0), (222, 111, 11))
         self.canvas.putpixel((299, 199), (120, 31, 250))
-        self.output = b"-241 -63 -60 -44 0000002a00000007"
+        self.output = b"-241 -63 -60 -44 0000002a00000007" + b"00000000" * 16
         self.probe = self.enterContext(patch("subprocess.run"))
         self.probe.return_value = SimpleNamespace(returncode=0, stdout=self.output)
         self.ocr = self.enterContext(patch.object(locator, "reader")).return_value
@@ -547,10 +547,35 @@ class Locator(unittest.TestCase):
                 self.assertEqual(plan.point, (-151, -54))
                 self.assertEqual(plan.target, self.child)
                 self.assertEqual(self.probe.call_args.args[0][1:], ["--nova-find-label", "71", "801"])
-                self.assertEqual(self.probe.call_args.kwargs["input"].decode(), expected)
+                self.assertEqual(self.probe.call_args.kwargs["input"].decode(), "@role:button\n" + expected)
         self.ocr.find_unchanged.assert_not_called()
         locator.get_dc.assert_not_called()
         win.move_mouse.assert_not_called()
+        win.send.assert_not_called()
+
+    def test_speak_the_role_when_a_control_name_is_ambiguous(self):
+        for text, role in (
+            ("click the Save button", "button"),
+            ("click the Save tab", "tab"),
+            ("click the field named Save", "field"),
+            ("click the link called Save", "link"),
+            ("לחצי על הכפתור בשם save", "button"),
+            ("תלחצי על הלשונית save", "tab"),
+        ):
+            with self.subTest(text=text):
+                cmd = parse(text)
+                self.assertEqual(cmd, Command("label", "save", role=role))
+                plan = locator.plan(cmd, self.origin)
+                self.assertEqual(plan.evidence.role, role)
+                plan.evidence.verify()
+                self.assertEqual(self.probe.call_args.kwargs["input"], f"@role:{role}\nsave\nשמור".encode())
+        self.probe.return_value = SimpleNamespace(returncode=7, stdout=b"button tab")
+        with self.assertRaisesRegex(UserError, "button.*tab"):
+            locator.plan(parse("click save"), self.origin)
+        for code, payload in ((6, b""), (5, b""), (7, b"button tab"), (0, b"1 2 3 4 00000000")):
+            self.probe.return_value = SimpleNamespace(returncode=code, stdout=payload)
+            self.assertRaises(UserError, locator.plan, parse("click the Save button"), self.origin)
+        self.ocr.find_unchanged.assert_not_called()
         win.send.assert_not_called()
 
     def test_confirmation_binds_control_identity_and_root(self):

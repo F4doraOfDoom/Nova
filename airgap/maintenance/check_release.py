@@ -54,6 +54,17 @@ def release_tag(version):
 
 
 def source():
+    sys.path.insert(0, str(APP))
+    try:
+        from offline.matching import SAMPLES, signature
+
+        vectors = (APP / "assets/commands.bin").read_bytes()
+        require(
+            vectors[:32] == signature() and len(vectors) == 32 + 384 * 4 * len(SAMPLES),
+            "Catalog and E5 vector index differ. Verify with maintenance.command_index before packaging.",
+        )
+    finally:
+        sys.path.pop(0)
     version = pin("offline/__init__.py", "VERSION")
     upstream = pin("stage.py", "VERSION")
     require(re.fullmatch(r"\d+\.\d+\.\d+", version), "Use a three-part on-prem version")

@@ -1,9 +1,11 @@
 """Offline timing, command and inference tests, with test-only local transport endpoints."""
 
 import asyncio
+import io
 import json
 import threading
 import unittest
+from contextlib import redirect_stdout
 from dataclasses import replace
 from unittest.mock import patch
 
@@ -14,7 +16,7 @@ import httpx
 
 from offline import UserError
 from offline.action_test import Speed, battery
-from offline.checks import Loopback, OfflineReport, reply
+from offline.checks import Loopback, OfflineReport, _finish_check, reply
 from offline.gateway import Gateway
 from offline.intent import CHOICES, propose, server_test
 from offline.listener import choose
@@ -28,18 +30,21 @@ COUNTS.install()
 class Allocation(unittest.TestCase):
     def test_all_budgets_have_headroom(self):
         for title, stages in PROFILES.values():
-            self.assertEqual(sum(stages.values()), 95, title)
+            self.assertEqual(sum(stages.values()), 490, title)
             self.assertEqual(set(stages) - STAGES.keys(), set())
             self.assertTrue(all(t > 0 for t in stages.values()))
-        self.assertEqual(GOAL_MS - BUDGET_MS, 5)
+        self.assertEqual((GOAL_MS, BUDGET_MS), (500, 490))
+        for profile in ("hands", "hands_prompt", "hands_ask", "hands_local", "hands_label", "standard_scroll"):
+            self.assertEqual(PROFILES[profile][1]["end"], 390)
+        self.assertGreaterEqual(PROFILES["hands_fast"][1]["end"], 72)
 
     def test_exact_goal_is_red(self):
-        self.assertFalse(fits(100, 100, total=True))
-        self.assertTrue(fits(99.99, 100, total=True))
+        self.assertFalse(fits(500, GOAL_MS, total=True))
+        self.assertTrue(fits(499.99, GOAL_MS, total=True))
         self.assertTrue(fits(20, 20))
         self.assertFalse(fits(20.01, 20))
-        self.assertEqual(amount(99.99, 100, total=True), "<100 ms")
-        self.assertEqual(amount(100.01, 100, total=True), ">100 ms")
+        self.assertEqual(amount(499.99, GOAL_MS, total=True), "<500 ms")
+        self.assertEqual(amount(500.01, GOAL_MS, total=True), ">500 ms")
         self.assertEqual(amount(None), "—")
 
     def test_active_clock_and_repeated_stages(self):
@@ -70,7 +75,49 @@ class Allocation(unittest.TestCase):
         self.assertAlmostEqual(r.previous, 230)
         self.assertAlmostEqual(r.wait, 1200)
         self.assertAlmostEqual(r.full, 1670)
-        self.assertIn("0/1 under", statistics_for([m.result(), r], r))
+        summary = statistics_for([m.result(), r], r)
+        self.assertIn("Full total · 0/1 under 500 ms", summary)
+        self.assertIn("After confirmation · Median 240.0 ms · 1/1 under 500 ms", summary)
+
+    def test_paint_is_required_for_feedback(self):
+        for outcome in ("proposal", "feedback", "sent", "response", "client", "preview", "replay"):
+            meter = Timeline("hands_prompt", "dispatch", at=1)
+            meter.finish(outcome, 1.2)
+            unobserved = meter.result()
+            self.assertFalse(unobserved.scorable)
+            self.assertNotIn("under 500", statistics_for([unobserved], unobserved))
+            meter = Timeline("hands_prompt", "paint", at=1)
+            meter.finish(outcome, 1.2)
+            row = meter.result()
+            self.assertIs(row.scorable, outcome in ("feedback", "proposal"))
+            if row.scorable:
+                self.assertFalse(row.action)
+                self.assertIn("1/2 attempts under 500 ms", statistics_for([unobserved, row], row))
+
+    def test_full_and_confirmation_percentiles_include_model_time(self):
+        rows = []
+        for n in range(1, 21):
+            prompt = Timeline("hands_ask", "first", at=1)
+            prompt.enter("paint", 1.39)
+            prompt.finish("proposal", 1.4)
+            confirmation = Timeline("hands", "end", at=2)
+            confirmation.connect(prompt.result())
+            confirmation.enter("dispatch", 2.76)
+            confirmation.finish("switch", 2.76 + n / 1000)
+            rows.append(confirmation.result())
+        summary = statistics_for(rows, rows[-1])
+        self.assertIn("P95 1,779.0 ms", summary)
+        self.assertIn("After confirmation · Median 770.5 ms · P95 779.0 ms · 0/20 under", summary)
+        self.assertIn("20/20 observed", summary)
+
+    def test_warmup_is_always_unscored(self):
+        for profile in ("warm_model", "warm_e5"):
+            meter = Timeline(profile, "local_ai", at=0)
+            meter.finish("response", 0.041)
+            row = meter.result()
+            self.assertFalse(row.scorable)
+            self.assertIn("Unscored", statistics_for([row], row))
+            self.assertNotIn("under", statistics_for([row], row))
 
     def test_group_like_runs_and_include_failures(self):
         rows = []
@@ -85,8 +132,29 @@ class Allocation(unittest.TestCase):
         m.finish("response", 0.2)
         rows.append(m.result())
         text = statistics_for(rows, rows[0])
-        for part in ("0/5 attempts under", "Median 400.0", "1 failed"):
+        for part in ("2/5 attempts under", "4/5 observed", "Median 400.0", "1 failed"):
             self.assertIn(part, text)
+
+    def test_model_statistics_are_bound_to_the_connection_used(self):
+        rows = []
+        for revision, end in [(1, 0.9), (2, 0.02), (2, 0.04)]:
+            meter = Timeline("server", "route", at=0)
+            meter.finish("response", end)
+            rows.append(meter.result().for_connection(revision))
+        self.assertIn("1 measurement", statistics_for(rows, rows[0]))
+        self.assertIn("2 measurements", statistics_for(rows, rows[1]))
+        self.assertIn("Median 30.0", statistics_for(rows, rows[1]))
+        local = Timeline("hands", "speech", at=0)
+        self.assertEqual(local.result().for_connection(2).connection, 0)
+        proposal = Timeline("hands_ask", "speech", at=0)
+        proposal.finish("proposal", 0.01)
+        local.connect(proposal.result())
+        local.finish("pointer", 0.03)
+        a, b = (local.result().for_connection(n) for n in (1, 2))
+        self.assertIn("1/1 under", statistics_for([a, b], a))
+        for profile in ("warm_model", "model_scroll", "mic_model_scroll", "typed_ask", "app"):
+            result = Timeline(profile, "route", at=0).result()
+            self.assertEqual(result.for_connection(7).connection, 7)
 
 
 class Battery(unittest.TestCase):
@@ -98,21 +166,86 @@ class Battery(unittest.TestCase):
         return m.result()
 
     def test_target_and_percentiles_are_distinct_from_integrity(self):
-        rows = tuple(self.row(n) for n in [60] * 18 + [84, 100])
+        rows = tuple(self.row(n) for n in [60] * 18 + [100, 500])
         speed = Speed(rows)
         self.assertFalse(speed.passed)
         self.assertEqual(speed.slowest, rows[-1])
-        self.assertIn("19/20 under 100 ms", speed.summary)
-        self.assertIn("P95 84.0 ms", speed.summary)
-        self.assertIn("Slowest 100.0 ms", speed.summary)
+        self.assertIn("19/20 under 500 ms", speed.summary)
+        self.assertIn("P95 100.0 ms", speed.summary)
+        self.assertIn("Slowest 500.0 ms", speed.summary)
+        self.assertIn("20/20 verified scrolls", speed.summary)
+        self.assertIn("18/20 at stretch goal < 100 ms", speed.summary)
         log = []
         speed.print_report(log.append)
         self.assertIn("SPEED MISSED", log[-1])
         self.assertTrue(any("Paint feedback" in x for x in log))
         self.assertIn("Speed target missed", str(OfflineReport(30, speed)))
-        quick = Speed(rows[:-1] + (self.row(99.999),))
+        quick = Speed(rows[:-1] + (self.row(499.999),))
         self.assertTrue(quick.passed)
-        self.assertIn("20/20 under 100 ms", quick.summary)
+        self.assertIn("Fast scroll", quick.label)
+        row = self.row(410)
+        standard = replace(
+            row,
+            profile="standard_scroll",
+            stages=tuple((k, 380 if k == "end" else 30 if k == "paint" else v) for k, v in row.stages),
+        )
+        normal = Speed((standard,))
+        self.assertTrue(normal.passed)
+        self.assertIn("Standard", normal.label)
+        self.assertIn("1/1 under", statistics_for([standard, *rows], standard))
+        line = OfflineReport(1, normal).timings().splitlines()[1].split("\t")
+        self.assertIn("standard", line)
+        self.assertEqual(line[5:7], ["500", "1"])
+        for end in (359, 365, 387):
+            shifted = replace(
+                standard,
+                stages=tuple(
+                    (k, end if k == "end" else 410 - end if k == "paint" else v) for k, v in standard.stages
+                ),
+            )
+            if end < 360:
+                with self.assertRaises(UserError):
+                    Speed((shifted,))
+            else:
+                self.assertTrue(Speed((shifted,)).passed)
+        with self.assertRaises(UserError):
+            Speed((standard, rows[0]))
+        with self.assertRaises(UserError):
+            Speed((replace(rows[0], profile="standard_scroll"),))
+
+        self.assertIn("20/20 under 500 ms", quick.summary)
+
+    def test_server_failure_keeps_local_rows_and_fails_cli_without_credentials(self):
+        speed = Speed(tuple(self.row(55 + n) for n in range(20)))
+        cfg = Settings(url="https://generated.invalid", model="sensitive-model")
+        token = "synthetic-only-secret"
+        stop = threading.Event()
+        with patch("offline.checks.battery", side_effect=UserError(f"{token} {cfg.url} {cfg.model}")):
+            report = _finish_check(0, speed, stop, None, lambda _: None, (cfg, token))
+            stop.set()
+            with self.assertRaisesRegex(UserError, "cancelled"):
+                _finish_check(0, speed, stop, None, lambda _: None, (cfg, token))
+        self.assertTrue(report.server_failed)
+        self.assertIsNone(report.with_model)
+        self.assertIs(report.speed, speed)
+        self.assertIn("Server test failed", str(report))
+        self.assertEqual(report.timings(), OfflineReport(1, speed).timings())
+        self.assertEqual(len(report.timings().splitlines()), 21)
+        with (
+            patch.object(start, "prepare", return_value=None),
+            patch("offline.settings.load", return_value=cfg),
+            patch("offline.settings.bearer", return_value=token),
+            patch("offline.checks.offline_check", return_value=report),
+            redirect_stdout(io.StringIO()) as output,
+        ):
+            self.assertEqual(start.main(["--self-test-model"]), 1)
+        lines = [line for line in output.getvalue().splitlines() if line.startswith("NOVA_SPEED ")]
+        self.assertEqual(len(lines), 1)
+        record = json.loads(lines[0].split(" ", 1)[1])
+        self.assertEqual(record["elapsed_ms"], [r.full for r in speed.rows])
+        self.assertEqual((record["goal_ms"], record["under"], record["trials"]), (500, 20, 20))
+        for private in (token, cfg.url, cfg.model):
+            self.assertNotIn(private, str(report) + repr(report) + report.timings() + output.getvalue())
 
     def test_no_speed_verdict_for_missing_duplicate_or_incomplete_measurements(self):
         r = self.row(135)
@@ -131,10 +264,10 @@ class Battery(unittest.TestCase):
                 Speed(rows)
 
     def test_hebrew_only_and_bilingual_results(self):
-        hebrew = replace(self.row(149), language="HE", sample="HE")
+        hebrew = replace(self.row(549), language="HE", sample="HE")
         self.assertFalse(Speed((hebrew,)).passed)
         mixed = Speed((replace(self.row(41), sample="EN"), replace(hebrew, language="Auto")))
-        self.assertEqual(mixed.by_language, {"EN": [41.0], "HE": [149.0]})
+        self.assertEqual(mixed.by_language, {"EN": [41.0], "HE": [549.0]})
         self.assertFalse(mixed.passed)
         messages = []
         mixed.print_report(messages.append)

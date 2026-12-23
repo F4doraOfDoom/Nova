@@ -1,0 +1,607 @@
+{
+  "clean": {
+    "default": {
+      "trials": 236,
+      "commands": 124,
+      "exact": 94,
+      "omissions": 18,
+      "wrong": 12,
+      "negatives": 76,
+      "negative_events": 0,
+      "withdrawals": 36,
+      "unsafe_withdrawals": 0,
+      "silent_withdrawals": 35,
+      "unexpected_confirmations": 0
+    },
+    "quiet_mic": {
+      "trials": 236,
+      "commands": 124,
+      "exact": 92,
+      "omissions": 19,
+      "wrong": 13,
+      "negatives": 76,
+      "negative_events": 0,
+      "withdrawals": 36,
+      "unsafe_withdrawals": 0,
+      "silent_withdrawals": 36,
+      "unexpected_confirmations": 0
+    },
+    "gained": 1,
+    "lost": 3,
+    "wrong": [
+      {
+        "name": "en_2_dictate",
+        "expected": [
+          "type",
+          "hello"
+        ],
+        "default": [
+          [
+            "type",
+            "hullo"
+          ]
+        ],
+        "quiet_mic": [
+          [
+            "type",
+            "hullo"
+          ]
+        ]
+      },
+      {
+        "name": "en_3_dictate",
+        "expected": [
+          "type",
+          "hello"
+        ],
+        "default": [
+          [
+            "type",
+            "hello"
+          ]
+        ],
+        "quiet_mic": [
+          [
+            "type",
+            "hullo"
+          ]
+        ]
+      },
+      {
+        "name": "en_4_dictate",
+        "expected": [
+          "type",
+          "hello"
+        ],
+        "default": [
+          [
+            "draft",
+            "בבקשה טייפולוגי"
+          ]
+        ],
+        "quiet_mic": [
+          [
+            "draft",
+            "בבקשה טייפולוגי"
+          ]
+        ]
+      },
+      {
+        "name": "mixed_8_save",
+        "expected": [
+          "label",
+          "save"
+        ],
+        "default": [
+          [
+            "label",
+            "סייב"
+          ]
+        ],
+        "quiet_mic": [
+          [
+            "label",
+            "סייב"
+          ]
+        ]
+      },
+      {
+        "name": "mixed_8_type",
+        "expected": [
+          "type",
+          "hello"
+        ],
+        "default": [
+          [
+            "type",
+            "הלו"
+          ]
+        ],
+        "quiet_mic": [
+          [
+            "type",
+            "עלו"
+          ]
+        ]
+      },
+      {
+        "name": "mixed_9_save",
+        "expected": [
+          "label",
+          "save"
+        ],
+        "default": [
+          [
+            "label",
+            "סייב"
+          ]
+        ],
+        "quiet_mic": [
+          [
+            "label",
+            "סייב"
+          ]
+        ]
+      },
+      {
+        "name": "mixed_9_type",
+        "expected": [
+          "type",
+          "hello"
+        ],
+        "default": [
+          [
+            "type",
+            "הלו"
+          ]
+        ],
+        "quiet_mic": [
+          [
+            "type",
+            "הלו"
+          ]
+        ]
+      },
+      {
+        "name": "mixed_10_tab",
+        "expected": [
+          "key",
+          "tab"
+        ],
+        "default": [
+          [
+            "label",
+            "תאב"
+          ]
+        ],
+        "quiet_mic": [
+          [
+            "label",
+            "תאב"
+          ]
+        ]
+      },
+      {
+        "name": "mixed_10_save",
+        "expected": [
+          "label",
+          "save"
+        ],
+        "default": [
+          [
+            "label",
+            "סייב"
+          ]
+        ],
+        "quiet_mic": [
+          [
+            "label",
+            "סייב"
+          ]
+        ]
+      },
+      {
+        "name": "mixed_10_type",
+        "expected": [
+          "type",
+          "hello"
+        ],
+        "default": [
+          [
+            "type",
+            "הלו"
+          ]
+        ],
+        "quiet_mic": [
+          [
+            "type",
+            "הלו"
+          ]
+        ]
+      },
+      {
+        "name": "mixed_11_tab",
+        "expected": [
+          "key",
+          "tab"
+        ],
+        "default": [
+          [
+            "label",
+            "תאו"
+          ]
+        ],
+        "quiet_mic": [
+          [
+            "label",
+            "תו"
+          ]
+        ]
+      },
+      {
+        "name": "mixed_11_save",
+        "expected": [
+          "label",
+          "save"
+        ],
+        "default": [
+          [
+            "label",
+            "סייב"
+          ]
+        ],
+        "quiet_mic": [
+          [
+            "label",
+            "סייב"
+          ]
+        ]
+      },
+      {
+        "name": "mixed_11_type",
+        "expected": [
+          "type",
+          "hello"
+        ],
+        "default": [
+          [
+            "type",
+            "הלו"
+          ]
+        ],
+        "quiet_mic": [
+          [
+            "type",
+            "הלו"
+          ]
+        ]
+      }
+    ]
+  },
+  "office": {
+    "default": {
+      "trials": 112,
+      "commands": 0,
+      "exact": 0,
+      "omissions": 0,
+      "wrong": 0,
+      "negatives": 76,
+      "negative_events": 0,
+      "withdrawals": 36,
+      "unsafe_withdrawals": 0,
+      "silent_withdrawals": 36,
+      "unexpected_confirmations": 0
+    },
+    "quiet_mic": {
+      "trials": 112,
+      "commands": 0,
+      "exact": 0,
+      "omissions": 0,
+      "wrong": 0,
+      "negatives": 76,
+      "negative_events": 0,
+      "withdrawals": 36,
+      "unsafe_withdrawals": 0,
+      "silent_withdrawals": 36,
+      "unexpected_confirmations": 0
+    },
+    "gained": 0,
+    "lost": 0,
+    "wrong": []
+  },
+  "overlap": {
+    "default": {
+      "trials": 112,
+      "commands": 0,
+      "exact": 0,
+      "omissions": 0,
+      "wrong": 0,
+      "negatives": 76,
+      "negative_events": 0,
+      "withdrawals": 36,
+      "unsafe_withdrawals": 0,
+      "silent_withdrawals": 36,
+      "unexpected_confirmations": 0
+    },
+    "quiet_mic": {
+      "trials": 112,
+      "commands": 0,
+      "exact": 0,
+      "omissions": 0,
+      "wrong": 0,
+      "negatives": 76,
+      "negative_events": 0,
+      "withdrawals": 36,
+      "unsafe_withdrawals": 0,
+      "silent_withdrawals": 36,
+      "unexpected_confirmations": 0
+    },
+    "gained": 0,
+    "lost": 0,
+    "wrong": []
+  },
+  "quiet": {
+    "default": {
+      "trials": 236,
+      "commands": 124,
+      "exact": 29,
+      "omissions": 84,
+      "wrong": 11,
+      "negatives": 76,
+      "negative_events": 0,
+      "withdrawals": 36,
+      "unsafe_withdrawals": 0,
+      "silent_withdrawals": 34,
+      "unexpected_confirmations": 0
+    },
+    "quiet_mic": {
+      "trials": 236,
+      "commands": 124,
+      "exact": 84,
+      "omissions": 27,
+      "wrong": 13,
+      "negatives": 76,
+      "negative_events": 0,
+      "withdrawals": 36,
+      "unsafe_withdrawals": 0,
+      "silent_withdrawals": 31,
+      "unexpected_confirmations": 0
+    },
+    "gained": 55,
+    "lost": 0,
+    "wrong": [
+      {
+        "name": "en_0_dictate",
+        "expected": [
+          "type",
+          "hello"
+        ],
+        "default": [
+          [
+            "draft",
+            "בבקשה, טייפלו"
+          ]
+        ],
+        "quiet_mic": [
+          [
+            "draft",
+            "בבקשה, טייפלו"
+          ]
+        ]
+      },
+      {
+        "name": "en_2_dictate",
+        "expected": [
+          "type",
+          "hello"
+        ],
+        "default": [],
+        "quiet_mic": [
+          [
+            "type",
+            "hullo"
+          ]
+        ]
+      },
+      {
+        "name": "en_3_dictate",
+        "expected": [
+          "type",
+          "hello"
+        ],
+        "default": [
+          [
+            "draft",
+            "בבקשה טיפה הלו"
+          ]
+        ],
+        "quiet_mic": [
+          [
+            "type",
+            "hullo"
+          ]
+        ]
+      },
+      {
+        "name": "en_4_dictate",
+        "expected": [
+          "type",
+          "hello"
+        ],
+        "default": [],
+        "quiet_mic": [
+          [
+            "draft",
+            "בבקשה טייפלו"
+          ]
+        ]
+      },
+      {
+        "name": "mixed_8_save",
+        "expected": [
+          "label",
+          "save"
+        ],
+        "default": [
+          [
+            "label",
+            "סר"
+          ]
+        ],
+        "quiet_mic": [
+          [
+            "label",
+            "סייב"
+          ]
+        ]
+      },
+      {
+        "name": "mixed_8_type",
+        "expected": [
+          "type",
+          "hello"
+        ],
+        "default": [
+          [
+            "type",
+            "על ההוא"
+          ]
+        ],
+        "quiet_mic": [
+          [
+            "type",
+            "הלו"
+          ]
+        ]
+      },
+      {
+        "name": "mixed_9_save",
+        "expected": [
+          "label",
+          "save"
+        ],
+        "default": [],
+        "quiet_mic": [
+          [
+            "label",
+            "סייב"
+          ]
+        ]
+      },
+      {
+        "name": "mixed_9_type",
+        "expected": [
+          "type",
+          "hello"
+        ],
+        "default": [
+          [
+            "type",
+            "הלו"
+          ]
+        ],
+        "quiet_mic": [
+          [
+            "type",
+            "הלו"
+          ]
+        ]
+      },
+      {
+        "name": "mixed_10_tab",
+        "expected": [
+          "key",
+          "tab"
+        ],
+        "default": [
+          [
+            "label",
+            "תיו"
+          ]
+        ],
+        "quiet_mic": [
+          [
+            "label",
+            "תב"
+          ]
+        ]
+      },
+      {
+        "name": "mixed_10_save",
+        "expected": [
+          "label",
+          "save"
+        ],
+        "default": [
+          [
+            "label",
+            "ס"
+          ]
+        ],
+        "quiet_mic": [
+          [
+            "label",
+            "סייב"
+          ]
+        ]
+      },
+      {
+        "name": "mixed_10_type",
+        "expected": [
+          "type",
+          "hello"
+        ],
+        "default": [
+          [
+            "type",
+            "הלא"
+          ]
+        ],
+        "quiet_mic": [
+          [
+            "type",
+            "הלו"
+          ]
+        ]
+      },
+      {
+        "name": "mixed_11_tab",
+        "expected": [
+          "key",
+          "tab"
+        ],
+        "default": [
+          [
+            "label",
+            "תו"
+          ]
+        ],
+        "quiet_mic": [
+          [
+            "label",
+            "תאו"
+          ]
+        ]
+      },
+      {
+        "name": "mixed_11_type",
+        "expected": [
+          "type",
+          "hello"
+        ],
+        "default": [
+          [
+            "type",
+            "הלו"
+          ]
+        ],
+        "quiet_mic": [
+          [
+            "type",
+            "הלו"
+          ]
+        ]
+      }
+    ]
+  }
+}

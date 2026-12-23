@@ -3,6 +3,7 @@
 import json
 import ssl
 import tempfile
+import threading
 import unittest
 from dataclasses import replace
 from pathlib import Path
@@ -16,8 +17,9 @@ import httpx
 from freefall.providers.base import ProviderError, StreamTiming
 from freefall.types import Message
 
-from offline import UserError, gateway, meeting_notes, settings
+from offline import UserError, gateway, intent, meeting_notes, settings
 from offline.policy import Settings, parse, tls
+from offline.timings import Timeline
 
 REAL_CLIENT = httpx.AsyncClient
 CFG = Settings(url="https://inference_node.example.invalid/team/v1")
@@ -135,6 +137,66 @@ class Requests(unittest.IsolatedAsyncioTestCase):
                     body("partial", stream=stream, reason="length"), StreamTiming(), require_finish=False
                 )
 
+    async def test_connection_probe_and_command_compatibility(self):
+        for stream in (True, False):
+            for reason in (None, "stop"):
+                with self.subTest(stream=stream, reason=reason):
+                    cfg = replace(CFG, streaming=stream)
+
+                    def handler(request, s=stream, finish=reason):
+                        data = json.loads(request.content)
+                        self.assertEqual(data["stream"], s)
+                        self.assertEqual(len(data["messages"]), 1)
+                        prompt = data["messages"][0]["content"]
+                        echo = prompt.split("exact text ")[1].split()[0]
+                        return reply(Source(body(echo, stream=s, reason=finish) + (DONE if s else b"")), s)
+
+                    self.setup_gateway(handler, cfg)
+                    checked, note = await gateway.check_connection(cfg)
+                    self.assertEqual(checked, cfg)
+                    self.assertIn("Test model", note)
+                    self.assertEqual("finish_reason" in note, reason is None)
+                    self.assertEqual(self.constructor.call_count, 1)
+
+        notes = json.dumps(dict.fromkeys(meeting_notes.FIELDS, ["sample"]))
+        self.setup_gateway(lambda _: reply(Source(body(notes, stream=True) + DONE)))
+        summary = await meeting_notes.summarize(CFG, "", "sample", "en", threading.Event(), lambda _: None)
+        self.assertIn("Executive summary", summary)
+
+        # The separate model test needs an explicit finish and an exact command number.
+        for answer, reason, problem in (("1", None, "finish reason"), ("scroll down", "stop", "number")):
+            stream_data = body(answer, stream=True, reason=reason) + DONE
+            self.setup_gateway(lambda _, data=stream_data: reply(Source(data)))
+            with self.assertRaisesRegex(UserError, problem):
+                await intent.server_test(CFG, "", Timeline("server", "route"), threading.Event())
+            self.assertEqual(self.constructor.call_count, 1)
+
+    async def test_structured_probe_requires_quoted_say(self):
+        cfg = replace(CFG, structured=True, images=True)
+        for fault in ("text", "image", "none"):
+
+            def handler(request, invalid=fault):
+                data = json.loads(request.content)
+                prompt = data["messages"][0]["content"]
+                if isinstance(prompt, str):
+                    echo = prompt.split("exact text ")[1].split(" and nothing")[0]
+                    answer = echo.upper() if invalid == "text" else echo
+                else:
+                    answer = "red green blue" if invalid == "image" else 'say "red green blue"'
+                return reply(Source(body(answer, stream=True, reason="stop") + DONE))
+
+            self.setup_gateway(handler, cfg)
+            if fault == "text":
+                with self.assertRaisesRegex(UserError, "text check"):
+                    await gateway.check_connection(cfg)
+            else:
+                with patch.object(
+                    gateway.secrets.SystemRandom, "sample", return_value=["red", "green", "blue"]
+                ):
+                    checked, note = await gateway.check_connection(cfg)
+                self.assertEqual(checked.images, fault == "none")
+                self.assertEqual("format" in note, fault == "image")
+
     async def test_failover_only_before_send(self):
         attempts = []
 
@@ -227,6 +289,24 @@ class Preferences(unittest.TestCase):
                 settings.bearer(CFG, (url, "synthetic"))
         with self.assertRaises(UserError):
             settings.bearer(replace(CFG, url=endpoint.url, exact_path=True), (CFG.url, "synthetic"))
+
+    def test_process_token_normalizes_the_resolved_endpoint(self):
+        host = "https://inference.example.invalid"
+        full = host + "/v1/chat/completions"
+        for url in (host, host + "/", host + "/v1", full):
+            cfg = Settings(url=url, allow_http=True)
+            for paired in (host, host + "/", host.upper() + ":443/v1/", full):
+                self.assertEqual(settings.bearer(cfg, (paired, "synthetic")), "synthetic")
+            for other in (host + ":9443", host + "/v2", host.replace("https", "http"), host + "/V1"):
+                with self.assertRaises(UserError):
+                    settings.bearer(cfg, (other, "synthetic"))
+        literal = Settings(url=host + "/v1/", exact_path=True)
+        for other in (host, host + "/v1", full):
+            with self.assertRaises(UserError):
+                settings.bearer(literal, (other, "synthetic"))
+        self.assertEqual(settings.bearer(literal, (host + ":443/v1/", "synthetic")), "synthetic")
+        with self.assertRaises(UserError):
+            settings.bearer(Settings(url=host + "/chat/completions"), (host, "synthetic"))
 
     def test_ca_drive_unavailable_preserves_saved_preferences(self):
         with tempfile.TemporaryDirectory() as root:

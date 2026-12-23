@@ -13,6 +13,8 @@ from .workplace import APP_KEYS, SHORTCUTS, application_command
 class Command:
     kind: str
     value: str = ""
+    show_grid: bool = False
+    role: str = ""
 
 
 @dataclass(frozen=True)
@@ -63,6 +65,19 @@ for i, name in enumerate(
 ):
     DIGITS[name] = str(i)
 DIGITS.update({"עשר": "10", "עשרה": "10", "ראשון": "1", "שני": "2", "שלישי": "3", "רביעי": "4"})
+
+
+# A list takes a single number. A grid path takes successive cells.
+LIST_NUMBERS = {key: num for key, num in DIGITS.items() if num != "0"}
+LIST_NUMBERS.update({str(i): str(i) for i in range(1, 21)})
+LIST_NUMBERS["עשרים"] = "20"
+for ending, units in (
+    ("עשר", "אחד שנים שלושה ארבעה חמישה שישה שבעה שמונה תשעה"),
+    ("עשרה", "אחת שתים שלוש ארבע חמש שש שבע שמונה תשע"),
+):
+    for i, unit in enumerate(units.split(), 11):
+        LIST_NUMBERS[f"{unit} {ending}"] = str(i)
+LIST_NUMBERS.update({"שניים עשר": "12", "שתיים עשרה": "12"})
 
 
 def digits(s):
@@ -408,6 +423,8 @@ SPOKEN_BUTTONS = {
     "אופן פולדר": "open folder",
     "אופנפולדר": "open folder",
     "ניו סשן": "new session",
+    "ניו צ'אט": "new chat",
+    "ניו צ׳אט": "new chat",
     "סלייד שואו": "slide show",
     "סורס קונטרול": "source control",
     "סורס קנטרוול": "source control",
@@ -631,25 +648,45 @@ WITHDRAW = re.compile(
 )
 
 
-def conflicting_digit(line):
-    """A bare number can veto a simultaneous confirmation, never grant it."""
-    line = re.sub(r"^(?:code|number|digit|קוד|מספר)[ ,]+", "", line.casefold().strip(" .!?,:;׳״"))
-    return bool(digits(line))
+# These phrases can only invalidate a review. They cannot stop an unrelated
+# task or turn a correction into a replacement authorization.
+CORRECTION = re.compile(
+    r"\b(?:scratch (?:that|it)|ignore (?:that|it)|undo that|changed my mind|actually|sorry|i meant"
+    r"|wrong|incorrect|mistake|wait|hold (?:up|on|off)|pause|not that|never ?mind|abort|i (?:refuse|object|decline)|שלילי|מתנגדת?"
+    r"|התכוונתי|בעצם|התחרטתי|טעיתי|טעות|שגויה?|סליחה|לא ז[הו]|שניי?ה|רגע|חכ[הי]|המת(?:ן|ני)|תמתי(?:ן|ני)|עזוב|עזבי)\b",
+    re.I,
+)
 
 
-def withdrawal(texts, word):
-    from .mixed import AMBIGUOUS, NEGATIVE, QUESTION, REVIEW_WORDS
+def conflicting_digit(line, approval):
+    """A second decoder may echo the right digit in an otherwise phonetic transcript."""
+    line = re.sub(r"^(?:code|number|digit|קוד|מספר)[ ,]+", "", courtesy(line.casefold().strip(" .!?,:;׳״")))
+    if digits(line):
+        return True
+    if not approval:
+        return False
+    numbers = [n for token in re.findall(r"\w+", line) if (n := digits(token))]
+    return bool(numbers and numbers != [approval])
+
+
+def withdrawal(texts, word, *, approval=""):
+    from .mixed import HESITATION, NEGATIVE, QUESTION, REVIEW_WORDS
 
     for text in texts:
         wake = WAKES[word].match(text)
-        line = text[wake.end() :] if wake else text
-        # A refusal or an ambiguous code revokes any outstanding approval.
-        # Nothing in this path can grant permission or enter text.
-        if REVIEW_WORDS.search(line) and (
-            NEGATIVE.search(line) or AMBIGUOUS.search(line) or QUESTION.match(line.strip())
+        line = (text[wake.end() :] if wake else text).strip(" .!?,:;׳״")
+        # Called only for unresolved turns or a competing, unparsed decoder.
+        # A malformed approval must invalidate the old challenge even when
+        # there was no explicit refusal or the decoder missed the wake word.
+        if (
+            REVIEW_WORDS.search(line)
+            or CORRECTION.search(line)
+            or HESITATION.match(line)
+            or NEGATIVE.search(line)
+            or QUESTION.match(line)
+            or WITHDRAW.fullmatch(line)
+            or conflicting_digit(line, approval)
         ):
-            return True
-        if WITHDRAW.fullmatch(line.strip(" .!?,:;׳״")):
             return True
     return False
 
@@ -704,12 +741,164 @@ def polite_start(text):
     )
 
 
+NAV_KEYS = {
+    "enter",
+    "space",
+    "tab",
+    "escape",
+    "backspace",
+    "up",
+    "down",
+    "left",
+    "right",
+    "home",
+    "end",
+    "delete",
+}
+QUOTES = {'"': '"', "“": "”", "״": "״", "«": "»"}
+EXACT = re.compile(r"(?:exactly|literally|literal|verbatim|בדיוק|מילולית|מילה במילה)(?:[,:]?\s+|$)", re.I)
+AMBIGUOUS_PAYLOAD = re.compile(
+    r"\b(?:(?:and|then) (?:confirm|approve|authorize)|(?:ו|ואז )(?:ת?אשר[יו]?|ת?בצע[יו]?)"
+    r"|או אולי|לא בטוח[ה]?|לא משנה|בעצם לא|התחרטתי|never mind|scratch that)\b|(?:\.{2,}|…)\s*(?:רגע|wait)\b",
+    re.I,
+)
+
+
+def dictation(text, word="nova"):
+    """Keep literal text intact, including Hebrew maqaf, niqqud, spacing and punctuation.
+
+    Return (value, literal). Only the wrapper is spoken syntax. No output
+    from here or the optional bilingual glossary can enter the action parser.
+    """
+    text = text.strip()
+    if wake := WAKES[word].match(text):
+        text = text[wake.end() :].strip()
+    match = DICTATION.fullmatch(polite_start(text))
+    if not match:
+        return None
+    value = match[1].strip()
+    marker = EXACT.match(value)
+    if marker:
+        value = value[marker.end() :]
+    closer = QUOTES.get(value[:1])
+    if closer:
+        if not value.endswith(closer) and value.endswith((closer + ".", closer + "!", closer + "?")):
+            value = value[:-1]
+        if len(value) < 2 or not value.endswith(closer):
+            return None
+        value = value[1:-1]
+    if not value.strip() or len(value) > 160 or not value.isprintable():
+        return None
+    literal = bool(marker or closer)
+    if not literal and (extra_step(value) or AMBIGUOUS_PAYLOAD.search(value)):
+        return None
+    return value, literal
+
+
+# Only full, concrete control names. Never remove disambiguators such as
+# "on the left" or "in the other window" and accidentally click a different item.
+ROLE = r"(?:button|link|control|option|field|menu item|checkbox|tab)"
+HE_ROLE = r"(?:כפתור|לחצן|אפשרות|סעיף|קישור|שדה|פריט|לשונית|כרטיסיי?ה)"
+EXACT_ROLE = {
+    "button": "button",
+    "כפתור": "button",
+    "לחצן": "button",
+    "field": "field",
+    "שדה": "field",
+    "link": "link",
+    "קישור": "link",
+    "tab": "tab",
+    "לשונית": "tab",
+    "כרטיסיה": "tab",
+    "כרטיסייה": "tab",
+}
+ROLE_END = re.compile(rf"(?:^| | ה)({ROLE}|{HE_ROLE})$")
+HE_CLICK = r"(?:ת?לח(?:ץ|צ[יו])|ת?קליק[יו]?|הקלק[יו]?)"
+HE_FIND = r"(?:(?:ת?רא[הי]|הרא[הי]) לי )?איפה(?: נמצא[ת]?| כתוב| מסתתר[ת]?)?"
+NAMED = (
+    (
+        "locate",
+        re.compile(
+            rf"(?:find|locate|point (?:to|out)|where (?:is|are)|where['’]s|show me) (?:the )?(.+?) {ROLE}"
+        ),
+    ),
+    ("label", re.compile(rf"(?:click(?: on)?|press|choose|select) (?:the )?(.+?) {ROLE}")),
+    ("locate", re.compile(rf"(?:find|locate|point (?:to|out)|where is|where['’]s|show me) (?:the )?{ROLE}")),
+    ("label", re.compile(rf"(?:click(?: on)?|press|select|choose) (?:the )?{ROLE}")),
+    (
+        "locate",
+        re.compile(
+            rf"(?:(?:ת?מצא[יו]?|ת?חפש[יו]?)(?: לי)? (?:את )?ה?{HE_ROLE}|{HE_FIND} ה?{HE_ROLE}|תרא[הי] לי איפה(?: כתוב)?)"
+        ),
+    ),
+    ("label", re.compile(rf"(?:{HE_CLICK} (?:על )?ה?{HE_ROLE}|ת?בחר[יו]? (?:את |ב)?ה?{HE_ROLE})")),
+)
+NAME_PREFIX = re.compile(
+    r"^(?:(?:that (?:says|reads)|(?:with (?:the )?)?(?:text|label)|called|named|label(?:l)?ed|שכתוב עלי(?:ו|ה)|בשם|של|עם הכיתוב)[,:]? )"
+)
+LABEL_TEXT = re.compile(r"""[a-z0-9א-ת][a-z0-9א-ת ._()'’׳״"“”…&-]{0,47}""")
+INVALID_LABEL = re.compile(
+    rf"(?:(?:on |of )?(?:the|a|on|an|it|any|another|first|last|other|left|right|cell|at|number|grid|כפתור|מקש|שדה|על|זה|הבא|של|לפני|בשם)|(?:the )?{ROLE}|ה?{HE_ROLE}|that (?:says|reads)|named|called)"
+)
+AMBIGUOUS_NAME = re.compile(
+    r"\b(?:wait|hold on|stop and|cancel that|don['’]?t click|wrong one|except|רגע|חכה|חכי|אל תלח[א-ת]*|בעצם|ההוא|בצד|מימין|משמאל|הראשון|השני|אחרון|twice|once|above|below|behind|instead|to the (?:left|right)|on (?:the |my )?(?:left|right|other|second|top|bottom)|in the (?:other|first|last|second)|on (?:screen|display|monitor)|(?:on|in) (?:the )?(?:toolbar|menu|ribbon|title bar)|grid (?:position|location)|בתפריט למעלה)\b"
+)
+
+
+def checked_name(kind, label, *, spoken_button=False, explicit=False, role=""):
+    if label[:1] in QUOTES and label.endswith(QUOTES[label[0]]):
+        label = label[1:-1]
+    if (
+        not LABEL_TEXT.fullmatch(label)
+        or INVALID_LABEL.fullmatch(label)
+        or AMBIGUOUS_NAME.search(label)
+        or not is_label(label)
+        or (not explicit and digits(label.split()[0]))
+    ):
+        return None
+    return Command(kind, SPOKEN_BUTTONS.get(label, label) if spoken_button else label, role=role)
+
+
+def named_control(line):
+    for kind, pattern in NAMED:
+        if pattern.groups:
+            if not (match := pattern.fullmatch(line)):
+                continue
+            label = match[1]
+        else:
+            if not (match := pattern.match(line)) or not (
+                rest := re.fullmatch(r"[,:]? (.+)", line[match.end() :])
+            ):
+                continue
+            label = NAME_PREFIX.sub("", rest[1], count=1)
+        role = ROLE_END.search(match[0])
+        if role and EXACT_ROLE.get(role[1]) == "tab" and digits(label):
+            # Never reinterpret tab indices as named tabs or bypass the Ctrl+9 exception.
+            return None
+        return checked_name(
+            kind,
+            label,
+            spoken_button="א" <= line[0] <= "ת",
+            explicit=True,
+            role=EXACT_ROLE.get(role[1], "") if role else "",
+        )
+    return None
+
+
 def parse(s, hands_free=False, word="nova"):
     if not isinstance(s, str) or len(s) > 512 or not s.isprintable():
         return None
-    s = " ".join("".join(c for c in unicodedata.normalize("NFC", s) if not "\u0591" <= c <= "\u05c7").split())
+    original = s
+    s = " ".join(
+        "".join(
+            c
+            for c in unicodedata.normalize("NFC", s)
+            if not ("\u0591" <= c <= "\u05c7" and unicodedata.combining(c))
+        ).split()
+    ).replace("־", "-")
     if not s:
         return None
+    questioning = "?" in s or "？" in s
     wake = WAKES[word].match(s)
     if wake:
         s = s[wake.end() :].strip()
@@ -748,51 +937,13 @@ def parse(s, hands_free=False, word="nova"):
     if screen := re.fullmatch(
         r"(?:(?:show|put|display|move) (?:the )?grid (?:on|to) (?:the )?(?:screen|monitor|display)"
         r"|(?:תרא[הי]|הצג|תציגי?|שים|שימי)(?: לי)? (?:את )?(?:ה[- ]?)?(?:רשת|גריד|grid) על (?:ה)?מסך)"
-        r" (?:number |מספר )?(\S+)",
+        r" (?:number |מספר )?(\S+(?: \S+)?)",
         courtesy(line),
     ):
-        number = digits(screen[1])
-        return Command("screen", str(int(number))) if number and 1 <= int(number) <= 20 else None
-    if named := re.fullmatch(r"(?:click(?: on)?|locate|find) (?:the )?(.{1,48}) button", courtesy(line)):
-        label = named[1]
-        if label in {
-            "the",
-            "a",
-            "on",
-            "it",
-            "any",
-            "that",
-            "this",
-            "other",
-            "another",
-            "first",
-            "last",
-            "left",
-            "right",
-        }:
-            return None
-        if not is_label(label) or not re.fullmatch(r"""[a-z0-9א-ת][a-z0-9א-ת ._()'’׳״"“”…-]*""", label):
-            return None
-        return Command("label" if line.startswith("click") else "locate", label)
-    for kind, pattern in (
-        (
-            "locate",
-            "find (?:the )?button|locate (?:the )?button|מצא (?:את ה)?כפתור|חפש כפתור|איפה (?:ה)?כפתור|תרא[הי] לי איפה(?: (?:ה)?כפתור)?",
-        ),
-        (
-            "label",
-            "click (?:on )?(?:the )?button|לחץ (?:על )?(?:ה)?כפתור|תלחץ על (?:ה)?כפתור|תלחצי על (?:ה)?כפתור",
-        ),
-    ):
-        if match := re.fullmatch(
-            r"(?:" + pattern + r")[,:]?\s+([a-z0-9א-ת][a-z0-9א-ת ._()'’׳״\"“”…-]{0,47})", courtesy(line)
-        ):
-            label = match[1]
-            if not is_label(label):
-                return None
-            if "א" <= match[0][0] <= "ת":
-                label = SPOKEN_BUTTONS.get(label, label)
-            return Command(kind, label)
+        number = LIST_NUMBERS.get(screen[1])
+        return Command("screen", number, show_grid=True) if number else None
+    if named := named_control(courtesy(line)):
+        return named
     if cmd := link_command(s):
         return cmd
     if cmd := local_tool(courtesy(line)):
@@ -802,14 +953,9 @@ def parse(s, hands_free=False, word="nova"):
         if value and len(value) <= 160:
             return Command("ask", value)
         return None
-    match = DICTATION.fullmatch(s)
-    if match:
-        value = match[1].strip()
-        if len(value) >= 2 and value.startswith('"') and value.endswith('"'):
-            value = value[1:-1]
-        elif extra_step(value):
-            return None
-        return Command("type", value) if value and len(value) <= 160 else None
+    if DICTATION.fullmatch(s):
+        result = dictation(original, word)
+        return Command("type", result[0]) if result else None
     line = courtesy(line)
     if line in LOCAL_NAMES:
         return Command(LOCAL_NAMES[line])
@@ -823,11 +969,16 @@ def parse(s, hands_free=False, word="nova"):
     ):
         return Command("grid")
     if match := re.fullmatch(
-        r"(?:אפשר )?(?:לגלול|תגלול|תגללי|גלול|גללי|scroll)(?: עוד)?(?: קצת)? (למטה|למעלה)(?: קצת| טיפה)?", line
+        r"(?:אפשר )?(?:לגלול|תגלול|תגללי|גלול|גללי|scroll)(?: עוד)?(?: קצת)?(?: בחזרה)? (למטה|למעלה)(?: קצת| טיפה)?",
+        line,
     ):
         return Command("scroll", "down" if match[1] == "למטה" else "up")
+    if match := re.fullmatch(r"scroll (?:a (?:bit|little)(?: (?:farther|further))?|slightly) (down|up)", line):
+        return Command("scroll", match[1])
     if match := re.fullmatch(r"scroll (down|up) (?:a bit|a little|slightly)", line):
         return Command("scroll", match[1])
+    if re.fullmatch(r"(?:ת?פתח[יו]?|ת?צור[יו]?) (?:לי )?(?:a )?new (?:browser )?tab", line):
+        return Command("key", "new tab")
     line = line.replace(", ", " ")
     if line in SCROLL:
         return Command("scroll", SCROLL[line])
@@ -842,17 +993,19 @@ def parse(s, hands_free=False, word="nova"):
             return Command(kind)
         if kind == "screen" and tail in ("הראשון", "השני", "השלישי", "הרביעי"):
             return Command(kind, str(("הראשון", "השני", "השלישי", "הרביעי").index(tail) + 1))
+        if kind in ("window", "screen"):
+            number = LIST_NUMBERS.get(tail)
+            return Command(kind, number) if number else None
         if kind in ("zoom", "move", "click", "double", "right") and any(
-            len(DIGITS.get(token, "")) > 1 for token in re.split(r"[\s,.\-]+", tail)
+            len(DIGITS.get(token, "")) > 1 or token == "עשרים" for token in re.split(r"[\s,.\-]+", tail)
         ):
             # Grid paths are sequences of individual cells. “Twelve”
             # belongs to numbered lists, never an implicit one → two.
             return None
         num = digits(tail)
-        if kind in ("window", "screen") and num and 1 <= int(num) <= 20:
-            return Command(kind, str(int(num)))
         if (
             kind == "confirm"
+            and not questioning
             and len(num) == 1
             and num != "0"
             and tail not in {"ראשון", "שני", "שלישי", "רביעי"}
@@ -869,51 +1022,23 @@ def parse(s, hands_free=False, word="nova"):
             return None
         if len(n) == 1 and n != "0":
             return Command("key", "tab " + n)
-    if match := re.fullmatch(r"(?:ת?לח(?:ץ|צי) על|הקש|הקישי) (?:ה?מקש|ה?חץ) (.+)", line):
-        name = ALIASES.get(match[1], match[1])
-        if name in {
-            "enter",
-            "space",
-            "tab",
-            "escape",
-            "backspace",
-            "up",
-            "down",
-            "left",
-            "right",
-            "home",
-            "end",
-            "delete",
-        }:
-            return Command("key", name)
-        return None
     if match := re.fullmatch(
-        r"(?:click on|click|לחץ על|לחצי על|תלחץ על|תלחצי על) ([a-zא-ת][a-z0-9א-ת ._()'’׳״\"“”…-]{0,47})", line
+        r"(?:ת?לח(?:ץ|צי)(?: פעם אחת)? על|הקש|הקישי|ת?בחר[יו]? ב) ?(?:ה?מקש|ה?חץ) (.+?)(?: פעם אחת| במקלדת)?",
+        line,
     ):
+        name = ALIASES.get(match[1], match[1])
+        if name in ("הבריחה", "בריחה"):
+            name = "escape"
+        return Command("key", name) if name in NAV_KEYS else None
+    if match := re.fullmatch(rf"(?:click(?:(?: on| על))?(?: the)?|{HE_CLICK} (?:על|on)(?: the)?) (.+)", line):
         phrase = match[1]
-        if (
-            not digits(phrase.split()[0])
-            and is_label(phrase)
-            and (
-                line.startswith("click")
-                or ALIASES.get(phrase, phrase)
-                not in {
-                    "enter",
-                    "space",
-                    "tab",
-                    "escape",
-                    "backspace",
-                    "up",
-                    "down",
-                    "left",
-                    "right",
-                    "home",
-                    "end",
-                }
-            )
-            and phrase not in ("on", "the", "cell", "at", "number", "כפתור", "button")
-        ):
-            return Command("label", phrase)
+        if not line.startswith("click") and ALIASES.get(phrase, phrase) in NAV_KEYS:
+            return Command("key", ALIASES.get(phrase, phrase))
+        if re.match(rf"^(?:ה?{HE_ROLE}|(?:the )?{ROLE})(?: |$)", phrase):
+            return None
+        return checked_name("label", phrase)
+    if match := re.fullmatch(r"(?:where is|where['’]s|locate|point out) (?:the )?(.+)", line):
+        return checked_name("locate", match[1])
     name = re.sub(r"^(?:press|hit|ת?לח(?:ץ|צי) על|לחץ|לחצי|הקש|הקישי)\s+", "", line)
     if name == "tab 9":
         return None

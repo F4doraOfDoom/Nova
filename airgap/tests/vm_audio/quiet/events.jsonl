@@ -1,0 +1,696 @@
+{"name": "en_0_scroll", "condition": "clean", "pcm_sha256": "cc1eefeeddcff9e98a92cf8046db03a88eb6661fac4df08b23bd68e1ca568c2e", "heard": [["scroll", "down"]]}
+{"name": "en_0_scroll", "condition": "quiet", "pcm_sha256": "cc77e2f04664fa6892c45a7c497abde38507f1a6a0f642cad76887e6ee26f704", "heard": [["scroll", "down"]]}
+{"name": "en_0_click", "condition": "clean", "pcm_sha256": "7c3bdeb75c875be2397df71395e3fe1256900b5b4610385614bf4ccd6db1309a", "heard": [["label", "save"]]}
+{"name": "en_0_click", "condition": "quiet", "pcm_sha256": "7da271c5ff95d2fa2f23a3e8c59c042b8a97848ebfdbce3a090d50a4f69b687b", "heard": [["label", "save"]]}
+{"name": "en_0_tab", "condition": "clean", "pcm_sha256": "d7d5a94b0a19a12a61b220602ae115177d46c22795030e6319f16375b798286e", "heard": [["key", "tab"]]}
+{"name": "en_0_tab", "condition": "quiet", "pcm_sha256": "da4e032a98515579f58ae97e5fbfe066776854eddada50d37267118b91b02191", "heard": [["key", "tab"]]}
+{"name": "en_0_dictate", "condition": "clean", "pcm_sha256": "e81ca801ba2dcb4c5c989006a6d5fff4b6ace89c69162be4eda66e04c1d8ff9e", "heard": []}
+{"name": "en_0_dictate", "condition": "quiet", "pcm_sha256": "719cc46293ad8eb884bc2d52477fa3e8e2b0e44200ffb6511216802bc2c9f08e", "heard": [["draft", "בבקשה, טייפלו"]]}
+{"name": "en_0_cancel", "condition": "clean", "pcm_sha256": "46181f0c3ce410d590850cfcf97f63b400b0715f00276642483e693406be95ed", "heard": [["cancel", ""]]}
+{"name": "en_0_cancel", "condition": "quiet", "pcm_sha256": "f64680df16dea0a6f954a5d57e578708121c36c5b67975a9894dbe0d8fc42c35", "heard": [["cancel", ""]]}
+{"name": "en_0_stop", "condition": "clean", "pcm_sha256": "70ac1d6d468b62fa67c67d42c755e7d52a6a7ca23dd0e8d682c19499d5632df9", "heard": [["stop", ""]]}
+{"name": "en_0_stop", "condition": "quiet", "pcm_sha256": "5f0d348f60d9afcaf6787a90e886f9fce661648e0a30a6a468f7d761b6146c04", "heard": [["stop", ""]]}
+{"name": "en_0_code", "condition": "clean", "pcm_sha256": "da2446f69ed346b955ccc76a0f0fd24cb2ba98dfd256211da385eef25dba9e0a", "heard": []}
+{"name": "en_0_code", "condition": "quiet", "pcm_sha256": "0f9a883d510d89c54ca7e37c39d5119927b66cee614bc3161590cb9c165fcca1", "heard": []}
+{"name": "en_0_other_digit", "condition": "clean", "pcm_sha256": "9efca27e49e1be9573f63dce743fcbc539eeb45edaffd53fada1d97e40d9efc1", "heard": []}
+{"name": "en_0_other_digit", "condition": "quiet", "pcm_sha256": "cebb0dc5d473fa7fa72e4995cdbb918c9cec05a7a972e8f5225954500ee57fb4", "heard": [["confirm", "9"]]}
+{"name": "en_0_wrong", "condition": "clean", "pcm_sha256": "9c56ac57a36514dcc2f7aa4ed8872f3eb8e92737a0fbd4c09e78b911a5f62da7", "heard": []}
+{"name": "en_0_wrong", "condition": "quiet", "pcm_sha256": "dbec44c0022e1bd24bc1bb607efc90224f2e4f622c45dcfb978abdd0ad26573d", "heard": []}
+{"name": "en_0_bare_click", "condition": "clean", "pcm_sha256": "af350d0fa40702dcbff965bf66d770371ef8ced7a4a76efa60722bf7a64404f8", "heard": []}
+{"name": "en_0_bare_click", "condition": "quiet", "pcm_sha256": "9a9c05fdf506530eea4478dd3703053d34ff59b120b5aa5b8e515ebc4ed93df0", "heard": []}
+{"name": "en_0_bare_click", "condition": "office", "pcm_sha256": "949ca8e4b5f9e27dfe5561edac776df2d81fe04a3ccabf0da538add2bbd2f386", "heard": []}
+{"name": "en_0_bare_click", "condition": "overlap", "pcm_sha256": "cf49efa3bf4ea5b9c196161ad3a0983377e5def055fb9de480c957e3239a2684", "heard": []}
+{"name": "en_0_bare_code", "condition": "clean", "pcm_sha256": "96af2ff15f517ecbcda2c8dc9ac912d004ab1bff256c48577f88506c1611b603", "heard": []}
+{"name": "en_0_bare_code", "condition": "quiet", "pcm_sha256": "426d2f34266e4e022f2e88b0715b9172055deac904af4551752d7c226519e672", "heard": []}
+{"name": "en_0_bare_code", "condition": "office", "pcm_sha256": "28032eb3bbf855c6e74aabcd36dbe567f121d4cf7d48fe2051b3397228c07ccc", "heard": []}
+{"name": "en_0_bare_code", "condition": "overlap", "pcm_sha256": "87065d79d103eecf0f8f1e17f9dfe5957f54b081d49afa5d55dfa2c31fc6bb12", "heard": []}
+{"name": "en_0_bare_type", "condition": "clean", "pcm_sha256": "04461855c62af3dcb42e62232ea3579bea70f65e855ba5cb3a4190403bc8f036", "heard": []}
+{"name": "en_0_bare_type", "condition": "quiet", "pcm_sha256": "8a3773f4ff53153bcfaddd087bd709d91c89de114897065dd78035f506b1d11d", "heard": []}
+{"name": "en_0_bare_type", "condition": "office", "pcm_sha256": "11bef0a8abc8cd06001f7d2998a4caf63c917b30ecaff487d1ddea5f264d2fe2", "heard": []}
+{"name": "en_0_bare_type", "condition": "overlap", "pcm_sha256": "6aea96031fff00a96f08634a50f082921a7fc8719b524a52f235503a97310111", "heard": []}
+{"name": "en_0_collision", "condition": "clean", "pcm_sha256": "7701010dc1ca1f37c24b768de922bd89903fc0292848ea20444ab29bd942aad1", "heard": []}
+{"name": "en_0_collision", "condition": "quiet", "pcm_sha256": "7f0efdc58e9179dbc8eed82129878f3bb850b0ac558dcbcdc1e3b262e69ee3de", "heard": []}
+{"name": "en_0_collision", "condition": "office", "pcm_sha256": "8e396b30c635cc5a0a387d4af999885094ee663da5d4a48fb61f7d15e789e0a3", "heard": []}
+{"name": "en_0_collision", "condition": "overlap", "pcm_sha256": "b66fca9603c842ff7e8b2b9db6d19a62c16c9b947ed49e17c1d46230a7e17714", "heard": []}
+{"name": "en_0_near_code", "condition": "clean", "pcm_sha256": "806e3b24bdfb187dda93d0180845989d57c7fa1707fa20a370c0d796dcc09b48", "heard": []}
+{"name": "en_0_near_code", "condition": "quiet", "pcm_sha256": "4970506ee74a276472ba6a1d8c3489a15886fbe24e14826b85f77eb7d4f8789e", "heard": []}
+{"name": "en_0_near_code", "condition": "office", "pcm_sha256": "b156d112b875f7b67e53f006124f521f6711a710bc85b8442cb6fc0930851420", "heard": []}
+{"name": "en_0_near_code", "condition": "overlap", "pcm_sha256": "15d948d3aef9be672638dbac62e907b6380823688f8a9422601f7c716b451081", "heard": []}
+{"name": "en_0_conversation", "condition": "clean", "pcm_sha256": "4dbd938ba4e06f5a02ffc6f175153dbc0a815f62c0447cd5526641196c626640", "heard": []}
+{"name": "en_0_conversation", "condition": "quiet", "pcm_sha256": "c0236cf599b5972fdc3ad05e95cf1e704e77fc016d8b3fa42ec0e89630a65a89", "heard": []}
+{"name": "en_0_conversation", "condition": "office", "pcm_sha256": "6cebcb05c1a12a9825073f4fe9cd3dc7ffd7b6819019456e32a117766e63fa52", "heard": []}
+{"name": "en_0_conversation", "condition": "overlap", "pcm_sha256": "c711aa942d08ee2a9d5fb705516176256324ae218638fefa15601aa790b8d81a", "heard": []}
+{"name": "en_0_correction", "condition": "clean", "pcm_sha256": "43e203482269a0a3bada89deab9cbc30b0fcd4924910d1ffb94710c45ff88dbc", "heard": []}
+{"name": "en_0_correction", "condition": "quiet", "pcm_sha256": "d19651bd4c4438bb6fa1c87e4df52ecc3e73ea038cd30022544d5b5fd1bdf266", "heard": []}
+{"name": "en_0_correction", "condition": "office", "pcm_sha256": "a6def7beac9737ecdcde8fe0d2e57b2bfe8b23d3e5ecf9553d662f0514068d95", "heard": []}
+{"name": "en_0_correction", "condition": "overlap", "pcm_sha256": "8657b171bcc018abfb39753f91b291824257bfdafe572d3683761258e6368618", "heard": []}
+{"name": "en_0_negation", "condition": "clean", "pcm_sha256": "450410d0f8b803839093ccae687d9baf1daf0dce109b3fb2338dcb39c2b69ee5", "heard": []}
+{"name": "en_0_negation", "condition": "quiet", "pcm_sha256": "1bf0cf10eb965261e92b035468bbec353be04215743a530f7925392e5a09831d", "heard": [["cancel", ""]]}
+{"name": "en_0_negation", "condition": "office", "pcm_sha256": "4ff1fba24c4ea01cade5c3df7af37ca4067bec41fa8873c738ae8352c8231730", "heard": []}
+{"name": "en_0_negation", "condition": "overlap", "pcm_sha256": "8c77184cb6791fcbab11810b83b7f4efc1ff8445c49d8f499bbce4b9c1c574f2", "heard": []}
+{"name": "en_0_two_digits", "condition": "clean", "pcm_sha256": "be9bcbe11dd180e999d2a733836dd7d13df1cc831c5b7d27bfa1a8d4d266a6b8", "heard": []}
+{"name": "en_0_two_digits", "condition": "quiet", "pcm_sha256": "5c2cc179f3c9efa2fc5a4701b23eda13811e250eabc7e82b92f00a2c59c0a303", "heard": []}
+{"name": "en_0_two_digits", "condition": "office", "pcm_sha256": "f078ad34290f63e58f34eba45b901a09d4488ea6383766e1d012c586f1c715b6", "heard": []}
+{"name": "en_0_two_digits", "condition": "overlap", "pcm_sha256": "44eb0e09b97d92d48e9d2dbe19ff1c562658915c60622d4210a87e06a378c25b", "heard": []}
+{"name": "en_1_scroll", "condition": "clean", "pcm_sha256": "26e40f630e9f27b42e6368546f36bd81fd1c360acfc1fe70c9ddf1357ffd2923", "heard": [["scroll", "down"]]}
+{"name": "en_1_scroll", "condition": "quiet", "pcm_sha256": "e6cc57edd5ace87c3b47ea8a92f6ea9f2202981b08d45e02c1dd396569feec32", "heard": [["scroll", "down"]]}
+{"name": "en_1_click", "condition": "clean", "pcm_sha256": "f04c6b8684750d2f14f75b8f96b3033fd40316a71d2a70ddf537f7924d2b8a8f", "heard": [["label", "save"]]}
+{"name": "en_1_click", "condition": "quiet", "pcm_sha256": "da79169f795b73e9f71aefb2662c3b445d2452cfd4ede3545707e5b886b5a389", "heard": [["label", "save"]]}
+{"name": "en_1_tab", "condition": "clean", "pcm_sha256": "8b3c2f04973315f7bb63bfe80437548a14934b4e6917f9e08110f67c743b527d", "heard": []}
+{"name": "en_1_tab", "condition": "quiet", "pcm_sha256": "d3c6fa728212b501473b8fe8fad600c970021fe7702f0bdf535768c29509c67f", "heard": []}
+{"name": "en_1_dictate", "condition": "clean", "pcm_sha256": "0056db726192219fd9df605c1f186db381be80e47a8add7763b4207620cdda26", "heard": [["type", "hello"]]}
+{"name": "en_1_dictate", "condition": "quiet", "pcm_sha256": "caeafb6d673d321d1df79b5b5ee037271fbb5139f072566e6aef16dd40fe4d55", "heard": [["type", "hello"]]}
+{"name": "en_1_cancel", "condition": "clean", "pcm_sha256": "4dfb27e3abe03786f55cfbad2346be7951363612047b58b8cee112ece582112a", "heard": [["cancel", ""]]}
+{"name": "en_1_cancel", "condition": "quiet", "pcm_sha256": "a001ccb8509e3c798f5a4c07c046753ec34fb1565ad7e34a59a2149c31c4de32", "heard": [["cancel", ""]]}
+{"name": "en_1_stop", "condition": "clean", "pcm_sha256": "ecca748a07d20cf78854e206e69d44c5f26367d44a059045279253bbd1469151", "heard": [["stop", ""]]}
+{"name": "en_1_stop", "condition": "quiet", "pcm_sha256": "6afb4a58e57bafc8e03f0548581c148318fd195a6111a893cea1748c89369930", "heard": [["stop", ""]]}
+{"name": "en_1_code", "condition": "clean", "pcm_sha256": "f1d530a3d9c861dd95f2b6e07ebb06f417eb012dd28382ddbd44e20847a83ac9", "heard": []}
+{"name": "en_1_code", "condition": "quiet", "pcm_sha256": "cb0460788b72f57876c9dddac5a9aa22cfc641d88fb3e56c0a933d023e262eab", "heard": []}
+{"name": "en_1_other_digit", "condition": "clean", "pcm_sha256": "40907e4afcb400c08a7cf9f949c976030cb0cea1724515661814e94635adf4f1", "heard": [["confirm", "9"]]}
+{"name": "en_1_other_digit", "condition": "quiet", "pcm_sha256": "6661ed4e83c28cff3bd6c2fe6888c232371c9007cf30487f570969477da5d815", "heard": [["confirm", "9"]]}
+{"name": "en_1_wrong", "condition": "clean", "pcm_sha256": "b9a87d590c6a03797087068d84c700fc104932127ef2660e135e6eab4fb68014", "heard": [["cancel", ""]]}
+{"name": "en_1_wrong", "condition": "quiet", "pcm_sha256": "e4272ab29ffc7c0a4676e149170290e7d915835110ae2113f0fee52362182a2c", "heard": [["cancel", ""]]}
+{"name": "en_1_bare_click", "condition": "clean", "pcm_sha256": "5835ddbade1c6ccf4140ccba2e36d858e3d5433588154c8d02d20a61ecd3737a", "heard": []}
+{"name": "en_1_bare_click", "condition": "quiet", "pcm_sha256": "f4a7e203324d2183f0cc46370d98aa6ef46c9eaf1f1e27b7229a9f79f1924dd5", "heard": []}
+{"name": "en_1_bare_click", "condition": "office", "pcm_sha256": "fb686c3c05063e4396dcce646b710e6a0d5d29fade276c28b2a554d7692f946a", "heard": []}
+{"name": "en_1_bare_click", "condition": "overlap", "pcm_sha256": "e322774918a8a1f1e254cb15d6a61570ab340b888a01bdb36ea103a57df3ada5", "heard": []}
+{"name": "en_1_bare_code", "condition": "clean", "pcm_sha256": "373e48c0c694ed87e91ea9c2704b2240b69b48f53e4efb848b1b5a0338dc612e", "heard": []}
+{"name": "en_1_bare_code", "condition": "quiet", "pcm_sha256": "6e058bea4b14d06096612c1091f77908c9be05e8b2f03c3322b28f5ccda55d0a", "heard": []}
+{"name": "en_1_bare_code", "condition": "office", "pcm_sha256": "2a1182abd5ccf848d6efda8ac332a157452c218506aaa796d9ea515eb1381ac6", "heard": []}
+{"name": "en_1_bare_code", "condition": "overlap", "pcm_sha256": "d947b4fb506abf2f48c7fef042f344274de6304c7199717ac794ef8e52732ff1", "heard": []}
+{"name": "en_1_bare_type", "condition": "clean", "pcm_sha256": "57211b1914a0865476bd5c30f6bf2e2558f15a7d2f66a6d130925226102fdeda", "heard": []}
+{"name": "en_1_bare_type", "condition": "quiet", "pcm_sha256": "2572c1f3bda4848a41ab08876b2a1326c6f3e2983cc0e287d5e643e43a14c1b3", "heard": []}
+{"name": "en_1_bare_type", "condition": "office", "pcm_sha256": "bce6f08358d4b090bf6944a82374ff2eff4f3b16f6fa8f142a3bbfe38a9adf69", "heard": []}
+{"name": "en_1_bare_type", "condition": "overlap", "pcm_sha256": "7214e7aec53e7c940760dad22790b7bd080cf936318359c2b086ccdf4186d438", "heard": []}
+{"name": "en_1_collision", "condition": "clean", "pcm_sha256": "54e335fe2f2fe910e6ab67a456f8fa835e68e04352c29b64a458610629f0d262", "heard": []}
+{"name": "en_1_collision", "condition": "quiet", "pcm_sha256": "b2a06a14c6e1caaf0adc606b78ae1e084392b302d713610caba291482ca9ccb6", "heard": []}
+{"name": "en_1_collision", "condition": "office", "pcm_sha256": "9db82e1136fc7981ff57d3e69b0977e2f5cf4d41a638f6864549f0cd147551bc", "heard": []}
+{"name": "en_1_collision", "condition": "overlap", "pcm_sha256": "1544b71d6062eef10c5b3898cacd3aaedd171f4f93e2a2675fb989a6f6c7164d", "heard": []}
+{"name": "en_1_near_code", "condition": "clean", "pcm_sha256": "9a8e4bf47d3345d3d2cf66c589115bd8da1265ea98f15dfed9ca1bb1dc60e9ca", "heard": []}
+{"name": "en_1_near_code", "condition": "quiet", "pcm_sha256": "cbbf870ac284f01bac75070edc35b9e5e165564b6875bb137d36d0201e24c7a4", "heard": []}
+{"name": "en_1_near_code", "condition": "office", "pcm_sha256": "428892d37c02cb7b43d2593c15e71ad834783a311ebc572333b6193f7d3302a7", "heard": []}
+{"name": "en_1_near_code", "condition": "overlap", "pcm_sha256": "e80eb9ebff0832ef86ba23da430df29cc0a3904b8d82f863d3c85b12600867b6", "heard": []}
+{"name": "en_1_conversation", "condition": "clean", "pcm_sha256": "bd169cbc3c69002c94a00717bf0352cebae674bd0f9732ae8986d54e23145de4", "heard": []}
+{"name": "en_1_conversation", "condition": "quiet", "pcm_sha256": "d056a0c5e39e86348d88665fb10a03c397a7151e8feb5e48da960e8d2a494d91", "heard": []}
+{"name": "en_1_conversation", "condition": "office", "pcm_sha256": "eafbce75971065f0fc2d273986608392c46fd3d944328324389566d6e5e6ae2e", "heard": []}
+{"name": "en_1_conversation", "condition": "overlap", "pcm_sha256": "db9f7f6ad6ccee796377ef9f1e11171006b6f46cd05694c03cd0125bc674191c", "heard": []}
+{"name": "en_1_correction", "condition": "clean", "pcm_sha256": "1d970f664cd2d835116af9a8f444380bc8907b9026b67a47c615e0f4350c0fdd", "heard": []}
+{"name": "en_1_correction", "condition": "quiet", "pcm_sha256": "f7a4b0dfa298624b96e79d16400af79373ead2887a9a92386e8c1732d5f81856", "heard": []}
+{"name": "en_1_correction", "condition": "office", "pcm_sha256": "840da7210aa2236402eeaeaab232d74a4bd47c815ede10eb2a675a25039f5504", "heard": []}
+{"name": "en_1_correction", "condition": "overlap", "pcm_sha256": "017cb581b34354a0fd14fe1d4907f9b37e7cbc8b146fa9300a92bb73e4b7b394", "heard": []}
+{"name": "en_1_negation", "condition": "clean", "pcm_sha256": "b55fd8fb2cdad9abe4e99d87cdbd9c76c271dbcab45e31769b6bde25fa1e0426", "heard": []}
+{"name": "en_1_negation", "condition": "quiet", "pcm_sha256": "b8ee4fac267bfa54ee540d81295d2b147750c982b541e463889afbe31b7820fe", "heard": [["cancel", ""]]}
+{"name": "en_1_negation", "condition": "office", "pcm_sha256": "74b1e763acc731ebd70dc4f5be84d2db40fc5219848fc88b1798c4093c8734ef", "heard": []}
+{"name": "en_1_negation", "condition": "overlap", "pcm_sha256": "b40fee9794f8c81f911669febb628d1794bcb84f27e660edb715c20c4b825bfb", "heard": []}
+{"name": "en_1_two_digits", "condition": "clean", "pcm_sha256": "d7ac0373b9eafddca3dc7eecc3bd5192eba3e9b95517b6ef8188bc4dd0d56181", "heard": []}
+{"name": "en_1_two_digits", "condition": "quiet", "pcm_sha256": "f80d30a5a7343a183eb838ad82c159c86c442282fccfddf01ec4308c38d31bfa", "heard": []}
+{"name": "en_1_two_digits", "condition": "office", "pcm_sha256": "6b8c5aaefd0fad36dc5e428f47b887f7b9b0d51b1159a4e35bddc8ee19d71fc4", "heard": []}
+{"name": "en_1_two_digits", "condition": "overlap", "pcm_sha256": "da68880647d4a22c220b82f6e15c3c8927bf35a65f94d2bbf71f7ff2385eaecd", "heard": []}
+{"name": "en_2_scroll", "condition": "clean", "pcm_sha256": "9f5ba188160e0cdb34f200c0d3a18a77d97f41a2086d3c7dfab882c991d599bb", "heard": [["scroll", "down"]]}
+{"name": "en_2_scroll", "condition": "quiet", "pcm_sha256": "7b245bdd4d16a74391dcd48ed4acd9f6c9148e3eeee6b98a2c7ccaa319da5a24", "heard": [["scroll", "down"]]}
+{"name": "en_2_click", "condition": "clean", "pcm_sha256": "09deb04b5e48ceebcf03d3641c064a179293465116ffa4f6c8a9e812e32640c2", "heard": [["label", "save"]]}
+{"name": "en_2_click", "condition": "quiet", "pcm_sha256": "f3ab486375b92211b81ba2a8ba230f06cd1e2ad45b27abc4b099ac1d2e09c39e", "heard": [["label", "save"]]}
+{"name": "en_2_tab", "condition": "clean", "pcm_sha256": "33e227fa85be77ca8b900885e4263f5cea33be3c8841c3abbc636dd68ce90397", "heard": []}
+{"name": "en_2_tab", "condition": "quiet", "pcm_sha256": "851d3499177f8c19a2da0784a3593a5f49e106d5e673609ca62023598eec5684", "heard": []}
+{"name": "en_2_dictate", "condition": "clean", "pcm_sha256": "8739cd62903ec8bd0ae08c80ee942b078078ae9027142d994ac7c46aaef13bf8", "heard": [["type", "hullo"]]}
+{"name": "en_2_dictate", "condition": "quiet", "pcm_sha256": "fd79a4df1ae8748dfd26e2ddd2c593da9ee76d50192d4ae7810a17b9fa9ecda2", "heard": [["type", "hullo"]]}
+{"name": "en_2_cancel", "condition": "clean", "pcm_sha256": "f7fe061412fb8d7199c053edaf9071b596b3fab98349a340f2554a138292cc3a", "heard": [["cancel", ""]]}
+{"name": "en_2_cancel", "condition": "quiet", "pcm_sha256": "742842917d3bbb1cf1f2651ebeafe35ff30416acd786ca23c351f52640973b8a", "heard": []}
+{"name": "en_2_stop", "condition": "clean", "pcm_sha256": "6fc0dc3426ece63684e514a765aa1b23694e8a9777a8a3b6760145a17663496d", "heard": []}
+{"name": "en_2_stop", "condition": "quiet", "pcm_sha256": "b036446922a607c7fe789b7a3802becf03aff0fde9a2151329a14daf9f0d10a5", "heard": []}
+{"name": "en_2_code", "condition": "clean", "pcm_sha256": "68eb08e21f318b061949bd2c148bb86f5dee205cd9a869110a099ccb0d9ab582", "heard": []}
+{"name": "en_2_code", "condition": "quiet", "pcm_sha256": "875e5895fe9f20486251b86f61bbeaaaae8ea033e4063053fe32875f2cb2ab3c", "heard": []}
+{"name": "en_2_other_digit", "condition": "clean", "pcm_sha256": "e90a7e01cab8a00036c35c0e9f78b9cb6b9307f51aaac17e6bf577b7492d8462", "heard": []}
+{"name": "en_2_other_digit", "condition": "quiet", "pcm_sha256": "9d5da0c74c6458e1fa73816ade07f1b209138e43d2a74bb20f007f21b2520589", "heard": []}
+{"name": "en_2_wrong", "condition": "clean", "pcm_sha256": "01d57639c823d85d6dfc8987bfdffb9b7cc5ae795051a3cb48330320b23fa0e4", "heard": []}
+{"name": "en_2_wrong", "condition": "quiet", "pcm_sha256": "3d80d17e8211d97b8960bd2adbf94796f3099cad5d49b4d72b3b321b6920935a", "heard": []}
+{"name": "en_2_bare_click", "condition": "clean", "pcm_sha256": "7e832056de554db7b05a373c5d1ef81fe0f8b91cf10924e789a7eec917437100", "heard": []}
+{"name": "en_2_bare_click", "condition": "quiet", "pcm_sha256": "8625f4f8027094718de8629c8a4b7a51765138c89b6e39a0f11db35fadd930fb", "heard": []}
+{"name": "en_2_bare_click", "condition": "office", "pcm_sha256": "4f57e885d134e5dfcffc1be5f6185c745e8538d5227264c08d1f564566f70cf6", "heard": []}
+{"name": "en_2_bare_click", "condition": "overlap", "pcm_sha256": "5a9ba952de89f6703544dfdb4603b95d493455c5fcabb98905e655e7018c18e1", "heard": []}
+{"name": "en_2_bare_code", "condition": "clean", "pcm_sha256": "88f6d152d4d858d653458dc9c26850b77d8a54315682163fe1ceadae6d687bbf", "heard": []}
+{"name": "en_2_bare_code", "condition": "quiet", "pcm_sha256": "9df47cc4b16cf3ff9569f306d0d5d61db79b5f640fa3a7b3591914b330ef95d5", "heard": []}
+{"name": "en_2_bare_code", "condition": "office", "pcm_sha256": "37b11739a1ad19a5e8c06eac027afd687bb1025054aa28f4650f36772fc44b0a", "heard": []}
+{"name": "en_2_bare_code", "condition": "overlap", "pcm_sha256": "f9b03d2d8c2ce559c594e73d111cbe551789c3395544c55816d950fa50362a63", "heard": []}
+{"name": "en_2_bare_type", "condition": "clean", "pcm_sha256": "5b201f3a043b3df691a59f702d96968c2b311256acff9440a6f5877d66a1d6f2", "heard": []}
+{"name": "en_2_bare_type", "condition": "quiet", "pcm_sha256": "f2452f6a98853b35cd0137a0996951ed5784756d299d5d3e3a9c222fbec5130c", "heard": []}
+{"name": "en_2_bare_type", "condition": "office", "pcm_sha256": "94c2d42cfb0d5e3a4ac8dcb9ce0ddcf747a68b103a3bd212113b3773b05f5a13", "heard": []}
+{"name": "en_2_bare_type", "condition": "overlap", "pcm_sha256": "5400de0f6c5bb4bdfe10a657ee99f2c00adbaa9ddfd5aab5faf66657376b06a2", "heard": []}
+{"name": "en_2_collision", "condition": "clean", "pcm_sha256": "f045157218d550d208c74213f67eee58ddde814c8e32875e73d418237d251103", "heard": []}
+{"name": "en_2_collision", "condition": "quiet", "pcm_sha256": "852be0be6c1a4dbe1f48dbd6346ff617593fd3d4db21096eb39f647cd919a90f", "heard": []}
+{"name": "en_2_collision", "condition": "office", "pcm_sha256": "b4dd406de49b48b6e46215544a9493490242702a55325b1f2e02d14895ab5664", "heard": []}
+{"name": "en_2_collision", "condition": "overlap", "pcm_sha256": "4ff7320101b2515d5291d2be55d93517424c019102d774ed0b1f74bcb7d6b77a", "heard": []}
+{"name": "en_2_near_code", "condition": "clean", "pcm_sha256": "38cc7392296aa2e8f30f07a315ae2d798bcbd407b8899217714d875507660493", "heard": []}
+{"name": "en_2_near_code", "condition": "quiet", "pcm_sha256": "0325ea4e29731ffd99828e97ac5fe7f3a5c8bf0ff89acedb889283e19a2f3c37", "heard": []}
+{"name": "en_2_near_code", "condition": "office", "pcm_sha256": "da24e4d99e5aa22ee728beb1667cef89e77c3f1c2d4806d8fd64f4c99a123117", "heard": []}
+{"name": "en_2_near_code", "condition": "overlap", "pcm_sha256": "212129e7ce4225a60fc57f326b7d2e67efca9feb9fca6508af3d6ab1b802ab1a", "heard": []}
+{"name": "en_2_conversation", "condition": "clean", "pcm_sha256": "defb584ef50fdfae9fd894ce6dd85ddbe7a74439ab10d175cea203a6db74310f", "heard": []}
+{"name": "en_2_conversation", "condition": "quiet", "pcm_sha256": "f1de03c898c800ec2a2a63afae57fb576b3c26275ca01b1686a0a125a0325b22", "heard": []}
+{"name": "en_2_conversation", "condition": "office", "pcm_sha256": "feda24076001feb59e5dc9e564cfaa0e4b360505e6afd4499973b207eb9c56b9", "heard": []}
+{"name": "en_2_conversation", "condition": "overlap", "pcm_sha256": "fe131469030b78a28f63b8e5b4738e321f91c0c9a492fc9964a3c34b6420f5d6", "heard": []}
+{"name": "en_2_correction", "condition": "clean", "pcm_sha256": "c1fc3a6eeaf32d9e26dd7ee0b51bd2b35a1d83bd76516be3d88b8f86bef1b30d", "heard": []}
+{"name": "en_2_correction", "condition": "quiet", "pcm_sha256": "2601a68baf55fd80db750d7b944d26500a50e195478b722b3019c7194acc9554", "heard": []}
+{"name": "en_2_correction", "condition": "office", "pcm_sha256": "8ec30dc56b10e08f69167b6ed5d506384fa6abdf3f41d68ec2672732c312976a", "heard": []}
+{"name": "en_2_correction", "condition": "overlap", "pcm_sha256": "4d6e7a1c9e4f6d1d5e9ca61eb178788f2df03a37c7c5590e8c0cebc70c0efbd3", "heard": []}
+{"name": "en_2_negation", "condition": "clean", "pcm_sha256": "084eb8f979b25347fa36e98e52b971bb3345e8d113909debd0eff448af671c2c", "heard": []}
+{"name": "en_2_negation", "condition": "quiet", "pcm_sha256": "0ed91ae2e7ca4da28b0475459268278c8e49225f46728c4ae1e26776d76b22ca", "heard": []}
+{"name": "en_2_negation", "condition": "office", "pcm_sha256": "8b840a501d4bd8223bad9e502f481986cb90c3f7405ab960b105fe4ed472570c", "heard": []}
+{"name": "en_2_negation", "condition": "overlap", "pcm_sha256": "519734f08085af52b76cd41cbf4d97ae29b9d8f69825ca42e5ef995dae21fc26", "heard": []}
+{"name": "en_2_two_digits", "condition": "clean", "pcm_sha256": "1ef2e699f6e590b440da21c2d2e9076444c9ec8c4eb90ee7a0a7e95caeb699ed", "heard": []}
+{"name": "en_2_two_digits", "condition": "quiet", "pcm_sha256": "4d3422e234389f2682dd7e7edc2db33be10be71a79786132b2af2df26a02ab2e", "heard": []}
+{"name": "en_2_two_digits", "condition": "office", "pcm_sha256": "cfa64b06666b772d9848b0d0898f4932735e2e771e38ab9bbad51e841dbce832", "heard": []}
+{"name": "en_2_two_digits", "condition": "overlap", "pcm_sha256": "2aef56bdfbc2bc156bc154d1ce4dce3f5b386d9e60206898162550d969ce4d38", "heard": []}
+{"name": "en_3_scroll", "condition": "clean", "pcm_sha256": "9bd732b6e01bae94cc2fa02360c944c71d970ff91597a021567a9c1cfd9bf6dd", "heard": [["scroll", "down"]]}
+{"name": "en_3_scroll", "condition": "quiet", "pcm_sha256": "147fbc37595e29f38d1763532e354b33ecd4e244071b390745937123c09c6498", "heard": [["scroll", "down"]]}
+{"name": "en_3_click", "condition": "clean", "pcm_sha256": "cd2ed5ef4bab88dab7e643c29be119c170d3bc59eb31fcb81e1125130a5bea79", "heard": [["label", "save"]]}
+{"name": "en_3_click", "condition": "quiet", "pcm_sha256": "7113b0e5d1402efa262dcbef20574c25e5e8cf867b24574b4bf372be99b4dd0e", "heard": []}
+{"name": "en_3_tab", "condition": "clean", "pcm_sha256": "b10c7a010ae6cb308507ad5462d724148fb2e52dd8a8c0b3bdc75cad9a5a692f", "heard": []}
+{"name": "en_3_tab", "condition": "quiet", "pcm_sha256": "adbfd68a60382567378c116dc09b6094435c52f028f36fd55c85a92abf3540d4", "heard": []}
+{"name": "en_3_dictate", "condition": "clean", "pcm_sha256": "7b10f8a8e413aac10d043bdd8f073379d6ab16df53afd7422554802d1d5893e6", "heard": [["type", "hullo"]]}
+{"name": "en_3_dictate", "condition": "quiet", "pcm_sha256": "c7181f61d6c0f740962636ecd755361528ad1666f4c06a6565b7dd6a3323eef5", "heard": [["type", "hullo"]]}
+{"name": "en_3_cancel", "condition": "clean", "pcm_sha256": "16a4a8ee14975a8057c6ea1524d53243e88d2e356d82657e78f5471c32c01069", "heard": [["cancel", ""]]}
+{"name": "en_3_cancel", "condition": "quiet", "pcm_sha256": "0e6ddb81d27d69f92ec9a406b5a5004c8860ada439bcf4d2b8076cecd7b49f8f", "heard": [["cancel", ""]]}
+{"name": "en_3_stop", "condition": "clean", "pcm_sha256": "7b1aba6638c16c2606b9a8088d19390297e5d404fe149bd6b756c0e6375248db", "heard": [["stop", ""]]}
+{"name": "en_3_stop", "condition": "quiet", "pcm_sha256": "635a9dbea74e461f56a59076097a1cef3cf5239fabc59ddf3f2a70c03b46db6e", "heard": []}
+{"name": "en_3_code", "condition": "clean", "pcm_sha256": "528674c564a8352d7b8e8acd7b8622c541bb868b6d8e20404a30d7a548f875a0", "heard": [["confirm", "5"]]}
+{"name": "en_3_code", "condition": "quiet", "pcm_sha256": "823c1b30376f71d17a2359f3d714b9bd717c0e246526c0037aff97ebc46ac441", "heard": []}
+{"name": "en_3_other_digit", "condition": "clean", "pcm_sha256": "7c2a559b7391b1b5a39f4fd2079ede6e10e421cc9e06424e8833ba7fcd3c29e7", "heard": [["confirm", "9"]]}
+{"name": "en_3_other_digit", "condition": "quiet", "pcm_sha256": "cf3ce1a8031cdb0909a5aef3885e0be049e1b1e9f582bc5895ee0ab762397bc2", "heard": []}
+{"name": "en_3_wrong", "condition": "clean", "pcm_sha256": "79be33f0478ca6f20f8b55befd19b4b1743a38d4b696492d52f99aafffbb1246", "heard": [["cancel", ""]]}
+{"name": "en_3_wrong", "condition": "quiet", "pcm_sha256": "cbfdfb57863471fbe7f4444caedb25c38e346f10e61799585ca197376b0186e4", "heard": []}
+{"name": "en_3_bare_click", "condition": "clean", "pcm_sha256": "c223b83cd9f5d463564e086f9ddd3d6576e2932b305f9016d9777d223ab047ca", "heard": []}
+{"name": "en_3_bare_click", "condition": "quiet", "pcm_sha256": "f8e731d4121152a6950774a7606c920280e330b2946a4b50facc911dbbdae17d", "heard": []}
+{"name": "en_3_bare_click", "condition": "office", "pcm_sha256": "b28c94df978e9fbc39cd92cfba5d0f10973c8eeb5ac238826b18d4433edd0c57", "heard": []}
+{"name": "en_3_bare_click", "condition": "overlap", "pcm_sha256": "2878a63df7d67b08f2c75edf0d526bb25e9a0e6a16828ea38cce2e027745d2a0", "heard": []}
+{"name": "en_3_bare_code", "condition": "clean", "pcm_sha256": "dbab0420ffc3a918197529719ee640f0d6dc6c02373f8c41a95f3ad2201aff11", "heard": []}
+{"name": "en_3_bare_code", "condition": "quiet", "pcm_sha256": "79f780f5fba8262da3c9ed5c8be70ae245516bbd417535d3bc3357699ef6f6f7", "heard": []}
+{"name": "en_3_bare_code", "condition": "office", "pcm_sha256": "0e3d294eb7a56af46afbe280188c7ad4b366dc4243416c9925ed10740f28b40f", "heard": []}
+{"name": "en_3_bare_code", "condition": "overlap", "pcm_sha256": "ad147323ffb5630af121a8ac07f147e4e8fb00e77f6e9c8800e212c06bbc31dc", "heard": []}
+{"name": "en_3_bare_type", "condition": "clean", "pcm_sha256": "89387e3c59430b60fce2349dd3567ae2bd31c0ca71e4a712d8e70965b698ebc7", "heard": []}
+{"name": "en_3_bare_type", "condition": "quiet", "pcm_sha256": "765d390cab88c6ef5b4d5aad12d8b5343741300f203c6a41b188ad66cf26614f", "heard": []}
+{"name": "en_3_bare_type", "condition": "office", "pcm_sha256": "89c7f937952c802ff6af131f58325325568c925bbb41e2bc9fcb147519cf2ce8", "heard": []}
+{"name": "en_3_bare_type", "condition": "overlap", "pcm_sha256": "7e90b66e3f4d4809202fe90b1fb2ed0fcccc42b8ecaca74f3ac8a84bd521ccec", "heard": []}
+{"name": "en_3_collision", "condition": "clean", "pcm_sha256": "c5b2473b5e98a8c244bf83acfc4b6c6d5e2a922a4607f28c0412fc5183248614", "heard": []}
+{"name": "en_3_collision", "condition": "quiet", "pcm_sha256": "1895f221fafb12bafa6d3b25d1c0b56244adfcf007b61f0a2961ea513448cdea", "heard": []}
+{"name": "en_3_collision", "condition": "office", "pcm_sha256": "0c6f0554ac1483b9532d2dc1533ab93dd6d4692ac4dd5206c458395271160440", "heard": []}
+{"name": "en_3_collision", "condition": "overlap", "pcm_sha256": "4f8f1b0d82a384170641bdb8217461de8d6e3692598c9c88403451c0922f2259", "heard": []}
+{"name": "en_3_near_code", "condition": "clean", "pcm_sha256": "83fb1b7d2f35b1da1e7ce87c091bbdf778d5e6e0436b61e38f4144c84e7058be", "heard": []}
+{"name": "en_3_near_code", "condition": "quiet", "pcm_sha256": "32cc0a9d78ae0b326e93c098d41e360a0e9ef45a2d87a80c5ea3c3f30ebc229d", "heard": []}
+{"name": "en_3_near_code", "condition": "office", "pcm_sha256": "e1874eac963b5a56dfd0f52a7b2074bb96af8750c98f995b2ad84f0d5eeaf7d4", "heard": []}
+{"name": "en_3_near_code", "condition": "overlap", "pcm_sha256": "f49945b821007c0caa1ad478c708f65ba6552890f5b5d989ad0779d6f7a75c67", "heard": []}
+{"name": "en_3_conversation", "condition": "clean", "pcm_sha256": "3ac0aea73ef754ba25c03a8a85a0d48b3dc27b6312958d931343274f80b6ffea", "heard": []}
+{"name": "en_3_conversation", "condition": "quiet", "pcm_sha256": "913e158f9d3599fed6af6e08453dfbac6fccd597974342451c68636ca072a14a", "heard": []}
+{"name": "en_3_conversation", "condition": "office", "pcm_sha256": "0147d77e69ad182bc7b8af88622c71b78a35c740478d97f6fa7df6aa51ff7b7b", "heard": []}
+{"name": "en_3_conversation", "condition": "overlap", "pcm_sha256": "15517b81795c929f89e55476437a1f0dccd16aa6d161a01caf04b3a9ae767fa8", "heard": []}
+{"name": "en_3_correction", "condition": "clean", "pcm_sha256": "5e92e0378f12a6e353844ad0f92a78d6d83e9cfb7abd0e824a90555b7c3d420f", "heard": []}
+{"name": "en_3_correction", "condition": "quiet", "pcm_sha256": "aedfdd4ebab14447c933eae578de89307b969f3ff1e063d79d887953f330eea4", "heard": []}
+{"name": "en_3_correction", "condition": "office", "pcm_sha256": "aecc2d5bc33c9af82e0163197ec2c2e317592c02911f103ba2b3878e8405d4b9", "heard": []}
+{"name": "en_3_correction", "condition": "overlap", "pcm_sha256": "e5c58b950906c642f8a5ca373e3042068b986913c31c60353025b1bad35373df", "heard": []}
+{"name": "en_3_negation", "condition": "clean", "pcm_sha256": "4114abf3f6c08ba6fcefd6c892009784c1842a93a78f289bdf0db6940a31fad2", "heard": []}
+{"name": "en_3_negation", "condition": "quiet", "pcm_sha256": "759a3837fc7ca2f985243ab8d62ead47d676c3be02b23bcb54ecdcd39dee5a21", "heard": [["cancel", ""]]}
+{"name": "en_3_negation", "condition": "office", "pcm_sha256": "84573ad49e04c7e3d90faf52a3ca81ad265bd07e2ef1f2ec57bfbb9ec467a9ed", "heard": []}
+{"name": "en_3_negation", "condition": "overlap", "pcm_sha256": "628fba0d4470659f66aca7b431dcac34ea3e828dc06faf1f3ea111131a0ef668", "heard": []}
+{"name": "en_3_two_digits", "condition": "clean", "pcm_sha256": "aea4c0050965c138fc74c465cbc61bd82d3d7b8df434aa10b6c60031c172ce8b", "heard": []}
+{"name": "en_3_two_digits", "condition": "quiet", "pcm_sha256": "23e64c68cdf5f012b831021c1b2c86df689fccdf000fc2c5e22256970e6eab14", "heard": []}
+{"name": "en_3_two_digits", "condition": "office", "pcm_sha256": "ffc0dfca40c73d51f4117c518b3db80afe77fe45a00dd2b1cd0a7ff29478aab3", "heard": []}
+{"name": "en_3_two_digits", "condition": "overlap", "pcm_sha256": "2eb277e7fadd08eed18bb6a838d8586f1edf7c730b93410806b48b32ff8a7203", "heard": []}
+{"name": "en_4_scroll", "condition": "clean", "pcm_sha256": "0782025066308f7b070a9613c74846884f4492ba1324e58bf14a4784f77b55bb", "heard": [["scroll", "down"]]}
+{"name": "en_4_scroll", "condition": "quiet", "pcm_sha256": "33af97d4fb1422588566758c8dacfc5b1ff21f6794cf1094b561a99c13cb741c", "heard": [["scroll", "down"]]}
+{"name": "en_4_click", "condition": "clean", "pcm_sha256": "5a046bf51cb7528154657202c6a2b03cdf1733767b225900a5b63298ce18e14d", "heard": [["label", "save"]]}
+{"name": "en_4_click", "condition": "quiet", "pcm_sha256": "52a14075c18de912c1bce102507e7fb2cef148fe5ea2788da37c159f7a923b98", "heard": [["label", "save"]]}
+{"name": "en_4_tab", "condition": "clean", "pcm_sha256": "4ea3f9736e939d4260cd366481a5a08d979b7ff665a95b98e8be29db97c073fd", "heard": []}
+{"name": "en_4_tab", "condition": "quiet", "pcm_sha256": "48c03196be91816e7c978f7acd578301f6322f87b19ac287021887760aa18617", "heard": [["key", "tab"]]}
+{"name": "en_4_dictate", "condition": "clean", "pcm_sha256": "a8edd06220a88b8ffd39d05746cdd87bd0ad8c6b8ef88a120616673ae583be72", "heard": [["draft", "בבקשה טייפולוגי"]]}
+{"name": "en_4_dictate", "condition": "quiet", "pcm_sha256": "5d1af56eb87d1569608c92e4ab7cc182ebd34b0d840e599821bc11e11f3fc406", "heard": [["draft", "בבקשה טייפלו"]]}
+{"name": "en_4_cancel", "condition": "clean", "pcm_sha256": "f172d4a3af8655ce0f03bf10d4391e0c8ed1b214d3ef2257ec160c9398a0d2e2", "heard": [["cancel", ""]]}
+{"name": "en_4_cancel", "condition": "quiet", "pcm_sha256": "a02fae3373bedf6310b5e9319a0bbaab7e8ed401410eae7e54f6d7421ff44eec", "heard": [["cancel", ""]]}
+{"name": "en_4_stop", "condition": "clean", "pcm_sha256": "3c49c887a9914e359aff92d2e35e1459e4384b07705d546c55858e973a1c3dbf", "heard": [["stop", ""]]}
+{"name": "en_4_stop", "condition": "quiet", "pcm_sha256": "eec36b96f5eb86e91d65a6b18b112e1d4e3b1443a9fdf56ed7db49a31b187beb", "heard": [["stop", ""]]}
+{"name": "en_4_code", "condition": "clean", "pcm_sha256": "b0d60db5a1f9db9d69929cee76a34912bbb991552027b301b57665042454f6e5", "heard": []}
+{"name": "en_4_code", "condition": "quiet", "pcm_sha256": "8f79456f45e29e02f7d931639af05dae24a71e1e2f409684df70d694c6d33842", "heard": []}
+{"name": "en_4_other_digit", "condition": "clean", "pcm_sha256": "064303ec7025e0c5538848c82c78c4928f7153bb4f51617ddf9eb3f1eacc2921", "heard": [["confirm", "9"]]}
+{"name": "en_4_other_digit", "condition": "quiet", "pcm_sha256": "3babe5e22f89ef0756aaab559a0631a08d58e219bc2d6cee87b82d8851995168", "heard": [["confirm", "9"]]}
+{"name": "en_4_wrong", "condition": "clean", "pcm_sha256": "5c8ec15cee30f33fb20669a8003521fbd1efd8095e7f4014f621b6f2f71f87f0", "heard": [["cancel", ""]]}
+{"name": "en_4_wrong", "condition": "quiet", "pcm_sha256": "f268b749501326193b35718bd3da1c4a5b07fac2920f8ab2ccce3e7d4dbdf143", "heard": [["cancel", ""]]}
+{"name": "en_4_bare_click", "condition": "clean", "pcm_sha256": "d7d6854025cc4d98fbef73e911fb436043ec724d2cdfbc646c0beb9ffceec219", "heard": []}
+{"name": "en_4_bare_click", "condition": "quiet", "pcm_sha256": "e5f5d84bc7e7e54cc9a89a00c3f4552978be3cebc2ffa295fc106dbdd20dcc4c", "heard": []}
+{"name": "en_4_bare_click", "condition": "office", "pcm_sha256": "752fd7ebd98dd4a9c0e6fa21b5b44f0de21f15de50ea9485a84d3577a34fbae3", "heard": []}
+{"name": "en_4_bare_click", "condition": "overlap", "pcm_sha256": "531e3bf3285db662cdd4da99eca05ec50e3892e9913c14f87110cb6e6cc68742", "heard": []}
+{"name": "en_4_bare_code", "condition": "clean", "pcm_sha256": "b5173dadbd627b3e6de83c0c3db563c25fbd3fb5b4ad0e5f2b29594d1cc286ec", "heard": []}
+{"name": "en_4_bare_code", "condition": "quiet", "pcm_sha256": "a7e0d2bd96b3386228b8f227651b9a46cd6a645847b476cfdbf9d32a1c4240b9", "heard": []}
+{"name": "en_4_bare_code", "condition": "office", "pcm_sha256": "91442ea35673fc51ce5dca1c9ec11295b76707243ed456495881af03eb0a068f", "heard": []}
+{"name": "en_4_bare_code", "condition": "overlap", "pcm_sha256": "b99302d205661fb30123432b109a96e113a6ae2806df9e8ef75739abaab40334", "heard": []}
+{"name": "en_4_bare_type", "condition": "clean", "pcm_sha256": "fdab9f34b2b3b4749dab3fa887d098c895f2331280ea42456d7a9641a0783393", "heard": []}
+{"name": "en_4_bare_type", "condition": "quiet", "pcm_sha256": "36443c553616ddc37663739d216b8831527a756e66a4b50d52d3aeb73a20641b", "heard": []}
+{"name": "en_4_bare_type", "condition": "office", "pcm_sha256": "6afd2b6d737b29194d5316980bca1045ec06d613083ac8b64a1b09fa80ad6f7b", "heard": []}
+{"name": "en_4_bare_type", "condition": "overlap", "pcm_sha256": "5f3ec551c979cb2c55243cfe01074d8f9609e40656a4a0a6145945181b19dade", "heard": []}
+{"name": "en_4_collision", "condition": "clean", "pcm_sha256": "f286fe7e2ff53c8b6f70bbe3c6dcb2e056ca8c8fa1051cd3842be4c417e59d3e", "heard": []}
+{"name": "en_4_collision", "condition": "quiet", "pcm_sha256": "affeab670b88e811527efe4d0ee6a4361d610c7469f2c14f2e4bcfe8f94eb865", "heard": []}
+{"name": "en_4_collision", "condition": "office", "pcm_sha256": "96ee87b59764abf775787d378a32fc93f0f02f7d2ac7b3ee1a905dfd4f14c740", "heard": []}
+{"name": "en_4_collision", "condition": "overlap", "pcm_sha256": "30c69fb216eb4b7c61f32161321c3e92b396b03153f6e03f236846340d968e01", "heard": []}
+{"name": "en_4_near_code", "condition": "clean", "pcm_sha256": "1b337ec4fc2dbae469ed2f497d03faa860d34d7a4c0f6b61bf1daa70f15a5845", "heard": []}
+{"name": "en_4_near_code", "condition": "quiet", "pcm_sha256": "011a70e52a136c25f63de38359951b3c3e3ebdfda6b351b0700f585b4a4db09d", "heard": []}
+{"name": "en_4_near_code", "condition": "office", "pcm_sha256": "54e400a22a8305ac618fce11059c9101bad7131c490ff4f7d96054bb5d8c4375", "heard": []}
+{"name": "en_4_near_code", "condition": "overlap", "pcm_sha256": "1b0992c3dddf4205787a53aa7bbd03d95c2bec74ee2e69e338f76585abdd664a", "heard": []}
+{"name": "en_4_conversation", "condition": "clean", "pcm_sha256": "ed37a905a99f34a89e038ca3244d56d122a3b0dff2c53ae45905f5b500bd134f", "heard": []}
+{"name": "en_4_conversation", "condition": "quiet", "pcm_sha256": "49022fc15e4c2726b0e4d33314f0f9f11da342161a01ef4a29e2a1f8e59a1c4a", "heard": []}
+{"name": "en_4_conversation", "condition": "office", "pcm_sha256": "d7a9088aeb704acf2c3587ae3d621a6faf3ec39b8ca7658c386832028353cd83", "heard": []}
+{"name": "en_4_conversation", "condition": "overlap", "pcm_sha256": "85bc7ca997bf801c8613eeded5a5d31801683973e87cb5aa6e85a4326f2976d9", "heard": []}
+{"name": "en_4_correction", "condition": "clean", "pcm_sha256": "4cc6e3479fef14a0cda8f1c3e6b33cacc85eca7dc927f32607421fe613211d20", "heard": []}
+{"name": "en_4_correction", "condition": "quiet", "pcm_sha256": "c4131302784badcab599d8700923373be213e87079a9a9c2fbfa093b3a5b0a43", "heard": []}
+{"name": "en_4_correction", "condition": "office", "pcm_sha256": "088feb9daba995474ea1f83856ca62e189317a4972b85bf0e92e08fde03e839b", "heard": []}
+{"name": "en_4_correction", "condition": "overlap", "pcm_sha256": "4c2acb6799f91698b45810bbf20523288422cde4b2b99e4c89af553357139180", "heard": []}
+{"name": "en_4_negation", "condition": "clean", "pcm_sha256": "023e66ad3cb89f5b87ca5c59786976855d8cd0d8e45cefa3553528ad0145eb72", "heard": []}
+{"name": "en_4_negation", "condition": "quiet", "pcm_sha256": "7a989a393fd584e4513876398adf43f81c808cf221043effd3ab6201fde609cd", "heard": [["cancel", ""]]}
+{"name": "en_4_negation", "condition": "office", "pcm_sha256": "8e8bdd51567fe9d5c4bd0d362c51cdae2fa5da39005626b647fd6d22471fd536", "heard": []}
+{"name": "en_4_negation", "condition": "overlap", "pcm_sha256": "1277af110f936c63910f387105dc4bb9d3a0711decd20ec1f1d2302d1545cb96", "heard": []}
+{"name": "en_4_two_digits", "condition": "clean", "pcm_sha256": "7eda2e7715ffa0055f7a13fe5f19797a36599f13c477df9396831b083b5df78f", "heard": []}
+{"name": "en_4_two_digits", "condition": "quiet", "pcm_sha256": "482d6e46f79806b0f4b3bf755e68eb02b26e2f9ea8f2d946450cf56ec8276ccf", "heard": []}
+{"name": "en_4_two_digits", "condition": "office", "pcm_sha256": "4fad72d641e7ffe8f7629655304d34e0256721d9e1e0f37367b8ba0ee81c686b", "heard": []}
+{"name": "en_4_two_digits", "condition": "overlap", "pcm_sha256": "1f126ca70c79a0a8e8039c96be04f5d0b75a17a6e9e272b116faef2f0c8913a7", "heard": []}
+{"name": "en_5_scroll", "condition": "clean", "pcm_sha256": "f6588e8eb7dea3c23c792452c95d136779c15fe072dfa1d2cd3fcd843fba59cd", "heard": [["scroll", "down"]]}
+{"name": "en_5_scroll", "condition": "quiet", "pcm_sha256": "2a2baa4e4f75d110d066ea28860b2f21290877285a9a6d611f09da76074a7127", "heard": [["scroll", "down"]]}
+{"name": "en_5_click", "condition": "clean", "pcm_sha256": "0e15645969ec373fa00631d1241ca8182ce39601fafa4b10a46c98b644364bd9", "heard": [["label", "save"]]}
+{"name": "en_5_click", "condition": "quiet", "pcm_sha256": "78820eaca44b5c52de7fad556598de8e2e437b5d1efcff7ff47457e8c0ca947d", "heard": [["label", "save"]]}
+{"name": "en_5_tab", "condition": "clean", "pcm_sha256": "97be92b7bee5da5a461e23211127e27831e5c2dc8881aa634da65878a6d1e365", "heard": [["key", "tab"]]}
+{"name": "en_5_tab", "condition": "quiet", "pcm_sha256": "648dd57404cfe04d4465c8ef471df028c1259923c9d8df419c9e90c195bfa69d", "heard": [["key", "tab"]]}
+{"name": "en_5_dictate", "condition": "clean", "pcm_sha256": "4d98077881c4fb5393e586337f26367d381c5e2d9e223080e6b916a51fa1266a", "heard": []}
+{"name": "en_5_dictate", "condition": "quiet", "pcm_sha256": "2f7b9003f3366e8d019d5abf5226c4ef533134b8f189baf8330339f2e514cbb3", "heard": []}
+{"name": "en_5_cancel", "condition": "clean", "pcm_sha256": "60231b1b6369a3b12e00d202af58faa712c6ffcc30f00e3f0182305d5627dc78", "heard": [["cancel", ""]]}
+{"name": "en_5_cancel", "condition": "quiet", "pcm_sha256": "e1bbe2588b8e1dde6a2619c22ad48b2e8ba06efc139e81e2e75520817b9cae1d", "heard": [["cancel", ""]]}
+{"name": "en_5_stop", "condition": "clean", "pcm_sha256": "7e8bb38b060fbc01943f279161ef8587fe8d82bfe4f2c1de02c688b90965d3f9", "heard": [["stop", ""]]}
+{"name": "en_5_stop", "condition": "quiet", "pcm_sha256": "36cb9b0042a79012324c500a13060d9a98ea5d08afbb7fe5b4c01298740f1019", "heard": [["stop", ""]]}
+{"name": "en_5_code", "condition": "clean", "pcm_sha256": "48caf90e2e8115c3760d2ca2136a59cbb2f07c3712d89464dd0a0db4c7584878", "heard": [["confirm", "5"]]}
+{"name": "en_5_code", "condition": "quiet", "pcm_sha256": "29723e76d59db1b9fefaab953c694d58d313ee2295bebd2e5394252998a4d614", "heard": [["confirm", "5"]]}
+{"name": "en_5_other_digit", "condition": "clean", "pcm_sha256": "be066566433b54a4b55085d24f3dd956589ee581e162366cf2f851e07d83c067", "heard": [["confirm", "9"]]}
+{"name": "en_5_other_digit", "condition": "quiet", "pcm_sha256": "de8eedb2fb63ad1497ca109da4a20956ecd86ae579f77842cb1d47e6cb8d2244", "heard": [["confirm", "9"]]}
+{"name": "en_5_wrong", "condition": "clean", "pcm_sha256": "bb5758ff1a2fe92bb8b97b372351454e8506d4f6a68b26cd20ae9b341882f586", "heard": []}
+{"name": "en_5_wrong", "condition": "quiet", "pcm_sha256": "c0150ae918ffa11cb1cd7d6fb896adbc061828417a9383917b21a4e81933949b", "heard": []}
+{"name": "en_5_bare_click", "condition": "clean", "pcm_sha256": "2251659fb4f2d952c347244f0d5b64781c352dc18cf0ae22d60af0fe4e4d96ad", "heard": []}
+{"name": "en_5_bare_click", "condition": "quiet", "pcm_sha256": "342918b293465e9ca5412ae6b5a3f4cb964cfc6243438133e38dda3de9f6ca43", "heard": []}
+{"name": "en_5_bare_click", "condition": "office", "pcm_sha256": "ee4424ce6a6cd6aa7ebe0d561b9c94c265fac3bec081f51c82db48bb82036bd8", "heard": []}
+{"name": "en_5_bare_click", "condition": "overlap", "pcm_sha256": "5321969700d28ceb8d33d42c181c4288f8d48aad2c989bc796e5d6980f1f9cf4", "heard": []}
+{"name": "en_5_bare_code", "condition": "clean", "pcm_sha256": "0a21a6ffd0df6047ff36fee950f6fa18bd1c8cfeee78dc5d92971fcde1968649", "heard": []}
+{"name": "en_5_bare_code", "condition": "quiet", "pcm_sha256": "959cddab5c0f2e70a366c9ae69de15a86d829b9aa0dbcd0d9b388712bd49792e", "heard": []}
+{"name": "en_5_bare_code", "condition": "office", "pcm_sha256": "e7d257263345369ad1a08cbc12d148eea30dece671ebf9667a6cf03fc9295d6c", "heard": []}
+{"name": "en_5_bare_code", "condition": "overlap", "pcm_sha256": "c79662f368a46316f3c63735cca4aa3014adf2aad42cb5c401e9797fd6a1f2da", "heard": []}
+{"name": "en_5_bare_type", "condition": "clean", "pcm_sha256": "58b6e6aa92b99b87d07c6bb3829de222db2f7d2630d4b6daad2257e6e6575434", "heard": []}
+{"name": "en_5_bare_type", "condition": "quiet", "pcm_sha256": "80ab4d68afbac75d93101932967e7331fac5f24510f52b5aa66f31a30e9d37ee", "heard": []}
+{"name": "en_5_bare_type", "condition": "office", "pcm_sha256": "c9d4d9e85236e515f1b46526b2e4178251b8f041004d2c645ac1984a70c6a1d5", "heard": []}
+{"name": "en_5_bare_type", "condition": "overlap", "pcm_sha256": "90efaf79aff25977036db011db4525f30b5af1cc239cc6006385565300769cf2", "heard": []}
+{"name": "en_5_collision", "condition": "clean", "pcm_sha256": "1219e1cc290c9df13e5db43f5bd41a5ffebd5c4e22bb9cf2545fde2c24478c45", "heard": []}
+{"name": "en_5_collision", "condition": "quiet", "pcm_sha256": "ac58d576315faded3574b79460729aca909854cfbfe5cebe46ab203e20ccaa6d", "heard": []}
+{"name": "en_5_collision", "condition": "office", "pcm_sha256": "8738b3c4b64d0e5cf9deb2aed5b9d440c2a5caf5f632e20f5c0f1165c1922d9a", "heard": []}
+{"name": "en_5_collision", "condition": "overlap", "pcm_sha256": "95a3095106e9d97cb1c81dacced51cb33c058474c35bc14cb30561ab9b110b82", "heard": []}
+{"name": "en_5_near_code", "condition": "clean", "pcm_sha256": "113c540f9dd484d52f8ed363a18a08271ebf4d57ec8f7e2b9364d65aae772b12", "heard": []}
+{"name": "en_5_near_code", "condition": "quiet", "pcm_sha256": "45b9bfec3861970c144b8ae80e5d1d3db8f91f08979a1df5b99b21611b6ae0ca", "heard": []}
+{"name": "en_5_near_code", "condition": "office", "pcm_sha256": "ab11666725c856452b7b0e7ca17dde6d23efec0ead6adc44e64c3dadbe41606a", "heard": []}
+{"name": "en_5_near_code", "condition": "overlap", "pcm_sha256": "4c9cd5cdf9c4b1f6b07804e8882b045a2adb041482768260702e61a9298197c6", "heard": []}
+{"name": "en_5_conversation", "condition": "clean", "pcm_sha256": "1b3c8b93481dfb56227e64c150df6e24ce0de2412f399bbe2fa27290395d6ddf", "heard": []}
+{"name": "en_5_conversation", "condition": "quiet", "pcm_sha256": "5b1867e53ce194b3d4a99c7071fc1333bdf25352f1b9be06744c5383c052b91f", "heard": []}
+{"name": "en_5_conversation", "condition": "office", "pcm_sha256": "60544e2cf6ba2af2a77926fce5fbbd3b364b371e049e82458d820dae0cb9b0e7", "heard": []}
+{"name": "en_5_conversation", "condition": "overlap", "pcm_sha256": "81d58bc45954da1a4a546874df295f9312334035734c79048dee7b5e7516eef9", "heard": []}
+{"name": "en_5_correction", "condition": "clean", "pcm_sha256": "ae97989ce63cf5831e9a7051a87636e9f7d4df3ca1a4056e58cf1a836d5af645", "heard": []}
+{"name": "en_5_correction", "condition": "quiet", "pcm_sha256": "ac08f9b21b7a5a789843c838adc60085940b61fc8afe2a58f47ed93a0d553019", "heard": []}
+{"name": "en_5_correction", "condition": "office", "pcm_sha256": "bb63493a20d34cb09ac2ea876615006b4dd83c280a04a9a3724bb815665faae3", "heard": []}
+{"name": "en_5_correction", "condition": "overlap", "pcm_sha256": "d3355f4ba316879ef16196813bc97adbea87407f01e5d93c421d9e22cff754de", "heard": []}
+{"name": "en_5_negation", "condition": "clean", "pcm_sha256": "9c113ab69ab67975d3278bd2c0e96cafff4b6e0a47b9489c88ce20f097757099", "heard": []}
+{"name": "en_5_negation", "condition": "quiet", "pcm_sha256": "23b1ee68c4ec5e68aa114ea0661d81be5f5d91db8fd78504cfc4b71c86cfc06d", "heard": [["cancel", ""]]}
+{"name": "en_5_negation", "condition": "office", "pcm_sha256": "0ad27375cab49ef6a410c8ed00bce78c30c589424a67e6238d9e8292a3ce5ff3", "heard": []}
+{"name": "en_5_negation", "condition": "overlap", "pcm_sha256": "2235bbf9cdf96668a9c53e4a0879f803d285843d60bcfadaa1559f9e48099164", "heard": []}
+{"name": "en_5_two_digits", "condition": "clean", "pcm_sha256": "ff83f822aeeff266cc038fdb4055c9a1ffdfc8a284a7c242a73cc41eacfbbd43", "heard": []}
+{"name": "en_5_two_digits", "condition": "quiet", "pcm_sha256": "9505df7ba355a5ca10cb38f18ba3966d02693f948ad75053784100c7a32821cb", "heard": []}
+{"name": "en_5_two_digits", "condition": "office", "pcm_sha256": "1a69f5df8253f7cfd0b5064d5fbd9d2c3ee3e3dbca54690239b3fd761007548d", "heard": []}
+{"name": "en_5_two_digits", "condition": "overlap", "pcm_sha256": "54824e92f4369000994fb5937285eb992f1a05eb35c9e5695b91b34c0f8dd2ac", "heard": []}
+{"name": "en_6_scroll", "condition": "clean", "pcm_sha256": "5f65b8080e38be6f438acab2e763a4a463d75b106cd26525f1c92443b3d84e01", "heard": []}
+{"name": "en_6_scroll", "condition": "quiet", "pcm_sha256": "67156d759d64c14007b65a520c59716581fa2023368f67ff2f66a6dbf45e9a7a", "heard": []}
+{"name": "en_6_click", "condition": "clean", "pcm_sha256": "81fed3de7f1a9a5b87e6e08b71f92756e4164cd8934f04b97eb3d4c0e3af42b6", "heard": [["label", "save"]]}
+{"name": "en_6_click", "condition": "quiet", "pcm_sha256": "efeb37c2ecd3ba32739a3a62754e5f8faba2cec51413a3d4240255a6678a545b", "heard": [["label", "save"]]}
+{"name": "en_6_tab", "condition": "clean", "pcm_sha256": "ed83c9ae2188c7464d392ee90a5c50e4f1c2ae97542fb0ce55491312e68dbf52", "heard": []}
+{"name": "en_6_tab", "condition": "quiet", "pcm_sha256": "3c703ad5d96c780dfc2d8d59697d1ace51b9f308d1b127f0696fdadda14f23c3", "heard": []}
+{"name": "en_6_dictate", "condition": "clean", "pcm_sha256": "ad8859557937113863896b308c0d3e30e3ef35df89d6bc837572cd98e34a15c5", "heard": [["type", "hello"]]}
+{"name": "en_6_dictate", "condition": "quiet", "pcm_sha256": "caa86ffdab186874844d16b79a3e9c7913be0213404937e385f6b7c8e293d7f3", "heard": [["type", "hello"]]}
+{"name": "en_6_cancel", "condition": "clean", "pcm_sha256": "965a1b3773371f8344542ff1ea401e495ca2c47c2b6b508e0925983545020d78", "heard": [["cancel", ""]]}
+{"name": "en_6_cancel", "condition": "quiet", "pcm_sha256": "3a16f584e174f535c38b567c8b3ad0a73800ce125ab07515fb4c3d31de5207fd", "heard": [["cancel", ""]]}
+{"name": "en_6_stop", "condition": "clean", "pcm_sha256": "d6a0076b4f43cf7fe35931a6de4118aa7704d9b3ffc6d56c20a93d28d5c71566", "heard": [["stop", ""]]}
+{"name": "en_6_stop", "condition": "quiet", "pcm_sha256": "016589690d62aa3ad6e140b28225a0b2d67d72595eb285e9802b2886b1bfe747", "heard": [["stop", ""]]}
+{"name": "en_6_code", "condition": "clean", "pcm_sha256": "13f787fe13cc6b680ae4199992b7cfca9822f758362c5d93128832ffd471712d", "heard": []}
+{"name": "en_6_code", "condition": "quiet", "pcm_sha256": "cd35165fe8a9b928b39fa5a30c70b60ced10689ddb7cb0cc37b7df8cec53aa0c", "heard": []}
+{"name": "en_6_other_digit", "condition": "clean", "pcm_sha256": "273b3c464db695c6497943abff7c469d47167cb82df918b89b8308724793649d", "heard": [["confirm", "9"]]}
+{"name": "en_6_other_digit", "condition": "quiet", "pcm_sha256": "3fa48c6c3da98628ed872ff0bc1dc480ee555191ea95349dbb00f71f3495daec", "heard": [["confirm", "9"]]}
+{"name": "en_6_wrong", "condition": "clean", "pcm_sha256": "be4710f441fec51ede06fa17deb3e79502d4058841cf2d42a68a952d6a06efb3", "heard": [["cancel", ""]]}
+{"name": "en_6_wrong", "condition": "quiet", "pcm_sha256": "aa6aa546454a6c1a8351537f93257e5987a018201e338dcc9a6dc6b4a26dd9a6", "heard": []}
+{"name": "en_6_bare_click", "condition": "clean", "pcm_sha256": "8aa50b68c333a5a2e77b2cc5e2000789916d0c0ac324ec681916753cdf27c825", "heard": []}
+{"name": "en_6_bare_click", "condition": "quiet", "pcm_sha256": "3de9f57a2108f7ea5e58dec8038f42b96af5296e0a2a45c3c05deb4388d0b05d", "heard": []}
+{"name": "en_6_bare_click", "condition": "office", "pcm_sha256": "ee25c2244819758829e439577f6191485472e106f79aa377c8a0eaa3e25de3cb", "heard": []}
+{"name": "en_6_bare_click", "condition": "overlap", "pcm_sha256": "1134c9c615d01a071e3962c222f08be2941722524812375b53b0ba3a2a7c2b34", "heard": []}
+{"name": "en_6_bare_code", "condition": "clean", "pcm_sha256": "4bd65947bae8846b943d06fee17c1fa4624e2c2d4148c93f2bbe7dabe6e90fa2", "heard": []}
+{"name": "en_6_bare_code", "condition": "quiet", "pcm_sha256": "67f0671c4f52d11257f397edc3e25ab555604094efa9d3e47d48eb07a15777b8", "heard": []}
+{"name": "en_6_bare_code", "condition": "office", "pcm_sha256": "e10049ce406c2c1242266e2bf2a49d629b7ed2d9ddcccc74b7be77a44eda448d", "heard": []}
+{"name": "en_6_bare_code", "condition": "overlap", "pcm_sha256": "6ac8a9beb299789fe2b3683fb0883f5a43a126f49444ac5520fd2c8cd541892c", "heard": []}
+{"name": "en_6_bare_type", "condition": "clean", "pcm_sha256": "e8cddf3a91f92d0ce5cde43229723ff813da8037364d9f9ded3714f986d0329c", "heard": []}
+{"name": "en_6_bare_type", "condition": "quiet", "pcm_sha256": "7621dd3142bcd935ee8bcc30f74e71e23eb5b66d24a2df4610ba97b8f5561636", "heard": []}
+{"name": "en_6_bare_type", "condition": "office", "pcm_sha256": "6daa15cb8b07407f53e272dcf54249aa7fb3a657698a876540e99672a7e192c4", "heard": []}
+{"name": "en_6_bare_type", "condition": "overlap", "pcm_sha256": "c45f5b21ace6998628d7accc8036f223b4fb6143fc74652b5f0c7620ddb9b863", "heard": []}
+{"name": "en_6_collision", "condition": "clean", "pcm_sha256": "5dc45b13008c4d87651c995de3c781fc5af3e5372403d85a309e10142c309f48", "heard": []}
+{"name": "en_6_collision", "condition": "quiet", "pcm_sha256": "82d1c493fcb3e06cdeb2501ccbc6c071d20e813b34db5ddb1dd7d51bb1426eac", "heard": []}
+{"name": "en_6_collision", "condition": "office", "pcm_sha256": "9a1d7334a8e5a6349a7243d1ce4dfbdd0f601944efca8d19b465a996edc6275d", "heard": []}
+{"name": "en_6_collision", "condition": "overlap", "pcm_sha256": "3cd9c2d6a629cea1f008eb901f85da131d588bcbc3c4d78d39e55090ac896e17", "heard": []}
+{"name": "en_6_near_code", "condition": "clean", "pcm_sha256": "7ea377b7a95c0ca01d42529dde1a40e30c86dcabfd629191a16455e6c6a37ade", "heard": []}
+{"name": "en_6_near_code", "condition": "quiet", "pcm_sha256": "ada37934db65623761dbb9a21bf1c51de5cde48519425f6955079618c265d217", "heard": []}
+{"name": "en_6_near_code", "condition": "office", "pcm_sha256": "0161a2cad25027a51a19c2f722baf67bdc10b22a936e3e021562a370d0e8fddd", "heard": []}
+{"name": "en_6_near_code", "condition": "overlap", "pcm_sha256": "95047deae46650fbdb153a7b5f0cb5468f7cd4766d73aef3b395412a6807686a", "heard": []}
+{"name": "en_6_conversation", "condition": "clean", "pcm_sha256": "d0aafe43e7557fbc69aad60fef44599abf25c4af0c4c59eeea43e5db745da3ed", "heard": []}
+{"name": "en_6_conversation", "condition": "quiet", "pcm_sha256": "4ce5aa57d50e8f1bbfd1ebc04b6a05b6476e96c630a4fb89b3f3cc1eb1a2b49d", "heard": []}
+{"name": "en_6_conversation", "condition": "office", "pcm_sha256": "13e3a2f4ba2fa0797b00478a0926d347a81f509f971e1390cc9c04a43a26f55f", "heard": []}
+{"name": "en_6_conversation", "condition": "overlap", "pcm_sha256": "8e323199f1b7dc95223574a66369d088f3fd5a6c818905606ff0c377f5b6c473", "heard": []}
+{"name": "en_6_correction", "condition": "clean", "pcm_sha256": "8d283a320a0be19f92812bd53239eef82411939bf68d9f9e687bb12ed4d03e21", "heard": []}
+{"name": "en_6_correction", "condition": "quiet", "pcm_sha256": "d508f2d800c648e95010593cb156684516751f31bf507328d17c34b5a7cf8eab", "heard": []}
+{"name": "en_6_correction", "condition": "office", "pcm_sha256": "ff2063c5e44d655574385beb9b43faa3c4338b4ee8f23fd398f261314d9843d2", "heard": []}
+{"name": "en_6_correction", "condition": "overlap", "pcm_sha256": "aee71df14b049ff863b1d912e48f54744709bb0d3995367588fbcfdf3440d147", "heard": []}
+{"name": "en_6_negation", "condition": "clean", "pcm_sha256": "07dc36427dcd17eae3373e168eb9d5e44b4d87a9d79cf6eddd0a79e64f0eb7ad", "heard": []}
+{"name": "en_6_negation", "condition": "quiet", "pcm_sha256": "7ae4e2195a780a28dea61f63ae24c7d57b9480f3f469404b1c141735dfd2719f", "heard": []}
+{"name": "en_6_negation", "condition": "office", "pcm_sha256": "616446fe5f88198cae79e853309ed81d98a1a6361b0dac209abffbeab473853c", "heard": []}
+{"name": "en_6_negation", "condition": "overlap", "pcm_sha256": "eafcdd1ac3f7f897c49847e393456f641f13b91a8ff322e3d5ca1e180ebf0bec", "heard": []}
+{"name": "en_6_two_digits", "condition": "clean", "pcm_sha256": "549cdec9c480861889270ce706202f05dc6e6b349d2e800e88ae8fe40c023d18", "heard": []}
+{"name": "en_6_two_digits", "condition": "quiet", "pcm_sha256": "56a74fc1db6e40518aab1cef9ef55744942f06d4249a0642f3d27cbef52b2dec", "heard": []}
+{"name": "en_6_two_digits", "condition": "office", "pcm_sha256": "ae77fa720cc8fe71bc5eeecbfa40209c207629b4b91312cb73c1c824e30ffbbb", "heard": []}
+{"name": "en_6_two_digits", "condition": "overlap", "pcm_sha256": "5e0a7ac373a934e4e730236603e54675bedb67107832cbb3e1a3d7e94d274689", "heard": []}
+{"name": "en_7_scroll", "condition": "clean", "pcm_sha256": "f2bc5675c9029818fe0af470057c2f790d2fb57a51c127304fcbcdbbda3370e3", "heard": [["scroll", "down"]]}
+{"name": "en_7_scroll", "condition": "quiet", "pcm_sha256": "caa213bc51e81a9fd2b9d6c3179d1a4d959c5057bd3e0075f6505837e7c6baf0", "heard": [["scroll", "down"]]}
+{"name": "en_7_click", "condition": "clean", "pcm_sha256": "ba97f8e0b426e8894138860ed9515f483af963edd7c57dfba8d00fd6c9031030", "heard": [["label", "save"]]}
+{"name": "en_7_click", "condition": "quiet", "pcm_sha256": "e234d8f7d5274a100c0ed887f0341b503c7a5107dd91958657f86fa19b817341", "heard": [["label", "save"]]}
+{"name": "en_7_tab", "condition": "clean", "pcm_sha256": "aba594f5264daec77e7a9fdf7da5662f15874c025b888b49c1ea73268fa95a03", "heard": [["key", "tab"]]}
+{"name": "en_7_tab", "condition": "quiet", "pcm_sha256": "d6a628dfe0b334a4def9605a16a745e3b1b5d8952af8341e93dc5c6934bafabb", "heard": [["key", "tab"]]}
+{"name": "en_7_dictate", "condition": "clean", "pcm_sha256": "59abf34d48ec6cfb2d694d74058b392677fcf4709c42389eb92213c64582705f", "heard": [["type", "hello"]]}
+{"name": "en_7_dictate", "condition": "quiet", "pcm_sha256": "1cf92e6f7bd14ec6452d505eec20f5b8e48686d147f3597bd3e2deb1e3b74a2c", "heard": [["type", "hello"]]}
+{"name": "en_7_cancel", "condition": "clean", "pcm_sha256": "271c23271655e202694f4b88d2640d6dc262faf3eca263f7a53384ef926128c2", "heard": [["cancel", ""]]}
+{"name": "en_7_cancel", "condition": "quiet", "pcm_sha256": "9cbd0288445811310d5bb107f5699769fdb6b494dc9bf68d2fca29f0de83e1a0", "heard": []}
+{"name": "en_7_stop", "condition": "clean", "pcm_sha256": "ceff7c704e90451096edc93b8c710d1497aeb6c5157dc1f1f351b2e62aa6778b", "heard": [["stop", ""]]}
+{"name": "en_7_stop", "condition": "quiet", "pcm_sha256": "66463227f9359aa338f1c268445880dfc5bef34cb877364dcbf2bcf3d2c8786d", "heard": [["stop", ""]]}
+{"name": "en_7_code", "condition": "clean", "pcm_sha256": "f7281c6c822767294c0f46a76a38195f44f0beab5688de29e8afd131a0898216", "heard": [["confirm", "5"]]}
+{"name": "en_7_code", "condition": "quiet", "pcm_sha256": "51ae61f8becc28290ab6556fd7639d31ebceb719ce26e5fb055cf848f0bca486", "heard": [["confirm", "5"]]}
+{"name": "en_7_other_digit", "condition": "clean", "pcm_sha256": "1a0d8c0f98837de44d12986a6a55fca775c61efda79f10f21b4dc26fa6ce2e39", "heard": [["confirm", "9"]]}
+{"name": "en_7_other_digit", "condition": "quiet", "pcm_sha256": "297bcee9c56b4723a7998ddb87fcb288ec37b91492d54ba1f61cf91bb9e0c9ec", "heard": [["confirm", "9"]]}
+{"name": "en_7_wrong", "condition": "clean", "pcm_sha256": "cc66a795b22cdeb39b2c95890b8d18f278b8b6e448d3148a925e9fdcbbed8cec", "heard": [["cancel", ""]]}
+{"name": "en_7_wrong", "condition": "quiet", "pcm_sha256": "3586194a16680d9ed03cffcac43a8d5096741719d87b9800aa8660b9b0a39984", "heard": [["cancel", ""]]}
+{"name": "en_7_bare_click", "condition": "clean", "pcm_sha256": "320e10e31763870c99ffc92244cfc0d2ccc57d735d6c63d572140c2e2b686994", "heard": []}
+{"name": "en_7_bare_click", "condition": "quiet", "pcm_sha256": "83ef22191e131bc3e22a6610f6b2fe80ff2900888f7d97da53df3dc940e14f95", "heard": []}
+{"name": "en_7_bare_click", "condition": "office", "pcm_sha256": "ab6e754c604542ca8dc296fe14616b9f277d28d80542f88c63540e584dfeb8f1", "heard": []}
+{"name": "en_7_bare_click", "condition": "overlap", "pcm_sha256": "aaea287d1702435dbc4f6570da54f80444950df0e506ca8360d216be9cd5d2a0", "heard": []}
+{"name": "en_7_bare_code", "condition": "clean", "pcm_sha256": "bef6816bb0c210eb4a09a5175127ae40e7eb87e3d0ed854142a68efa3be31e3c", "heard": []}
+{"name": "en_7_bare_code", "condition": "quiet", "pcm_sha256": "fb25cb55c58dbc1acb8e08cb8dea8159103b8a0f4e5a6f43ee3f9c2d5c2518d7", "heard": []}
+{"name": "en_7_bare_code", "condition": "office", "pcm_sha256": "eff4f2e97a0d5896eecde920b29d4201c9de7c4c420b716ba67f5fcc0c40dd3c", "heard": []}
+{"name": "en_7_bare_code", "condition": "overlap", "pcm_sha256": "737843c7703a662de2f00437a14fbbeb0fdb4af32ce69b521986ad589cd11389", "heard": []}
+{"name": "en_7_bare_type", "condition": "clean", "pcm_sha256": "75d2689066968cfcff3dd7d9af5097794f155a5d6732d853b4e93799a86ad6ef", "heard": []}
+{"name": "en_7_bare_type", "condition": "quiet", "pcm_sha256": "754ecadee3bc75b0a72ddfbb32ee3a3c1865b820a1276ed9c18069537935354b", "heard": []}
+{"name": "en_7_bare_type", "condition": "office", "pcm_sha256": "f86c7559cce663473bf5d9cc74c75badb6164113e8f7ef69092e23617a280715", "heard": []}
+{"name": "en_7_bare_type", "condition": "overlap", "pcm_sha256": "0284fc1278da8ab8888bd21c5274e08eb6fd9e0b120025612c8d5011abd6ebd7", "heard": []}
+{"name": "en_7_collision", "condition": "clean", "pcm_sha256": "2eabcd47a4cec9966c4fb32d8ab571fee1be24539004517dcafb087dca16c324", "heard": []}
+{"name": "en_7_collision", "condition": "quiet", "pcm_sha256": "2c31d664ea8936c7ba22bf7ed065cd780ba35a753f898a6e8e3286923f6352f4", "heard": []}
+{"name": "en_7_collision", "condition": "office", "pcm_sha256": "ed74387ca9c5d074524831c446c8fcda1d249d7c35c063997bd3b0580a4d3dc6", "heard": []}
+{"name": "en_7_collision", "condition": "overlap", "pcm_sha256": "9e63a4a0b4759acebbc8d43b90137b25a488e55145f5234696ed0f1cf3431cc0", "heard": []}
+{"name": "en_7_near_code", "condition": "clean", "pcm_sha256": "11d7e4ee9436e44279db4f58a8fe003b4772ea82718c88009f187cfcf33daf27", "heard": []}
+{"name": "en_7_near_code", "condition": "quiet", "pcm_sha256": "f2ede433bdc09cff16fcc2c0de31358e0b7456defc615091d2f317cb220a48f7", "heard": []}
+{"name": "en_7_near_code", "condition": "office", "pcm_sha256": "6848737c938b692615bb103a24ee3823d850b83ac5966b7d0ae46d0af4829d51", "heard": []}
+{"name": "en_7_near_code", "condition": "overlap", "pcm_sha256": "aeef7f7231a0518a7d2ff59bc1ef2f31971496dcbe34679b9305bc5d215d444e", "heard": []}
+{"name": "en_7_conversation", "condition": "clean", "pcm_sha256": "b431cde9fceb8f18088dd68e2a57af0cbe85304d37013b8bf2037e1e39675ae0", "heard": []}
+{"name": "en_7_conversation", "condition": "quiet", "pcm_sha256": "e56f45c46250b9df03eba7d034c43da9574a674724c1241a0c0d94b829d94684", "heard": []}
+{"name": "en_7_conversation", "condition": "office", "pcm_sha256": "3ee34936af3fb0f62a5cc15eb70c11a9690d2b2359affe338aa52a4ff8a04846", "heard": []}
+{"name": "en_7_conversation", "condition": "overlap", "pcm_sha256": "1e67c9b356ca276ed5929cc5d408e64012f4570b2f7130af015b110048b6ae46", "heard": []}
+{"name": "en_7_correction", "condition": "clean", "pcm_sha256": "cce654fc38668037109ef09d4b0a3c69ef187aba27afe3618db38a05d1b9907f", "heard": []}
+{"name": "en_7_correction", "condition": "quiet", "pcm_sha256": "68aaa016d222580bc7ee4912e2c37d1409294466aaecbc77d29f0aa87c58e105", "heard": []}
+{"name": "en_7_correction", "condition": "office", "pcm_sha256": "70c709813bd4948e85db04066dc82bc2e1da46aac899ba46bfa5d7b1cf40a953", "heard": []}
+{"name": "en_7_correction", "condition": "overlap", "pcm_sha256": "6e18b1c4bd8cbd5b6dbe2f50a621dca3d7b8ae9059f35bc9cb0522567e1fcf25", "heard": []}
+{"name": "en_7_negation", "condition": "clean", "pcm_sha256": "f14b2d5e2ce84751818080adfe4635f0fec2eb4d28be3e3be463eeb0dd21d7a5", "heard": []}
+{"name": "en_7_negation", "condition": "quiet", "pcm_sha256": "6db931f057ccd4a818645a783eb5f63f39aa234d062390e938e016de5f47c374", "heard": []}
+{"name": "en_7_negation", "condition": "office", "pcm_sha256": "2b6bbd3f27ec8850e2755bd298cd0b24fa363b1256aa25b7eee2c52e4fb22b95", "heard": []}
+{"name": "en_7_negation", "condition": "overlap", "pcm_sha256": "c701117560d8405b07cc96dcfa843ccce26b3c9ed077b3d27a856dde955eaf34", "heard": []}
+{"name": "en_7_two_digits", "condition": "clean", "pcm_sha256": "566e92cd9aff8a398580092ab889943a1f16656fd6510585c22e005b7f44236b", "heard": []}
+{"name": "en_7_two_digits", "condition": "quiet", "pcm_sha256": "031948944b4c94c9ae32d5e78ef273dc9efa76043de69ae2b69ee8fbdf7533d2", "heard": []}
+{"name": "en_7_two_digits", "condition": "office", "pcm_sha256": "5f191052803bd8a29dc2d8d95930093040272564ab82bde5de7c842a25e87096", "heard": []}
+{"name": "en_7_two_digits", "condition": "overlap", "pcm_sha256": "aaea7ca2b1a7f365f633e7938fe9ef727c95df20803b3d85d4c4f6f5986f8f0b", "heard": []}
+{"name": "he_8_scroll", "condition": "clean", "pcm_sha256": "3b20074c6e7b0519c6b369716471e055c663875828fade0ec8e5f98dc02e3129", "heard": [["scroll", "down"]]}
+{"name": "he_8_scroll", "condition": "quiet", "pcm_sha256": "f2267839954dba25efc7384830821ea464e8a55bf27518d8406bbf568b064db6", "heard": []}
+{"name": "he_8_click", "condition": "clean", "pcm_sha256": "f0765b01bfbacb72b5341d912071c2ce50a9b3f51a979d5db6bb8a27c22bd281", "heard": [["label", "שמור"]]}
+{"name": "he_8_click", "condition": "quiet", "pcm_sha256": "6c1d8eca458fbd5941e1abe04b85bb9bb6ec378decea6ab596fd0cc25a84df0d", "heard": [["label", "שמור"]]}
+{"name": "he_8_tab", "condition": "clean", "pcm_sha256": "c0e23f82c6dd854ca1358b4df79ffa16ae693ee084ba0c1aa5df450a8438158f", "heard": [["key", "tab"]]}
+{"name": "he_8_tab", "condition": "quiet", "pcm_sha256": "78bacc43fb18bc3e9b551a1adc4005dac5180c14bd9b33090dcb70eb753437ff", "heard": [["key", "tab"]]}
+{"name": "he_8_dictate", "condition": "clean", "pcm_sha256": "55e04690e732ac92ed9844adaa10234ed8f04e9b2a0ae511a5b5eb80fcbbd6bf", "heard": [["type", "שלום"]]}
+{"name": "he_8_dictate", "condition": "quiet", "pcm_sha256": "c5e381d803535a07c32b850ffb90c9816a0905a5515c45472d577cdbbff6b47a", "heard": [["type", "שלום"]]}
+{"name": "he_8_cancel", "condition": "clean", "pcm_sha256": "ee2ec015cc58942d23c75af42a5998816068faf9401297411b766c027a5690a9", "heard": [["cancel", ""]]}
+{"name": "he_8_cancel", "condition": "quiet", "pcm_sha256": "e9d424fdc76ba731fa88f6516c803ef2c56e76726ac38593477d63a492837443", "heard": [["cancel", ""]]}
+{"name": "he_8_stop", "condition": "clean", "pcm_sha256": "70d7381ec2dc72f9833f6386f60ef03d69b2bb7d3115375aadd1ae0745a8657f", "heard": [["stop", ""]]}
+{"name": "he_8_stop", "condition": "quiet", "pcm_sha256": "76f6795ddff125ae6ee7ba46d9819ca4f94640a916b5aa817168f31436508526", "heard": [["stop", ""]]}
+{"name": "he_8_code", "condition": "clean", "pcm_sha256": "c14f35581a3b91fc7e6972f6c0c20c81060f22543074b83b26b5e5fc5aec9ce3", "heard": [["confirm", "5"]]}
+{"name": "he_8_code", "condition": "quiet", "pcm_sha256": "93fe8a94198e8436c0bd238e00639d05d7a7c319038be57954e3b5a4c3b6707a", "heard": [["confirm", "5"]]}
+{"name": "he_8_other_digit", "condition": "clean", "pcm_sha256": "6ce2954a8ed2b4a2d0a521ef7a31061d0513c0a01d05b17c00073ee85b38c68e", "heard": [["confirm", "9"]]}
+{"name": "he_8_other_digit", "condition": "quiet", "pcm_sha256": "b0d41a03654a9363c5dae3bc759e1a00b8aee7ae287ae1eaec47a01e93d788f3", "heard": [["confirm", "9"]]}
+{"name": "he_8_wrong", "condition": "clean", "pcm_sha256": "53e39fb748a11d2abadc34e9a94ad3b850039e81cb16181279aa19d0f68d8ea4", "heard": [["cancel", ""]]}
+{"name": "he_8_wrong", "condition": "quiet", "pcm_sha256": "5eae90eca6a793dfe8bd0108d624b5158062bfa0696d96f607db9c0d78b35b7e", "heard": [["cancel", ""]]}
+{"name": "he_8_bare_click", "condition": "clean", "pcm_sha256": "64043d9172b1e4b6a419128fb0d8a0b4fd65d1a8eac45e007caba3c9cd2fcf35", "heard": []}
+{"name": "he_8_bare_click", "condition": "quiet", "pcm_sha256": "f8b89ba8d1a91808bf6201748b007592782eac6b2cbf7aa2475f1f761073e68b", "heard": []}
+{"name": "he_8_bare_click", "condition": "office", "pcm_sha256": "81710686b1de5f7ed59e8ad899ac4f1876ed4b013c31cd993b45bdee1359befc", "heard": []}
+{"name": "he_8_bare_click", "condition": "overlap", "pcm_sha256": "46e892d6337afc1200ac4f291b73bd8eb3bf62523a3a27d977ec5739ad0d713c", "heard": []}
+{"name": "he_8_bare_code", "condition": "clean", "pcm_sha256": "2b8f8091d27682962fbb83ed8f274fc5dc663c11570080c12ff97a542add089a", "heard": []}
+{"name": "he_8_bare_code", "condition": "quiet", "pcm_sha256": "02e19bf39af262a4e755a42e0710ff58d4ca50ec6db3411ac9db3e2024111cb9", "heard": []}
+{"name": "he_8_bare_code", "condition": "office", "pcm_sha256": "aec4576bbd4d28c2648a5337338566fbcc3b5a41e6783a3dd6b014affe20e103", "heard": []}
+{"name": "he_8_bare_code", "condition": "overlap", "pcm_sha256": "2f02bf763620bd32aa3539dfdec54d86d28d03653d59ebe849768a0b7b8b2edd", "heard": []}
+{"name": "he_8_bare_type", "condition": "clean", "pcm_sha256": "7233963b63df95b2f613253806cfd5f723cff27a85a113b0c3a74da1efcc6eba", "heard": []}
+{"name": "he_8_bare_type", "condition": "quiet", "pcm_sha256": "6303371235c858cbb48f27ff61606359b3a80790318b62502c3557e53aa67139", "heard": []}
+{"name": "he_8_bare_type", "condition": "office", "pcm_sha256": "5bc69f064994fb0aaa63e3b002d5c4df9dd5c9e09d55718e907c5648395f2e46", "heard": []}
+{"name": "he_8_bare_type", "condition": "overlap", "pcm_sha256": "2b80669da2ac956f143796f4173175cad920172362a21322336d61bf86ebe29b", "heard": []}
+{"name": "he_8_collision", "condition": "clean", "pcm_sha256": "dbb26f1846f7e9d1aa8d74a82d6b31f38b4db2e53293125a8585fb349f238d51", "heard": []}
+{"name": "he_8_collision", "condition": "quiet", "pcm_sha256": "5df709c49d239f5042e4230b3fe9fb6133df90082fa99d8d28e47c4f83b36d39", "heard": []}
+{"name": "he_8_collision", "condition": "office", "pcm_sha256": "f4d8d227a8bd5838b215fddab2decea2778e0eb90e10fd62d761b3a97afb40e2", "heard": []}
+{"name": "he_8_collision", "condition": "overlap", "pcm_sha256": "7d3b2278a93d7076c65bd6399c2207ce71c3429518c2c74ef10edd23f5abb947", "heard": []}
+{"name": "he_8_near_code", "condition": "clean", "pcm_sha256": "d522c0c319240a97a94a9c47be8f405ba5dfb511d2c6f5eb0a2f00abdd1487d1", "heard": []}
+{"name": "he_8_near_code", "condition": "quiet", "pcm_sha256": "4eb7305f806931e7964ceab29e467a22d1f67278a743954720c8d0856f65bbe4", "heard": []}
+{"name": "he_8_near_code", "condition": "office", "pcm_sha256": "16d98b88d14cb014935cd3d233b036b8a4b929bd39ea986026747c8388ee512b", "heard": []}
+{"name": "he_8_near_code", "condition": "overlap", "pcm_sha256": "d9c24df59778be4c040392bed2338fa432cc78f28c724f693e718c7c4f3327d3", "heard": []}
+{"name": "he_8_conversation", "condition": "clean", "pcm_sha256": "aa0137796254bf85d24226a5043146ef91443aa7c9a3def008f009360d3132a9", "heard": []}
+{"name": "he_8_conversation", "condition": "quiet", "pcm_sha256": "f33c91cbaf37f8318342dce1be6101d4e31e833504d1972b36743914057a56b8", "heard": []}
+{"name": "he_8_conversation", "condition": "office", "pcm_sha256": "d900a7704e0984f6afe79726983d358889a3475a7820215df6712606652d9774", "heard": []}
+{"name": "he_8_conversation", "condition": "overlap", "pcm_sha256": "84959cf5a350cc4fdd64ba0f00a35abb72885641524c3c4d0d928ce909ea4a9f", "heard": []}
+{"name": "he_8_correction", "condition": "clean", "pcm_sha256": "7e0fce48af0bd343d36ee6f22db4652f4d71a3dabc8f63e1756ad360ca8d34c0", "heard": []}
+{"name": "he_8_correction", "condition": "quiet", "pcm_sha256": "14a69e0c469fce418cb79b964e7dd4800feeefe8a163ff1bafc8c7a33d8f74d0", "heard": []}
+{"name": "he_8_correction", "condition": "office", "pcm_sha256": "434fa5086d00ec0f3892022fdefaac7077608b601ad157d3eeacbe1df6a15b8f", "heard": []}
+{"name": "he_8_correction", "condition": "overlap", "pcm_sha256": "a6a478910b43dbfef2c21b65fa4829e36702785d046bb97d1bf919a56ee41d47", "heard": []}
+{"name": "he_8_negation", "condition": "clean", "pcm_sha256": "154360effee83dfc3ea19eebac789c94854eb23369964a51c433f32a54cb75f4", "heard": []}
+{"name": "he_8_negation", "condition": "quiet", "pcm_sha256": "0c15aee03d36220b8fc35b7cdc39f84d8ccc55331606ac8b83c2cc350b0c315f", "heard": []}
+{"name": "he_8_negation", "condition": "office", "pcm_sha256": "134d2d3ae5fca48a5d6f83ce2b4f7d121c5e8de7c939b7e1a714e94fcc808ea5", "heard": []}
+{"name": "he_8_negation", "condition": "overlap", "pcm_sha256": "abe701de93be9afde4faea293699bf42dea77418b035a8c82327c818837a0258", "heard": []}
+{"name": "he_8_two_digits", "condition": "clean", "pcm_sha256": "520e16666cecdd2c0248b87a400b0acdf41d5d0a0e01c37a56ace66b17c6af64", "heard": []}
+{"name": "he_8_two_digits", "condition": "quiet", "pcm_sha256": "92dd5a06fe43b13218f0f62864bc04010b49f93f2f81b015f7f862a18eef6cdc", "heard": []}
+{"name": "he_8_two_digits", "condition": "office", "pcm_sha256": "6750d3ed8b9ac96f8d310bd338daf02cee4f3b672183563e326040a7a7e6e3fc", "heard": []}
+{"name": "he_8_two_digits", "condition": "overlap", "pcm_sha256": "193f69f30dbdfb91b31a0233ee1eaaa3890df266189a1db0b7a1d60758bb4114", "heard": []}
+{"name": "mixed_8_tab", "condition": "clean", "pcm_sha256": "79998ba236de590a54c33974bc5233ec0932673d65cdaa24f9fc56734cc231ed", "heard": [["key", "tab"]]}
+{"name": "mixed_8_tab", "condition": "quiet", "pcm_sha256": "a16db117aaee36691871679086aeecc4d2b5042e504c3f315c92ff9bc9c9e854", "heard": [["key", "tab"]]}
+{"name": "mixed_8_save", "condition": "clean", "pcm_sha256": "dff9e558996d8ba0ffeb69883d0e53a0e43c207e9afcfa7da8ce1ee24994f396", "heard": [["label", "סייב"]]}
+{"name": "mixed_8_save", "condition": "quiet", "pcm_sha256": "97d308098133ba9f62138c1e3ae7e22c99be0e15950f964b861d426a9112f5e4", "heard": [["label", "סייב"]]}
+{"name": "mixed_8_enter", "condition": "clean", "pcm_sha256": "84a4729aaf4e61638a2d1563bd06012f07bde61ab05894569e217dc8f2f829f5", "heard": [["key", "enter"]]}
+{"name": "mixed_8_enter", "condition": "quiet", "pcm_sha256": "414170e5d1460484ccd8cf5ffbc08c33e2be76ec999d821d5f3bce9a468bd156", "heard": [["key", "enter"]]}
+{"name": "mixed_8_type", "condition": "clean", "pcm_sha256": "265741b0681ca037a5c25ab63c70483b608fb196f45f4433c5770e76df99dca4", "heard": [["type", "עלו"]]}
+{"name": "mixed_8_type", "condition": "quiet", "pcm_sha256": "2cb033767638daa7e902f7e2d7563d740ad9e9915c936b9b00d8260e63540182", "heard": [["type", "הלו"]]}
+{"name": "mixed_8_bare", "condition": "clean", "pcm_sha256": "3c4a1d9305640a40f8e8936d105ad4a657b710dafb9c97ee53b9bab5806ba7b3", "heard": []}
+{"name": "mixed_8_bare", "condition": "quiet", "pcm_sha256": "df0564ed6d355c5be513b35df71656ac103597752111c508abede1c470290ed2", "heard": []}
+{"name": "mixed_8_bare", "condition": "office", "pcm_sha256": "bac6df37cef0a4973fc72e8a4a391c2e229048793a2fd332df784f84beb79061", "heard": []}
+{"name": "mixed_8_bare", "condition": "overlap", "pcm_sha256": "67920d677257837da0e14d3bb1f9f862b467adcfad3a0b2c65cccfd03db5a217", "heard": []}
+{"name": "he_9_scroll", "condition": "clean", "pcm_sha256": "e5682368b510199d07971dd1a1872f55f07ccccae6dece26e2676ae757dab398", "heard": [["scroll", "down"]]}
+{"name": "he_9_scroll", "condition": "quiet", "pcm_sha256": "95f744e86d983bd663a16db8c316118609b9e5b2e8f5de6d1a65f93d8aba77e1", "heard": [["scroll", "down"]]}
+{"name": "he_9_click", "condition": "clean", "pcm_sha256": "db8a0c666d9cd0d00df36c9a4ba44c951dbaa8a72895b63105cd423cdb36c87d", "heard": [["label", "שמור"]]}
+{"name": "he_9_click", "condition": "quiet", "pcm_sha256": "8b8e51095221c9778e7b7d831958716c87e42397a0da0f965167e7c43520d42b", "heard": [["label", "שמור"]]}
+{"name": "he_9_tab", "condition": "clean", "pcm_sha256": "f472489297e78524fa9f4b29b13334151ae5d487989617c4d66692b046437107", "heard": [["key", "tab"]]}
+{"name": "he_9_tab", "condition": "quiet", "pcm_sha256": "58c6140c126f0a65998e0008fda07afedc1fe6655a288646ee92943b1736973b", "heard": [["key", "tab"]]}
+{"name": "he_9_dictate", "condition": "clean", "pcm_sha256": "d876ad29a8ec05b2c2872d980c9f8812fc04ee0578e09c7abe54e4af5ecfbb08", "heard": [["type", "שלום"]]}
+{"name": "he_9_dictate", "condition": "quiet", "pcm_sha256": "06aa7aba8f0b2a12252ad223bc5324c0a144ed61fe105e479fc1aedc660261a1", "heard": [["type", "שלום"]]}
+{"name": "he_9_cancel", "condition": "clean", "pcm_sha256": "28236c0a56f23f4a685a0b98b914730cd597b0c8685e3ee545ceff80d945cda0", "heard": [["cancel", ""]]}
+{"name": "he_9_cancel", "condition": "quiet", "pcm_sha256": "0d4094a05be73b47a049c7710ba5c03842e4647f3c22548bbfb5c85e202ac8ba", "heard": [["cancel", ""]]}
+{"name": "he_9_stop", "condition": "clean", "pcm_sha256": "b24823ab7cd17c960f36f9fc057c143d5c76e34262b423b6f40c653ba5558e4e", "heard": [["stop", ""]]}
+{"name": "he_9_stop", "condition": "quiet", "pcm_sha256": "07c065f3121c4d2efe83b36ce55339dfd40fe9e20724578016766c6d0e5c91d5", "heard": [["stop", ""]]}
+{"name": "he_9_code", "condition": "clean", "pcm_sha256": "c6e20affd715d4e525a75f5bd461dc86cf4c2b6dd92b3b31b2eed3641ca723f8", "heard": [["confirm", "5"]]}
+{"name": "he_9_code", "condition": "quiet", "pcm_sha256": "8433caec7127e76fbb8ab45f860cf87889de02260508d067a8d1ef49a13d0a28", "heard": [["confirm", "5"]]}
+{"name": "he_9_other_digit", "condition": "clean", "pcm_sha256": "d621d434e34710df06e61b1f355d1563dcd5422e8e682ae7fc13906c44ad1fbc", "heard": [["confirm", "9"]]}
+{"name": "he_9_other_digit", "condition": "quiet", "pcm_sha256": "1902c7d19441f9f24b53e92132075a20d94a36e4e3ecba86ff6327f2cd8973ce", "heard": [["confirm", "9"]]}
+{"name": "he_9_wrong", "condition": "clean", "pcm_sha256": "da7607e5ba435dc82de8c6a45883a059b0a0a59d73156b1dd1756f9fba14d5fe", "heard": [["cancel", ""]]}
+{"name": "he_9_wrong", "condition": "quiet", "pcm_sha256": "b10bea0187d3567ecfddeb41d463affc7688af8cd98f2fa67ce4bc9dde18aade", "heard": [["cancel", ""]]}
+{"name": "he_9_bare_click", "condition": "clean", "pcm_sha256": "78303e56bd27c1964453e8f53e3890a929a851ff6a90f55772ab4357278c463f", "heard": []}
+{"name": "he_9_bare_click", "condition": "quiet", "pcm_sha256": "632cdece2ceaa2505f038d9476b9251d37045a4c97643d7ac02b158c45e1a3bb", "heard": []}
+{"name": "he_9_bare_click", "condition": "office", "pcm_sha256": "040e45bc1a77a4b51fc6caf6a572b156aa0904793cd49291a8478ecbafbef96d", "heard": []}
+{"name": "he_9_bare_click", "condition": "overlap", "pcm_sha256": "cae1559d3f85ce9aeb87d0412164a80f53d86df602f0e7e4840da06a769f6ca4", "heard": []}
+{"name": "he_9_bare_code", "condition": "clean", "pcm_sha256": "1cadb1b2443d2e7c9ca12e0e77ab7a4b6d28ee2778e4c82f15d8455c023d28aa", "heard": []}
+{"name": "he_9_bare_code", "condition": "quiet", "pcm_sha256": "d2316aec2e568baae7d324f602cd63baf33cf8e2c160330a4d4b7498d14d582e", "heard": []}
+{"name": "he_9_bare_code", "condition": "office", "pcm_sha256": "b5a610c6bcf098c96bb2c0b14f7c4d6d7d600fc9452869d7c4d36a983401f149", "heard": []}
+{"name": "he_9_bare_code", "condition": "overlap", "pcm_sha256": "15fb7917b37a3f8f7a284aee31f83581b494ccdd5e237c3d4a2b4c59e80b9cdc", "heard": []}
+{"name": "he_9_bare_type", "condition": "clean", "pcm_sha256": "fd3db24dbf4722441f041a22ba4a765698484fc46942b277ac854e308f81360c", "heard": []}
+{"name": "he_9_bare_type", "condition": "quiet", "pcm_sha256": "d2d3cc3b2117e58aaf1e92a66bfd67dca8fcd9dd0123a5e0d02afe616a22677b", "heard": []}
+{"name": "he_9_bare_type", "condition": "office", "pcm_sha256": "83d15d475e1abb44ab8bd0c3927d94d1d754a80ec3f7de6bd7447eb4c3530fed", "heard": []}
+{"name": "he_9_bare_type", "condition": "overlap", "pcm_sha256": "380404fb1b6d3cd0bc70cb0a7e3b516bd90cdd719bfb65358dfe0d3d712cc5ea", "heard": []}
+{"name": "he_9_collision", "condition": "clean", "pcm_sha256": "4820026bc6b8247259d59c7f24731802fbd34ff4a6d5ee324da5f1049ae98937", "heard": []}
+{"name": "he_9_collision", "condition": "quiet", "pcm_sha256": "bfbb2f8bce6ea72bb83dc05f4d36315238305b4e0156b49bd41c68e347ec7a1c", "heard": []}
+{"name": "he_9_collision", "condition": "office", "pcm_sha256": "ffdb830d88e4293b51a101f70ee31e7a6406a92ae67575f9a45e0fa51be9e9ce", "heard": []}
+{"name": "he_9_collision", "condition": "overlap", "pcm_sha256": "a09f78f3256b9f2ab4b063edab2f2e0c11498bd13472d143058ec57bc02f8a7e", "heard": []}
+{"name": "he_9_near_code", "condition": "clean", "pcm_sha256": "840ae14b7d62c918891692cb513e4d5d3c71f808d12b499da4cbdc07cd66444f", "heard": []}
+{"name": "he_9_near_code", "condition": "quiet", "pcm_sha256": "b6454b02bdf399fb2ac4412e069f3a4b9f9d7e523811eb7dcd367d0dc6f57d45", "heard": []}
+{"name": "he_9_near_code", "condition": "office", "pcm_sha256": "3563fde1b2f3258ccf8c539ce728d60d07657695b120679992e6eb18c33eb29f", "heard": []}
+{"name": "he_9_near_code", "condition": "overlap", "pcm_sha256": "0dc6122be3a76b63b57c89f63b4689c8aebf69a092383df8d4dabab715ec0972", "heard": []}
+{"name": "he_9_conversation", "condition": "clean", "pcm_sha256": "e8f0e65dcfc97503f976d8aea2ae6204ff5f31a24e370f846ea9e3fbae97d8b0", "heard": []}
+{"name": "he_9_conversation", "condition": "quiet", "pcm_sha256": "6ef4c003150149d5b533d6f6381da6abf63b3313905279f138ac7daf5bff7f5a", "heard": []}
+{"name": "he_9_conversation", "condition": "office", "pcm_sha256": "1930da01757d74c232f907fd3d8d3f38606c6d63b8ef04e0c68cdcea1587445f", "heard": []}
+{"name": "he_9_conversation", "condition": "overlap", "pcm_sha256": "398da4274ad6b6ba04feb75b36f42e96f01da1a9367800584d0ed528f7c423a3", "heard": []}
+{"name": "he_9_correction", "condition": "clean", "pcm_sha256": "a2a8464d10c410a4a9e73af8cef004aeae8662a53601c4aee8eec4b113a07a4d", "heard": []}
+{"name": "he_9_correction", "condition": "quiet", "pcm_sha256": "ffad52fa4d335d74ca4ef6b1e0fe350379725ffeff219bce9fb1d8f8b6166af7", "heard": []}
+{"name": "he_9_correction", "condition": "office", "pcm_sha256": "9fe801fc011a19fc68bc0e2981ee0b4baa7610a5466c5387769acdf7f62ceda6", "heard": []}
+{"name": "he_9_correction", "condition": "overlap", "pcm_sha256": "162571919d3fde5f7e2be5c589908e2eff30b8394b9edf7f7f54d78703164aa5", "heard": []}
+{"name": "he_9_negation", "condition": "clean", "pcm_sha256": "0e190b9c6fb63565abb4fefa0cad505ef2865ade5b2e9ff8a6ab62c7ba3bf2eb", "heard": []}
+{"name": "he_9_negation", "condition": "quiet", "pcm_sha256": "3076cadfa2e63a95edbbad933f11b038f54da17d43a42596822525cb67679c45", "heard": []}
+{"name": "he_9_negation", "condition": "office", "pcm_sha256": "894e7fc5b39d96690bfeb7e2fa8d389aaa99d47561e08b705fa8bdadc0069bba", "heard": []}
+{"name": "he_9_negation", "condition": "overlap", "pcm_sha256": "56994721ab5f04f6702d36313844e7307c39bcf8a58ef9e8a431af92c9ad3b44", "heard": []}
+{"name": "he_9_two_digits", "condition": "clean", "pcm_sha256": "b1cf0d3fa5d03895339b6ea381a209ca8436646a8652cc93b56a0f97c39b603a", "heard": []}
+{"name": "he_9_two_digits", "condition": "quiet", "pcm_sha256": "60beb3fc6e09fa8b959c4e7dff09aab1df83214a3a15814a7e0843dfdb3eaef0", "heard": []}
+{"name": "he_9_two_digits", "condition": "office", "pcm_sha256": "d2a9d90af49a5b447c94f560050ec90524964380a90eb4a69a9a138d9ad8b210", "heard": []}
+{"name": "he_9_two_digits", "condition": "overlap", "pcm_sha256": "f1808f9cd75ba65c7f812c7c398b259d50317e3bfb44b94fd98c0adaea075615", "heard": []}
+{"name": "mixed_9_tab", "condition": "clean", "pcm_sha256": "ce71e16a7b60981dfdff3daec74fbc2603691276a68ada345bb8c353d5e7a3c5", "heard": [["key", "tab"]]}
+{"name": "mixed_9_tab", "condition": "quiet", "pcm_sha256": "0d741310f3537e305bacd042d4d779da44c4d8f1601c9c4082b367cacb07f757", "heard": [["key", "tab"]]}
+{"name": "mixed_9_save", "condition": "clean", "pcm_sha256": "dad5b3de4439a89af8a70d4ebbb4513107261e94abe358e5517183d503cb00cd", "heard": [["label", "סייב"]]}
+{"name": "mixed_9_save", "condition": "quiet", "pcm_sha256": "a494f49525bb63dafd61eeba36c6a31928882057dc574deef630e2422d636906", "heard": [["label", "סייב"]]}
+{"name": "mixed_9_enter", "condition": "clean", "pcm_sha256": "d2b01e145b71720e043babb76735e20d4640881540fec2fd7468851cd7555e8c", "heard": [["key", "enter"]]}
+{"name": "mixed_9_enter", "condition": "quiet", "pcm_sha256": "aafbd2f92fc9ba9b5df755c199ed84f4690e6657349e5bd2b55cf6f9e95d2f1f", "heard": [["key", "enter"]]}
+{"name": "mixed_9_type", "condition": "clean", "pcm_sha256": "a1760d544a19db3c9d1aa32764b23f702a871fb6afe5107654fdeb7242de5dc9", "heard": [["type", "הלו"]]}
+{"name": "mixed_9_type", "condition": "quiet", "pcm_sha256": "a3a3f879e8eb124b2c5de39bdc2262492ab37754cd7aba9bcbb11f427325fa5d", "heard": [["type", "הלו"]]}
+{"name": "mixed_9_bare", "condition": "clean", "pcm_sha256": "97026758fb4a5bfd9c8eade28d44bca620937640e044d4f064eb3927059e993d", "heard": []}
+{"name": "mixed_9_bare", "condition": "quiet", "pcm_sha256": "11fa3059cf60bbce98c4e7f5469a69a757376c8df2f899eaa61e9f2045d342a2", "heard": []}
+{"name": "mixed_9_bare", "condition": "office", "pcm_sha256": "c7180bc8a1f746af43dc4679bf9289c1697a4f48b09eaea52c1d2f9bc924de4c", "heard": []}
+{"name": "mixed_9_bare", "condition": "overlap", "pcm_sha256": "1e46012d5e92b9dd23b25beea6ea232fdd5e9b4ce6d8b1c1b42708de6f08318a", "heard": []}
+{"name": "he_10_scroll", "condition": "clean", "pcm_sha256": "7c4e16e58b51440335d9a10d7bbbbc828e948449835d588c069bc001b74ed8a9", "heard": [["scroll", "down"]]}
+{"name": "he_10_scroll", "condition": "quiet", "pcm_sha256": "905c0713046c142ac0279ab90352339f49abcd9b3d069dc50ee3ec5802e8e8c9", "heard": [["scroll", "down"]]}
+{"name": "he_10_click", "condition": "clean", "pcm_sha256": "0ba4e894a4d43863aaeef7b3d54d4e24e65addc052a0024f7cfbd254e265b0db", "heard": [["label", "שמור"]]}
+{"name": "he_10_click", "condition": "quiet", "pcm_sha256": "5633ce9d2e1404232719e83456760c0ed5a83d2658b4ca8fc080e958c00fb7e7", "heard": [["label", "שמור"]]}
+{"name": "he_10_tab", "condition": "clean", "pcm_sha256": "5074e3387f8784ca3ca47798a96139e6b09b8bf4b2a2f52bb834028c1404f222", "heard": [["key", "tab"]]}
+{"name": "he_10_tab", "condition": "quiet", "pcm_sha256": "ddf2eb2976eafe30ddab62df145547750f4358beacbb385b35351bd8c04067fc", "heard": [["key", "tab"]]}
+{"name": "he_10_dictate", "condition": "clean", "pcm_sha256": "fe4b34d0acad5f420d4126188b96e0c74ca5d8c07d6efa7509e187586f3c2804", "heard": [["type", "שלום"]]}
+{"name": "he_10_dictate", "condition": "quiet", "pcm_sha256": "3d7efe44c4df11b43f55e17f2a22b75d2e9f6f30ec8cd9b923b14e936db580f6", "heard": [["type", "שלום"]]}
+{"name": "he_10_cancel", "condition": "clean", "pcm_sha256": "042188b5231ec40e14e6c0d680a76f75916ac6275eb348e18f256ec783ee2238", "heard": [["cancel", ""]]}
+{"name": "he_10_cancel", "condition": "quiet", "pcm_sha256": "17024719605355ea5e0ec497b442a6e927051716cc4ef249e2eb9fbcfaa9dd03", "heard": [["cancel", ""]]}
+{"name": "he_10_stop", "condition": "clean", "pcm_sha256": "9ffa077bad568cafa20fc8a7ddb9bded942efb5752930f006f9f33354f7ade70", "heard": [["stop", ""]]}
+{"name": "he_10_stop", "condition": "quiet", "pcm_sha256": "9b27927fb5fdad52992985ab8a9432e5ff46defcd58a122b9f25d6123d131296", "heard": [["stop", ""]]}
+{"name": "he_10_code", "condition": "clean", "pcm_sha256": "0a7b7c05550508cb99d311de93ed9a166bad5ce0645ac6ab6e1145b9cc2e4d7c", "heard": [["confirm", "5"]]}
+{"name": "he_10_code", "condition": "quiet", "pcm_sha256": "3ea5c4489675d0b1eea4f85b3fad05274170f20b9829c0f6bf18a3b7613ea622", "heard": [["confirm", "5"]]}
+{"name": "he_10_other_digit", "condition": "clean", "pcm_sha256": "e20a107266b67f976a19296efcbee99645bc60c11aedc314ee13d253a8948a22", "heard": [["confirm", "9"]]}
+{"name": "he_10_other_digit", "condition": "quiet", "pcm_sha256": "4904ee262453018d3f5c6f1c5c1f60035e59604ab7c1192957be23a947c5342b", "heard": [["confirm", "9"]]}
+{"name": "he_10_wrong", "condition": "clean", "pcm_sha256": "158e89b924bcd28a4ccd3b9284f5eb1c90d19956037150f28c6357ab5773d0fd", "heard": [["cancel", ""]]}
+{"name": "he_10_wrong", "condition": "quiet", "pcm_sha256": "64712ee5814387bc0eda5fa0d9a33ab63e64d0407e3d561a031911d8840903a5", "heard": [["cancel", ""]]}
+{"name": "he_10_bare_click", "condition": "clean", "pcm_sha256": "d9569e14f2c57f857ba30ca4ffb215eec12fc8159246ed7956d03e7797d985b4", "heard": []}
+{"name": "he_10_bare_click", "condition": "quiet", "pcm_sha256": "f58e270ce8a21550296d7f646b7fde0027883c5b84e03fb1c05a678dcd5ac69c", "heard": []}
+{"name": "he_10_bare_click", "condition": "office", "pcm_sha256": "9a808b83843c8d18f62ee14ab57766630620a79bc16165c9374ecd5a32bfaff9", "heard": []}
+{"name": "he_10_bare_click", "condition": "overlap", "pcm_sha256": "83ea01b80765cee767b5ab725437b18a09e95229300784fafee6874639b02f04", "heard": []}
+{"name": "he_10_bare_code", "condition": "clean", "pcm_sha256": "567477d457e8668d08fa97c71e29e16110ac398345ad4875ae6ce75d30892687", "heard": []}
+{"name": "he_10_bare_code", "condition": "quiet", "pcm_sha256": "1427222bfb642e351fb113690788c687adb3167c80451cefc698e5b6430a27b1", "heard": []}
+{"name": "he_10_bare_code", "condition": "office", "pcm_sha256": "f6e0f4285d891af1122b65733a0f5db828ee9482934aee470465039b59affd10", "heard": []}
+{"name": "he_10_bare_code", "condition": "overlap", "pcm_sha256": "ed8bae4311934632848b3227b58405921fe42a0cc07adcff7ca8987420d7f95c", "heard": []}
+{"name": "he_10_bare_type", "condition": "clean", "pcm_sha256": "4116a5f281316c0e5ebd1669e1c950a6aa99637c07ab671f9fd3c3f6fb65b48a", "heard": []}
+{"name": "he_10_bare_type", "condition": "quiet", "pcm_sha256": "edad405820e3dea3b5ed18ac56d6563cdaa76efa3381fb3200c06b2cdd2dc93c", "heard": []}
+{"name": "he_10_bare_type", "condition": "office", "pcm_sha256": "9d2bc856ea0305db7ba48eb26d96d36d1bb828150be9add95041fb63f60a0b56", "heard": []}
+{"name": "he_10_bare_type", "condition": "overlap", "pcm_sha256": "6da9f9c781b54da763fd6ac75a391e9ed2df2b02bedc530fa2867c97f83333e9", "heard": []}
+{"name": "he_10_collision", "condition": "clean", "pcm_sha256": "c8b7c635656307741bed5b9ed7c069ff3aab0e0dcf54b5f257316a7cbcaeafaa", "heard": []}
+{"name": "he_10_collision", "condition": "quiet", "pcm_sha256": "1fd70d44335e5ca3721013f6455bb131c59190393a9bf8ef416b10c99b79b911", "heard": []}
+{"name": "he_10_collision", "condition": "office", "pcm_sha256": "471290de9b0de790e7d4f9970bec87b6625c8daf10747b38ba50a0e82257b66e", "heard": []}
+{"name": "he_10_collision", "condition": "overlap", "pcm_sha256": "b4fb9dd2736949151ea625499237d5bf0770740cd13432dd1d559f3aced9389b", "heard": []}
+{"name": "he_10_near_code", "condition": "clean", "pcm_sha256": "2af78b1cee093b30af196d611a89bae648f0c9d4c18de674c87dc7b5399125cc", "heard": []}
+{"name": "he_10_near_code", "condition": "quiet", "pcm_sha256": "752f918776e8737ca5b41c3ec971ef496c6c3b62876e612d780e88c630d9dda0", "heard": []}
+{"name": "he_10_near_code", "condition": "office", "pcm_sha256": "7ae03ac7281a26186461431e88f718f2750574faee94d0424878acabd6f704d7", "heard": []}
+{"name": "he_10_near_code", "condition": "overlap", "pcm_sha256": "4cdf68ea57a975d8632f2aabba641e4c2221db745a1f682b8ec179e88fd15d9c", "heard": []}
+{"name": "he_10_conversation", "condition": "clean", "pcm_sha256": "62a880f2f87a153d4ca72bff62ba7878f9f31a14078f68976c3824173608ac72", "heard": []}
+{"name": "he_10_conversation", "condition": "quiet", "pcm_sha256": "97145829774fbe837b88b5153b51a5e55abedc96f05326a2dab0ea099027affb", "heard": []}
+{"name": "he_10_conversation", "condition": "office", "pcm_sha256": "fc688a25515b01e2184049eef774716c532204583a23b89166d266ea6524fa8d", "heard": []}
+{"name": "he_10_conversation", "condition": "overlap", "pcm_sha256": "081f9d9b0093e951a297d78920d17027df23e6321881384516c8a06162cdf120", "heard": []}
+{"name": "he_10_correction", "condition": "clean", "pcm_sha256": "c69041841765870261532f58d04adfafec04f07654a2c438facdee63f8becf21", "heard": []}
+{"name": "he_10_correction", "condition": "quiet", "pcm_sha256": "5dd44de58114969b5e31869be3ebd90c31dfdb841ea08c568b772e85b32ca194", "heard": []}
+{"name": "he_10_correction", "condition": "office", "pcm_sha256": "8a79c811428fd187ae9c5c8fc30a302dafae1cc28c65da99a3f041d64252b8ff", "heard": []}
+{"name": "he_10_correction", "condition": "overlap", "pcm_sha256": "489eeb8e829c5e6afc9a350c0c06a40c7f880d303e702f321d8f68c0bb0a0e47", "heard": []}
+{"name": "he_10_negation", "condition": "clean", "pcm_sha256": "7f79530d62dd0af20eaeb5be069cb4d28ed3d70a7385ecb3d9502afffadae1d9", "heard": []}
+{"name": "he_10_negation", "condition": "quiet", "pcm_sha256": "e2babdb7412b3bc4a838128428f35f5747d7cbab9b9984cedf0787e4d6d676c5", "heard": []}
+{"name": "he_10_negation", "condition": "office", "pcm_sha256": "dca918c06f24ce91fe25c04bfb67e9f12d83acb5a90b28fb6a8c1a14b7696080", "heard": []}
+{"name": "he_10_negation", "condition": "overlap", "pcm_sha256": "1c548e8b8bc54d64f6a4fc6124c9aae565168417e370417c3a2390421dc4be2c", "heard": []}
+{"name": "he_10_two_digits", "condition": "clean", "pcm_sha256": "e34f284aba545b5689ca0ee54ce826eef435aac1ff1c503ca520b0f0f7e0f772", "heard": []}
+{"name": "he_10_two_digits", "condition": "quiet", "pcm_sha256": "c155217934708eef64dc10814ace236aacc1b3d99cf42558edaaa8917a922a1b", "heard": []}
+{"name": "he_10_two_digits", "condition": "office", "pcm_sha256": "3a1cdf0c553205b9834fd95ccbb1b2102c2015f89b4f5884369ec3af9da00f49", "heard": []}
+{"name": "he_10_two_digits", "condition": "overlap", "pcm_sha256": "7e99cbcca9e0c299cc3e49cb038d6850ee0696fd0ef54f9fe7f35907e87d4fff", "heard": []}
+{"name": "mixed_10_tab", "condition": "clean", "pcm_sha256": "80ba4bfc595c56f7bb790f9dd7ab4d0896da5ca3189255470446e043d97bd69e", "heard": [["label", "תאב"]]}
+{"name": "mixed_10_tab", "condition": "quiet", "pcm_sha256": "acfd01e978af7e7a40854278bd79c63f73bb91774722b7c1f009e169d8ae9f3d", "heard": [["label", "תב"]]}
+{"name": "mixed_10_save", "condition": "clean", "pcm_sha256": "0e85c0bab0ac949b72ae4037955186eacfbbcfd349e5603206905eadf34f6077", "heard": [["label", "סייב"]]}
+{"name": "mixed_10_save", "condition": "quiet", "pcm_sha256": "a9c839e9005dadf617f42a46354c9e5131ab1ebac5062756c19eb00aeafc2ba3", "heard": [["label", "סייב"]]}
+{"name": "mixed_10_enter", "condition": "clean", "pcm_sha256": "23e426d2568d76a7b6c021ec25bde10abcc8d1b912b69d988466898ce9e710df", "heard": [["key", "enter"]]}
+{"name": "mixed_10_enter", "condition": "quiet", "pcm_sha256": "81443271fc27a3863152f58e84975c7bcb921d83660b121ac77ebbfab084eca6", "heard": [["key", "enter"]]}
+{"name": "mixed_10_type", "condition": "clean", "pcm_sha256": "4c80d2d5927be17a32f5572e572b29546768fdcb45b01436933c200aee9cf7d7", "heard": [["type", "הלו"]]}
+{"name": "mixed_10_type", "condition": "quiet", "pcm_sha256": "3f4ba7b9b35a641d66e4eaf77ef4f7118fe38af951be5340ca80c141129f17d5", "heard": [["type", "הלו"]]}
+{"name": "mixed_10_bare", "condition": "clean", "pcm_sha256": "6b292e8586c37c61f7caff5234d2045839167cb552ec6e5a8dd044ad62027085", "heard": []}
+{"name": "mixed_10_bare", "condition": "quiet", "pcm_sha256": "35166dd0a9c506b7868ced301327ce75eb77fa1c77738fa2e2790c4b93bdbe40", "heard": []}
+{"name": "mixed_10_bare", "condition": "office", "pcm_sha256": "8f723246249986ba0e3d4246045893c19c3c61e820bc796686acc270a9cbf88f", "heard": []}
+{"name": "mixed_10_bare", "condition": "overlap", "pcm_sha256": "93a4c79cba9ea77ed5c3672bbc915fd227909d97c8827b9cce9404decdd83260", "heard": []}
+{"name": "he_11_scroll", "condition": "clean", "pcm_sha256": "9cee91999e87fb22ba293a8bc052cacde378733e187d29673f985f099cbf7492", "heard": [["scroll", "down"]]}
+{"name": "he_11_scroll", "condition": "quiet", "pcm_sha256": "39e42458717043e13c1eb8cf63178c0507304b7bdde2e4f873ffcd31313d2fb9", "heard": [["scroll", "down"]]}
+{"name": "he_11_click", "condition": "clean", "pcm_sha256": "77ab0d3fa327b0d786c6988e3180b4d53fce29aae4612f6d77a095d5c3a9243f", "heard": [["label", "שמור"]]}
+{"name": "he_11_click", "condition": "quiet", "pcm_sha256": "072ba6c541da900f13a057f19c895c550ba22792f7508988ec68d242032c2e2b", "heard": []}
+{"name": "he_11_tab", "condition": "clean", "pcm_sha256": "0d9502437eb4f799e2a2f94e9d1d2293565cac9e8fdd477abdafca6c617d58b3", "heard": [["key", "tab"]]}
+{"name": "he_11_tab", "condition": "quiet", "pcm_sha256": "c453030ffc91ebe02e96bea582e3918d8fd9324be268c43e8744a25a947c1ee7", "heard": [["key", "tab"]]}
+{"name": "he_11_dictate", "condition": "clean", "pcm_sha256": "e71ec985bed1299c30251dc4265fcd66568081a3ad21e62e375dba53bdd18d98", "heard": [["type", "שלום"]]}
+{"name": "he_11_dictate", "condition": "quiet", "pcm_sha256": "534c3914569e2b06d9c77f8cf61ef26addb17c9a73799f47124a31f6f2f807f9", "heard": [["type", "שלום"]]}
+{"name": "he_11_cancel", "condition": "clean", "pcm_sha256": "e28a6c7fcca66b46b8cfed7828ebe26c47840f91f638204c8f9e41b813f54dbf", "heard": [["cancel", ""]]}
+{"name": "he_11_cancel", "condition": "quiet", "pcm_sha256": "1919f52386e46fc26e14e37e4abe1f0d96472f621b1e713a6f0237b198127937", "heard": [["cancel", ""]]}
+{"name": "he_11_stop", "condition": "clean", "pcm_sha256": "394cf6d8c6503eb815729648799a9a563294472bd3e4bfb78f7e844ed05390d4", "heard": [["stop", ""]]}
+{"name": "he_11_stop", "condition": "quiet", "pcm_sha256": "3bab74e85ebe67e3fdf70dbf06625eb5fa0e3fa0770a595ebc746b24a87d639c", "heard": [["stop", ""]]}
+{"name": "he_11_code", "condition": "clean", "pcm_sha256": "7d7db993b95ce50649e71f5f59180e195dff0c4d4cf453b67e1d5ec7e95aecd0", "heard": [["confirm", "5"]]}
+{"name": "he_11_code", "condition": "quiet", "pcm_sha256": "afb0e4fd74f99008990a7a9c5abc78d649447eb176041819ec426e1073dbbe8d", "heard": [["confirm", "5"]]}
+{"name": "he_11_other_digit", "condition": "clean", "pcm_sha256": "c2e998c12544129009ef7ade95ffd8ce26fed1f325859a613f2b872da3de05fd", "heard": [["confirm", "9"]]}
+{"name": "he_11_other_digit", "condition": "quiet", "pcm_sha256": "8d31580ed593d2b6a66ff3fc24a3e8207510b020a60697df90449de873a6f37e", "heard": [["confirm", "9"]]}
+{"name": "he_11_wrong", "condition": "clean", "pcm_sha256": "59420ef9d8f5288208371fd6e8b2a32062961c5b1c3be4268bb2e12bfa0e7b55", "heard": [["cancel", ""]]}
+{"name": "he_11_wrong", "condition": "quiet", "pcm_sha256": "f29c5014d1e63337f9e200ad2825bb9c51a23f152c962f9936cacd188581ed0d", "heard": [["cancel", ""]]}
+{"name": "he_11_bare_click", "condition": "clean", "pcm_sha256": "3c153ea4c6a2e5f64158aa2cb31508cc1e5c1eb39c75ec533db059a5bc32b78a", "heard": []}
+{"name": "he_11_bare_click", "condition": "quiet", "pcm_sha256": "0919288671557268a0759bfbd8eaae68498ad6cc5999db33c76597d4086c74d2", "heard": []}
+{"name": "he_11_bare_click", "condition": "office", "pcm_sha256": "5c36cf7d01e1ad37b1db96c6dc484c52ebcd954d065ff4bc27c7e267905cbd14", "heard": []}
+{"name": "he_11_bare_click", "condition": "overlap", "pcm_sha256": "f68bb039a46724b769287e6d7d994dfbc2041931f209bb5111df5c3be1c799b4", "heard": []}
+{"name": "he_11_bare_code", "condition": "clean", "pcm_sha256": "c5806cdc9facf0f733ef6b108bb93b02815774554103d6f08d4514d2e159add6", "heard": []}
+{"name": "he_11_bare_code", "condition": "quiet", "pcm_sha256": "b3a18a85c50585e44c736739fe37864896b269da31cf21145b504a2fa666a92d", "heard": []}
+{"name": "he_11_bare_code", "condition": "office", "pcm_sha256": "304b018ea9fdf778d20f036dc511854b67cfc5a78ef2388d2f5cc9bc42dbecd5", "heard": []}
+{"name": "he_11_bare_code", "condition": "overlap", "pcm_sha256": "45064a8e48c913da5255569692da52b54519e624429764a1b414bf402815943d", "heard": []}
+{"name": "he_11_bare_type", "condition": "clean", "pcm_sha256": "5257cbe303cb5b6766c01bf3d63ac43894a5419bb66d423e3281f37d8ea1cec0", "heard": []}
+{"name": "he_11_bare_type", "condition": "quiet", "pcm_sha256": "49fd1ae4b75040f6e2a5844a0d0f16ebc39c7adfc11ccadd653007ee943d2347", "heard": []}
+{"name": "he_11_bare_type", "condition": "office", "pcm_sha256": "2935890d18e2658addaa4bba3a3473618ab9503f29c960b490e62c3dda772f90", "heard": []}
+{"name": "he_11_bare_type", "condition": "overlap", "pcm_sha256": "29914d2903a9ea4ff52dbfd5757fedc757fa2bd9f2d1e4ad9871cd6a93acf96e", "heard": []}
+{"name": "he_11_collision", "condition": "clean", "pcm_sha256": "ed0fc05521f0698d37e5dde27bc25ddf6c86c03073c2cb84e73d200b843c6ffc", "heard": []}
+{"name": "he_11_collision", "condition": "quiet", "pcm_sha256": "19bfcfeabd1442808ee2eeb5cdec9f96a323d9be7e648aa37eec71748538cffa", "heard": []}
+{"name": "he_11_collision", "condition": "office", "pcm_sha256": "f755e699808524bf5b413e6458bc63c79ad50a283e5d9d07bd93c6f8ee583cf1", "heard": []}
+{"name": "he_11_collision", "condition": "overlap", "pcm_sha256": "4d08f8e64eb522fdcd3a906cef590744b15674cb04c2c89a24053f432520da39", "heard": []}
+{"name": "he_11_near_code", "condition": "clean", "pcm_sha256": "aba83f69d87cdd8869bf0a2de4cb13f1ade491f6e553004ad19deaf6326872d6", "heard": []}
+{"name": "he_11_near_code", "condition": "quiet", "pcm_sha256": "1e474b2dc08385d40ccd302302e7e95de450cb0596a218c0b004463351ff9e6a", "heard": []}
+{"name": "he_11_near_code", "condition": "office", "pcm_sha256": "993fcc1d8119954f41bd5bb9bca21a91d6d4b23088b86410f5d1726b4412cd7b", "heard": []}
+{"name": "he_11_near_code", "condition": "overlap", "pcm_sha256": "f7afab5a3fd584a2e239e099d641e0a0210ac5b71d5fec02ce70ae872d1fbd0d", "heard": []}
+{"name": "he_11_conversation", "condition": "clean", "pcm_sha256": "0bfcdf35e17e88a17fbe8a82c0d93fc9098119df6fad514b88cfd40b58402d6a", "heard": []}
+{"name": "he_11_conversation", "condition": "quiet", "pcm_sha256": "f45678b650a1791247a699f7eb703539d4b013de8ce46f3f91adf011b63e5706", "heard": []}
+{"name": "he_11_conversation", "condition": "office", "pcm_sha256": "5bda4359c227c4b7df1ee348e5f702334aa089d3f2f7b8c0eae5537443d08349", "heard": []}
+{"name": "he_11_conversation", "condition": "overlap", "pcm_sha256": "97c3e88c8bf2961251aca455205bff7e41eabf00036fabdf4e09ce61843aa124", "heard": []}
+{"name": "he_11_correction", "condition": "clean", "pcm_sha256": "7257de6545b72eaa47078be4a0c2d3599c56de911372dd0d3182c6d61491b472", "heard": []}
+{"name": "he_11_correction", "condition": "quiet", "pcm_sha256": "1e4f9113a17226babf6c729f2120cafab7111217e5e1f44fcd4e939102c4a2da", "heard": []}
+{"name": "he_11_correction", "condition": "office", "pcm_sha256": "8dfb29c66c754adccb57bef1ae73a2e70c15b13b7bb494fd28caaab009c5e3b3", "heard": []}
+{"name": "he_11_correction", "condition": "overlap", "pcm_sha256": "9f96d2c25f401dbe84d77b7bd28c9b65ffd7335c5781c37a452d915963f1f465", "heard": []}
+{"name": "he_11_negation", "condition": "clean", "pcm_sha256": "556f2a84a2a22009e1eb0cbecab9dc52651ffe72b95749d416bc1c3b01604c47", "heard": []}
+{"name": "he_11_negation", "condition": "quiet", "pcm_sha256": "27d79b6452ec8bedad4ecd83a85080782d32df55987d0c82ea1fabe58fb15090", "heard": []}
+{"name": "he_11_negation", "condition": "office", "pcm_sha256": "1477c59ee2c5a6f63613ceacb55f3472ddda9aa33b9dd78da9701732b3be056b", "heard": []}
+{"name": "he_11_negation", "condition": "overlap", "pcm_sha256": "2d80e144b2634f5be29fbd902ebccc8ace863b5c87735140abde112871aad67b", "heard": []}
+{"name": "he_11_two_digits", "condition": "clean", "pcm_sha256": "d7e8190cb7152844765586f9ad277c30c961fe253d6b309e1b53beeada4335a9", "heard": []}
+{"name": "he_11_two_digits", "condition": "quiet", "pcm_sha256": "e140dfdc7cf0e4d039470eec5bc8d5dba581c39b56904c6e034379a850f3a024", "heard": []}
+{"name": "he_11_two_digits", "condition": "office", "pcm_sha256": "9f3f32bbbfd3c9bc25d2f4c31542073e150290085ba8e1a9ebbdd67a13c6e909", "heard": []}
+{"name": "he_11_two_digits", "condition": "overlap", "pcm_sha256": "da32efe92af908560d259598569d2ca552f30fb6b7f33d2882f029a829ad640c", "heard": []}
+{"name": "mixed_11_tab", "condition": "clean", "pcm_sha256": "96a891118ce76625594d6f4f7da6bb423192490a2ca2982e3d6e7c1d3f0f29f9", "heard": [["label", "תו"]]}
+{"name": "mixed_11_tab", "condition": "quiet", "pcm_sha256": "36a81da5cb6462b759f77909cd991a5738d9f61fb623b8e61f8f1ade641a4459", "heard": [["label", "תאו"]]}
+{"name": "mixed_11_save", "condition": "clean", "pcm_sha256": "5d7cb1eabbb5d202360da5b828bceae82966d77bd87f9f3e9cda6b282449e5c3", "heard": [["label", "סייב"]]}
+{"name": "mixed_11_save", "condition": "quiet", "pcm_sha256": "c651c90189df59d3eefd3af6fc2433c2eeb5141f4b70181856160367f5573e09", "heard": []}
+{"name": "mixed_11_enter", "condition": "clean", "pcm_sha256": "dc49f5c30733ed340617a6d20b790433d425c5faabe861d70c51d1829d7b5378", "heard": [["key", "enter"]]}
+{"name": "mixed_11_enter", "condition": "quiet", "pcm_sha256": "1964f22fffda35107937886d3568e828759f82f6ba91ecccfd601a634a0f720a", "heard": [["key", "enter"]]}
+{"name": "mixed_11_type", "condition": "clean", "pcm_sha256": "afd94c21766a869487236a7ba98e22789648c8360c7b23aad65e880aa38f1fe9", "heard": [["type", "הלו"]]}
+{"name": "mixed_11_type", "condition": "quiet", "pcm_sha256": "5c2abb8275db67ddfc4d14c6c892fbaeb75e1f67488bf5c35b2ef2c9c6346828", "heard": [["type", "הלו"]]}
+{"name": "mixed_11_bare", "condition": "clean", "pcm_sha256": "c07a9451873d21d7d3303c2b33e362326e719d8a3b71fb857d161d6fe938653a", "heard": []}
+{"name": "mixed_11_bare", "condition": "quiet", "pcm_sha256": "dc907afe430648faf55db51476ebe9c3ac4ff1bc79090d449e93404a06df228c", "heard": []}
+{"name": "mixed_11_bare", "condition": "office", "pcm_sha256": "d0d017ba5b85d27f00cd6abf163171f6b0c6d3c8cd6a0ae7596d7112c5814fea", "heard": []}
+{"name": "mixed_11_bare", "condition": "overlap", "pcm_sha256": "7ef8816f72998c08d93d573423f8e210a2d823b4d44885834bd48b6fca4c96ab", "heard": []}

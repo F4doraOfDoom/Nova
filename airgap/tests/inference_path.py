@@ -309,13 +309,13 @@ class InferencePath(unittest.IsolatedAsyncioTestCase):
 
         def delayed(*args):
             if self.model.requests:
-                time.sleep(0.13)
+                time.sleep(0.53)
             return respond(*args)
 
         self.model.respond = delayed
         result = await self.series()
         self.assertFalse(result.passed)
-        self.assertGreater(result.slowest.full, 130)
+        self.assertGreater(result.slowest.full, 530)
         self.assertNotIn("rest", dict(result.slowest.stages))
         self.assertIn("SPEED MISSED", self.log[-1])
 
@@ -362,13 +362,13 @@ class InferencePath(unittest.IsolatedAsyncioTestCase):
             ]
             self.assertEqual(len(timings), 20)
             self.assertEqual(report["elapsed_ms"], timings)
-            under = sum(ms < 100 for ms in timings)
+            under = sum(ms < 500 for ms in timings)
             self.assertEqual(report["under"], under)
             self.assertIs(report["met"], under == 20)
             self.assertEqual(run.returncode, 0 if under == 20 else 3)
             self.assertNotIn(self.model.key, out)
             self.assertNotIn(self.model.key, path.read_text())
-            self.assertIn(f"{under}/20 under 100 ms", out)
+            self.assertIn(f"{under}/20 under 500 ms", out)
             self.assertIn("P95", out)
             self.assertIn("With model", out)
             self.assertIn("Recorded separately", out)

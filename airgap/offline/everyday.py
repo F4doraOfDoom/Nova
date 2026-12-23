@@ -106,11 +106,15 @@ WINDOWS = {
 }
 
 OPEN = r"(?:open|show|bring up|pull up|take me to|go to)(?: me)? (?:the )?"
-HE_OPEN = r"(?:ת?פתחי?|תראה|תראי|הצג|תציגי?|תעלה|תעלי)(?: לי)? (?:את )?"
+HE_OPEN = r"(?:ת?פתח[יו]?|תרא[הי]|הצג|תציג[יו]?|תעל[הי]|אפשר לראות|אפשר לפתוח)(?: לי)? (?:רגע )?(?:את )?"
 MOVE = r"(?:(?:go|switch|jump|move|take me|skip) to (?:the )?)?"
 HE_MOVE = r"(?:(?:ת?עבור|ת?עברי|תחזור|תחזרי|קח אותי|קחי אותי|ת?דלג[יו]?|תעבירי? אותי) ל[- ]?)?"
 FILE = r"(?:the |this )?(?:file|item|folder|selection)"
-HE_FILE = r"(?:הקובץ|התיקייה|הפריט)(?: הזה| הזאת| שנבחר| המסומן)?"
+ITEM = r"(?:file|folder|item)"
+HE_ITEM = r"(?:קובץ|תיקיי?ה|פריט)"
+HE_MARKED = r"(?:שבחרתי|שסימנתי|שנבחרה?|המסומ(?:ן|נת))"
+HE_FILE = rf"ה{HE_ITEM}(?: הזה| הזאת| הזו| {HE_MARKED})?"
+HE_CHROME = r"ב[- ]?(?:כרום|chrome|google chrome|גוגל כרום)"
 SOUND = r"(?:ה[- ]?)?(?:ווליום|עוצמת הקול|קול|volume|סאונד|שמע)"
 AMOUNT = r"(?: לי)?(?: קצת| טיפה| מעט)? (?:את )?"
 TRACK = r"(?:ה[- ]?)?(?:שיר|קטע|טראק|track|song)"
@@ -148,20 +152,20 @@ PATTERNS = {
     **dict(placements()),
     "settings": rf"{OPEN}(?:my )?(?:windows |system )?settings|(?:{HE_OPEN}|(?:ת?יכנסי?|כנסי?|קח אותי|קחי אותי)(?: רגע)? ל[- ]?)(?:ה[- ]?)?(?:הגדרות|settings)(?: (?:של )?(?:מערכת|המערכת|ווינדוס|windows|המחשב))?",
     "accessibility settings": rf"{OPEN}(?:windows )?(?:accessibility|ease of access)(?: settings)?|(?:{HE_OPEN}|תרא[הי] לי איפה משנים )(?:(?:הגדרות|אפשרויות) )?ה?נגישות",
-    "search": rf"{OPEN}(?:windows|system) search|{HE_OPEN}(?:את )?(?:ה)?חיפוש ב(?:ווינדוס|מחשב|windows)",
+    "search": rf"(?:הפעל|תפעיל[יו]?) (?:את )?windows search|{OPEN}(?:windows|system) search|{HE_OPEN}(?:את )?(?:ה)?חיפוש ב(?:ווינדוס|מחשב|windows)",
     "file explorer": rf"{OPEN}(?:windows |file )?explorer|{HE_OPEN}(?:ה?סייר (?:ה)?קבצים|file explorer|explorer|אקספלורר|סייר)",
     "show desktop": rf"{OPEN}(?:my )?desktop|{HE_OPEN}(?:את )?שולחן (?:ה)?עבודה|{HE_MOVE}שולחן העבודה",
     "task view": rf"{OPEN}task view|{HE_OPEN}(?:תצוגת המשימות|תצוגת משימות)",
-    "volume up": rf"(?:raise|increase|turn up) (?:the )?(?:sound|volume)|turn (?:the )?(?:sound|volume) up(?: a (?:little|bit))?|(?:make (?:the )?(?:sound|volume) )?(?:a little |slightly )?louder|(?:ת?גבירי?|הגבר|תעל[הי]|תרים|תרימי){AMOUNT}{SOUND}(?: קצת)?",
-    "volume down": rf"(?:lower|decrease|reduce|turn down) (?:the )?(?:sound|volume)|turn (?:the )?(?:sound|volume) down(?: a (?:little|bit))?|(?:make (?:the )?(?:sound|volume) )?(?:a little |slightly )?quieter|(?:תנמי(?:ך|כי)|הנמך|תורידי?|תקטי(?:ן|ני)){AMOUNT}{SOUND}(?: קצת)?",
+    "volume up": rf"(?:raise|increase|turn up) (?:the )?(?:sound|volume)|turn (?:the )?(?:sound|volume) up(?: a (?:little|bit|notch))?|(?:make (?:the )?(?:sound|volume) )?(?:a little |slightly )?louder|(?:ת?גבירי?|הגבר|תעל[הי]|תרים|תרימי){AMOUNT}{SOUND}(?: קצת)?",
+    "volume down": rf"(?:lower|decrease|reduce|turn down) (?:the )?(?:sound|volume)|turn (?:the )?(?:sound|volume) down(?: a (?:little|bit|notch))?|(?:make (?:the )?(?:sound|volume) )?(?:a little |slightly )?quieter|(?:תנמי(?:ך|כי)|הנמך|תורידי?|תקטי(?:ן|ני)){AMOUNT}{SOUND}(?: קצת)?",
     "mute": r"toggle (?:speaker )?mute|(?:החלף|החליפ[יו]|תחליף|תחליפ[יו]) (?:את )?מצב (?:ה)?השתקה",
     "play pause": r"toggle (?:playback|play[ /]pause)|(?:החלף|החליפ[יו]|תחליף|תחליפ[יו]) בין (?:נגינה|ניגון|הפעלה) להשהיה",
     "next track": rf"{MOVE}next (?:song|track)|skip (?:this )?(?:song|track)|{HE_MOVE}{TRACK} הבא",
-    "previous track": rf"{MOVE}previous (?:song|track)|{HE_MOVE}{TRACK} הקודם",
-    "new folder": r"(?:make|create|add) (?:a )?(?:new )?folder(?: (?:right )?here)?|(?:ת?צור|תיצור|תיצרי|תפתחי?|פתח|תכין|תכיני|הוסף) (?:לי )?(?:(?:כאן|פה) )?(?:תיקיי?ה|folder) חדש[ה]?(?: כאן| פה)?|תיקיי?ה חדשה",
-    "rename": rf"rename {FILE}|rename (?:the )?selected (?:file|item|folder)|(?:שנה|שני|תשנה|תשני|(?:תן לי |תני לי |אפשר )?לשנות) (?:את )?(?:ה)?שם (?:של |ל)?{HE_FILE}|(?:תעשה|תעשי|(?:אפשר )?לעשות) rename(?: ל(?:קובץ|פריט|תיקיי?ה)(?: שבחרתי| שנבחר)?)?",
-    "file properties": rf"{OPEN}(?:file |folder |item )?properties|{HE_OPEN}(?:את )?(?:ה)?מאפיינים(?: של {HE_FILE})?",
-    "go up": r"(?:go |move )?up (?:one |a )?(?:folder|level)|(?:open|go to) (?:the )?parent folder|(?:take me|go|move) (?:one |a )?(?:folder|level) higher|חזרה לתיקיי?ה שמעל(?: זאת| זו)?|(?:עלה|תעלה|תעלי|עבור|תעבור|תעברי) (?:לתיקי[י]?ת האב|תיקיי?ה אחת למעלה|רמה אחת למעלה)",
+    "previous track": rf"(?:back to (?:the )?|{MOVE})previous (?:song|track)|{HE_MOVE}{TRACK} הקודם",
+    "new folder": r"(?:make|create|add) (?:a )?(?:new )?folder(?: (?:right )?here)?|(?:ת?צור|תיצור|תיצרי|ת?פתח[יו]?|תכין|תכיני|הוסף) (?:לי )?(?:(?:כאן|פה) )?(?:(?:תיקיי?ה|folder) חדש[ה]?|new folder)(?: כאן| פה)?|תיקיי?ה חדשה",
+    "rename": rf"(?:i['’]d like to |let me )?(?:rename (?:the )?selected {ITEM}|change (?:the )?selected {ITEM}['’]s name)|rename {FILE}|(?:שנה|שני|תשנה|תשני|(?:תן לי |תני לי |אפשר )?לשנות) (?:את )?(?:ה)?שם (?:של |ל)?{HE_FILE}|(?:תעשה|תעשי|(?:אפשר )?לעשות) rename(?: ל{HE_ITEM}(?: {HE_MARKED})?)?",
+    "file properties": rf"{OPEN}(?:file |folder |item )?properties(?: (?:of|for) (?:this|the selected) {ITEM})?|{HE_OPEN}(?:ה[- ]?)?(?:מאפיינים|properties)(?: של {HE_FILE})?",
+    "go up": r"(?:go |move )?up (?:one |a )?(?:folder(?: level)?|level)|(?:open|go to) (?:the )?parent folder|(?:take me|go|move) (?:one |a )?(?:folder|level) higher|חזרה לתיקיי?ה שמעל(?: זאת| זו)?|(?:עלה|תעלה|תעלי|עבור|תעבור|תעברי) (?:לתיקי[י]?ת האב|תיקיי?ה אחת למעלה|רמה אחת למעלה)",
     "preview pane": rf"(?:{OPEN}|toggle )preview pane|{HE_OPEN}(?:חלונית )?תצוגה מקדימה",
     "select path": r"(?:select|focus) (?:the )?(?:folder path|path bar)|(?:בחר|תבחרי?|סמן|תסמני?) (?:את )?(?:ה)?נתיב(?: של התיקייה)?",
     "search files": r"(?:find|search)(?: for)? files|search (?:in )?this folder|(?:חפש|תחפשי?|חיפוש) (?:בתיקיי?ה(?: הזאת)?|קבצים בתיקיי?ה)",
@@ -170,14 +174,14 @@ PATTERNS = {
     "print": rf"(?:{OPEN}print (?:dialog|preview)|print (?:this |the )?(?:document|page|file))|(?:הדפס|תדפיסי?)(?: (?:את )?(?:ה)?(?:מסמך|עמוד|קובץ)(?: הזה)?)?|{HE_OPEN}(?:את )?(?:חלון|תיבת) ה?הדפסה(?: של ה?[- ]?(?:pdf|קובץ|מסמך))?",
     "cut": r"cut (?:the )?(?:selected text|selection|selected files)|(?:גזור|תגזור|תגזרי)(?: (?:את )?(?:הטקסט המסומן|הבחירה|מה שבחרתי))?",
     "context menu": rf"{OPEN}(?:context|right click) menu|{HE_OPEN}(?:תפריט (?:ה)?הקשר|תפריט קליק ימני)",
-    "save as": r"(?:open )?save as(?: dialog)?|(?:שמור|תשמור|תשמרי) בשם(?: אחר| חדש)?",
+    "save as": r"save (?:this|the current (?:file|document)) (?:under|with) (?:another|a new|a different) name|(?:תעש[היו]|בוא[וי]? נעשה) save as(?: ל(?:מסמך|קובץ))?|(?:open )?save as(?: dialog)?|(?:שמור|תשמור|תשמרי) בשם(?: אחר| חדש)?",
     "replace": rf"(?:{OPEN})?(?:find and replace|replace dialog)|(?:{HE_OPEN})?(?:(?:ה?חלון|ה?תיבה) של )?(?:חפש והחלף|חיפוש והחלפה)",
-    "open chrome downloads": rf"{OPEN}(?:(?:my )?(?:google )?chrome downloads(?: page)?|(?:my )?downloads(?: page)? (?:in|on) (?:google )?chrome)|{HE_OPEN}(?:ה[- ]?)?(?:הורדות|downloads) ב(?:כרום|[- ]?chrome)",
-    "new chrome window": rf"{OPEN}(?:a )?new (?:(?:google )?chrome window|window in chrome)|{HE_OPEN}חלון חדש ב(?:כרום|[- ]?chrome)",
-    "new chrome tab": rf"{OPEN}(?:a )?new (?:(?:google )?chrome tab|tab in chrome)|{HE_OPEN}(?:טאב חדש|לשונית חדשה) ב(?:כרום|[- ]?chrome)",
+    "open chrome downloads": rf"{OPEN}(?:(?:my )?(?:google )?chrome downloads(?: page)?|(?:my )?downloads(?: page)? (?:in|on) (?:google )?chrome)|{HE_OPEN}(?:ה[- ]?)?(?:הורדות|downloads) {HE_CHROME}",
+    "new chrome window": rf"{OPEN}(?:(?:a )?new|another) (?:(?:google )?chrome window|window in (?:google )?chrome)|{HE_OPEN}(?:חלון חדש|window חדש|new window) {HE_CHROME}",
+    "new chrome tab": rf"{OPEN}(?:(?:a )?new|another) (?:(?:google )?chrome tab|tab in (?:google )?chrome)|{HE_OPEN}(?:טאב חדש|לשונית חדשה|כרטיסיי?ה חדשה|tab חדש|new tab) {HE_CHROME}",
     "history": rf"{OPEN}(?:(?:my|browser|browsing) )?history|{HE_OPEN}(?:ה)?היסטורי(?:ה|ית הגלישה|ת הגלישה)(?: בדפדפן)?",
     "open downloads": rf"(?:{OPEN}|where are )(?:my )?(?:browser )?downloads(?: page)?|{HE_OPEN}(?:ה[- ]?)?(?:הורדות|downloads)(?: בדפדפן)?",
-    "bookmarks": rf"{OPEN}(?:my )?(?:bookmarks|bookmark manager)|{HE_OPEN}(?:ה)?(?:סימניות|מנהל הסימניות)",
+    "bookmarks": rf"{OPEN}(?:my )?(?:bookmarks|bookmark manager)|{HE_OPEN}(?:ה[- ]?)?(?:סימניות|מנהל הסימניות|bookmarks)(?: שלי)?",
     "bookmark page": r"bookmark (?:the |this )?page|save (?:the |this )?page as a bookmark|(?:שמור|הוסף|תוסיף|תוסיפי) (?:את )?ה?(?:דף|עמוד)(?: הזה)? ל(?:סימניות|מועדפים)",
     "full screen": r"(?:toggle |enter |exit |go )?full ?screen(?: mode)?|(?:עבור ל|תעבור ל|תעברי ל|צא מ|תצא מ|תצאי מ)?מסך מלא",
     "new browser window": rf"{OPEN}(?:a )?new (?:browser )?window|{HE_OPEN}חלון חדש בדפדפן",
@@ -187,11 +191,12 @@ PATTERNS = {
     "page up": r"(?:go |move |scroll )?(?:one )?page up|(?:go to )?(?:the )?previous page|(?:עלה|תעלה|תעלי) (?:עמוד|דף)(?: אחד)?|(?:לעמוד|עמוד|לדף|דף) הקודם",
     "tab": rf"{MOVE}next (?:field|input|control)|{HE_MOVE}ה?שדה הבא(?: בטופס)?",
     "back tab": rf"{MOVE}previous (?:field|input|control)|(?:jump|go|move) back (?:one |a )(?:field|input|control)|{HE_MOVE}ה?שדה הקודם(?: בטופס)?",
-    "home": r"(?:go to )?(?:the )?(?:start|beginning) of (?:this |the )?line|(?:עבור ל|תעבור ל)?תחילת השורה",
-    "end": r"(?:go to )?(?:the )?end of (?:the |this )?line|(?:עבור ל|תעבור ל)?סוף השורה",
-    "escape": r"(?:press |hit )?esc|dismiss (?:the |this )?dialog|(?:לחצי? על |תלחצי? על )?אסקייפ",
-    "maximize": r"maximi[sz]e (?:this |the )?window|(?:תגדיל|תגדילי|תפרוס|תפרסי) (?:את )?ה?חלון(?: הזה)?",
-    "minimize": r"minimi[sz]e (?:this |the )?window|(?:מזער|תמזער|תמזערי) (?:את )?ה?חלון(?: הזה)?",
+    "home": r"(?:go to )?(?:the )?(?:start|beginning) of (?:this |the )?line|(?:(?:ת?עבור|ת?עברי|ת?קפוץ|ת?קפצי) ל)?תחילת השורה(?: הנוכחית)?",
+    "end": r"(?:go to )?(?:the )?end of (?:the |this )?line|(?:(?:ת?עבור|ת?עברי|ת?קפוץ|ת?קפצי) ל)?סוף השורה(?: הנוכחית)?",
+    "escape": r"(?:press |hit )?esc|(?:dismiss|cancel) (?:the |this |the current )?dialog(?: box)?|(?:בטל|תבטל[יו]?|סגור|תסגרי) (?:את )?תיבת הדו[- ]?שיח(?: הזאת)?|(?:לחצי? על |תלחצי? על )?אסקייפ",
+    "maximize": r"maximi[sz]e (?:this |the )?window|(?:תגדיל|תגדילי|תפרוס|תפרסי) (?:את )?ה?חלון(?: הזה| הנוכחי)?(?: לגודל ה(?:מרבי|מקסימלי))?",
+    "switch windows": r"switch (?:between (?:the )?open windows|to (?:the )?previous window)|(?:תחליפ[יו]?|תחליף|החלף|ת?עבור|תעברי) בין (?:ה)?חלונות(?: הפתוחים)?",
+    "minimize": r"minimi[sz]e (?:this |the )?window|(?:מזער|תמזער|תמזערי) (?:את )?ה?חלון(?: הזה| הנוכחי)?(?: לשורת המשימות)?",
 }
 
 # Readability, files, controls and media. Each expression names one
@@ -200,7 +205,58 @@ CONTENT = r"(?:the )?(?:font|text|print|letters)"
 WEBPAGE = r"(?:(?:this|the|current) )?(?:web ?page|page|site)"
 HE_PAGE = r"ה?(?:דף|עמוד|אתר)(?: הזה| הנוכחי)?"
 HE_SIZE = r"(?: לי)?(?: קצת| טיפה)? (?:את )?(?:ה)?(?:כתב|טקסט|פונט|גופן|תצוגה|גודל הטקסט|גודל הכתב)"
+
+
+def key_presses():
+    # Explicit key names only. Do not interpret arbitrary button labels as keys.
+    for key, name in (
+        ("space", "space ?bar|space|רווח"),
+        ("enter", "enter|אנטר"),
+        ("home", "home"),
+        ("end", "end"),
+        ("tab", "tab|טאב"),
+        ("escape", "escape|esc|אסקייפ"),
+        ("backspace", "backspace|back space"),
+        ("up", "up|למעלה"),
+        ("down", "down|למטה"),
+        ("left", "left|שמאלה"),
+        ("right", "right|ימינה"),
+    ):
+        arrow = key in {"up", "down", "left", "right"}
+        suffix = r"(?: arrow)?" if arrow else ""
+        noun = r"(?:מקש|חץ)" if arrow else "מקש"
+        tap = r" arrow(?: key)?| key" if arrow else " key"
+        yield (
+            key,
+            (
+                rf"(?:(?:press|hit) (?:the )?(?:{name}){suffix}(?: key)?"
+                rf"|tap (?:the )?(?:{name})(?:{tap}))(?: once)?(?: for me)?"
+                rf"|(?:הקש[יו]?|תקיש[יו]?|תן לחיצה(?: אחת)?|תני לחיצה(?: אחת)?|ת?לח(?:ץ|צ[יו]) פעם אחת) "
+                rf"על (?:ה?{noun} )?(?:{name})(?: במקלדת)?"
+            ),
+        )
+
+
+def form_field(previous):
+    position = "previous" if previous else "next"
+    direction = "(?: back)?" if previous else ""
+    return (
+        rf"(?:put|move|shift|set) (?:the )?focus{direction} (?:to|in|on) (?:the )?{position} "
+        rf"(?:box|field|input|control)(?: (?:on|in) (?:this|the) form)?"
+    )
+
+
+def page_step(up):
+    direction, verb = ("up", "תעל[הי]|עלה") if up else ("down", "תרד[יו]?|רד")
+    return (
+        rf"(?:go|move|scroll) {direction} (?:one|a) page(?: in (?:this|the) document)?"
+        rf"|(?:{verb}) (?:עמוד|דף)(?: אחד)? (?:במסמך|בקובץ)"
+    )
+
+
 ADDITIONAL = {
+    "page up": page_step(True),
+    "page down": page_step(False),
     "zoom page in": (
         rf"(?:make|show) (?:{CONTENT} on )?{WEBPAGE} (?:a little )?(?:larger|bigger)"
         rf"|(?:increase|enlarge) {CONTENT}(?: size)? on {WEBPAGE}|zoom in (?:on )?{WEBPAGE}"
@@ -235,19 +291,17 @@ ADDITIONAL = {
     "volume down": rf"turn (?:the )?(?:sound|volume) down a little bit|make (?:the )?(?:sound|volume) (?:a bit|a little bit) quieter|אפשר להנמיך{AMOUNT}{SOUND}(?: קצת)?",
     "next track": rf"(?:תעבירי?|תקפצי?) ל{TRACK} הבא",
     "previous track": rf"(?:תעבירי?|תקפצי?) ל{TRACK} הקודם",
-    "tab": r"(?:take me|go|move) to (?:the )?next (?:box|input|field)(?: (?:on|in) (?:this|the) form)?",
-    "back tab": r"(?:take me|go|move) back to (?:the )?previous (?:box|field|input)|תחזירי? אותי לשדה הקודם(?: בטופס)?",
+    "tab": form_field(False)
+    + r"|(?:take me|go|move) to (?:the )?next (?:box|input|field)(?: (?:on|in) (?:this|the) form)?",
+    "back tab": form_field(True)
+    + r"|(?:take me|go|move) back to (?:the )?previous (?:box|field|input)|תחזירי? אותי לשדה הקודם(?: בטופס)?",
     "accessibility settings": rf"{OPEN}(?:windows )?accessibility options",
     "print": rf"{HE_OPEN}תצוגה (?:מקדימה )?לפני הדפסה",
 }
 
-PATTERNS = {
-    **PATTERNS,
-    **{
-        key: PATTERNS[key] + "|" + pattern if key in PATTERNS else pattern
-        for key, pattern in ADDITIONAL.items()
-    },
-}
+for variants in (ADDITIONAL, dict(key_presses())):
+    for key, pattern in variants.items():
+        PATTERNS[key] = PATTERNS[key] + "|" + pattern if key in PATTERNS else pattern
 RULES = [(re.compile(pattern), key) for key, pattern in PATTERNS.items()]
 
 

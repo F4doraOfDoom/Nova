@@ -185,7 +185,11 @@ def main(args):
 
             checked = offline_check(server=server, post=export)
             print(checked)
-            return speed_status(checked.speed, checked.with_model)
+            code = speed_status(checked.speed, checked.with_model)
+            if checked.server_failed or (server and checked.with_model is None):
+                print("FAIL  Server test incomplete. Only local timings are available.")
+                return 1
+            return code
         elif args in (
             ["--benchmark"],
             ["--benchmark-model"],

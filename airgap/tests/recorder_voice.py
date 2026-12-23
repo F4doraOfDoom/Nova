@@ -409,19 +409,25 @@ def continuous():
     events = []
     seen = []
     d = rc.RecorderControl(
-        ctrl, Event(), lambda k, v: events.append(k), lambda pcm: seen.append(pcm) or ["Nova stop recording"]
+        ctrl,
+        Event(),
+        lambda k, v: events.append((k, v)),
+        lambda pcm: seen.append(pcm) or ["Nova stop recording"],
+        lambda: 10.0,
     )
     try:
         feed(d, talk=119, gap=0)
         require(not events and len(d.chunks) == 54)
-        feed(d, lead=0, talk=300)
-        require(events == ["spoken_unavailable"])
+        feed(d, lead=0, talk=300, gap=2)
+        require(events == [("spoken_noise", (0, True))])
+        d.feed(0, QUIET)
+        require(events == [("spoken_noise", (0, True)), ("spoken_noise", (0, False))])
         # Below -48 dBFS is silence. -46 dBFS still counts as speech.
         for sample in (100, 164):
             for block in [sample.to_bytes(2, "little") * audio.BLOCK] * 5 + [QUIET] * 3:
                 d.feed(0, block)
         drain(d)
-        require(len(seen) == 1 and events == ["spoken_unavailable", "spoken_stop"])
+        require(len(seen) == 1 and len(events) == 3 and events[-1] == ("spoken_stop", (0, 10.0)))
     finally:
         d.close()
 

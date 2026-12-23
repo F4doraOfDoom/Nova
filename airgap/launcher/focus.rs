@@ -462,22 +462,312 @@ fn variants(text: &str) -> Vec<String> {
     labels
 }
 
+const ROLES: [&str; 4] = ["button", "field", "link", "tab"];
+
+fn label_request(input: &str) -> Option<(Option<&str>, &str)> {
+    if input.chars().any(|c| c.is_control() && c != '\n') {
+        return None;
+    }
+    let (role, labels) = if let Some(rest) = input.strip_prefix("@role:") {
+        let (role, labels) = rest.split_once('\n')?;
+        (Some(*ROLES.iter().find(|r| **r == role)?), labels)
+    } else {
+        (None, input)
+    };
+    if labels.len() > 256
+        || !(1..=2).contains(&labels.lines().count())
+        || labels
+            .lines()
+            .any(|s| s.trim().is_empty() || s.trim_start().starts_with('@'))
+    {
+        return None;
+    }
+    Some((role, labels))
+}
+
+#[cfg(windows)]
+fn spoken_role(
+    role: windows::Win32::UI::Accessibility::UIA_CONTROLTYPE_ID,
+) -> Option<&'static str> {
+    use windows::Win32::UI::Accessibility::*;
+    [
+        (UIA_ButtonControlTypeId, "button"),
+        (UIA_EditControlTypeId, "field"),
+        (UIA_HyperlinkControlTypeId, "link"),
+        (UIA_TabItemControlTypeId, "tab"),
+    ]
+    .into_iter()
+    .find(|(kind, _)| *kind == role)
+    .map(|(_, name)| name)
+}
+
+// Keep captions in the proof. A stray text hit still vetoes a qualified click.
+fn eligible(wanted: Option<&str>, actual: Option<&str>, caption: bool) -> bool {
+    caption || wanted.is_none() || wanted == actual
+}
+
+// Emit only a canonical subset of the fixed vocabulary. Repeated roles,
+// unclassified hits and independent captions do not produce partial hints.
+fn role_hints<T>(
+    hits: &[T],
+    role: impl Fn(&T) -> Option<&'static str>,
+    verify: impl Fn(&T) -> Option<()>,
+) -> Option<String> {
+    if !(2..=ROLES.len()).contains(&hits.len()) {
+        return None;
+    }
+    let mut seen = Vec::new();
+    for hit in hits {
+        let name = role(hit)?;
+        if !ROLES.contains(&name) || seen.contains(&name) {
+            return None;
+        }
+        seen.push(name);
+    }
+    for hit in hits {
+        verify(hit)?;
+    }
+    Some(
+        ROLES
+            .into_iter()
+            .filter(|r| seen.contains(r))
+            .collect::<Vec<_>>()
+            .join(" "),
+    )
+}
+
 // Exit 5 is the sole permission to try OCR. A failed query or even one
 // inaccessible/offscreen match must never be mistaken for a clean miss.
 enum Lookup<T> {
     Empty,
+    Roles(String),
     Matched(T),
 }
 
-fn report<T>(result: Option<Lookup<T>>, emit: impl FnOnce(T)) -> i32 {
+fn report<T>(result: Option<Lookup<T>>, qualified: bool, emit: impl FnOnce(T)) -> i32 {
     match result {
         None => 6,
-        Some(Lookup::Empty) => 5,
+        Some(Lookup::Empty) if !qualified => 5,
+        Some(Lookup::Roles(roles)) if !qualified => {
+            print!("{roles}");
+            7
+        }
+        Some(Lookup::Empty | Lookup::Roles(_)) => 6,
         Some(Lookup::Matched(rect)) => {
             emit(rect);
             0
         }
     }
+}
+
+// A provider's default false for an unsupported password property is
+// insufficient. Never probe writability until the field is known safe.
+fn named_edit(
+    password: Option<bool>,
+    focusable: Option<bool>,
+    writable: impl FnOnce() -> Option<()>,
+) -> Option<()> {
+    if password != Some(false) || focusable != Some(true) {
+        return None;
+    }
+    writable()
+}
+
+#[cfg(windows)]
+fn check_edit(el: &IUIAutomationElement) -> Option<()> {
+    use windows::Win32::UI::Accessibility::{
+        UIA_IsKeyboardFocusablePropertyId, UIA_IsPasswordPropertyId,
+    };
+    // SAFETY: owned properties on the calling MTA. Suppress UIA defaults.
+    unsafe {
+        let flag = |key| explicit_bool(&el.GetCurrentPropertyValueEx(key, true).ok()?);
+        named_edit(
+            flag(UIA_IsPasswordPropertyId),
+            flag(UIA_IsKeyboardFocusablePropertyId),
+            || text_control(el, false),
+        )
+    }
+}
+
+// Missing optional patterns are distinct from a supported pattern in its
+// off state. Failure to read an advertised pattern is always a veto.
+fn state_word(
+    available: Option<bool>,
+    required: bool,
+    maximum: i32,
+    read: impl FnOnce() -> Option<i32>,
+) -> Option<i32> {
+    if !available? {
+        return (!required).then_some(-1);
+    }
+    read().filter(|value| (0..=maximum).contains(value))
+}
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+struct ActionState {
+    toggle: i32,
+    selected: i32,
+    expanded: i32,
+    link_source: i32,
+    link_digest: [i32; 8],
+}
+
+#[cfg(windows)]
+fn link_digest(value: &str) -> Option<[i32; 8]> {
+    // Windows 10+ CNG one-shot SHA-256. Never send the actual destination
+    // (which might include tokens) back to the caller.
+    #[link(name = "bcrypt")]
+    unsafe extern "system" {
+        fn BCryptHash(
+            algorithm: *mut std::ffi::c_void,
+            secret: *const u8,
+            secret_len: u32,
+            input: *const u8,
+            input_len: u32,
+            output: *mut u8,
+            output_len: u32,
+        ) -> i32;
+    }
+    const SHA256: *mut std::ffi::c_void = 0x41usize as _; // BCRYPT_SHA256_ALG_HANDLE
+    let mut digest = [0i32; 8];
+    // SAFETY: live, disjoint buffers of the exact byte lengths supplied.
+    let status = unsafe {
+        BCryptHash(
+            SHA256,
+            std::ptr::null(),
+            0,
+            value.as_ptr(),
+            value.len().try_into().ok()?,
+            digest.as_mut_ptr().cast(),
+            32,
+        )
+    };
+    (status == 0).then_some(digest)
+}
+
+#[cfg(windows)]
+fn action_state(
+    el: &IUIAutomationElement,
+    role: windows::Win32::UI::Accessibility::UIA_CONTROLTYPE_ID,
+) -> Option<ActionState> {
+    use windows::Win32::UI::Accessibility::*;
+    // SAFETY: owned patterns on this MTA. Query only the chosen control.
+    unsafe {
+        let available = |key| explicit_bool(&el.GetCurrentPropertyValueEx(key, true).ok()?);
+        let mut state = ActionState {
+            toggle: state_word(
+                available(UIA_IsTogglePatternAvailablePropertyId),
+                role == UIA_CheckBoxControlTypeId,
+                2,
+                || {
+                    Some(
+                        el.GetCurrentPatternAs::<IUIAutomationTogglePattern>(UIA_TogglePatternId)
+                            .ok()?
+                            .CurrentToggleState()
+                            .ok()?
+                            .0,
+                    )
+                },
+            )?,
+            selected: state_word(
+                available(UIA_IsSelectionItemPatternAvailablePropertyId),
+                role == UIA_RadioButtonControlTypeId,
+                1,
+                || {
+                    Some(
+                        el.GetCurrentPatternAs::<IUIAutomationSelectionItemPattern>(
+                            UIA_SelectionItemPatternId,
+                        )
+                        .ok()?
+                        .CurrentIsSelected()
+                        .ok()?
+                        .as_bool() as i32,
+                    )
+                },
+            )?,
+            expanded: state_word(
+                available(UIA_IsExpandCollapsePatternAvailablePropertyId),
+                false,
+                3,
+                || {
+                    Some(
+                        el.GetCurrentPatternAs::<IUIAutomationExpandCollapsePattern>(
+                            UIA_ExpandCollapsePatternId,
+                        )
+                        .ok()?
+                        .CurrentExpandCollapseState()
+                        .ok()?
+                        .0,
+                    )
+                },
+            )?,
+            ..Default::default()
+        };
+        // Hyperlink providers can expose a destination, or only an action.
+        // No destination evidence is possible for the latter or for script
+        // handlers. Never inspect Edit or document values for label lookup.
+        if role == UIA_HyperlinkControlTypeId {
+            if el.CurrentControlType().ok()? != role || el.CurrentIsPassword().ok()?.as_bool() {
+                return None;
+            }
+            let value = if available(UIA_IsValuePatternAvailablePropertyId)? {
+                let pattern = el
+                    .GetCurrentPatternAs::<IUIAutomationValuePattern>(UIA_ValuePatternId)
+                    .ok()?;
+                if !pattern.CurrentIsReadOnly().ok()?.as_bool() {
+                    return None;
+                }
+                state.link_source = 1;
+                pattern.CurrentValue().ok()?
+            } else if available(UIA_IsLegacyIAccessiblePatternAvailablePropertyId)? {
+                let legacy = el
+                    .GetCurrentPatternAs::<IUIAutomationLegacyIAccessiblePattern>(
+                        UIA_LegacyIAccessiblePatternId,
+                    )
+                    .ok()?;
+                if legacy.CurrentRole().ok()? != ROLE_SYSTEM_LINK {
+                    return None;
+                }
+                state.link_source = 2;
+                legacy.CurrentValue().ok()?
+            } else {
+                return Some(state);
+            };
+            state.link_digest = link_digest(&String::try_from(value).ok()?)?;
+        }
+        Some(state)
+    }
+}
+
+// The same approved query always yields the same ordered variants. Bind
+// the actual alias, punctuation and ASCII case without exporting the name.
+// The caller allows 48 label characters and 80 words of evidence.
+fn label_signature(
+    mut id: Vec<i32>,
+    role: i32,
+    names: &[String],
+    name: &str,
+    state: ActionState,
+) -> Option<Vec<i32>> {
+    if !(1..=64).contains(&id.len()) {
+        return None;
+    }
+    let alias = names.iter().position(|v| v.eq_ignore_ascii_case(name))?;
+    let mut capitals = 0u64;
+    for (i, c) in name.chars().enumerate() {
+        if c.is_ascii_uppercase() {
+            capitals |= 1u64.checked_shl(i as u32)?;
+        }
+    }
+    id.extend([role, alias as i32, capitals as i32, (capitals >> 32) as i32]);
+    id.extend([
+        state.toggle,
+        state.selected,
+        state.expanded,
+        state.link_source,
+    ]);
+    id.extend(state.link_digest);
+    Some(id)
 }
 
 /// Exact label lookup for an explicit voice request. No values, screenshots,
@@ -494,19 +784,18 @@ pub fn locate() -> i32 {
         UIA_TabItemControlTypeId, UIA_TextControlTypeId, UIA_TreeItemControlTypeId,
     };
     use windows::Win32::UI::WindowsAndMessaging::GetForegroundWindow;
-    let mut text = String::new();
+    let mut input = String::new();
+    // Longest header "@role:button\n" plus the original 256-byte body.
     if std::io::stdin()
-        .take(257)
-        .read_to_string(&mut text)
+        .take(270)
+        .read_to_string(&mut input)
         .is_err()
-        || text.is_empty()
-        || text.len() > 256
-        || text.chars().any(|c| c.is_control() && c != '\n')
-        || !(1..=2).contains(&text.lines().count())
-        || text.lines().any(|line| line.trim().is_empty())
     {
         return 2;
     }
+    let Some((wanted, text)) = label_request(&input) else {
+        return 2;
+    };
     let find = || -> Option<Lookup<(RECT, Vec<i32>)>> {
         let hwnd = HWND(std::env::args().nth(2)?.parse::<usize>().ok()? as *mut _);
         let pid = std::env::args().nth(3)?.parse::<i32>().ok()?;
@@ -526,7 +815,7 @@ pub fn locate() -> i32 {
             }
             // One tree query across all explicit translations and suffixes.
             // Do not accept the first match or count the same provider twice.
-            let names = variants(&text);
+            let names = variants(text);
             let mut conditions = Vec::new();
             for needle in &names {
                 conditions.push(Some(
@@ -551,6 +840,9 @@ pub fn locate() -> i32 {
             for i in 0..n {
                 let el = hits.GetElement(i).ok()?;
                 if el.CurrentIsOffscreen().ok()?.as_bool() {
+                    if wanted.is_some() && wanted == spoken_role(el.CurrentControlType().ok()?) {
+                        return None;
+                    }
                     continue;
                 }
                 if el.CurrentIsPassword().ok()?.as_bool()
@@ -561,6 +853,7 @@ pub fn locate() -> i32 {
                 }
                 let role = el.CurrentControlType().ok()?;
                 let actionable = [
+                    UIA_EditControlTypeId,
                     UIA_ButtonControlTypeId,
                     UIA_HyperlinkControlTypeId,
                     UIA_MenuItemControlTypeId,
@@ -577,39 +870,76 @@ pub fn locate() -> i32 {
                 if !actionable && role != UIA_TextControlTypeId {
                     return None;
                 }
+                if !eligible(wanted, spoken_role(role), role == UIA_TextControlTypeId) {
+                    continue;
+                }
+                if role == UIA_EditControlTypeId {
+                    check_edit(&el)?;
+                }
                 let name = String::try_from(el.CurrentName().ok()?).ok()?;
                 if !names.iter().any(|v| v.eq_ignore_ascii_case(&name)) {
                     return None;
                 }
-                found.push(((el, name), actionable));
+                found.push(((el, name, role), actionable));
             }
-            let (el, name) = unique_action(found, |(caption, label), (control, name)| {
-                if !label_stem(&label).eq_ignore_ascii_case(&label_stem(name)) {
+            // A hint proves the same visible, stable hit but never probes
+            // a hyperlink value or returns coordinates to the caller.
+            let prove = |el: &IUIAutomationElement, name: &str, role, hint: bool| {
+                let r = el.CurrentBoundingRectangle().ok()?;
+                if r.left >= r.right || r.top >= r.bottom {
                     return None;
                 }
-                belongs_to(&ui, caption, control, pid)
-            })?;
-            let r = el.CurrentBoundingRectangle().ok()?;
-            if r.left >= r.right || r.top >= r.bottom {
-                return None;
-            }
-            let id = runtime_id(&el)?;
-            let center = POINT {
-                x: midpoint(r.left, r.right),
-                y: midpoint(r.top, r.bottom),
+                let id = runtime_id(el)?;
+                let state = if hint {
+                    None
+                } else {
+                    Some(action_state(el, role)?)
+                };
+                let center = POINT {
+                    x: midpoint(r.left, r.right),
+                    y: midpoint(r.top, r.bottom),
+                };
+                belongs_to(&ui, ui.ElementFromPoint(center).ok()?, el, pid)?;
+                if role == UIA_EditControlTypeId {
+                    check_edit(el)?;
+                }
+                if (!hint && Some(action_state(el, role)?) != state)
+                    || GetForegroundWindow() != hwnd
+                    || el.CurrentControlType().ok()? != role
+                    || el.CurrentBoundingRectangle().ok()? != r
+                    || String::try_from(el.CurrentName().ok()?).ok()? != name
+                    || runtime_id(el)? != id
+                {
+                    return None;
+                }
+                Some((r, id, state))
             };
-            belongs_to(&ui, ui.ElementFromPoint(center).ok()?, &el, pid)?;
-            if GetForegroundWindow() != hwnd
-                || el.CurrentBoundingRectangle().ok()? != r
-                || String::try_from(el.CurrentName().ok()?).ok()? != name
-                || runtime_id(&el)? != id
-            {
-                return None;
+            if wanted.is_none() && found.iter().filter(|(_, action)| *action).count() > 1 {
+                if found.len() != n as usize {
+                    return None;
+                }
+                let roles = role_hints(
+                    &found,
+                    |((_, _, role), _)| spoken_role(*role),
+                    |((el, name, role), _)| prove(el, name, *role, true).map(|_| ()),
+                )?;
+                return Some(Lookup::Roles(roles));
             }
-            Some(Lookup::Matched((r, id)))
+            let (el, name, role) =
+                unique_action(found, |(caption, label, _), (control, name, _)| {
+                    if !label_stem(&label).eq_ignore_ascii_case(&label_stem(name)) {
+                        return None;
+                    }
+                    belongs_to(&ui, caption, control, pid)
+                })?;
+            let (r, id, state) = prove(&el, &name, role, false)?;
+            Some(Lookup::Matched((
+                r,
+                label_signature(id, role.0, &names, &name, state?)?,
+            )))
         }
     };
-    report(find(), |(r, id)| {
+    report(find(), wanted.is_some(), |(r, id)| {
         print!("{} {} {} {} ", r.left, r.top, r.right, r.bottom);
         for value in id {
             print!("{value:08x}");
@@ -723,6 +1053,104 @@ mod tests {
     }
 
     #[test]
+    fn only_explicitly_safe_writable_edits_are_candidates() {
+        for flags in [
+            (Some(true), Some(true)),
+            (None, Some(true)),
+            (Some(false), None),
+            (Some(false), Some(false)),
+        ] {
+            assert_eq!(
+                named_edit(flags.0, flags.1, || panic!("unsafe probe")),
+                None
+            );
+        }
+        assert_eq!(named_edit(Some(false), Some(true), || None), None);
+        assert_eq!(named_edit(Some(false), Some(true), || Some(())), Some(()));
+    }
+
+    #[test]
+    fn same_runtime_id_cannot_hide_role_or_name_changes() {
+        let names = variants("search\nחיפוש");
+        let signature =
+            |role, name| label_signature(vec![42, -17], role, &names, name, ActionState::default());
+        let original = signature(50004, "Search").unwrap();
+        for other in [
+            signature(50000, "Search"),
+            signature(50004, "search"),
+            signature(50004, "Search…"),
+            signature(50004, "חיפוש"),
+        ] {
+            assert_ne!(original, other.unwrap());
+        }
+        assert_eq!(signature(50004, "Search all"), None);
+        assert_eq!(
+            label_signature(
+                vec![42; 64],
+                50004,
+                &names,
+                "Search",
+                ActionState::default()
+            )
+            .unwrap()
+            .len(),
+            80
+        );
+        assert_eq!(
+            label_signature(
+                vec![42; 65],
+                50004,
+                &names,
+                "Search",
+                ActionState::default()
+            ),
+            None
+        );
+    }
+
+    #[test]
+    fn advertised_or_required_state_must_be_readable() {
+        assert_eq!(state_word(None, false, 2, || Some(0)), None);
+        assert_eq!(state_word(Some(false), true, 2, || panic!()), None);
+        assert_eq!(state_word(Some(false), false, 2, || panic!()), Some(-1));
+        assert_eq!(state_word(Some(true), false, 2, || None), None);
+        for n in -1..=3 {
+            assert_eq!(
+                state_word(Some(true), true, 2, || Some(n)),
+                (0..=2).contains(&n).then_some(n)
+            );
+        }
+    }
+
+    #[test]
+    fn stable_name_and_id_do_not_mask_state_or_link_changes() {
+        let base = ActionState::default();
+        let names = variants("Open");
+        let signature = |state| label_signature(vec![42], 50000, &names, "Open", state).unwrap();
+        for other in [
+            ActionState { toggle: 1, ..base },
+            ActionState {
+                selected: 1,
+                ..base
+            },
+            ActionState {
+                expanded: 1,
+                ..base
+            },
+            ActionState {
+                link_source: 1,
+                ..base
+            },
+            ActionState {
+                link_digest: [42; 8],
+                ..base
+            },
+        ] {
+            assert_ne!(signature(base), signature(other));
+        }
+    }
+
+    #[test]
     fn physical_click_matches_python_floor() {
         assert_eq!(midpoint(-81, -40), -61);
         assert_eq!(midpoint(-12, 11), -1);
@@ -796,6 +1224,77 @@ mod tests {
     }
 
     #[test]
+    fn role_header_is_optional_strict_and_separate_from_aliases() {
+        assert_eq!(label_request("Save"), Some((None, "Save")));
+        for role in ROLES {
+            let request = format!("@role:{role}\nSave\nשמור");
+            assert_eq!(label_request(&request), Some((Some(role), "Save\nשמור")));
+        }
+        for malformed in [
+            "@role:edit\nSave",
+            "@role:tab",
+            "@role:tab\n",
+            "@role:field\n\nSave",
+            "@role:link\nSave\nOpen\nCancel",
+            "@role:link\n@role:button\nSave",
+            "Save\n@role:button",
+            " @role:tab\nSave",
+            "@role:tab\r\nSave",
+            "Save\0",
+        ] {
+            assert_eq!(label_request(malformed), None);
+        }
+        assert!(label_request(&format!("@role:button\n{}", "x".repeat(256))).is_some());
+        assert!(label_request(&format!("@role:button\n{}", "x".repeat(257))).is_none());
+    }
+
+    #[test]
+    fn only_an_exact_unique_role_can_break_a_tie() {
+        let select = |wanted, hits: Vec<Option<&'static str>>| {
+            unique_action(
+                hits.into_iter()
+                    .filter(|r| eligible(wanted, *r, r.is_none()))
+                    .map(|r| (r, r.is_some()))
+                    .collect(),
+                |_, _| None,
+            )
+            .flatten()
+        };
+        let button = Some("button");
+        let tab = Some("tab");
+        assert_eq!(select(None, vec![button, tab]), None);
+        assert_eq!(select(button, vec![tab, button]), button);
+        assert_eq!(select(tab, vec![button, tab]), tab);
+        assert_eq!(select(button, vec![button, tab, button]), None);
+        assert_eq!(select(button, vec![tab]), None);
+        assert_eq!(select(button, vec![button, None]), None);
+    }
+
+    #[test]
+    fn hints_are_complete_distinct_visible_roles_only() {
+        let hints = |hits: &[Option<&'static str>]| role_hints(hits, |r| *r, |_| Some(()));
+        let button = Some("button");
+        let tab = Some("tab");
+        assert_eq!(hints(&[tab, button]).as_deref(), Some("button tab"));
+        assert_eq!(
+            hints(&[tab, button, Some("link"), Some("field")]).as_deref(),
+            Some("button field link tab")
+        );
+        assert_eq!(hints(&[button]), None);
+        assert_eq!(hints(&[button, button, tab]), None);
+        assert_eq!(hints(&[button, None, tab]), None);
+        assert_eq!(hints(&[button, Some("unknown")]), None);
+        assert_eq!(
+            role_hints(&[button, tab], |r| *r, |r| (*r != tab).then_some(())),
+            None
+        );
+        let roles = || Lookup::<()>::Roles("button tab".into());
+        assert_eq!(report(Some(roles()), false, |_| panic!()), 7);
+        assert_eq!(report(Some(roles()), true, |_| panic!()), 6);
+        assert_eq!(report(Some(Lookup::<()>::Empty), true, |_| panic!()), 6);
+    }
+
+    #[test]
     fn only_clean_miss_invites_ocr() {
         let mut sent = vec![];
         for (result, code) in [
@@ -803,7 +1302,7 @@ mod tests {
             (Some(Lookup::Empty), 5),
             (Some(Lookup::Matched(42)), 0),
         ] {
-            assert_eq!(report(result, |r| sent.push(r)), code);
+            assert_eq!(report(result, false, |r| sent.push(r)), code);
         }
         assert_eq!(sent, vec![42]);
     }

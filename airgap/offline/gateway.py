@@ -165,6 +165,7 @@ def parse_answer(data, timing, *, require_finish=True):
             raise ProviderError("The model did not finish normally. No actions from this reply ran.")
         if c.get("finish_reason"):
             finished = True
+    timing.finish_observed = finished
     if require_finish and not finished:
         raise ProviderError("No explicit finish reason for this command. No action ran.")
     if not (done or finished):
@@ -609,9 +610,22 @@ async def check_connection(cfg, key=""):
     parse(cfg)
 
     async with Gateway(cfg, key, timeout=45) as gateway:
+        missing_finish = False
 
         async def probe(content, images=()):
-            return await gateway.request_text(make_payload(cfg, [Message("user", content)], images))
+            nonlocal missing_finish
+            answer = await gateway.request_text(make_payload(cfg, [Message("user", content)], images))
+            missing_finish |= not gateway.timing.finish_observed
+            return answer
+
+        def matches_echo(answer, expected):
+            answer = answer.strip()
+            if cfg.structured:
+                # The command verb is case sensitive, even for a harmless echo.
+                if not answer.startswith('say "') or not answer.endswith('"'):
+                    return False
+                answer = answer[5:-1]
+            return answer.casefold() == expected.casefold()
 
         def result(checked, note):
             if not checked.streaming and original_stream:
@@ -622,13 +636,17 @@ async def check_connection(cfg, key=""):
                     if gateway.observed
                     else " No reasoning reported. Server settings may still apply."
                 )
+            if missing_finish:
+                note += (
+                    " Missing finish_reason. Meeting notes can still work. Commands require an explicit finish."
+                )
+            note += " Command selection was not tested. Use Benchmarking → Test model to check it."
             return checked, note
 
         original_stream = cfg.streaming
         try:
-            phrase = "FF" + str(10000 + secrets.randbelow(90000))
-            if cfg.structured:
-                phrase = f'say "{phrase}"'
+            token = "FF" + str(10000 + secrets.randbelow(90000))
+            phrase = f'say "{token}"' if cfg.structured else token
             prompt = f"Connectivity test. Reply with the exact text {phrase} and nothing else."
             try:
                 reply = await probe(prompt)
@@ -637,7 +655,7 @@ async def check_connection(cfg, key=""):
                     raise
                 cfg = replace(cfg, streaming=False)
                 reply = await probe(prompt)
-            if phrase.casefold() != reply.strip().casefold():
+            if not matches_echo(reply, token):
                 raise UserError(
                     "The server answered but failed the text check. Verify the model ID and response format."
                 )
@@ -649,7 +667,9 @@ async def check_connection(cfg, key=""):
                     reply = await probe(question, [frame])
                     got = re.findall(r"\b(red|green|blue|yellow|purple)\b", reply.lower())
                     problem = "The sample JPEG was accepted but the returned colors did not match."
-                    if got == expected:
+                    if cfg.structured and not matches_echo(reply, " ".join(expected)):
+                        problem = "The image reply did not match the requested colors and format."
+                    elif got == expected:
                         return result(
                             cfg, "The server understood text and a sample image. Nova sent no screen content."
                         )

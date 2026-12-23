@@ -16,7 +16,7 @@ from .sight import MISSING, Region, labels, reader
 
 OCR_SOURCE = "Local OCR · boxed text"
 BAD = "Window or label changed. Repeat the request."
-NO_FRAME = "Windows could not read this window. Try the voice grid."
+NO_FRAME = "Windows couldn't read this window. Bring it to the front and repeat the button name."
 rectangle = win.func(win.u, "GetWindowRect", w.BOOL, w.HWND, c.POINTER(w.RECT))
 get_dc = win.func(win.u, "GetDC", w.HDC, w.HWND)
 release_dc = win.func(win.u, "ReleaseDC", c.c_int, w.HWND, w.HDC)
@@ -89,9 +89,15 @@ def area_for(target):
     return a
 
 
-def accessible(target, text):
+ROLES = frozenset(("button", "field", "link", "tab"))
+
+
+def accessible(target, text, role=""):
     """Send only the approved label via stdin, never a command-line argument."""
-    query = "\n".join(labels(text)).encode()
+    if role and role not in ROLES:
+        raise UserError(MISSING)
+    names = labels(text)
+    query = "\n".join((f"@role:{role}", *names) if role else names).encode()
     try:
         test = subprocess.run(
             [str(RUNTIME / "FreefallControls.exe"), "--nova-find-label", str(target.hwnd), str(target.pid)],
@@ -102,25 +108,36 @@ def accessible(target, text):
             creationflags=subprocess.CREATE_NO_WINDOW,
         )
     except subprocess.TimeoutExpired:
-        raise UserError("Windows controls are not responding. Try the grid.") from None
+        raise UserError(
+            "The window is still busy. Wait for it to respond and repeat the button name."
+        ) from None
     except OSError:
         raise UserError("Run Offline check to verify the control reader.") from None
-    if test.returncode == 5 and not test.stdout:
+    if test.returncode == 5 and not test.stdout and not role:
         return None
+    if test.returncode == 7 and not role and len(test.stdout) <= 27 and test.stdout.isascii():
+        choices = test.stdout.decode("ascii").split(" ")
+        if 2 <= len(choices) == len(set(choices)) and ROLES.issuperset(choices):
+            examples = " or ".join(f"“click the \u2068{text}\u2069 {choice}”" for choice in choices)
+            raise UserError(f"More than one match. Say {examples}.")
+    if role and test.returncode in (5, 6):
+        raise UserError(
+            f"I couldn't identify a unique {role} with that name. Check the label in the active window."
+        )
     if test.returncode != 0 or not re.fullmatch(
-        rb"-?[0-9]{1,8}(?: -?[0-9]{1,8}){3} (?:[a-f0-9]{8}){1,64}", test.stdout
+        rb"-?[0-9]{1,8}(?: -?[0-9]{1,8}){3} (?:[a-f0-9]{8}){17,80}", test.stdout
     ):
         raise UserError(MISSING)
     *coordinates, runtime_id = test.stdout.split()
     return Region(*map(int, coordinates)), runtime_id
 
 
-def view(target, text, *, expected=None):
+def view(target, text, *, expected=None, role=""):
     area = area_for(target)
-    match = accessible(target, text)
+    match = accessible(target, text, role)
     if match is None:
         # Losing the UIA control after approval must not switch to OCR.
-        if expected and expected.source != OCR_SOURCE:
+        if role or (expected and expected.source != OCR_SOURCE):
             raise UserError(BAD)
         if area_for(target) != area:
             raise UserError(BAD)
@@ -168,7 +185,7 @@ def view(target, text, *, expected=None):
         if capture(patch).tobytes() != original or area_for(target) != area:
             raise UserError(BAD)
         signature = hashlib.sha256(original).digest()
-    return Evidence(target, area, place, text, source, signature, ident)
+    return Evidence(target, area, place, text, source, signature, ident, role)
 
 
 @dataclass(frozen=True)
@@ -180,9 +197,10 @@ class Evidence:
     source: str
     signature: bytes
     hit: win.Identity
+    role: str = ""
 
     def verify(self):
-        if view(self.target, self.text, expected=self) != self:
+        if view(self.target, self.text, expected=self, role=self.role) != self:
             raise UserError(BAD)
 
 
@@ -190,7 +208,7 @@ def plan(cmd, origin):
     if win.stamp() != origin:
         raise UserError(BAD)
     parent = win.identify(origin[0])
-    evidence = view(parent, cmd.value)
+    evidence = view(parent, cmd.value, role=cmd.role)
     p = win.plan(cmd, origin, point=evidence.box.center)
     if p.target != evidence.hit or win.stamp() != origin:
         raise UserError(BAD)

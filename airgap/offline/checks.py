@@ -279,6 +279,7 @@ class OfflineReport:
     elapsed: float
     speed: Speed
     with_model: Speed | None = None
+    server_failed: bool = False
 
     def timings(self):
         """Tabular values for the clipboard. No filesystem, request or credential data."""
@@ -297,6 +298,7 @@ class OfflineReport:
             "e5_full_ms",
             "e5_overlap_ms",
             "sample_language",
+            "endpoint",
         ]
         lines = ["\t".join(headers)]
         for speed in (self.speed, self.with_model):
@@ -314,19 +316,28 @@ class OfflineReport:
                     index,
                     r.outcome,
                     f"{r.full:.6f}",
-                    GOAL_MS if r.scorable else "",
-                    int(fits(r.full, GOAL_MS, total=True)) if r.scorable else "",
+                    GOAL_MS if index and r.scorable else "",
+                    int(fits(r.full, GOAL_MS, total=True)) if index and r.scorable else "",
                     *(round(stages[k], 6) if k in stages else "" for k in STAGES),
                     *(
                         details.get(k, "")
                         for k in ("body", "warm", "overlap", "inference_total", "inference_overlap")
                     ),
                     r.sample,
+                    ("standard" if r.profile == "standard_scroll" else "fast_scroll") if index else "",
                 ]
                 lines.append("\t".join(map(str, row)))
         return "\n".join(lines)
 
     def __str__(self):
+        if self.server_failed:
+            return (
+                "Local checks passed. "
+                + self.speed.label
+                + " speed target "
+                + ("met." if self.speed.passed else "missed.")
+                + " Server test failed. No server score. Check Connection and retry."
+            )
         result = f"Offline check passed in {self.elapsed:.1f} seconds. No microphone or screen capture used. "
         result += (
             self.speed.label + ". " + ("Speed target met." if self.speed.passed else "Speed target missed.")
@@ -438,21 +449,32 @@ def offline_check(status=print, stop=None, post=lambda row: None, *, server=None
 
     status("Reading a generated button on this PC. No desktop capture.")
     sample_check(status)
-    status("Measuring 20 local scrolls with E5 inference. No connection to your server.")
-    speed = battery(stop, post, status)
+    status(
+        "Measuring 20 Fast scroll replays with local E5. No microphone or server. Standard listening waits longer for corrections."
+    )
+    speed = battery(stop, post, status, fast_scroll=True)
     need(
         before == counters(),
         "Unexpected Python network activity during the speed test.",
     )
-    status("PASS   No Python DNS lookups or external socket attempts during the local phase.")
+    status("PASS   Local phase: no external connections or name lookups observed by the Python diagnostic.")
+    return _finish_check(t, speed, stop, post, status, server)
+
+
+def _finish_check(started, speed, stop, post, status, server):
+    """Keep the completed local series independent of the optional server phase."""
     with_model = None
     if server is not None:
         status("Starting the separate server phase. Measuring audio → configured model → scroll repaint.")
         try:
-            with_model = battery(stop, post, status, server=server)
-        except UserError as exc:
-            raise UserError(f"Local checks completed. No end-to-end model score. {exc}") from None
-    return OfflineReport(time.monotonic() - t, speed, with_model)
+            with_model = battery(stop, post, status, server=server, fast_scroll=True)
+        except Exception:
+            if stop.is_set():
+                raise UserError("Check cancelled.") from None
+            # Transport exceptions can contain URLs, headers or response text.
+            # Never put those in the report or treat partial trials as a score.
+            return OfflineReport(time.monotonic() - started, speed, server_failed=True)
+    return OfflineReport(time.monotonic() - started, speed, with_model)
 
 
 def desktop_check(status, stop, mode="direct"):
